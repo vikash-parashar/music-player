@@ -50,9 +50,12 @@ class ProTrialTest {
 
     @Test fun rewardedTrialCannotBeStretchedByClockBack() {
         val granted = install + 20 * day
-        // Clock moved back 5 days: more than 24 h left looks like tampering, the ad trial ends.
+        // Clock moved back 5 days right after the ad: still only the 24 real hours, not 5 days more.
         val s = ProTrial.compute(now = granted - 5 * day, installed = install, seen = granted, rewardedEnd = granted + ProTrial.LENGTH_MS, welcomeOver = true)
-        assertEquals(0L, s.rewardedUntil)
+        assertEquals(granted - 5 * day + ProTrial.LENGTH_MS, s.rewardedUntil)
+        // An ad-trial end stored more than 24 h ahead of anything seen is tampering: it ends.
+        val forged = ProTrial.compute(now = granted, installed = install, seen = granted, rewardedEnd = granted + 30 * day, welcomeOver = true)
+        assertEquals(0L, forged.rewardedUntil)
         // Moved back 2 hours: only the real time left counts.
         val t = ProTrial.compute(now = granted + 6 * 3600_000L - 2 * 3600_000L, installed = install, seen = granted + 6 * 3600_000L, rewardedEnd = granted + ProTrial.LENGTH_MS, welcomeOver = true)
         assertEquals(18 * 3600_000L, t.rewardedUntil - (granted + 4 * 3600_000L))
