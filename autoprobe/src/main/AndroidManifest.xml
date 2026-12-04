@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="com.vikash.ampli" />
+    </queries>
+    <application android:label="Auto probe">
+        <activity android:name=".ProbeActivity" android:exported="true" />
+    </application>
+</manifest>
