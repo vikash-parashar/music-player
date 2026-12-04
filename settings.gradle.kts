@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Mp3Player"
 include(":app")
+include(":autoprobe")

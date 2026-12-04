@@ -50,12 +50,15 @@ jobs:
           ./gradlew --no-daemon assembleQa assembleDebug
           # R8 needs a lot of memory; on its own it doesn't compete with the other packaging tasks.
           ./gradlew --no-daemon assembleR8
+          # Test-only app that opens Ampli the way Android Auto does (see .github/scripts/r8-smoke.sh).
+          ./gradlew --no-daemon :autoprobe:assembleDebug
 
       - name: Rename APKs
         run: |
           cp app/build/outputs/apk/qa/app-qa.apk "Ampli-${GITHUB_RUN_NUMBER}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "Ampli-${GITHUB_RUN_NUMBER}-protest.apk"
           cp app/build/outputs/apk/r8/app-r8.apk "Ampli-${GITHUB_RUN_NUMBER}-r8.apk"
+          cp autoprobe/build/outputs/apk/debug/autoprobe-debug.apk autoprobe.apk
 
       # Play Store bundle. Always built (so release-only problems show up early), but only
       # signed and attached when the upload key secrets exist. Test Pro switch is debug-only.
@@ -99,6 +102,7 @@ jobs:
         with:
           name: Ampli-apk
           path: |
+            autoprobe.apk
             Ampli-*.apk
             Ampli-*.aab
             Ampli-*-mapping.txt
@@ -231,6 +235,7 @@ jobs:
           name: r8-smoke-logs
           path: |
             logcat.txt
+            logcat_auto.txt
             logcat_live.txt
             session.txt
             screen.png

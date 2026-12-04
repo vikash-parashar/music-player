@@ -4,6 +4,39 @@ set -u
 APK=$(ls Ampli-*-r8.apk | head -1)
 PKG=com.vikash.ampli
 adb install -r "$APK"
+
+# --- Android Auto cold start --------------------------------------------------------------
+# What a Play reviewer's car does: Ampli never opened, no music access, nothing in the library.
+# autoprobe connects with the legacy MediaBrowser API (like Android Auto), browses, presses play.
+adb install -r autoprobe.apk
+adb shell am force-stop $PKG
+adb logcat -c
+adb shell am start -n com.vikash.autoprobe/.ProbeActivity
+auto_ok=""
+for i in $(seq 1 30); do
+  sleep 1
+  if timeout 20 adb logcat -d -s AUTOPROBE:* | grep -q "OK browsed"; then auto_ok=1; break; fi
+done
+sleep 3
+timeout 60 adb logcat -d > logcat_auto.txt || true
+echo "---- Android Auto probe ----"
+grep "AUTOPROBE" logcat_auto.txt || true
+if grep -q "FATAL EXCEPTION" logcat_auto.txt; then
+  echo "::error::Ampli crashed when the car opened it"; grep -A40 "FATAL EXCEPTION" logcat_auto.txt; exit 1
+fi
+if grep -Eq "ANR in $PKG|Application is not responding|Input dispatching timed out.*$PKG" logcat_auto.txt; then
+  echo "::error::Ampli froze (ANR) when the car opened it"; grep -B5 -A30 "ANR in" logcat_auto.txt | head -80; exit 1
+fi
+if [ -z "$auto_ok" ]; then
+  echo "::error::The car could not load Ampli's library within 30 seconds"
+  grep -E "$PKG|MediaBrowser|AUTOPROBE|media3|PlaybackService" logcat_auto.txt | tail -120; exit 1
+fi
+if ! adb shell pidof $PKG >/dev/null; then
+  echo "::error::Ampli is not running after the car opened it"; tail -150 logcat_auto.txt; exit 1
+fi
+echo "Android Auto cold start: connected, browsed and pressed play without a crash."
+adb shell am force-stop com.vikash.autoprobe
+# -----------------------------------------------------------------------------------------
 adb shell mkdir -p /sdcard/Music
 adb push ampli_test_song.wav /sdcard/Music/ampli_test_song.wav
 adb shell content call --method scan_volume --uri content://media --arg external_primary || true
