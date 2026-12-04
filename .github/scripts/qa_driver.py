@@ -400,7 +400,7 @@ def main():
 
     tools = [
         ("Equalizer / sound", r"^Equalizer$|Sound"),
-        ("Speed and pitch", r"Speed and pitch|^Speed"),
+        ("Speed and pitch", r"Speed and pitch|^Speed|^1(\.0)?x$"),
         ("Lyrics", r"^Lyrics$"),
         ("Queue", r"^Queue$"),
         ("Visualiser", r"Visuali[sz]er"),
@@ -419,8 +419,10 @@ def main():
                 sleep(3)
                 nodes = dump()
         n = find(nodes, rx)
-        if not n:
-            # Some tools sit further down the player.
+        for _ in range(3):
+            if n:
+                break
+            # Some tools sit further down the player (small screens).
             swipe_up(0.3)
             sleep(1)
             nodes = dump()
