@@ -539,12 +539,13 @@ class PlaybackService : MediaLibraryService() {
             browser: MediaSession.ControllerInfo,
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<MediaItem>> {
-            val root = folderItem(NODE_ROOT, getString(R.string.app_name))
-            // The root itself never depends on the library, so the car always gets an answer.
-            return answer({ LibraryResult.ofItem(root, params) }) {
-                loadSongs()
-                LibraryResult.ofItem(root, params)
-            }
+            // MUST answer at once. For Android Auto (a legacy MediaBrowser) Media3 calls this from
+            // the service's onGetRoot on the main thread and blocks that thread until the future is
+            // done. A future finished later on the main thread (our scope) can then never finish:
+            // the app freezes the moment the car opens it, which Play reports as "crashes at launch".
+            // Start reading the library in the background; onGetChildren waits for it if needed.
+            scope.launch { if (songs.isEmpty()) loadSongs() }
+            return Futures.immediateFuture(LibraryResult.ofItem(folderItem(NODE_ROOT, getString(R.string.app_name)), params))
         }
 
         override fun onGetChildren(
