@@ -51,11 +51,21 @@ jobs:
       - name: Unit tests
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:testQaUnitTest
+          # Failures become annotations, so they can be read without opening the log.
+          if ! ./gradlew --no-daemon :app:testQaUnitTest 2>&1 | tee unit.log; then :; fi
+          if grep -Eq "BUILD FAILED|FAILED$" unit.log; then
+            grep -E "^e: |FAILED|Exception|expected|error:" unit.log | head -40 | while IFS= read -r l; do echo "::error title=unit tests::$l"; done
+            for f in app/build/test-results/testQaUnitTest/*.xml; do grep -A3 "<failure" "$f" 2>/dev/null | head -8 | tr '\n' ' ' | sed 's/^/::error title=test failure::/'; echo; done
+            exit 1
+          fi
 
       - name: Build test APKs
         run: |
-          ./gradlew --no-daemon assembleQa assembleDebug
+          if ! ./gradlew --no-daemon assembleQa assembleDebug 2>&1 | tee assemble.log; then :; fi
+          if grep -q "BUILD FAILED" assemble.log; then
+            grep -E "^e: |error:|What went wrong" -A2 assemble.log | head -40 | while IFS= read -r l; do echo "::error title=compile::$l"; done
+            exit 1
+          fi
           # R8 needs a lot of memory; on its own it doesn't compete with the other packaging tasks.
           ./gradlew --no-daemon assembleR8
           # Test-only app that opens Ampli the way Android Auto does (see .github/scripts/r8-smoke.sh).
