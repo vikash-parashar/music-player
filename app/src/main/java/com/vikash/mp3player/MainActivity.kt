@@ -110,6 +110,8 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         com.vikash.mp3player.playback.CarAutoOpen.appVisible = true
         AppUpdates.refresh()
+        // Re-check free Pro time against the clock (a trial may have ended, or the clock was moved).
+        com.vikash.mp3player.monetization.ProTrial.refresh(this)
         (application as MusicApp).billing.refresh()
     }
 
