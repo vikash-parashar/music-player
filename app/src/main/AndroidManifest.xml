@@ -54,13 +54,12 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.Mp3Player">
 
-        <!-- Android Auto: show Ampli as a media app on the car screen. -->
-        <meta-data
-            android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc" />
-        <meta-data
-            android:name="com.google.android.gms.car.notification.SmallIcon"
-            android:resource="@drawable/ic_stat_ampli" />
+        <!-- Android Auto entry removed (Dec 2026): Play's Auto review rejected build 263 with
+             "crashes at launch" on the car screen. Without this meta-data Play no longer reviews
+             Ampli for Android Auto, so production can go out. In-app Car mode, Bluetooth and
+             steering-wheel controls keep working through the media session. To bring Auto back,
+             restore the com.google.android.gms.car.application meta-data (res/xml/automotive_app_desc.xml
+             is kept) after testing on the Desktop Head Unit. -->
 
         <!-- Chromecast: which receiver app plays our music on the TV or speaker. -->
         <meta-data
