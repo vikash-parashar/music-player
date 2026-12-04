@@ -115,6 +115,12 @@ def find(nodes, pattern, attr="any"):
     return None
 
 
+def mini_player(nodes):
+    """The mini player row: the lowest "QA Song" title on screen (above the tab bar)."""
+    hits = [n for n in nodes if n.text.startswith("QA Song") and n.cy < H * 0.9]
+    return max(hits, key=lambda n: n.cy) if hits else None
+
+
 def tap(x, y):
     sh(f"input tap {x} {y}")
 
@@ -384,7 +390,7 @@ def main():
     nodes = dump("now-playing")
     if not find(nodes, r"Close player|Now playing"):
         # Open Now Playing from the mini player.
-        mini = find(nodes, r"QA Song")
+        mini = mini_player(nodes)
         if mini:
             tap_node(mini)
             sleep(3)
@@ -407,7 +413,7 @@ def main():
     for label, rx in tools:
         nodes = dump()
         if not find(nodes, r"Close player|Now playing"):
-            mini = find(nodes, r"QA Song")
+            mini = mini_player(nodes)
             if mini:
                 tap_node(mini)
                 sleep(3)
