@@ -72,6 +72,7 @@ class Node:
         self.desc = el.get("content-desc", "") or ""
         self.clickable = el.get("clickable") == "true"
         self.checked = el.get("checked") == "true"
+        self.checkable = el.get("checkable") == "true"
         m = re.findall(r"\d+", el.get("bounds", "[0,0][0,0]"))
         x1, y1, x2, y2 = map(int, m[:4])
         self.bounds = (x1, y1, x2, y2)
@@ -339,7 +340,14 @@ def main():
             hit = find(nodes, r"QA Album|QA Artist|AmpliQA")
             record("Library", f"{sub} view", "PASS" if hit else "WARN", "" if hit else "test album/artist not visible")
             check_alive("Library", sub)
+    # The sub-tab row scrolls sideways; bring "Songs" back into view.
+    row = find(dump(), r"^(Albums|Artists|Genres|Folders|Playlists)$")
+    if row:
+        for _ in range(3):
+            sh(f"input swipe {int(W * 0.2)} {row.cy} {int(W * 0.9)} {row.cy} 200")
+            sleep(0.6)
     tap_text(r"^Songs$")
+    scroll_top(4)
 
     song = find_scrolling(r"QA Song 01")
     if song:
@@ -553,11 +561,17 @@ def main():
         scroll_top()
         amoled = find_scrolling(r"Pure black")
         if amoled:
-            tap_node(amoled)
-            sleep(2)
+            # The switch sits at the right end of the "Pure black" row.
+            sw = [n for n in dump() if n.checkable and amoled.cy - 40 <= n.cy <= amoled.cy + 160]
+            if sw:
+                tap_node(sw[0])
+            else:
+                tap(int(W * 0.84), amoled.cy + (amoled.bounds[3] - amoled.bounds[1]))
+            sleep(2.5)
             nodes = dump(f"{phase}-tap-pro-setting")
             screenshot(f"{phase}-tap-pro-setting")
-            paywall = find(nodes, r"Get Ampli Pro|Get Pro|Get .* · |LIFETIME PLAN|Pay once")
+            # The Pro screen itself (not the small "Get Pro" chip in the top bar).
+            paywall = find(nodes, r"LIFETIME PLAN|Pay once, keep it forever|Get .* · ")
             record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "PASS" if paywall else "FAIL")
             if paywall:
                 n = find(nodes, r"Get .* · |Get Pro for|Get Ampli Pro")

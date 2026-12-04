@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import com.vikash.mp3player.ui.skin.SkinButton as Button
 import com.vikash.mp3player.ui.skin.SkinCard as Card
@@ -104,48 +103,51 @@ fun SettingsScreen(
     menuStyle: MenuStyle = MenuStyle.Raised,
     onMenuStyle: (MenuStyle) -> Unit = {},
 ) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+    // A lazy list: only the cards on screen are built and drawn, so opening and scrolling Settings
+    // stays smooth (with a plain scrolling Column all ~38 cards were built at once).
+    androidx.compose.foundation.lazy.LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        ProCard(adsRemoved, price, onRemoveAds, supporter = supporter)
-        SupportDeveloperCard(tipPrices, tipsReceived, onTip)
-        MoreFromAmpliCard()
-        if (BuildConfig.DEBUG) TestProCard(adsRemoved, onTestPro, playReport)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) LanguageCard()
-        com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds)
-        AppearanceCard(themeMode, onThemeMode)
-        MenuStyleCard(menuStyle, onMenuStyle)
-        LiteModeCard()
-        LibraryCleanCard(onLibraryChanged)
-        ShakeToSkipCard()
-        AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds)
-        NetworkFoldersCard(isPro = proUnlocked, onOpen = onOpenNetwork, onGetPro = onRemoveAds)
-        ProLookCard(looksUnlocked, onRemoveAds)
-        SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds)
-        SleepTimerCard()
-        FadeCard()
-        EvenVolumeCard()
-        EqualizerCard()
-        LastFmCard()
-        ProSoundCard(proUnlocked, onRemoveAds)
-        KeepGoingCard()
-        AutoPlayCard()
-        CarAutoOpenCard()
-        DiscAnimationCard()
-        HeadsetClicksCard()
-        CarModeCard(onOpenCarMode)
-        TransferCard(onOpenTransfer)
-        FoldersCard(folders, hiddenFolders, onFolderHidden)
-        DuplicatesCard(onOpenDuplicates)
-        FindMissingArtCard(songs)
-        ConvertCard(onConverted = onLibraryChanged)
-        BackupCard(onBackup, onRestore)
-        InviteCard()
-        HelpCard(onOpenHelp)
-        PrivacyChoicesCard()
-        UsageCountsCard()
-        AboutCard()
+        item { ProCard(adsRemoved, price, onRemoveAds, supporter = supporter) }
+        item { SupportDeveloperCard(tipPrices, tipsReceived, onTip) }
+        item { MoreFromAmpliCard() }
+        if (BuildConfig.DEBUG) item { TestProCard(adsRemoved, onTestPro, playReport) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
+        item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
+        item { AppearanceCard(themeMode, onThemeMode) }
+        item { MenuStyleCard(menuStyle, onMenuStyle) }
+        item { LiteModeCard() }
+        item { LibraryCleanCard(onLibraryChanged) }
+        item { ShakeToSkipCard() }
+        item { AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds) }
+        item { NetworkFoldersCard(isPro = proUnlocked, onOpen = onOpenNetwork, onGetPro = onRemoveAds) }
+        item { ProLookCard(looksUnlocked, onRemoveAds) }
+        item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
+        item { SleepTimerCard() }
+        item { FadeCard() }
+        item { EvenVolumeCard() }
+        item { EqualizerCard() }
+        item { LastFmCard() }
+        item { ProSoundCard(proUnlocked, onRemoveAds) }
+        item { KeepGoingCard() }
+        item { AutoPlayCard() }
+        item { CarAutoOpenCard() }
+        item { DiscAnimationCard() }
+        item { HeadsetClicksCard() }
+        item { CarModeCard(onOpenCarMode) }
+        item { TransferCard(onOpenTransfer) }
+        item { FoldersCard(folders, hiddenFolders, onFolderHidden) }
+        item { DuplicatesCard(onOpenDuplicates) }
+        item { FindMissingArtCard(songs) }
+        item { ConvertCard(onConverted = onLibraryChanged) }
+        item { BackupCard(onBackup, onRestore) }
+        item { InviteCard() }
+        item { HelpCard(onOpenHelp) }
+        item { PrivacyChoicesCard() }
+        item { UsageCountsCard() }
+        item { AboutCard() }
     }
 }
 
