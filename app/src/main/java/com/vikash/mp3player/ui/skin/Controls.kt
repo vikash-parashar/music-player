@@ -119,7 +119,10 @@ private fun TactileButton(
         modifier
             .defaultMinSize(minHeight = 46.dp)
             .alpha(if (enabled) 1f else 0.45f)
-            .emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.3f) else Color.Transparent, depth = 5.dp)
+            .then(
+                if (s.flat) Modifier.background(if (accent) s.tactileAccent else s.tactile, RoundedCornerShape(if (s.corner < 12.dp) 6.dp else 14.dp))
+                else Modifier.emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.3f) else Color.Transparent, depth = 5.dp)
+            )
             .clickable(source, indication = null, enabled = enabled, role = Role.Button) { if (!pairHaptics) haptic(); onClick() },
         contentAlignment = Alignment.Center,
     ) {
@@ -199,7 +202,15 @@ fun TactileIconButton(
         Modifier
             .size(size)
             .dropShadow(shape, accentColor.copy(alpha = 0.40f * glow * (1f - down)), blur = 18.dp, spread = 2.dp)
-            .emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.35f) else Color.Transparent)
+            .then(
+                // Studio: flat keys. Play is a filled accent square (day) or squircle (night); the
+                // others are a quiet tile.
+                if (s.flat) Modifier.scale(1f - 0.05f * down).background(
+                    if (accent) s.tactileAccent else s.tactile,
+                    RoundedCornerShape(if (s.corner < 12.dp) 8.dp else size * 0.32f),
+                )
+                else Modifier.emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.35f) else Color.Transparent)
+            )
             .clickable(source, indication = null, role = Role.Button) { if (!pairHaptics) haptic(); onClick() },
         contentAlignment = Alignment.Center,
     ) {

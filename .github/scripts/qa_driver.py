@@ -41,7 +41,7 @@ def record(area, check, status, detail=""):
 
 def adb(*args, timeout=60, check=False):
     try:
-        r = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(["adb", *args], capture_output=True, text=True, errors="replace", timeout=timeout)
         return r.stdout + (r.stderr if check else "")
     except subprocess.TimeoutExpired:
         return ""
@@ -293,8 +293,8 @@ def main():
     check_alive("Launch", "first launch")
 
     # ---------- Tabs ----------
-    tabs = [("Home", r"^Home$"), ("Library", r"^Library$"), ("Stories", r"^Stories$"),
-            ("Videos", r"^Videos$"), ("Settings", r"^Settings$")]
+    tabs = [("Home", r"^Home$"), ("Playlist", r"^Playlist$"), ("Audio", r"^Audio$"),
+            ("Video", r"^Video$"), ("Settings", r"^Settings$")]
     tab_pos = {}
     nodes = dump("main")
     for name, rx in tabs:
@@ -321,14 +321,14 @@ def main():
                 record("Navigation", f"{name} tab opens", "PASS" if len(texts) > 3 else "WARN", f"{len(texts)} labels")
 
     # Videos during the welcome trial must be the real screen, not the "get Pro" page.
-    open_tab("Videos")
+    open_tab("Video")
     nodes = dump("videos-trial")
     locked = find(nodes, r"Watch your videos in Ampli")
     record("Trial", "Videos open during 14-day trial", "FAIL" if locked else "PASS",
            "locked page shown" if locked else "")
 
     # ---------- Library & playback ----------
-    open_tab("Library")
+    open_tab("Audio")
     song = find_scrolling(r"QA Song 01")
     if not song:
         tap_text(r"^Songs$|All songs")
@@ -495,7 +495,7 @@ def main():
     sh(f"am force-stop {PKG}")
     sh(f"am start -W -n {ACT}", timeout=60)
     sleep(5)
-    for name in ("Home", "Library", "Stories", "Settings"):
+    for name in ("Home", "Playlist", "Audio", "Settings"):
         open_tab(name)
         sleep(1.5)
         gfx_reset()
@@ -509,12 +509,12 @@ def main():
     # Tab switching animation (cassette nav bar).
     gfx_reset()
     for _ in range(2):
-        for name in ("Home", "Library", "Stories", "Settings"):
+        for name in ("Home", "Playlist", "Audio", "Settings"):
             open_tab(name)
             sleep(0.8)
     gfx_read("Switch tabs")
     # Now Playing with the record spinning.
-    open_tab("Library")
+    open_tab("Audio")
     song = find_scrolling(r"QA Song 0[2-9]")
     if song:
         gfx_reset()
@@ -554,7 +554,7 @@ def main():
 
     def pro_locked_checks(phase):
         """Every check must see Pro LOCKED (no purchase is possible on this emulator)."""
-        open_tab("Videos")
+        open_tab("Video")
         nodes = dump(f"{phase}-videos")
         screenshot(f"{phase}-videos")
         record("Pro lock", f"{phase}: Videos locked", "PASS" if find(nodes, r"Watch your videos in Ampli") else "FAIL")

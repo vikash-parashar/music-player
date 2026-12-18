@@ -71,6 +71,8 @@ data class SkinSpec(
     /** Two soft ticks per tap, one as a key goes down and one as it comes back up (Neumorphic). */
     val pressHaptics: Boolean = false,
     val look: TactileLook = TactileLook.Paper,
+    /** Flat keys with no emboss (Studio): filled accent for Play, a quiet tile for the rest. */
+    val flat: Boolean = false,
 ) {
     val isClassic get() = skin == UiSkin.Classic
     val shape: Shape get() = RoundedCornerShape(corner)
@@ -89,6 +91,19 @@ fun skinSpec(skin: UiSkin, dark: Boolean, hapticsOn: Boolean = true): SkinSpec =
         skin, dark, SurfaceStyle.Material, null, card = Color.Unspecified, edge = Color.Unspecified, corner = 16.dp,
         tactile = Color(0xFFCCD0D4), tactileInk = Color(0x73000000), tactileAccent = Color(0xFFE11D48),
         accentHue = 350f, haptic = TICK, hapticsOn = false,
+    )
+    // Studio (owner's pick, 2026-12-19): Studio White by day (white, ink, one orange), Soft Lilac
+    // by night (violet-black, lavender). Flat surfaces, hairline edges, no emboss.
+    UiSkin.Studio -> if (dark) SkinSpec(
+        skin, true, SurfaceStyle.Tile, null, card = Color(0xFF1E1A2B), edge = Color(0xFF2B253D), corner = 18.dp,
+        shadowDark = Color(0x66000000),
+        tactile = Color(0xFF2B253D), tactileInk = Color(0xFFEEEAF7), tactileAccent = Color(0xFFA88DFF), onTactileAccent = Color(0xFF14111D),
+        accentHue = 260f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
+    ) else SkinSpec(
+        skin, false, SurfaceStyle.Tile, null, card = Color.White, edge = Color(0xFFE4E4DF), corner = 8.dp,
+        shadowDark = Color(0x1F000000),
+        tactile = Color(0xFFEAEAE5), tactileInk = Color(0xFF111111), tactileAccent = Color(0xFFFF5A1F), onTactileAccent = Color.White,
+        accentHue = 18f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
     )
     UiSkin.Paper -> if (dark) SkinSpec(
         skin, true, SurfaceStyle.Raised, Brush.verticalGradient(listOf(Color(0xFF1E1A22), Color(0xFF1E1A22))),
@@ -275,6 +290,8 @@ private fun scheme(
 /** Colour scheme for a Pro look, or null for Classic (which keeps the brand / colour themes). */
 fun skinColorScheme(skin: UiSkin, dark: Boolean): ColorScheme? = when (skin) {
     UiSkin.Classic -> null
+    UiSkin.Studio -> if (dark) scheme(true, Color(0xFFA88DFF), Color(0xFF14111D), Color(0xFF14111D), Color(0xFF1E1A2B), Color(0xFF1E1A2B), Color(0xFFEEEAF7), Color(0xFFA8A1BF), Color(0xFF2B253D))
+        else scheme(false, Color(0xFFFF5A1F), Color.White, Color(0xFFF4F4F1), Color.White, Color.White, Color(0xFF111111), Color(0xFF62625E), Color(0xFFE4E4DF))
     UiSkin.Paper -> if (dark) scheme(true, Color(0xFFA78BFA), Color(0xFF1E1530), Color(0xFF1E1A22), Color(0xFF2A2530), Color(0xFF2E2934), Color(0xFFEEE8F4), Color(0xFFA69DB2), Color(0xFF3E3746))
         else scheme(false, Color(0xFF6D28D9), Color.White, Color(0xFFF6ECF4), Color(0xFFF1E9F1), Color(0xFFF8F2F7), Color(0xFF1E1530), Color(0xFF6E6480), Color(0xFFD9C6D6))
     UiSkin.Midnight -> scheme(true, Color(0xFFA78BFA), Color(0xFF16171C), Color(0xFF16171C), Color(0xFF1F2027), Color(0xFF22232B), Color(0xFFECEDF3), Color(0xFF9A9CAA), Color(0xFF2E3038))
@@ -307,6 +324,7 @@ fun skinShapes(skin: UiSkin): Shapes? {
     val r = when (skin) {
         UiSkin.Classic -> return null
         UiSkin.Minimal -> listOf(2, 4, 6, 8, 12)
+        UiSkin.Studio -> listOf(6, 8, 12, 16, 22)
         UiSkin.Glass, UiSkin.Neu, UiSkin.Paper, UiSkin.Midnight -> listOf(12, 16, 20, 24, 28)
         UiSkin.Keys -> listOf(6, 8, 12, 14, 16)
         UiSkin.Jelly, UiSkin.Bubble -> listOf(16, 20, 24, 28, 32)
@@ -343,6 +361,7 @@ fun skinTypography(skin: UiSkin, base: Typography): Typography? = when (skin) {
     UiSkin.Classic -> null
     UiSkin.Minimal -> base.headings { it.copy(fontFamily = light, fontWeight = FontWeight.Normal, letterSpacing = (-0.2).sp) }
     UiSkin.Glass -> base.headings { it.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp) }
+    UiSkin.Studio -> base.headings { it.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.4).sp) }
     UiSkin.Neu -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Paper -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Midnight -> base.headings { it.copy(fontWeight = FontWeight.SemiBold) }

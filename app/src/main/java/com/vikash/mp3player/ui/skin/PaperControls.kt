@@ -4,6 +4,7 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -168,9 +169,13 @@ fun PaperPanel(modifier: Modifier = Modifier, content: @Composable RowScope.() -
         Row(
             modifier
                 .fillMaxWidth()
-                .dropShadow(shape, Color.Black.copy(alpha = if (s.dark) 0.45f else 0.14f), offsetY = 8.dp, blur = 20.dp)
-                .background(paper, shape)
-                .innerShadow(shape, paperLight(paper, s.dark), offsetY = 1.5.dp, blur = 1.dp)
+                .then(
+                    if (s.flat) Modifier.background(s.card, shape).border(1.dp, s.edge, shape)
+                    else Modifier
+                        .dropShadow(shape, Color.Black.copy(alpha = if (s.dark) 0.45f else 0.14f), offsetY = 8.dp, blur = 20.dp)
+                        .background(paper, shape)
+                        .innerShadow(shape, paperLight(paper, s.dark), offsetY = 1.5.dp, blur = 1.dp)
+                )
                 .padding(horizontal = 10.dp, vertical = 16.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
@@ -210,7 +215,13 @@ fun PaperKey(
     Box(
         Modifier
             .size(size)
-            .emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.35f) else Color.Transparent, green = maxOf(down, on))
+            .then(
+                if (s.flat) Modifier.scale(1f - 0.05f * down).background(
+                    if (accent) s.tactileAccent else Color.Transparent,
+                    if (round && s.corner < 12.dp) RoundedCornerShape(8.dp) else if (round) RoundedCornerShape(size * 0.32f) else shape,
+                )
+                else Modifier.emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.35f) else Color.Transparent, green = maxOf(down, on))
+            )
             .clickable(source, indication = null, role = role) { if (!pairHaptics) haptic(); onClick() },
         contentAlignment = Alignment.Center,
     ) {

@@ -178,6 +178,8 @@ fun LibraryScreen(
     onAddFavorites: (List<Song>) -> Unit,
     sort: SongSort,
     onSort: (SongSort) -> Unit,
+    /** The Playlist tab: only the playlists list, no sub-tabs. The Audio tab shows the rest. */
+    playlistsOnly: Boolean = false,
 ) {
     if (!hasPermission) {
         EmptyMessage(stringResource(R.string.library_permission_needed)) {
@@ -186,7 +188,9 @@ fun LibraryScreen(
         return
     }
 
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableIntStateOf(if (playlistsOnly) LibraryTab.Playlists.ordinal else 0) }
+    if (playlistsOnly) tab = LibraryTab.Playlists.ordinal
+    else if (tab == LibraryTab.Playlists.ordinal) tab = 0
     var filter by rememberSaveable { mutableStateOf("") }
     var openGroup by rememberSaveable { mutableStateOf<String?>(null) }
     val current = LibraryTab.entries[tab]
@@ -300,8 +304,8 @@ fun LibraryScreen(
         if (skin.skin == UiSkin.Bento && filter.isEmpty() && openGroup == null) {
             BentoHeader(state.songs.size, favorites.size, playlists.size, stats, onOpenStats)
         }
-        ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp, containerColor = if (skin.isClassic) TabRowDefaults.primaryContainerColor else Color.Transparent) {
-            LibraryTab.entries.forEachIndexed { i, t ->
+        if (!playlistsOnly) ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp, containerColor = if (skin.isClassic) TabRowDefaults.primaryContainerColor else Color.Transparent) {
+            LibraryTab.entries.filter { it != LibraryTab.Playlists }.forEachIndexed { i, t ->
                 Tab(selected = tab == i, onClick = { tab = i; openGroup = null }, text = { Text(stringResource(t.labelRes)) })
             }
         }

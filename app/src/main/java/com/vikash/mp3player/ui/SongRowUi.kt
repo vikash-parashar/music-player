@@ -443,15 +443,17 @@ fun MiniPlayer(
     onToggle: () -> Unit,
     onNext: () -> Unit,
     onPrevious: () -> Unit = {},
+    /** Inside the Player Dock: no card of its own, the dock draws it. */
+    docked: Boolean = false,
 ) {
     val current = state.current ?: return
     val haptics = rememberHaptics()
     // A frosted card floating just above the dock, in the same luxury style. Swipe it sideways
     // for the next or previous song, or up to open the player.
     Box(
-        Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp)
+        (if (docked) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 6.dp))
             .swipeToSkip(onNext = onNext, onPrevious = onPrevious, onUp = onOpen)
-            .luxGlass(RoundedCornerShape(22.dp), elevation = 10.dp).clickable(onClick = onOpen),
+            .then(if (docked) Modifier else Modifier.luxGlass(RoundedCornerShape(22.dp), elevation = 10.dp)).clickable(onClick = onOpen),
     ) {
         Row(Modifier.padding(start = 9.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(contentAlignment = Alignment.Center) {

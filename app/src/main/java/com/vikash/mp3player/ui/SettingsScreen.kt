@@ -116,6 +116,7 @@ fun SettingsScreen(
         if (BuildConfig.DEBUG) item { TestProCard(adsRemoved, onTestPro, playReport) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
         item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
+        item { NavStyleCard() }
         item { AppearanceCard(themeMode, onThemeMode) }
         item { MenuStyleCard(menuStyle, onMenuStyle) }
         item { LiteModeCard() }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skin_studio">स्टूडियो</string>
+    <string name="nav_playlist">प्लेलिस्ट</string>
+    <string name="nav_audio">ऑडियो</string>
+    <string name="nav_video">वीडियो</string>
+    <string name="navstyle_title">नीचे की पट्टी</string>
+    <string name="navstyle_desc">नीचे के टैब कैसे दिखें, चुनें।</string>
+    <string name="navstyle_center">ऑडियो सेंटर</string>
+    <string name="navstyle_dock">प्लेयर डॉक</string>
+    <string name="navstyle_tiles">सॉफ्ट टाइल्स</string>
+    <string name="navstyle_cassette">क्लासिक कैसेट</string>
+</resources>
