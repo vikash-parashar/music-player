@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skin_studio">Studio</string>
+    <string name="nav_playlist">Playlist</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_video">Video</string>
+    <string name="navstyle_title">Bottom bar</string>
+    <string name="navstyle_desc">Pick how the tabs at the bottom look.</string>
+    <string name="navstyle_center">Audio Center</string>
+    <string name="navstyle_dock">Player Dock</string>
+    <string name="navstyle_tiles">Soft Tiles</string>
+    <string name="navstyle_cassette">Classic Cassette</string>
+</resources>

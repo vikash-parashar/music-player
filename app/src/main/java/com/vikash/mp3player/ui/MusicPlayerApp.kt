@@ -17,13 +17,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.automirrored.outlined.QueueMusic
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.AlertDialog
@@ -142,6 +142,10 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     val tabState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     // Back on another tab goes Home first instead of closing the app (overlays register later, so they still win).
     androidx.activity.compose.BackHandler(enabled = tab != 0) { tab = 0 }
+    // Stories open from Home over the tab content; the bottom bar and mini player stay.
+    var showStories by rememberSaveable { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = showStories) { showStories = false }
+    val navStyle by vm.prefs.navStyle.collectAsStateWithLifecycle()
     // Ringtone maker: the song stays set while the panel slides away.
     var ringtoneSong by remember { mutableStateOf<Song?>(null) }
     var tagSong by remember { mutableStateOf<Song?>(null) }
@@ -314,30 +318,63 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                         androidx.compose.material3.HorizontalDivider(color = androidx.compose.material3.MaterialTheme.colorScheme.outlineVariant)
                         BannerAd(Modifier.padding(top = 8.dp, bottom = 10.dp))
                     }
-                    MiniPlayer(
-                        player,
-                        onOpen = { showPlayer = true },
-                        onToggle = vm.player::togglePlay,
-                        onNext = vm.player::next,
-                        onPrevious = vm.player::previous,
+                    // Home, Playlist, Audio, Video, Settings (owner's tabs, 2026-12-19).
+                    val navTabs = listOf(
+                        NavTab(stringResource(R.string.nav_home), Icons.Outlined.Home, Icons.Filled.Home),
+                        NavTab(stringResource(R.string.nav_playlist), Icons.AutoMirrored.Outlined.QueueMusic, Icons.AutoMirrored.Filled.QueueMusic),
+                        NavTab(stringResource(R.string.nav_audio), Icons.Outlined.Headphones, Icons.Filled.Headphones),
+                        NavTab(stringResource(R.string.nav_video), Icons.Outlined.VideoLibrary, Icons.Filled.VideoLibrary),
+                        NavTab(stringResource(R.string.nav_settings), Icons.Outlined.Settings, Icons.Filled.Settings),
                     )
-                    CompactNavBar(
-                        tabs = listOf(
-                            NavTab(stringResource(R.string.nav_home), Icons.Outlined.Home, Icons.Filled.Home),
-                            NavTab(stringResource(R.string.nav_library), Icons.Outlined.LibraryMusic, Icons.Filled.LibraryMusic),
-                            NavTab(stringResource(R.string.nav_stories), Icons.Outlined.AutoStories, Icons.Filled.AutoStories),
-                            NavTab(stringResource(R.string.nav_videos), Icons.Outlined.VideoLibrary, Icons.Filled.VideoLibrary),
-                            NavTab(stringResource(R.string.nav_settings), Icons.Outlined.Settings, Icons.Filled.Settings),
-                        ),
-                        selected = tab,
-                        onSelect = { tab = it },
-                    )
+                    val pickTab: (Int) -> Unit = { tab = it; showStories = false }
+                    val mini: @Composable (Boolean) -> Unit = { docked ->
+                        MiniPlayer(
+                            player,
+                            onOpen = { showPlayer = true },
+                            onToggle = vm.player::togglePlay,
+                            onNext = vm.player::next,
+                            onPrevious = vm.player::previous,
+                            docked = docked,
+                        )
+                    }
+                    when (navStyle) {
+                        com.vikash.mp3player.data.NavStyle.Dock -> PlayerDock(navTabs, tab, pickTab, hasPlayer = player.current != null) { mini(true) }
+                        com.vikash.mp3player.data.NavStyle.Cassette -> { mini(false); CompactNavBar(tabs = navTabs, selected = tab, onSelect = pickTab) }
+                        com.vikash.mp3player.data.NavStyle.Tiles -> { mini(false); TilesNavBar(navTabs, tab, pickTab) }
+                        com.vikash.mp3player.data.NavStyle.Center -> { mini(false); CenterNavBar(navTabs, tab, pickTab) }
+                    }
                 }
             },
         ) { padding ->
             Box(Modifier.padding(padding)) {
                 // Each tab keeps its scroll, open album, sub-tab and search when you switch away and back.
-                tabState.SaveableStateProvider(tab) {
+                if (showStories) StoriesPage(onBack = { showStories = false }) {
+                    DiscoverScreen(
+                        currentId = currentId,
+                        actions = discoverActions,
+                        showMusic = online.configured,
+                        stories = {
+                            StoriesSection(
+                                currentId = currentId,
+                                pass = storiesPass,
+                                passPrice = passPrice,
+                                onPlay = vm.player::play,
+                                onBuyPass = onBuyPass,
+                            )
+                        },
+                    ) {
+                        OnlineScreen(
+                            state = online,
+                            currentId = currentId,
+                            onQueryChange = { vm.searchOnline(it) },
+                            onLoadPopular = { vm.searchOnline("", debounce = false) },
+                            onPlay = playWithDisc,
+                            onPlayNext = discoverActions.playNext,
+                            onAddToQueue = discoverActions.addToQueue,
+                            onDownload = { vm.download(it) },
+                        )
+                    }
+                } else tabState.SaveableStateProvider(tab) {
                     when (tab) {
                         0 -> HomeScreen(
                             songs = library.songs,
@@ -346,12 +383,13 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             isPro = proUnlocked,
                             onPlay = playWithDisc,
                             onGetPro = openPro,
-                            onOpenStories = { tab = 2 },
+                            onOpenStories = { showStories = true },
                             loading = library.loading,
                             hasPermission = hasPermission,
                             onRequestPermission = { permissionLauncher.launch(launchPermissions) },
                         )
                         1 -> LibraryScreen(
+                            playlistsOnly = true,
                             state = library,
                             hasPermission = hasPermission,
                             currentId = currentId,
@@ -375,31 +413,30 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             sort = songSort,
                             onSort = vm.prefs::setSongSort,
                         )
-                        2 -> DiscoverScreen(
+                        2 -> LibraryScreen(
+                            state = library,
+                            hasPermission = hasPermission,
                             currentId = currentId,
-                            actions = discoverActions,
-                            showMusic = online.configured,
-                            stories = {
-                                StoriesSection(
-                                    currentId = currentId,
-                                    pass = storiesPass,
-                                    passPrice = passPrice,
-                                    onPlay = vm.player::play,
-                                    onBuyPass = onBuyPass,
-                                )
-                            },
-                        ) {
-                            OnlineScreen(
-                                state = online,
-                                currentId = currentId,
-                                onQueryChange = { vm.searchOnline(it) },
-                                onLoadPopular = { vm.searchOnline("", debounce = false) },
-                                onPlay = playWithDisc,
-                                onPlayNext = discoverActions.playNext,
-                                onAddToQueue = discoverActions.addToQueue,
-                                onDownload = { vm.download(it) },
-                            )
-                        }
+                            onRequestPermission = { permissionLauncher.launch(launchPermissions) },
+                            onPlay = playWithDisc,
+                            onPlayNext = { vm.player.playNext(it); vm.notify(context.getString(R.string.msg_playing_next, it.title)) },
+                            onAddToQueue = { vm.player.addToQueue(it); vm.notify(context.getString(R.string.msg_added_to_queue)) },
+                            favorites = favorites,
+                            onToggleFavorite = { vm.toggleFavorite(it.id, it.title) },
+                            onSetRingtone = { ringtoneSong = it; showRingtone = true },
+                            onMakeStatus = { statusSong = it; showStatus = true },
+                            onEditTags = { tagSong = it },
+                            onDelete = { if (it.isNotEmpty()) deleteSongs = it },
+                            onMove = { if (it.isNotEmpty()) moveSongs = it },
+                            stats = stats,
+                            onOpenStats = { showStats = true },
+                            playlists = playlists,
+                            playlistActions = playlistActions,
+                            onAddAllToQueue = vm::addAllToQueue,
+                            onAddFavorites = vm::addFavorites,
+                            sort = songSort,
+                            onSort = vm.prefs::setSongSort,
+                        )
                         3 -> if (featurePro) VideosScreen(videos, onLoad = vm::loadVideos)
                              else LockedVideos(price = price, onGetPro = openPro)
                         else -> SettingsScreen(

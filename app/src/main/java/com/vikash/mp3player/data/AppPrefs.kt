@@ -129,6 +129,15 @@ class AppPrefs(context: Context) {
         prefs.edit().putString(KEY_UI_SKIN, skin.id).apply()
     }
 
+    /** Bottom bar style: Audio Center (default), Player Dock, Soft Tiles or Classic Cassette. */
+    private val _navStyle = MutableStateFlow(NavStyle.from(prefs.getString(KEY_NAV_STYLE, null)))
+    val navStyle: StateFlow<NavStyle> = _navStyle.asStateFlow()
+
+    fun setNavStyle(style: NavStyle) {
+        _navStyle.value = style
+        prefs.edit().putString(KEY_NAV_STYLE, style.id).apply()
+    }
+
     /** Colour of the main buttons in the Pro looks. */
     private val _keyColor = MutableStateFlow(KeyColor.from(prefs.getString(KEY_KEY_COLOR, null)))
     val keyColor: StateFlow<KeyColor> = _keyColor.asStateFlow()
@@ -247,6 +256,7 @@ class AppPrefs(context: Context) {
         const val KEY_WALLPAPER = "wallpaper_colors"
         const val KEY_LITE = "lite_mode"
         const val KEY_UI_SKIN = "ui_skin"
+        const val KEY_NAV_STYLE = "nav_style"
         const val KEY_SKIN_HAPTICS = "skin_haptics"
         const val KEY_KEY_COLOR = "key_color"
         const val KEY_KEEP_GOING = "keep_going"
