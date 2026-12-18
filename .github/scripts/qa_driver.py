@@ -475,10 +475,26 @@ def main():
             break
     check_alive("Settings", "scroll settings")
     scroll_top()
+    # Settings home lists groups; every group opens its own page.
+    groups = ("Look & feel", "Sound", "Playback", "Library", "Car", "Backup & transfer", "More from Ampli", "Help & about")
+    seen = [g for g in groups if find(dump(), "^" + re.escape(g) + "$")]
+    record("Settings", "Settings groups listed", "PASS" if len(seen) == len(groups) else "FAIL", f"found {seen}")
+    for g in groups:
+        n = find_scrolling("^" + re.escape(g) + "$", 6)
+        if n:
+            tap_node(n)
+            sleep(1.5)
+            screenshot("settings-" + re.sub(r"\W+", "-", g.lower()))
+            check_alive("Settings", f"open {g}")
+            back()
+            sleep(1)
+    tap_text(r"^Sound$")
     unlock = find_scrolling(r"Unlock with Pro")
     record("Trial", "Pro sound open during trial", "FAIL" if unlock else "PASS",
            "'Unlock with Pro' shown" if unlock else "")
-    scroll_top()
+    back()
+    sleep(1)
+    tap_text(r"^Look & feel$")
     for theme in (r"^Dark$", r"^Light$", r"^System$|Follow system"):
         n = find_scrolling(theme, 12)
         if n:
@@ -487,6 +503,8 @@ def main():
             screenshot(f"theme-{theme.strip('^$').split('|')[0].lower()}")
             check_alive("Themes", theme)
     record("Themes", "Theme switch (dark/light/system)", "PASS")
+    back()
+    sleep(1)
     scroll_top()
 
     # ---------- Smoothness (animations on) ----------
@@ -563,10 +581,13 @@ def main():
         have = find_scrolling(r"You have Ampli Pro", 4)
         record("Pro lock", f"{phase}: no 'You have Ampli Pro'", "FAIL" if have else "PASS")
         scroll_top()
+        tap_text(r"^Sound$")
         n = find_scrolling(r"Unlock with Pro")
         screenshot(f"{phase}-prosound")
         record("Pro lock", f"{phase}: Pro sound locked", "PASS" if n else "FAIL")
-        scroll_top()
+        back()
+        sleep(1)
+        tap_text(r"^Look & feel$")
         amoled = find_scrolling(r"Pure black")
         if amoled:
             # The switch sits at the right end of the "Pure black" row.

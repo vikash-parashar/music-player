@@ -103,52 +103,101 @@ fun SettingsScreen(
     menuStyle: MenuStyle = MenuStyle.Raised,
     onMenuStyle: (MenuStyle) -> Unit = {},
 ) {
-    // A lazy list: only the cards on screen are built and drawn, so opening and scrolling Settings
-    // stays smooth (with a plain scrolling Column all ~38 cards were built at once).
+    // Settings home lists groups; each group opens its own page with that group's cards. A lazy
+    // list on both pages keeps opening and scrolling smooth.
+    var groupId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    val group = SettingsGroup.from(groupId)
+    androidx.activity.compose.BackHandler(enabled = group != null) { groupId = null }
+    val groupTexts = SettingsGroup.entries.associateWith { g ->
+        (stringResource(g.title) + " " + stringResource(g.desc) + " " + stringResource(g.keywords)).lowercase()
+    }
+    val words = query.trim().lowercase().split(" ").filter { it.isNotEmpty() }
+    val shown = SettingsGroup.entries.filter { g -> words.all { w -> groupTexts.getValue(g).contains(w) } }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(groupId) { listState.scrollToItem(0) }
     androidx.compose.foundation.lazy.LazyColumn(
         Modifier.fillMaxSize(),
+        state = listState,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item { ProCard(adsRemoved, price, onRemoveAds, supporter = supporter) }
-        item { SupportDeveloperCard(tipPrices, tipsReceived, onTip) }
-        item { MoreFromAmpliCard() }
-        if (BuildConfig.DEBUG) item { TestProCard(adsRemoved, onTestPro, playReport) }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
-        item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
-        item { NavStyleCard() }
-        item { AppearanceCard(themeMode, onThemeMode) }
-        item { MenuStyleCard(menuStyle, onMenuStyle) }
-        item { LiteModeCard() }
-        item { LibraryCleanCard(onLibraryChanged) }
-        item { ShakeToSkipCard() }
-        item { AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds) }
-        item { NetworkFoldersCard(isPro = proUnlocked, onOpen = onOpenNetwork, onGetPro = onRemoveAds) }
-        item { ProLookCard(looksUnlocked, onRemoveAds) }
-        item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
-        item { SleepTimerCard() }
-        item { FadeCard() }
-        item { EvenVolumeCard() }
-        item { EqualizerCard() }
-        item { LastFmCard() }
-        item { ProSoundCard(proUnlocked, onRemoveAds) }
-        item { KeepGoingCard() }
-        item { AutoPlayCard() }
-        item { CarAutoOpenCard() }
-        item { DiscAnimationCard() }
-        item { HeadsetClicksCard() }
-        item { CarModeCard(onOpenCarMode) }
-        item { TransferCard(onOpenTransfer) }
-        item { FoldersCard(folders, hiddenFolders, onFolderHidden) }
-        item { DuplicatesCard(onOpenDuplicates) }
-        item { FindMissingArtCard(songs) }
-        item { ConvertCard(onConverted = onLibraryChanged) }
-        item { BackupCard(onBackup, onRestore) }
-        item { InviteCard() }
-        item { HelpCard(onOpenHelp) }
-        item { PrivacyChoicesCard() }
-        item { UsageCountsCard() }
-        item { AboutCard() }
+        if (group == null) {
+            item { SettingsTitle(query) { query = it } }
+            if (words.isEmpty()) {
+                item { ProCard(adsRemoved, price, onRemoveAds, supporter = supporter) }
+                item {
+                    SettingsQuickTiles(
+                        onSleep = { groupId = SettingsGroup.Playback.id },
+                        onSound = { groupId = SettingsGroup.Sound.id },
+                        onCar = onOpenCarMode,
+                    )
+                }
+            }
+            item { SettingsGroupList(shown) { groupId = it.id } }
+            if (words.isEmpty()) {
+                item { DoNotDieCard() }
+                if (BuildConfig.DEBUG) item { TestProCard(adsRemoved, onTestPro, playReport) }
+            }
+        } else {
+            item { SettingsGroupBar(group) { groupId = null } }
+            when (group) {
+                SettingsGroup.Look -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
+                    item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
+                    item { NavStyleCard() }
+                    item { AppearanceCard(themeMode, onThemeMode) }
+                    item { MenuStyleCard(menuStyle, onMenuStyle) }
+                    item { ProLookCard(looksUnlocked, onRemoveAds) }
+                    item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
+                    item { DiscAnimationCard() }
+                    item { LiteModeCard() }
+                }
+                SettingsGroup.Sound -> {
+                    item { EqualizerCard() }
+                    item { ProSoundCard(proUnlocked, onRemoveAds) }
+                    item { FadeCard() }
+                    item { EvenVolumeCard() }
+                    item { AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds) }
+                }
+                SettingsGroup.Playback -> {
+                    item { SleepTimerCard() }
+                    item { KeepGoingCard() }
+                    item { AutoPlayCard() }
+                    item { HeadsetClicksCard() }
+                    item { ShakeToSkipCard() }
+                    item { LastFmCard() }
+                }
+                SettingsGroup.Library -> {
+                    item { FoldersCard(folders, hiddenFolders, onFolderHidden) }
+                    item { LibraryCleanCard(onLibraryChanged) }
+                    item { DuplicatesCard(onOpenDuplicates) }
+                    item { FindMissingArtCard(songs) }
+                    item { ConvertCard(onConverted = onLibraryChanged) }
+                    item { NetworkFoldersCard(isPro = proUnlocked, onOpen = onOpenNetwork, onGetPro = onRemoveAds) }
+                }
+                SettingsGroup.Car -> {
+                    item { CarModeCard(onOpenCarMode) }
+                    item { CarAutoOpenCard() }
+                }
+                SettingsGroup.Backup -> {
+                    item { BackupCard(onBackup, onRestore) }
+                    item { TransferCard(onOpenTransfer) }
+                }
+                SettingsGroup.More -> {
+                    item { DoNotDieCard() }
+                    item { MoreFromAmpliCard() }
+                    item { SupportDeveloperCard(tipPrices, tipsReceived, onTip) }
+                    item { InviteCard() }
+                }
+                SettingsGroup.Help -> {
+                    item { HelpCard(onOpenHelp) }
+                    item { PrivacyChoicesCard() }
+                    item { UsageCountsCard() }
+                    item { AboutCard() }
+                }
+            }
+        }
     }
 }
 
