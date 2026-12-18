@@ -407,7 +407,6 @@ class PlaybackService : MediaLibraryService() {
 
     private fun currentSongId(player: Player): String? =
         player.currentMediaItem?.mediaId?.takeIf { it.isNotEmpty() }?.substringAfterLast(SEP)
-    }
 
     // ------------------------------------------------------------------ Android Auto browse tree
 
