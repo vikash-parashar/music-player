@@ -437,7 +437,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             sort = songSort,
                             onSort = vm.prefs::setSongSort,
                         )
-                        3 -> if (featurePro) VideosScreen(videos, onLoad = vm::loadVideos)
+                        3 -> if (proUnlocked) VideosScreen(videos, onLoad = vm::loadVideos)
                              else LockedVideos(price = price, onGetPro = openPro)
                         else -> SettingsScreen(
                             adsRemoved = adsRemoved, price = price, onRemoveAds = openPro,
@@ -485,7 +485,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 abLoop = abLoop,
                 onCycleAb = vm::cycleAbRepeat,
                 onCarMode = { showCarMode = true },
-                isPro = featurePro,
+                // The free Pro trial is full Pro, Now Playing included (sound, speed, cast, styles).
+                isPro = proUnlocked,
                 onGetPro = openPro,
                 onClose = { showPlayer = false },
                 onVisualizer = { if (proUnlocked) showVisualizer = true else openPro() },
@@ -618,7 +619,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
             HelpScreen(isPro = featurePro, onClose = { showHelp = false })
         }
 
-        if (showRecognize) RecognizeDialog(isPro = featurePro, onGetPro = openPro, onDismiss = { showRecognize = false })
+        if (showRecognize) RecognizeDialog(isPro = proUnlocked, onGetPro = openPro, onDismiss = { showRecognize = false })
 
         deleteSongs?.let { songs ->
             key(songs.map { it.id }) {

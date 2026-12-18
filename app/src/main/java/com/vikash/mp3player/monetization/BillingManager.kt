@@ -439,10 +439,13 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     private fun Purchase.ownsRemoveAds() = owns(BuildConfig.REMOVE_ADS_PRODUCT_ID) || owns(SUPPORTER_ID)
 
     private fun Purchase.owns(id: String) =
-        purchaseState == Purchase.PurchaseState.PURCHASED && id in products
+        purchaseState == Purchase.PurchaseState.PURCHASED && id in products && genuine()
 
     private fun Purchase.ownsStoriesPass() =
-        purchaseState == Purchase.PurchaseState.PURCHASED && STORIES_PASS_ID in products
+        purchaseState == Purchase.PurchaseState.PURCHASED && STORIES_PASS_ID in products && genuine()
+
+    /** Signed by Google Play for this app (see [PurchaseSignature]); fake billing apps fail this. */
+    private fun Purchase.genuine() = PurchaseSignature.verify(originalJson, signature)
 
     private fun Purchase.isTip() =
         purchaseState == Purchase.PurchaseState.PURCHASED && products.any { it in TIP_IDS }
