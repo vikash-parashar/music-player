@@ -41,7 +41,7 @@ def record(area, check, status, detail=""):
 
 def adb(*args, timeout=60, check=False):
     try:
-        r = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(["adb", *args], capture_output=True, text=True, errors="replace", timeout=timeout)
         return r.stdout + (r.stderr if check else "")
     except subprocess.TimeoutExpired:
         return ""
