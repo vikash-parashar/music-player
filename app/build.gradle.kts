@@ -40,11 +40,13 @@ android {
         buildConfigField("String", "TIP_SMALL_ID", "\"${prop("TIP_SMALL_ID").ifBlank { "ampli_tip_49" }}\"")
         buildConfigField("String", "TIP_LARGE_ID", "\"${prop("TIP_LARGE_ID").ifBlank { "ampli_tip_99" }}\"")
         buildConfigField("String", "TIP_XL_ID", "\"${prop("TIP_XL_ID").ifBlank { "ampli_tip_199" }}\"")
-        // Closed-test period: every build unlocks Pro for testers, with no purchase. Set the repo
-        // variable TESTER_PRO=false before a production release; CI refuses a production upload
-        // while it is on. It also switches itself off after TESTER_PRO_UNTIL (1 Dec 2026, 00:00 IST)
-        // in case an old tester build is ever promoted.
-        buildConfigField("boolean", "TESTER_PRO", prop("TESTER_PRO", "true").ifBlank { "true" })
+        // Closed-test period only: the repo variable TESTER_PRO=true unlocks Pro for testers with no
+        // purchase. Off unless it says exactly "true" (production is live). CI refuses a production
+        // upload while it is on, and it switches itself off after TESTER_PRO_UNTIL (1 Dec 2026, 00:00 IST).
+        buildConfigField("boolean", "TESTER_PRO", if (prop("TESTER_PRO") == "true") "true" else "false")
+        // Play's public licence key (Play Console > Monetization setup), used to check purchase
+        // signatures. Not a secret. Empty = trust the billing library as before.
+        buildConfigField("String", "PLAY_LICENSE_KEY", "\"${prop("PLAY_LICENSE_KEY").filterNot { it.isWhitespace() }}\"")
         buildConfigField("long", "TESTER_PRO_UNTIL", "1796063400000L")
     }
 
@@ -171,4 +173,7 @@ dependencies {
     implementation(libs.androidx.palette.ktx)
     implementation(libs.play.review.ktx)
     implementation(libs.play.app.update.ktx)
+
+    // JVM unit tests (./gradlew testQaUnitTest): Pro trial clock rules and purchase signatures.
+    testImplementation("junit:junit:4.13.2")
 }
