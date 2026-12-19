@@ -126,6 +126,7 @@ fun SettingsScreen(
             item { SettingsTitle(query) { query = it } }
             if (words.isEmpty()) {
                 item { ProCard(adsRemoved, price, onRemoveAds, supporter = supporter) }
+                if (adsRemoved) item { HelpShapeAmpliCard() }
                 item {
                     SettingsQuickTiles(
                         onSleep = { groupId = SettingsGroup.Playback.id },
@@ -185,6 +186,7 @@ fun SettingsScreen(
                     item { TransferCard(onOpenTransfer) }
                 }
                 SettingsGroup.More -> {
+                    if (adsRemoved) item { HelpShapeAmpliCard() }
                     item { DoNotDieCard() }
                     item { MoreFromAmpliCard() }
                     item { SupportDeveloperCard(tipPrices, tipsReceived, onTip) }
