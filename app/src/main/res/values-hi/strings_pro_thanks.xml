@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="thanks_kicker">AMPLI PRO · हमेशा के लिए</string>
+    <string name="thanks_kicker_supporter">AMPLI PRO · सपोर्टर</string>
+    <string name="thanks_title">शुक्रिया, अब आप Pro हैं</string>
+    <string name="thanks_body">आपने एक छोटे स्टूडियो को आगे बढ़ने में मदद की। नीचे की हर चीज़ अब हमेशा आपकी है।</string>
+    <string name="thanks_perk_sound">Pro साउंड और ऑडियो आउटपुट</string>
+    <string name="thanks_perk_videos">वीडियो और Pro विजेट</string>
+    <string name="thanks_perk_looks">प्योर ब्लैक और सारे Pro लुक</string>
+    <string name="thanks_start">गाने सुनें</string>
+    <string name="thanks_feedback">बताइए हम कैसा कर रहे हैं</string>
+    <string name="fb_title">एक छोटा सा सवाल</string>
+    <string name="fb_why">आपने Pro क्यों लिया?</string>
+    <string name="fb_reason_sound">आवाज़</string>
+    <string name="fb_reason_noads">बिना ऐड</string>
+    <string name="fb_reason_videos">वीडियो</string>
+    <string name="fb_reason_looks">लुक</string>
+    <string name="fb_reason_widgets">विजेट</string>
+    <string name="fb_reason_support">Ampli को सपोर्ट</string>
+    <string name="fb_how">अब तक Ampli कैसा लगा?</string>
+    <string name="fb_star_n">%1$d स्टार</string>
+    <string name="fb_next_hint">आगे हम क्या बनाएँ? (ज़रूरी नहीं)</string>
+    <string name="fb_note">आपका जवाब ईमेल से हम तक आता है, तभी जब आप भेजें। 4 या 5 स्टार पर Google Play का रेटिंग कार्ड भी खुलेगा।</string>
+    <string name="fb_send">भेजें</string>
+    <string name="fb_skip">अभी नहीं</string>
+    <string name="fb_subject">Ampli Pro feedback</string>
+    <string name="fb_subject_idea">Ampli feature idea</string>
+    <string name="shape_title">Ampli को बेहतर बनाने में मदद करें</string>
+    <string name="shape_body">Pro सदस्यों की राय मायने रखती है। बताइए अगला फ़ीचर क्या हो।</string>
+    <string name="shape_suggest">फ़ीचर सुझाएँ</string>
+    <string name="shape_rate">Play पर रेट करें</string>
+</resources>

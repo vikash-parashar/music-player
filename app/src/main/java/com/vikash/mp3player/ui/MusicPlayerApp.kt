@@ -231,6 +231,15 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     }
     var showPro by rememberSaveable { mutableStateOf(false) }
     var showHelp by rememberSaveable { mutableStateOf(false) }
+    // Bought Pro: a one-time "thank you" with an optional one-tap feedback.
+    var showThanks by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(adsRemoved) {
+        if (adsRemoved && !vm.billing.testerPro && ProThanksState.shouldShow(context)) {
+            showPro = false
+            showThanks = true
+        }
+    }
+    androidx.activity.compose.BackHandler(enabled = showThanks) { ProThanksState.markShown(context); showThanks = false }
     val openPro: () -> Unit = { showPro = true }
     LaunchedEffect(paymentPending) {
         if (paymentPending) Toast.makeText(context, context.getString(R.string.billing_pending), Toast.LENGTH_LONG).show()
@@ -609,6 +618,10 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 tipPrices = tipPrices,
                 onTip = onTip,
             )
+        }
+
+        AnimatedVisibility(visible = showThanks, enter = screenFadeIn(), exit = screenFadeOut()) {
+            ProThanksScreen(supporter = supporter) { ProThanksState.markShown(context); showThanks = false }
         }
 
         AnimatedVisibility(

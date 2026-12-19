@@ -61,6 +61,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import kotlinx.coroutines.delay
 
 /*
@@ -94,6 +99,19 @@ fun SkinCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
 
 // ---------- push buttons ----------
 
+/**
+ * Studio key: a flat face sitting on a thin darker ledge. Pressing pushes the face 3dp down onto
+ * the ledge (the ledge disappears), so the press reads like a real button without any 3D shading.
+ */
+private fun Modifier.studioKey(face: Color, ledge: Color, radius: androidx.compose.ui.unit.Dp, down: Float): Modifier =
+    graphicsLayer { translationY = 3.dp.toPx() * down }
+        .drawBehind {
+            val r = CornerRadius(radius.toPx())
+            val lift = 3.5.dp.toPx() * (1f - down)
+            if (lift > 0.1f) drawRoundRect(ledge, topLeft = Offset(0f, lift), size = size, cornerRadius = r)
+            drawRoundRect(face, cornerRadius = r)
+        }
+
 private val pill = RoundedCornerShape(percent = 50)
 
 @Composable
@@ -120,7 +138,12 @@ private fun TactileButton(
             .defaultMinSize(minHeight = 46.dp)
             .alpha(if (enabled) 1f else 0.45f)
             .then(
-                if (s.flat) Modifier.background(if (accent) s.tactileAccent else s.tactile, RoundedCornerShape(if (s.corner < 12.dp) 6.dp else 14.dp))
+                if (s.flat) Modifier.studioKey(
+                    face = if (accent) s.tactileAccent else s.tactile,
+                    ledge = if (accent) lerp(s.tactileAccent, Color.Black, 0.28f) else s.edge,
+                    radius = if (s.corner < 12.dp) 6.dp else 14.dp,
+                    down = down,
+                )
                 else Modifier.emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.3f) else Color.Transparent, depth = 5.dp)
             )
             .clickable(source, indication = null, enabled = enabled, role = Role.Button) { if (!pairHaptics) haptic(); onClick() },
@@ -205,9 +228,11 @@ fun TactileIconButton(
             .then(
                 // Studio: flat keys. Play is a filled accent square (day) or squircle (night); the
                 // others are a quiet tile.
-                if (s.flat) Modifier.scale(1f - 0.05f * down).background(
-                    if (accent) s.tactileAccent else s.tactile,
-                    RoundedCornerShape(if (s.corner < 12.dp) 8.dp else size * 0.32f),
+                if (s.flat) Modifier.scale(1f - 0.03f * down).studioKey(
+                    face = if (accent) s.tactileAccent else s.tactile,
+                    ledge = if (accent) lerp(s.tactileAccent, Color.Black, 0.28f) else s.edge,
+                    radius = if (s.corner < 12.dp) 8.dp else size * 0.32f,
+                    down = down,
                 )
                 else Modifier.emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.35f) else Color.Transparent)
             )
