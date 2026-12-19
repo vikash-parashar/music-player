@@ -499,7 +499,10 @@ def main():
             check_alive("Settings", f"open {g}")
             back()
             sleep(1)
-    record("Settings", "Settings groups listed", "PASS" if len(seen) == len(groups) else "FAIL", f"found {seen}")
+    scroll_top()
+    hub = [n.label() for n in dump("settings-hub") if n.label()]
+    record("Settings", "Settings groups listed", "PASS" if len(seen) == len(groups) else "FAIL",
+           f"found {seen}; on screen: {hub[:30]}")
     open_group("Sound")
     unlock = find_scrolling(r"Unlock with Pro")
     record("Trial", "Pro sound open during trial", "FAIL" if unlock else "PASS",
