@@ -158,6 +158,8 @@ fun SettingsScreen(
                 SettingsGroup.Sound -> {
                     item { EqualizerCard() }
                     item { ProSoundCard(proUnlocked, onRemoveAds) }
+                    item { AmpliBoostCard(proUnlocked, onRemoveAds) }
+                    item { AmpliSpaceCard(proUnlocked, onRemoveAds) }
                     item { FadeCard() }
                     item { EvenVolumeCard() }
                     item { AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds) }

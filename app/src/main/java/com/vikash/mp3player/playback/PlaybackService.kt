@@ -106,6 +106,8 @@ class PlaybackService : MediaLibraryService() {
         EqualizerController.attach(this, player.audioSessionId)
         ProSound.attach(this, player.audioSessionId)
         scope.launch { (application as MusicApp).proUnlocked.collect { ProSound.setUnlocked(it) } }
+        AmpliSpace.load(this)
+        scope.launch { (application as MusicApp).proUnlocked.collect { AmpliSpace.setUnlocked(it) } }
         autoPlay = AutoPlay(this) { session?.player ?: phonePlayer }.also { it.start() }
 
         setMediaNotificationProvider(

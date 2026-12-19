@@ -63,7 +63,7 @@ object VisualizerTap : TeeAudioProcessor.AudioBufferSink {
             DefaultAudioSink.Builder(context)
                 .setEnableFloatOutput(enableFloatOutput || hiRes)
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                .setAudioProcessors(arrayOf(TeeAudioProcessor(this@VisualizerTap)))
+                .setAudioProcessors(arrayOf(SpaceAudioProcessor(), TeeAudioProcessor(this@VisualizerTap)))
                 .build()
     }
 

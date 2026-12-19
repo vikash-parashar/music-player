@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_on_badge">On: %1$s</string>
+    <string name="prosound_custom">Custom</string>
+
+    <string name="boost_title">Ampli Boost</string>
+    <string name="boost_desc">Louder, punchier sound with deeper bass and clearer vocals. A safety limiter stops crackling.</string>
+    <string name="boost_unavailable">Ampli Boost needs Android 9 or newer.</string>
+    <string name="boost_mode_balanced">Balanced</string>
+    <string name="boost_mode_bass">Bass Max</string>
+    <string name="boost_mode_vocal">Vocal</string>
+    <string name="boost_mode_live">Live</string>
+    <string name="boost_mode_night">Night</string>
+    <string name="boost_mode_custom">Custom</string>
+    <string name="boost_volume">Volume boost</string>
+    <string name="boost_bass">Deep bass</string>
+    <string name="boost_vocal">Vocal clarity</string>
+    <string name="boost_detail">Instrument detail</string>
+    <string name="boost_pro_note">Balanced is free. Other modes and the sliders come with Pro.</string>
+    <string name="boost_hearing">Loud sound for a long time can hurt your hearing. Keep the phone volume lower when Boost is high.</string>
+
+    <string name="space_title">Ampli Space</string>
+    <string name="space_desc">3D and 8D sound for any song. Best with headphones.</string>
+    <string name="space_off">Off</string>
+    <string name="space_wide">3D Wide</string>
+    <string name="space_rotate">8D Rotate</string>
+    <string name="space_hall">Concert Hall</string>
+    <string name="space_speed">Rotation speed</string>
+    <string name="space_room">Room size</string>
+    <string name="space_unlock">Unlock 3D and 8D sound</string>
+</resources>

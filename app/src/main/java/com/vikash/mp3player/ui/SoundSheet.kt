@@ -42,7 +42,9 @@ fun SoundSheet(isPro: Boolean, onGetPro: () -> Unit, onDismiss: () -> Unit) {
                 fontWeight = FontWeight.Bold,
             )
             EqualizerCard()
+            AmpliBoostCard(isPro) { onDismiss(); onGetPro() }
             ProSoundCard(isPro) { onDismiss(); onGetPro() }
+            AmpliSpaceCard(isPro) { onDismiss(); onGetPro() }
             EvenVolumeCard()
             FadeCard()
             SleepTimerCard()
