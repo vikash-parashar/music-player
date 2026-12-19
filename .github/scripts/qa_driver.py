@@ -639,7 +639,14 @@ def main():
         back()
         sleep(1)
         open_group("Look & feel")
+        # Round 5: the Pro looks sit under a "More looks" fold.
+        more = find_scrolling(r"^More looks")
+        if more:
+            tap_node(more)
+            sleep(1.5)
         amoled = find_scrolling(r"Pure black")
+        if not amoled:
+            record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "FAIL", "Pure black row not found")
         if amoled:
             # The switch sits at the right end of the "Pure black" row.
             sw = [n for n in dump() if n.checkable and amoled.cy - 40 <= n.cy <= amoled.cy + 160]
@@ -652,7 +659,8 @@ def main():
             screenshot(f"{phase}-tap-pro-setting")
             # The Pro screen itself (not the small "Get Pro" chip in the top bar).
             paywall = find(nodes, r"LIFETIME PLAN|Pay once, keep it forever|Get .* · ")
-            record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "PASS" if paywall else "FAIL")
+            record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "PASS" if paywall else "FAIL",
+                   "" if paywall else f"tapped switch at {sw[0].bounds if sw else 'row'}")
             if paywall:
                 n = find(nodes, r"Get .* · |Get Pro for|Get Ampli Pro")
                 if n:
