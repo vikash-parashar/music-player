@@ -1,6 +1,8 @@
 package com.vikash.mp3player.ui.skin
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.ui.unit.sp
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -258,12 +260,47 @@ fun SkinSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    if (LocalSkin.current.isClassic) {
-        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier, enabled = enabled)
-        return
-    }
-    Switch3D(checked, onCheckedChange, modifier, enabled)
+    // Owner, 2026-12-20: one tap ON | OFF pill everywhere (no drag knob).
+    PillSwitch(checked, onCheckedChange, modifier, enabled)
 }
+
+/** Segmented ON | OFF pill: tap anywhere to flip. Accent ON, grey OFF, both words always visible. */
+@Composable
+fun PillSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    val haptic = rememberSkinHaptic()
+    val cs = MaterialTheme.colorScheme
+    val track = cs.onSurface.copy(alpha = 0.07f)
+    val onBg by animateColorAsState(if (checked) cs.primary else Color.Transparent, tween(180), label = "on")
+    val offBg by animateColorAsState(if (!checked) cs.onSurfaceVariant.copy(alpha = 0.85f) else Color.Transparent, tween(180), label = "off")
+    val toggle = if (onCheckedChange != null) Modifier.toggleable(
+        value = checked, enabled = enabled, role = Role.Switch,
+        interactionSource = remember { MutableInteractionSource() }, indication = null,
+    ) { haptic(); onCheckedChange(it) } else Modifier
+    Row(
+        modifier
+            .then(toggle)
+            .graphicsLayerAlpha(if (enabled) 1f else 0.45f)
+            .clip(RoundedCornerShape(50))
+            .background(track)
+            .padding(3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PillHalf("OFF", offBg, if (!checked) cs.surface else cs.onSurfaceVariant.copy(alpha = 0.6f))
+        PillHalf("ON", onBg, if (checked) cs.onPrimary else cs.onSurfaceVariant.copy(alpha = 0.6f))
+    }
+}
+
+@Composable
+private fun PillHalf(text: String, bg: Color, fg: Color) {
+    Box(
+        Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 10.dp, vertical = 5.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, color = fg, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+    }
+}
+
+private fun Modifier.graphicsLayerAlpha(a: Float): Modifier = this.then(Modifier.alpha(a))
 
 /**
  * The pill switch: a sunk-in track with a lit (accent) half and a grey half, and a two-dimple knob
