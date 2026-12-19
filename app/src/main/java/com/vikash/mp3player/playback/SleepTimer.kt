@@ -22,6 +22,15 @@ object SleepTimer {
         _stopAfterSong.value = on
     }
 
+    /** Pro: the last [FADE_MS] of a timer fade the music out instead of cutting it. */
+    const val FADE_MS = 30_000L
+
+    fun fadeEnabled(context: android.content.Context): Boolean =
+        context.getSharedPreferences("ampli_sleep", android.content.Context.MODE_PRIVATE).getBoolean("fade", true)
+
+    fun setFadeEnabled(context: android.content.Context, on: Boolean) =
+        context.getSharedPreferences("ampli_sleep", android.content.Context.MODE_PRIVATE).edit().putBoolean("fade", on).apply()
+
     fun cancel() {
         _endsAtMillis.value = null
         _stopAfterSong.value = false

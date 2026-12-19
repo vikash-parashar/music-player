@@ -244,8 +244,15 @@ class PlaybackService : MediaLibraryService() {
                     val fadeOut = ((duration - pos).toFloat() / fadeMs).coerceIn(0f, 1f)
                     minOf(fadeIn, fadeOut) * gain
                 } else gain
-                if (player.volume != target) player.volume = target
-                delay(if (fadeMs > 0) 50 else 500)
+                // Pro sleep fade: the last 30 seconds of the sleep timer go quiet slowly.
+                val sleepEnd = SleepTimer.endsAtMillis.value
+                val sleepLeft = if (sleepEnd != null) sleepEnd - System.currentTimeMillis() else Long.MAX_VALUE
+                val sleepFading = sleepLeft < SleepTimer.FADE_MS && SleepTimer.fadeEnabled(this@PlaybackService) &&
+                    (application as MusicApp).proUnlocked.value
+                val ramp = MusicAlarm.rampFactor()
+                val volume = ramp * if (sleepFading) target * (sleepLeft.toFloat() / SleepTimer.FADE_MS).coerceIn(0.03f, 1f) else target
+                if (player.volume != volume) player.volume = volume
+                delay(if (fadeMs > 0 || sleepFading || ramp < 1f || sleepLeft < SleepTimer.FADE_MS + 1000) 50 else 500)
             }
         }
 
