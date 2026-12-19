@@ -59,7 +59,17 @@ fun SmartPlaylistDialog(
     val count = remember(p, songs, favorites, stats) { p.copy(limit = 0).apply(songs, favorites, stats).size }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (initial.name.isEmpty()) R.string.smart_new else R.string.smart_edit)) },
+        title = {
+            Column {
+                Text(stringResource(if (initial.name.isEmpty()) R.string.smart_new else R.string.smart_edit))
+                // Live count stays in view while the rules below scroll.
+                Text(
+                    pluralStringResource(R.plurals.smart_match_count, count, count),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(p.name, { p = p.copy(name = it) }, label = { Text(stringResource(R.string.playlist_name_label)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
@@ -77,11 +87,6 @@ fun SmartPlaylistDialog(
                 ChipGroup(R.string.smart_min_plays, listOf(0, 3, 10, 25), p.minPlays, { if (it == 0) stringResource(R.string.smart_any) else "$it+" }) { p = p.copy(minPlays = it) }
                 ChipGroup(R.string.smart_sort, SmartSort.entries.toList(), p.sortMode(), { stringResource(SortLabels.getValue(it)) }) { p = p.copy(sort = it.name) }
                 ChipGroup(R.string.smart_limit, listOf(25, 50, 100, 0), p.limit, { if (it == 0) stringResource(R.string.smart_all) else "$it" }) { p = p.copy(limit = it) }
-                Text(
-                    pluralStringResource(R.plurals.smart_match_count, count, count),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
             }
         },
         confirmButton = { Button(onClick = { onSave(p) }, enabled = p.name.isNotBlank()) { Text(stringResource(R.string.common_save)) } },
