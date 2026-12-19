@@ -752,6 +752,9 @@ private fun LanguageCard() {
         "te" to stringResource(R.string.settings_language_telugu),
         "bn" to stringResource(R.string.settings_language_bengali),
         "mr" to stringResource(R.string.settings_language_marathi),
+        "de" to stringResource(R.string.settings_language_german),
+        "ru" to stringResource(R.string.settings_language_russian),
+        "zh-CN" to stringResource(R.string.settings_language_chinese),
     )
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 16.dp)) {
@@ -770,7 +773,7 @@ private fun LanguageCard() {
                     Modifier.fillMaxWidth().clickable { pick(tag) }.padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    RadioButton(selected = current == tag, onClick = { pick(tag) })
+                    RadioButton(selected = current == tag.substringBefore('-'), onClick = { pick(tag) })
                     Text(label, style = MaterialTheme.typography.bodyLarge)
                 }
             }
