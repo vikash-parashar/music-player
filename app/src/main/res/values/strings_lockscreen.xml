@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_like">Like</string>
+    <string name="lock_unlike">Remove like</string>
+</resources>

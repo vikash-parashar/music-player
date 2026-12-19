@@ -119,11 +119,17 @@ class PlaybackService : MediaLibraryService() {
         )
         val librarySession = MediaLibrarySession.Builder(this, player, Callback())
             .setSessionActivity(openApp)
+            .setBitmapLoader(LockScreenArtLoader(this))
             .setCustomLayout(controlButtons(player))
             .build()
         session = librarySession
         cast = CastSwitcher(this, player, librarySession, scope)
         shake = ShakeToSkip(this) { session?.player ?: player }
+
+        // A like from inside the app also updates the heart on the lock screen.
+        scope.launch {
+            (application as MusicApp).prefs.favorites.collect { librarySession.setCustomLayout(controlButtons(player)) }
+        }
 
         // Keep the Shuffle/Repeat icons in sync wherever they are shown.
         player.addListener(object : Player.Listener {
@@ -190,6 +196,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                librarySession.setCustomLayout(controlButtons(player)) // the heart follows the song
                 // Leaving a long track: remember where we were, unless it played to the end.
                 trackedItem?.let { old ->
                     if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) resume.clear(old.mediaId)
@@ -388,8 +395,18 @@ class PlaybackService : MediaLibraryService() {
             .setIconResId(repeatIcon)
             .setSessionCommand(CMD_REPEAT)
             .build()
-        return ImmutableList.of(shuffle, repeat)
+        // Heart first: the lock screen shows the first two buttons next to play/pause.
+        val liked = currentSongId(player)?.let { (application as MusicApp).prefs.isFavorite(it) } == true
+        val like = CommandButton.Builder()
+            .setDisplayName(getString(if (liked) R.string.lock_unlike else R.string.lock_like))
+            .setIconResId(if (liked) R.drawable.ic_favorite else R.drawable.ic_favorite_border)
+            .setSessionCommand(CMD_LIKE)
+            .build()
+        return ImmutableList.of(like, shuffle, repeat)
     }
+
+    private fun currentSongId(player: Player): String? =
+        player.currentMediaItem?.mediaId?.takeIf { it.isNotEmpty() }?.substringAfterLast(SEP)
 
     // ------------------------------------------------------------------ Android Auto browse tree
 
@@ -495,6 +512,7 @@ class PlaybackService : MediaLibraryService() {
             val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
                 .add(CMD_SHUFFLE)
                 .add(CMD_REPEAT)
+                .add(CMD_LIKE)
                 .build()
             return MediaSession.ConnectionResult.AcceptedResultBuilder(session)
                 .setAvailableSessionCommands(commands)
@@ -515,6 +533,11 @@ class PlaybackService : MediaLibraryService() {
                     Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
                     Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
                     else -> Player.REPEAT_MODE_OFF
+                }
+                ACTION_LIKE -> {
+                    val id = currentSongId(player) ?: return Futures.immediateFuture(SessionResult(SessionResult.RESULT_ERROR_BAD_VALUE))
+                    (application as MusicApp).prefs.toggleFavorite(id)
+                    (session as? MediaLibrarySession)?.setCustomLayout(controlButtons(player))
                 }
                 else -> return Futures.immediateFuture(SessionResult(SessionResult.RESULT_ERROR_NOT_SUPPORTED))
             }
@@ -687,6 +710,8 @@ class PlaybackService : MediaLibraryService() {
         const val ACTION_REPEAT = "ampli.REPEAT"
         val CMD_SHUFFLE = SessionCommand(ACTION_SHUFFLE, Bundle.EMPTY)
         val CMD_REPEAT = SessionCommand(ACTION_REPEAT, Bundle.EMPTY)
+        const val ACTION_LIKE = "ampli.LIKE"
+        val CMD_LIKE = SessionCommand(ACTION_LIKE, Bundle.EMPTY)
 
         const val NODE_ROOT = "root"
         const val NODE_SONGS = "songs"

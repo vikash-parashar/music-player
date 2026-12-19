@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title_big">Settings</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_clear">Clear search</string>
+    <string name="settings_search_none">No setting matches. Try another word.</string>
+    <string name="sg_quick_car">Car mode</string>
+    <string name="sg_look">Look &amp; feel</string>
+    <string name="sg_look_desc">Theme, bottom bar, language, styles</string>
+    <string name="sg_look_kw">theme skin dark light night day colour color language bottom bar nav cassette menu seek disc lite animation look style</string>
+    <string name="sg_sound">Sound</string>
+    <string name="sg_sound_desc">Equalizer, Pro Sound, fade, volume</string>
+    <string name="sg_sound_kw">equalizer eq bass sound pro sound fade crossfade volume loudness output bluetooth speaker</string>
+    <string name="sg_playback">Playback</string>
+    <string name="sg_playback_desc">Sleep timer, auto-play, headset, shake</string>
+    <string name="sg_playback_kw">sleep timer auto play keep going headset buttons shake skip last.fm scrobble</string>
+    <string name="sg_library">Library</string>
+    <string name="sg_library_desc">Folders, duplicates, album art, convert</string>
+    <string name="sg_library_kw">library folders hide duplicates album art cover convert clean network smb nas scan</string>
+    <string name="sg_car">Car</string>
+    <string name="sg_car_desc">Car mode, Android Auto</string>
+    <string name="sg_car_kw">car mode drive android auto bluetooth open</string>
+    <string name="sg_backup">Backup &amp; transfer</string>
+    <string name="sg_backup_desc">Save, restore, move to a new phone</string>
+    <string name="sg_backup_kw">backup restore transfer share phone export import</string>
+    <string name="sg_more">More from Ampli</string>
+    <string name="sg_more_desc">Our game, our apps, support us</string>
+    <string name="sg_more_kw">game do not die apps car hub naukri tip support invite share friends</string>
+    <string name="sg_help">Help &amp; about</string>
+    <string name="sg_help_desc">Help, privacy, version</string>
+    <string name="sg_help_kw">help faq privacy ads consent about version stats usage</string>
+    <string name="dnd_kicker">NEW FROM AMPLI STUDIO</string>
+    <string name="dnd_name">Do Not Die</string>
+    <string name="dnd_line">A crazy little game. One tap, one life. How long can you last?</string>
+    <string name="dnd_cta">Play free on Google Play</string>
+    <string name="dnd_home_title">Break time? Try Do Not Die</string>
+    <string name="dnd_home_line">Our crazy new game · free</string>
+    <string name="dnd_hide">Hide for a week</string>
+</resources>

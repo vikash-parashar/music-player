@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title_big">सेटिंग्स</string>
+    <string name="settings_search_hint">सेटिंग खोजें</string>
+    <string name="settings_search_clear">खोज हटाएँ</string>
+    <string name="settings_search_none">कोई सेटिंग नहीं मिली। कोई और शब्द आज़माएँ।</string>
+    <string name="sg_quick_car">कार मोड</string>
+    <string name="sg_look">लुक</string>
+    <string name="sg_look_desc">थीम, नीचे की पट्टी, भाषा, स्टाइल</string>
+    <string name="sg_look_kw">थीम रंग भाषा डार्क लाइट theme skin dark light night day colour color language bottom bar nav cassette menu seek disc lite animation look style</string>
+    <string name="sg_sound">आवाज़</string>
+    <string name="sg_sound_desc">इक्वलाइज़र, प्रो साउंड, फ़ेड, वॉल्यूम</string>
+    <string name="sg_sound_kw">आवाज़ बेस वॉल्यूम equalizer eq bass sound pro sound fade crossfade volume loudness output bluetooth speaker</string>
+    <string name="sg_playback">प्लेबैक</string>
+    <string name="sg_playback_desc">स्लीप टाइमर, ऑटो-प्ले, हेडसेट, शेक</string>
+    <string name="sg_playback_kw">स्लीप टाइमर sleep timer auto play keep going headset buttons shake skip last.fm scrobble</string>
+    <string name="sg_library">लाइब्रेरी</string>
+    <string name="sg_library_desc">फ़ोल्डर, डुप्लिकेट, एल्बम आर्ट, कन्वर्ट</string>
+    <string name="sg_library_kw">फ़ोल्डर गाने library folders hide duplicates album art cover convert clean network smb nas scan</string>
+    <string name="sg_car">कार</string>
+    <string name="sg_car_desc">कार मोड, Android Auto</string>
+    <string name="sg_car_kw">कार car mode drive android auto bluetooth open</string>
+    <string name="sg_backup">बैकअप और ट्रांसफ़र</string>
+    <string name="sg_backup_desc">सेव, रीस्टोर, नए फ़ोन में ले जाएँ</string>
+    <string name="sg_backup_kw">बैकअप backup restore transfer share phone export import</string>
+    <string name="sg_more">Ampli से और</string>
+    <string name="sg_more_desc">हमारा गेम, हमारे ऐप, हमें सपोर्ट करें</string>
+    <string name="sg_more_kw">गेम game do not die apps car hub naukri tip support invite share friends</string>
+    <string name="sg_help">मदद और जानकारी</string>
+    <string name="sg_help_desc">मदद, प्राइवेसी, वर्ज़न</string>
+    <string name="sg_help_kw">मदद help faq privacy ads consent about version stats usage</string>
+    <string name="dnd_kicker">AMPLI STUDIO का नया गेम</string>
+    <string name="dnd_name">Do Not Die</string>
+    <string name="dnd_line">एक क्रेज़ी छोटा गेम। एक टैप, एक जान। कितनी देर टिकोगे?</string>
+    <string name="dnd_cta">Google Play पर मुफ़्त खेलें</string>
+    <string name="dnd_home_title">ब्रेक चाहिए? Do Not Die खेलें</string>
+    <string name="dnd_home_line">हमारा क्रेज़ी नया गेम · मुफ़्त</string>
+    <string name="dnd_hide">एक हफ़्ते के लिए छिपाएँ</string>
+</resources>

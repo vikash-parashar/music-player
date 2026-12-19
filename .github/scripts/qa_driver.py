@@ -175,6 +175,16 @@ def find_scrolling(pattern, max_swipes=25, attr="any"):
     return None
 
 
+def open_group(name):
+    """Settings home lists groups; open one by its title (scrolls to find it)."""
+    scroll_top()
+    n = find_scrolling("^" + re.escape(name) + r"(,|\n|$)", 8)
+    if n:
+        tap_node(n)
+        sleep(1.5)
+    return n
+
+
 def scroll_top(times=12):
     for _ in range(times):
         swipe_down(0.6, 120)
@@ -305,6 +315,19 @@ def main():
            f"found {sorted(tab_pos)}")
 
     def open_tab(name):
+        # Look the tab up on the screen as it is now (a keyboard or sheet can hide the bar);
+        # close whatever covers it with Back, then fall back to the first-launch position.
+        rx = dict(tabs).get(name)
+        for _ in range(3):
+            nodes = dump()
+            n = find(nodes, rx, "desc") if rx else None
+            if n and n.cy > H * 0.75:
+                tap_node(n)
+                sleep(2)
+                return True
+            back()
+            sleep(1)
+            ensure_app()
         if name in tab_pos:
             tap(*tab_pos[name])
             sleep(2)
@@ -475,10 +498,31 @@ def main():
             break
     check_alive("Settings", "scroll settings")
     scroll_top()
+    # Settings home lists groups; every group opens its own page.
+    groups = ("Look & feel", "Sound", "Playback", "Library", "Car", "Backup & transfer", "More from Ampli", "Help & about")
+    seen = []
+    for g in groups:
+        scroll_top()
+        n = find_scrolling("^" + re.escape(g) + r"(,|\n|$)", 8)
+        if n:
+            seen.append(g)
+            tap_node(n)
+            sleep(1.5)
+            screenshot("settings-" + re.sub(r"\W+", "-", g.lower()))
+            check_alive("Settings", f"open {g}")
+            back()
+            sleep(1)
+    scroll_top()
+    hub = [n.label() for n in dump("settings-hub") if n.label()]
+    record("Settings", "Settings groups listed", "PASS" if len(seen) == len(groups) else "FAIL",
+           f"found {seen}; on screen: {hub[:30]}")
+    open_group("Sound")
     unlock = find_scrolling(r"Unlock with Pro")
     record("Trial", "Pro sound open during trial", "FAIL" if unlock else "PASS",
            "'Unlock with Pro' shown" if unlock else "")
-    scroll_top()
+    back()
+    sleep(1)
+    open_group("Look & feel")
     for theme in (r"^Dark$", r"^Light$", r"^System$|Follow system"):
         n = find_scrolling(theme, 12)
         if n:
@@ -487,6 +531,8 @@ def main():
             screenshot(f"theme-{theme.strip('^$').split('|')[0].lower()}")
             check_alive("Themes", theme)
     record("Themes", "Theme switch (dark/light/system)", "PASS")
+    back()
+    sleep(1)
     scroll_top()
 
     # ---------- Smoothness (animations on) ----------
@@ -562,11 +608,13 @@ def main():
         scroll_top()
         have = find_scrolling(r"You have Ampli Pro", 4)
         record("Pro lock", f"{phase}: no 'You have Ampli Pro'", "FAIL" if have else "PASS")
-        scroll_top()
+        open_group("Sound")
         n = find_scrolling(r"Unlock with Pro")
         screenshot(f"{phase}-prosound")
         record("Pro lock", f"{phase}: Pro sound locked", "PASS" if n else "FAIL")
-        scroll_top()
+        back()
+        sleep(1)
+        open_group("Look & feel")
         amoled = find_scrolling(r"Pure black")
         if amoled:
             # The switch sits at the right end of the "Pure black" row.

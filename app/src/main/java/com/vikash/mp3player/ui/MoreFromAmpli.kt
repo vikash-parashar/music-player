@@ -166,4 +166,4 @@ private fun SectionLabel(text: String) {
 }
 
 /** Owner hook spec v1.3: lets Ampli Owner count installs that came from this card (URL-encoded utm tags). */
-private const val CROSS_PROMO_REFERRER = "utm_source%3Dcrosspromo%26utm_medium%3Dapp%26utm_content%3Dmp3"
+internal const val CROSS_PROMO_REFERRER = "utm_source%3Dcrosspromo%26utm_medium%3Dapp%26utm_content%3Dmp3"

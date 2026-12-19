@@ -175,6 +175,8 @@ fun HomeScreen(
         }
         // Free users: one ad card between sections, clearly marked "Ad".
         item(key = "home-ad") { com.vikash.mp3player.monetization.ListAd(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) }
+        // Our game, at most once a week (X hides it for 7 days).
+        item(key = "home-game") { DoNotDieHomeCard(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
         if (data.lists.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.home_your_lists)) }
             item {
