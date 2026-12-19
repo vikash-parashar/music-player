@@ -138,7 +138,9 @@ fun SettingsScreen(
             }
             item { SettingsGroupList(shown) { groupId = it.id } }
             if (words.isEmpty()) {
+                // Owner, 2026-12-20: the Ampli line-up sits at the very bottom of Settings.
                 item { DoNotDieCard() }
+                item { MoreFromAmpliCard() }
                 if (BuildConfig.DEBUG) item { TestProCard(adsRemoved, onTestPro, playReport) }
             }
         } else {

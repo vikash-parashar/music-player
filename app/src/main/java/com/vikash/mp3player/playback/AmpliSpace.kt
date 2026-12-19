@@ -30,8 +30,10 @@ object AmpliSpace {
         /** 0..1: how big the room sounds (reverb amount and length). */
         val room: Float = 0.5f,
         val unlocked: Boolean = false,
+        /** Karaoke: cut the singer (centre of the mix), keep the music and the bass. */
+        val karaoke: Boolean = false,
     ) {
-        val active: Boolean get() = unlocked && mode != Mode.Off
+        val active: Boolean get() = unlocked && (mode != Mode.Off || karaoke)
     }
 
     private const val PREFS = "ampli_space"
@@ -50,6 +52,7 @@ object AmpliSpace {
                 mode = Mode.entries.firstOrNull { it.name == p.getString("mode", null) } ?: Mode.Off,
                 speed = p.getFloat("speed", 0.3f),
                 room = p.getFloat("room", 0.5f),
+                karaoke = p.getBoolean("karaoke", false),
             ),
         )
     }
@@ -61,10 +64,12 @@ object AmpliSpace {
     fun setMode(context: Context, mode: Mode) = save(context, _state.value.copy(mode = mode))
     fun setSpeed(context: Context, speed: Float) = save(context, _state.value.copy(speed = speed.coerceIn(0f, 1f)))
     fun setRoom(context: Context, room: Float) = save(context, _state.value.copy(room = room.coerceIn(0f, 1f)))
+    fun setKaraoke(context: Context, on: Boolean) = save(context, _state.value.copy(karaoke = on))
 
     private fun save(context: Context, s: State) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString("mode", s.mode.name).putFloat("speed", s.speed).putFloat("room", s.room).apply()
+            .putString("mode", s.mode.name).putFloat("speed", s.speed).putFloat("room", s.room)
+            .putBoolean("karaoke", s.karaoke).apply()
         update(s)
     }
 
@@ -87,6 +92,8 @@ class SpaceAudioProcessor : BaseAudioProcessor() {
     private var phase = 0.0
     private var lpL = 0f
     private var lpR = 0f
+    // Karaoke: low-passed centre, so the bass stays when the voice goes.
+    private var lpK = 0f
 
     // Small Schroeder reverb: 4 comb filters + 2 all-pass filters per channel.
     private val combL = arrayOfNulls<FloatArray>(4)
@@ -141,13 +148,23 @@ class SpaceAudioProcessor : BaseAudioProcessor() {
         val wet = when (s.mode) {
             AmpliSpace.Mode.Hall -> 0.25f + s.room * 0.35f
             AmpliSpace.Mode.Rotate -> s.room * 0.25f
+            AmpliSpace.Mode.Off -> 0f
             else -> s.room * 0.12f
         }
         val feedback = 0.70f + s.room * 0.18f
+        val kAlpha = (2 * PI * 150.0 / sampleRate).toFloat().coerceIn(0.001f, 1f)
         repeat(frames) {
             var l: Float
             var r: Float
             if (float) { l = inBuf.float; r = inBuf.float } else { l = inBuf.short / 32768f; r = inBuf.short / 32768f }
+            if (s.karaoke) {
+                // Voices are usually mixed dead centre (same in both ears): L - R removes them.
+                val mid = (l + r) * 0.5f
+                val side = (l - r) * 0.5f
+                lpK += kAlpha * (mid - lpK)
+                l = side * 1.6f + lpK
+                r = -side * 1.6f + lpK
+            }
             when (s.mode) {
                 AmpliSpace.Mode.Wide -> {
                     val mid = (l + r) * 0.5f
@@ -215,7 +232,7 @@ class SpaceAudioProcessor : BaseAudioProcessor() {
     }
 
     override fun onFlush() {
-        phase = 0.0; lpL = 0f; lpR = 0f
+        phase = 0.0; lpL = 0f; lpR = 0f; lpK = 0f
         combL.forEach { it?.fill(0f) }; combR.forEach { it?.fill(0f) }
         apL.forEach { it?.fill(0f) }; apR.forEach { it?.fill(0f) }
         combStore.fill(0f)

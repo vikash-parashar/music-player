@@ -508,6 +508,22 @@ fun NowPlayingScreen(
                     leadingIcon = { Icon(Icons.Default.Speed, null, Modifier.size(18.dp)) },
                     label = { Text("%.2f".format(java.util.Locale.US, state.speed).trimEnd('0').trimEnd('.') + "x") },
                 )
+                // Practice: A-B loop sits next to Speed (owner, 2026-12-19).
+                Spacer(Modifier.width(8.dp))
+                FilterChip(
+                    selected = abLoop.aMs != null,
+                    onClick = onCycleAb,
+                    leadingIcon = { Icon(Icons.Default.Loop, null, Modifier.size(18.dp)) },
+                    label = {
+                        Text(
+                            when {
+                                abLoop.active -> stringResource(R.string.player_ab_on)
+                                abLoop.aMs != null -> stringResource(R.string.player_ab_set_b)
+                                else -> stringResource(R.string.player_ab_repeat)
+                            }
+                        )
+                    },
+                )
                 Spacer(Modifier.width(8.dp))
                 FilterChip(
                     selected = state.smartShuffle,
@@ -557,21 +573,6 @@ fun NowPlayingScreen(
                     onClick = onMakeStatus,
                     leadingIcon = { Icon(Icons.Default.Movie, null, Modifier.size(18.dp)) },
                     label = { Text(stringResource(R.string.status_chip)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = abLoop.aMs != null,
-                    onClick = onCycleAb,
-                    leadingIcon = { Icon(Icons.Default.Loop, null, Modifier.size(18.dp)) },
-                    label = {
-                        Text(
-                            when {
-                                abLoop.active -> stringResource(R.string.player_ab_on)
-                                abLoop.aMs != null -> stringResource(R.string.player_ab_set_b)
-                                else -> stringResource(R.string.player_ab_repeat)
-                            }
-                        )
-                    },
                 )
             }
 

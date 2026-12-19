@@ -53,4 +53,6 @@
     <string name="whypro_ampli">Ampli Pro</string>
     <string name="whypro_once">%1$s once</string>
     <string name="whypro_note">Pay once and keep it forever. No monthly fee, no ads, works offline.</string>
+    <string name="karaoke_title">Karaoke</string>
+    <string name="karaoke_desc">Cuts the singer\'s voice and keeps the music. Works best on songs with the voice in the centre.</string>
 </resources>

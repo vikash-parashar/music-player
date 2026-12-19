@@ -136,7 +136,7 @@ fun AmpliSpaceCard(unlocked: Boolean, onGetPro: () -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             TitleRow(stringResource(R.string.space_title)) {
-                if (s.active) ModeBadge(stringResource(spaceLabel(s.mode)))
+                if (s.active) ModeBadge(if (s.mode == AmpliSpace.Mode.Off) stringResource(R.string.karaoke_title) else stringResource(spaceLabel(s.mode)))
             }
             Small(stringResource(R.string.space_desc))
             if (!unlocked) {
@@ -159,6 +159,14 @@ fun AmpliSpaceCard(unlocked: Boolean, onGetPro: () -> Unit) {
                 LabeledSlider(stringResource(R.string.space_room), s.room, 0f..1f, true, "${(s.room * 100).toInt()}%") {
                     AmpliSpace.setRoom(context, it)
                 }
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.karaoke_title), style = MaterialTheme.typography.titleSmall)
+                    Small(stringResource(R.string.karaoke_desc))
+                }
+                Switch(checked = s.karaoke, onCheckedChange = { AmpliSpace.setKaraoke(context, it) })
             }
         }
     }
