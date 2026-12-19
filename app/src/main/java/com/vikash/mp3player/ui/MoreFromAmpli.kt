@@ -68,7 +68,7 @@ object MoreApps {
     val apps = listOf(
         App("Ampli Car Hub", "com.vikash.ampli.drive", R.string.more_apps_carhub, R.drawable.ampli_carhub_icon, Color(0xFF0E7490), Color(0xFFCFFAFE), CARHUB_URL, live = false),
         // Owner, 2026-12-20: Naukri is out of the line-up; "Joining" (a product by Ampli) takes its place.
-        App("Joining", "com.ampli.joining", R.string.more_apps_joining, R.drawable.ampli_joining_icon, Color(0xFFE11D48), Color(0xFFFFE4E6), SITE, live = false),
+        App("Joining", "com.ampli.joining", R.string.more_apps_joining, R.drawable.ampli_joining_icon, Color(0xFF1B2240), Color(0xFFFFF7EC), SITE, live = false),
     )
 
     fun open(context: Context, app: App) {
