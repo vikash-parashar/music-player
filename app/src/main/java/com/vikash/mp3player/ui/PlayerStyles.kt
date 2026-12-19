@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -95,6 +96,7 @@ fun PlayerPicture(
     // Duration is 0 until a new song is ready: show 0 then, not a full bar for a moment.
     val progress = { if (durationMs <= 0) 0f else positionMs.toFloat() / durationMs }
     when (style) {
+        PlayerStyle.Tape -> AmpliTapeView(artworkUri, title, isPlaying, progress, durationMs, isPro, modifier)
         PlayerStyle.Car -> CarBeatView(isPlaying, isPro, onGetPro, modifier)
         PlayerStyle.Record -> RecordPlayerView(artworkUri, title, artist, isPlaying, progress, modifier, intro)
         PlayerStyle.Cassette -> GlassCassettePlayer(artworkUri, title, artist, isPlaying, progress, modifier)
@@ -561,3 +563,110 @@ private fun ClickWheelView(
         label(text, if (isPlaying) "⏸" else "▶", wc + Offset(-wr * 0.2f, wr * 0.6f), wr * 0.4f, 14, ink, center = true)
     }
 }
+
+
+// ---------------------------------------------------------------- Ampli Tape (default, 2026-12-19)
+
+/**
+ * The Ampli cassette: the song's name on the label, the cover's colour in the window, and real tape
+ * that winds from the left reel onto the right one as the song plays (pack size follows position /
+ * duration, so a seek jumps it too). The smaller pack turns faster, like a real deck. Pro owners get
+ * the Studio Chrome shell (black metal, champagne line).
+ */
+@Composable
+internal fun AmpliTapeView(
+    artworkUri: Uri?, title: String, isPlaying: Boolean, progress: () -> Float, durationMs: Long, isPro: Boolean, modifier: Modifier,
+) {
+    val tint = rememberCoverTint(artworkUri, Color(0xFFC9566E))
+    val text = rememberTextMeasurer()
+    val lite = LocalLiteMode.current
+    // Hub angles: each reel turns at a speed that keeps the tape moving at one pace past the head,
+    // so a reel turns faster the less tape it holds.
+    val angles = remember { floatArrayOf(0f, 0f) }
+    var frame by remember { mutableFloatStateOf(0f) }
+    val prog by rememberUpdatedState(progress)
+    LaunchedEffect(isPlaying, lite) {
+        if (!isPlaying || lite) return@LaunchedEffect
+        var last = 0L
+        while (true) {
+            withFrameNanos { now ->
+                if (last != 0L) {
+                    val dt = ((now - last) / 1e9f).coerceAtMost(0.05f)
+                    val p = prog().coerceIn(0f, 1f)
+                    val left = packFraction(1f - p)
+                    val right = packFraction(p)
+                    angles[0] += 140f * dt / left
+                    angles[1] += 140f * dt / right
+                    frame += dt
+                }
+                last = now
+            }
+        }
+    }
+    val chrome = isPro
+    val body = if (chrome) Color(0xFF1D1D21) else Color(0xFFF4F1EC)
+    val bodyMid = if (chrome) Color(0xFF3A3A40) else Color(0xFFF4F1EC)
+    val labelBg = if (chrome) Color(0xFF2A2A2F) else Color.White
+    val ink = if (chrome) Color(0xFFF3EBDD) else Color(0xFF121214)
+    val muted = if (chrome) Color(0xFFB9B2A6) else Color(0xFF6B6B73)
+    val gold = Color(0xFFC9A96E)
+    val accentBar = if (chrome) gold else tint
+    val brand = if (chrome) gold else Color(0xFFE11D48)
+    val tape = Color(0xFF3B2A22)
+    val dur = if (durationMs > 0) "%d:%02d".format(durationMs / 60000, (durationMs / 1000) % 60) else ""
+    Box(modifier, contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxWidth().padding(horizontal = 8.dp).aspectRatio(1.58f)) {
+            if (frame < 0f) return@Canvas // read so the reels redraw each frame
+            val w = size.width
+            val h = size.height
+            val r = w * 0.05f
+            // Shell
+            drawRoundRect(Brush.linearGradient(listOf(body, bodyMid, body)), size = size, cornerRadius = CornerRadius(r))
+            if (!chrome) drawRoundRect(tint.copy(alpha = 0.10f), size = size, cornerRadius = CornerRadius(r))
+            if (chrome) drawRoundRect(gold, size = size, cornerRadius = CornerRadius(r), style = Stroke(1.5.dp.toPx()))
+            // Label
+            val lx = w * 0.06f; val ly = h * 0.08f; val lw = w * 0.88f; val lh = h * 0.30f
+            drawRoundRect(labelBg, Offset(lx, ly), Size(lw, lh), CornerRadius(w * 0.022f))
+            drawRoundRect(accentBar, Offset(lx, ly), Size(lw, h * 0.07f), CornerRadius(w * 0.012f))
+            label(text, title, Offset(w * 0.10f, h * 0.165f), w * 0.62f, 17, ink, bold = true)
+            label(text, if (dur.isEmpty()) "SIDE A" else "SIDE A · $dur", Offset(w * 0.10f, h * 0.27f), w * 0.5f, 10, muted)
+            label(text, if (chrome) "ampli PRO" else "ampli", Offset(w * 0.62f, h * 0.27f), w * 0.28f, 10, brand, bold = true)
+            // Window with the tape packs
+            val wx = w * 0.20f; val wy = h * 0.42f; val ww = w * 0.60f; val wh = h * 0.28f
+            drawRoundRect(Color(0xFF26262A), Offset(wx, wy), Size(ww, wh), CornerRadius(wh / 2))
+            drawRoundRect(tint.copy(alpha = 0.85f), Offset(w * 0.40f, wy + wh * 0.2f), Size(w * 0.20f, wh * 0.6f), CornerRadius(4.dp.toPx()))
+            val p = progress().coerceIn(0f, 1f)
+            val cy = h * 0.56f
+            val maxR = w * 0.125f
+            val hubR = w * 0.042f
+            val leftC = Offset(w * 0.30f, cy)
+            val rightC = Offset(w * 0.70f, cy)
+            val leftR = hubR + (maxR - hubR) * packFraction(1f - p)
+            val rightR = hubR + (maxR - hubR) * packFraction(p)
+            // Tape running between the packs, along the bottom of the window
+            drawLine(tape, Offset(leftC.x, cy + leftR), Offset(rightC.x, cy + rightR), 1.5.dp.toPx())
+            drawCircle(tape, leftR, leftC)
+            drawCircle(tape, rightR, rightC)
+            // Faint rings on the packs so the winding is visible
+            for (k in 1..3) {
+                drawCircle(Color.White.copy(alpha = 0.06f), hubR + (leftR - hubR) * k / 4f, leftC, style = Stroke(1f))
+                drawCircle(Color.White.copy(alpha = 0.06f), hubR + (rightR - hubR) * k / 4f, rightC, style = Stroke(1f))
+            }
+            drawCircle(Color(0xFFE8E6E3), hubR, leftC)
+            drawCircle(Color(0xFFE8E6E3), hubR, rightC)
+            hub(leftC, hubR * 0.9f, angles[0], Color(0xFF2A2A2D))
+            hub(rightC, hubR * 0.9f, angles[1], Color(0xFF2A2A2D))
+            // Bottom head ledge
+            val ledge = Path().apply {
+                moveTo(w * 0.20f, h); lineTo(w * 0.26f, h * 0.80f); lineTo(w * 0.74f, h * 0.80f); lineTo(w * 0.80f, h); close()
+            }
+            drawPath(ledge, if (chrome) Color(0xFF141417) else Color(0xFFE7E3DC))
+            drawCircle(if (chrome) gold.copy(alpha = 0.5f) else Color(0xFFBDB6AB), w * 0.015f, Offset(w * 0.36f, h * 0.9f))
+            drawCircle(if (chrome) gold.copy(alpha = 0.5f) else Color(0xFFBDB6AB), w * 0.015f, Offset(w * 0.64f, h * 0.9f))
+        }
+    }
+}
+
+/** Radius share (0..1 between hub and full) of a pack holding [amount] (0..1) of the tape: area grows linearly. */
+private fun packFraction(amount: Float): Float = kotlin.math.sqrt(0.08f + 0.92f * amount.coerceIn(0f, 1f)).coerceIn(0.28f, 1f)
+

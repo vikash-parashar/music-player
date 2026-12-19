@@ -1,5 +1,6 @@
 package com.vikash.mp3player.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -162,3 +163,43 @@ fun AmpliSpaceCard(unlocked: Boolean, onGetPro: () -> Unit) {
         }
     }
 }
+
+/** Ampli look: the Now Playing background, Rose Pink (default) or the song's colour. */
+@Composable
+fun AmpliLookCard() {
+    val context = LocalContext.current
+    androidx.compose.runtime.remember { com.vikash.mp3player.data.AmpliLook.load(context) }
+    val b by com.vikash.mp3player.data.AmpliLook.backdrop.collectAsState()
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            TitleRow(stringResource(R.string.look_bg_title)) {}
+            Small(stringResource(R.string.look_bg_desc))
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SelectChip(
+                    label = stringResource(R.string.look_bg_rose),
+                    selected = b == com.vikash.mp3player.data.AmpliLook.Backdrop.Rose,
+                    onClick = { com.vikash.mp3player.data.AmpliLook.setBackdrop(context, com.vikash.mp3player.data.AmpliLook.Backdrop.Rose) },
+                )
+                SelectChip(
+                    label = stringResource(R.string.look_bg_song),
+                    selected = b == com.vikash.mp3player.data.AmpliLook.Backdrop.Song,
+                    onClick = { com.vikash.mp3player.data.AmpliLook.setBackdrop(context, com.vikash.mp3player.data.AmpliLook.Backdrop.Song) },
+                )
+            }
+        }
+    }
+}
+
+/** "More looks" fold: tap to show the older look options. */
+@Composable
+fun MoreLooksRow(open: Boolean, onToggle: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = 8.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.look_more), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Text(if (open) "▲" else "▼", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+

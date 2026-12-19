@@ -170,7 +170,20 @@ fun NowPlayingScreen(
     }
     val haptics = rememberHaptics()
     // The cover's own colour, washed softly behind the player.
-    val coverTint = rememberCoverTint(current.artworkUri, androidx.compose.ui.graphics.Color.Transparent)
+    val rawTint = rememberCoverTint(current.artworkUri, androidx.compose.ui.graphics.Color.Transparent)
+    // Ampli look: Rose Pink by default, or the cover colour pulled toward rose (owner, 2026-12-19).
+    val ampliSkin = LocalSkin.current.skin == com.vikash.mp3player.data.UiSkin.Ampli
+    val lookContext = androidx.compose.ui.platform.LocalContext.current
+    remember { com.vikash.mp3player.data.AmpliLook.load(lookContext) }
+    val ampliBackdrop by com.vikash.mp3player.data.AmpliLook.backdrop.collectAsState()
+    val rose = androidx.compose.ui.graphics.Color(0xFFE11D48)
+    val coverTint = when {
+        !ampliSkin -> rawTint
+        ampliBackdrop == com.vikash.mp3player.data.AmpliLook.Backdrop.Rose -> rose
+        rawTint.alpha < 0.05f -> rose
+        else -> androidx.compose.ui.graphics.lerp(rawTint.copy(alpha = 1f), rose, 0.35f)
+    }
+    val washStrength = if (ampliSkin) 0.42f else 0.30f
 
     // Poll the position while visible; the controller doesn't push position updates.
     var position by remember { mutableLongStateOf(0L) }
@@ -198,7 +211,7 @@ fun NowPlayingScreen(
         color = skinScreenColor(),
         contentColor = MaterialTheme.colorScheme.onBackground,
     ) {
-        Column(Modifier.fillMaxSize().coverWash(coverTint).systemBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
+        Column(Modifier.fillMaxSize().coverWash(coverTint, washStrength).systemBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onClose) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.player_close)) }
                 Text(if (showQueue) stringResource(R.string.player_queue) else stringResource(R.string.player_now_playing), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)

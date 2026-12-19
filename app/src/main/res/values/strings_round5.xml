@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="skin_ampli">Ampli</string>
+    <string name="pstyle_tape">Ampli Tape</string>
+    <string name="look_bg_title">Now Playing background</string>
+    <string name="look_bg_desc">Rose Pink for every song, or the colour of each song\'s cover.</string>
+    <string name="look_bg_rose">Rose Pink</string>
+    <string name="look_bg_song">Song colour</string>
+    <string name="look_more">More looks</string>
     <string name="mode_on_badge">On: %1$s</string>
     <string name="prosound_custom">Custom</string>
 

@@ -107,6 +107,7 @@ fun SettingsScreen(
     // list on both pages keeps opening and scrolling smooth.
     var groupId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var moreLooks by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val group = SettingsGroup.from(groupId)
     androidx.activity.compose.BackHandler(enabled = group != null) { groupId = null }
     val groupTexts = SettingsGroup.entries.associateWith { g ->
@@ -144,16 +145,22 @@ fun SettingsScreen(
             item { SettingsGroupBar(group) { groupId = null } }
             when (group) {
                 SettingsGroup.Look -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
-                    item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
-                    item { NavStyleCard(looksUnlocked, onRemoveAds) }
-                    item { LockArtStyleCard(looksUnlocked, onRemoveAds) }
+                    // Owner, 2026-12-19: too many look settings confused people. The three that
+                    // matter come first (background, day/night, language); the rest fold away.
+                    item { AmpliLookCard() }
                     item { AppearanceCard(themeMode, onThemeMode) }
-                    item { MenuStyleCard(menuStyle, onMenuStyle) }
-                    item { ProLookCard(looksUnlocked, onRemoveAds) }
-                    item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
-                    item { DiscAnimationCard() }
-                    item { LiteModeCard() }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
+                    item { MoreLooksRow(open = moreLooks) { moreLooks = !moreLooks } }
+                    if (moreLooks) {
+                        item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
+                        item { ProLookCard(looksUnlocked, onRemoveAds) }
+                        item { NavStyleCard(looksUnlocked, onRemoveAds) }
+                        item { LockArtStyleCard(looksUnlocked, onRemoveAds) }
+                        item { MenuStyleCard(menuStyle, onMenuStyle) }
+                        item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
+                        item { DiscAnimationCard() }
+                        item { LiteModeCard() }
+                    }
                 }
                 SettingsGroup.Sound -> {
                     item { EqualizerCard() }

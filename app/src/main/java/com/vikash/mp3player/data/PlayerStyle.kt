@@ -5,6 +5,8 @@ package com.vikash.mp3player.data
  * (free users get a short preview).
  */
 enum class PlayerStyle(val id: String, val pro: Boolean) {
+    // The Ampli cassette (owner approved 2026-12-19): the default.
+    Tape("tape", false),
     Car("car", false),
     Record("record", false),
     Cassette("cassette", true),
@@ -17,6 +19,6 @@ enum class PlayerStyle(val id: String, val pro: Boolean) {
     ClickWheel("wheel", true);
 
     companion object {
-        fun from(id: String?): PlayerStyle = entries.firstOrNull { it.id == id } ?: Car
+        fun from(id: String?): PlayerStyle = entries.firstOrNull { it.id == id } ?: Tape
     }
 }
