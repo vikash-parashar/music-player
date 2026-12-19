@@ -539,7 +539,7 @@
     <string name="sg_backup_kw">बॅकअप backup restore transfer share phone export import</string>
     <string name="sg_more">Ampli कडून आणखी</string>
     <string name="sg_more_desc">आमचा गेम, आमची ॲप्स, आम्हाला साथ द्या</string>
-    <string name="sg_more_kw">गेम game do not die apps car hub naukri tip support invite share friends</string>
+    <string name="sg_more_kw">गेम game do not die apps car hub joining tip support invite share friends</string>
     <string name="sg_help">मदत &amp; माहिती</string>
     <string name="sg_help_desc">मदत, गोपनीयता, आवृत्ती</string>
     <string name="sg_help_kw">मदत help faq privacy ads consent about version stats usage</string>
@@ -584,4 +584,5 @@
         <item quantity="one">मोफत Pro %1$d दिवसात संपेल</item>
         <item quantity="other">मोफत Pro %1$d दिवसांत संपेल</item>
     </plurals>
+    <string name="more_apps_joining">लवकरच येत आहे, Ampli कडून</string>
 </resources>

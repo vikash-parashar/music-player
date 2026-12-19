@@ -1207,7 +1207,7 @@
     <string name="sg_backup_kw">копия резервная восстановить перенос поделиться телефон экспорт импорт backup restore transfer share phone export import</string>
     <string name="sg_more">Ещё от Ampli</string>
     <string name="sg_more_desc">Наша игра, наши приложения, поддержите нас</string>
-    <string name="sg_more_kw">игра do not die приложения car hub naukri чаевые поддержка пригласить поделиться друзья game apps tip support invite share friends</string>
+    <string name="sg_more_kw">игра do not die приложения car hub joining чаевые поддержка пригласить поделиться друзья game apps tip support invite share friends</string>
     <string name="sg_help">Помощь и сведения</string>
     <string name="sg_help_desc">Помощь, конфиденциальность, версия</string>
     <string name="sg_help_kw">помощь faq конфиденциальность реклама согласие о приложении версия статистика help privacy ads consent about version stats usage</string>
@@ -1354,4 +1354,5 @@
         <item quantity="many">Бесплатный Pro закончится через %1$d дней</item>
         <item quantity="other">Бесплатный Pro закончится через %1$d дня</item>
     </plurals>
+    <string name="more_apps_joining">Скоро от Ampli</string>
 </resources>

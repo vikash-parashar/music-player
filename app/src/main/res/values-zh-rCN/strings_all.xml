@@ -1207,7 +1207,7 @@
     <string name="sg_backup_kw">备份 恢复 传输 分享 手机 导出 导入 backup restore transfer share phone export import</string>
     <string name="sg_more">Ampli 的更多内容</string>
     <string name="sg_more_desc">我们的游戏、应用，支持我们</string>
-    <string name="sg_more_kw">游戏 do not die 应用 car hub naukri 打赏 支持 邀请 分享 朋友 game apps tip support invite share friends</string>
+    <string name="sg_more_kw">游戏 do not die 应用 car hub joining 打赏 支持 邀请 分享 朋友 game apps tip support invite share friends</string>
     <string name="sg_help">帮助与关于</string>
     <string name="sg_help_desc">帮助、隐私、版本</string>
     <string name="sg_help_kw">帮助 常见问题 隐私 广告 同意 关于 版本 统计 使用 help faq privacy ads consent about version stats usage</string>
@@ -1291,4 +1291,5 @@
     <plurals name="trial_ending_title">
         <item quantity="other">免费 Pro 将在 %1$d 天后结束</item>
     </plurals>
+    <string name="more_apps_joining">Ampli 即将推出</string>
 </resources>

@@ -539,7 +539,7 @@
     <string name="sg_backup_kw">பேக்கப் backup restore transfer share phone export import</string>
     <string name="sg_more">Ampli-இலிருந்து மேலும்</string>
     <string name="sg_more_desc">எங்கள் கேம், எங்கள் ஆப்கள், எங்களை ஆதரியுங்கள்</string>
-    <string name="sg_more_kw">கேம் game do not die apps car hub naukri tip support invite share friends</string>
+    <string name="sg_more_kw">கேம் game do not die apps car hub joining tip support invite share friends</string>
     <string name="sg_help">உதவி &amp; பற்றி</string>
     <string name="sg_help_desc">உதவி, தனியுரிமை, பதிப்பு</string>
     <string name="sg_help_kw">உதவி help faq privacy ads consent about version stats usage</string>
@@ -584,4 +584,5 @@
         <item quantity="one">இலவச Pro %1$d நாளில் முடியும்</item>
         <item quantity="other">இலவச Pro %1$d நாட்களில் முடியும்</item>
     </plurals>
+    <string name="more_apps_joining">விரைவில் Ampli-இலிருந்து</string>
 </resources>

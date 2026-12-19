@@ -98,4 +98,5 @@
     <string name="sleep_fire">Fire</string>
     <string name="sleep_timer_min">%1$d min</string>
     <string name="sleep_no_timer">No timer</string>
+    <string name="more_apps_joining">Coming soon from Ampli</string>
 </resources>

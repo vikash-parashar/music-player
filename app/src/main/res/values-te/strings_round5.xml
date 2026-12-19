@@ -539,7 +539,7 @@
     <string name="sg_backup_kw">బ్యాకప్ backup restore transfer share phone export import</string>
     <string name="sg_more">Ampli నుండి మరిన్ని</string>
     <string name="sg_more_desc">మా గేమ్, మా యాప్‌లు, మాకు మద్దతు ఇవ్వండి</string>
-    <string name="sg_more_kw">గేమ్ game do not die apps car hub naukri tip support invite share friends</string>
+    <string name="sg_more_kw">గేమ్ game do not die apps car hub joining tip support invite share friends</string>
     <string name="sg_help">సహాయం &amp; గురించి</string>
     <string name="sg_help_desc">సహాయం, గోప్యత, వెర్షన్</string>
     <string name="sg_help_kw">సహాయం help faq privacy ads consent about version stats usage</string>
@@ -584,4 +584,5 @@
         <item quantity="one">ఉచిత Pro %1$d రోజులో ముగుస్తుంది</item>
         <item quantity="other">ఉచిత Pro %1$d రోజుల్లో ముగుస్తుంది</item>
     </plurals>
+    <string name="more_apps_joining">త్వరలో Ampli నుండి</string>
 </resources>

@@ -539,7 +539,7 @@
     <string name="sg_backup_kw">ব্যাকআপ backup restore transfer share phone export import</string>
     <string name="sg_more">Ampli থেকে আরও</string>
     <string name="sg_more_desc">আমাদের গেম, আমাদের অ্যাপ, সাপোর্ট করুন</string>
-    <string name="sg_more_kw">গেম game do not die apps car hub naukri tip support invite share friends</string>
+    <string name="sg_more_kw">গেম game do not die apps car hub joining tip support invite share friends</string>
     <string name="sg_help">সাহায্য &amp; পরিচিতি</string>
     <string name="sg_help_desc">সাহায্য, গোপনীয়তা, ভার্সন</string>
     <string name="sg_help_kw">সাহায্য help faq privacy ads consent about version stats usage</string>
@@ -584,4 +584,5 @@
         <item quantity="one">ফ্রি Pro %1$d দিনে শেষ হবে</item>
         <item quantity="other">ফ্রি Pro %1$d দিনে শেষ হবে</item>
     </plurals>
+    <string name="more_apps_joining">শীঘ্রই আসছে, Ampli থেকে</string>
 </resources>

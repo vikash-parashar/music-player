@@ -1207,7 +1207,7 @@
     <string name="sg_backup_kw">sicherung wiederherstellen übertragen teilen handy export import backup restore transfer share phone</string>
     <string name="sg_more">Mehr von Ampli</string>
     <string name="sg_more_desc">Unser Spiel, unsere Apps, unterstütze uns</string>
-    <string name="sg_more_kw">spiel do not die apps car hub naukri trinkgeld unterstützen einladen teilen freunde game tip support invite share friends</string>
+    <string name="sg_more_kw">spiel do not die apps car hub joining trinkgeld unterstützen einladen teilen freunde game tip support invite share friends</string>
     <string name="sg_help">Hilfe &amp; Info</string>
     <string name="sg_help_desc">Hilfe, Datenschutz, Version</string>
     <string name="sg_help_kw">hilfe faq datenschutz werbung zustimmung über version statistik nutzung help privacy ads consent about stats usage</string>
@@ -1312,4 +1312,5 @@
         <item quantity="one">Gratis-Pro endet in %1$d Tag</item>
         <item quantity="other">Gratis-Pro endet in %1$d Tagen</item>
     </plurals>
+    <string name="more_apps_joining">Bald von Ampli</string>
 </resources>
