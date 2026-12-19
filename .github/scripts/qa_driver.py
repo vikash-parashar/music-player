@@ -315,6 +315,19 @@ def main():
            f"found {sorted(tab_pos)}")
 
     def open_tab(name):
+        # Look the tab up on the screen as it is now (a keyboard or sheet can hide the bar);
+        # close whatever covers it with Back, then fall back to the first-launch position.
+        rx = dict(tabs).get(name)
+        for _ in range(3):
+            nodes = dump()
+            n = find(nodes, rx, "desc") if rx else None
+            if n and n.cy > H * 0.75:
+                tap_node(n)
+                sleep(2)
+                return True
+            back()
+            sleep(1)
+            ensure_app()
         if name in tab_pos:
             tap(*tab_pos[name])
             sleep(2)
