@@ -121,6 +121,13 @@ object EqualizerController {
         if (next != profile) {
             profile = next
             applyProfile()
+            // Tell the listener their saved sound for this headphone / car came back on.
+            val ctx = appContext
+            if (ctx != null && equalizer != null && savedEnabled() && !suspended) {
+                runCatching {
+                    android.widget.Toast.makeText(ctx, ctx.getString(R.string.eq_switched, next.label), android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 

@@ -146,7 +146,8 @@ fun SettingsScreen(
                 SettingsGroup.Look -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
                     item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
-                    item { NavStyleCard() }
+                    item { NavStyleCard(looksUnlocked, onRemoveAds) }
+                    item { LockArtStyleCard(looksUnlocked, onRemoveAds) }
                     item { AppearanceCard(themeMode, onThemeMode) }
                     item { MenuStyleCard(menuStyle, onMenuStyle) }
                     item { ProLookCard(looksUnlocked, onRemoveAds) }
@@ -163,6 +164,7 @@ fun SettingsScreen(
                 }
                 SettingsGroup.Playback -> {
                     item { SleepTimerCard() }
+                    item { MusicAlarmCard(proUnlocked, onRemoveAds) }
                     item { KeepGoingCard() }
                     item { AutoPlayCard() }
                     item { HeadsetClicksCard() }
@@ -411,6 +413,20 @@ internal fun SleepTimerCard() {
                     AssistChip(onClick = { SleepTimer.start(m) }, label = { Text(stringResource(R.string.settings_minutes, m)) })
                 }
                 if (endsAt != null || afterSong) OutlinedButton(onClick = SleepTimer::cancel) { Text(stringResource(R.string.common_cancel)) }
+            }
+            // Pro: fade out over the last 30 seconds instead of stopping at once.
+            val sleepCtx = LocalContext.current
+            val sleepPro by (sleepCtx.applicationContext as com.vikash.mp3player.MusicApp).proUnlocked.collectAsState()
+            var fade by remember { mutableStateOf(SleepTimer.fadeEnabled(sleepCtx)) }
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.sleep_fade_title), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        stringResource(if (sleepPro) R.string.sleep_fade_desc else R.string.sleep_fade_pro),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(checked = fade && sleepPro, enabled = sleepPro, onCheckedChange = { fade = it; SleepTimer.setFadeEnabled(sleepCtx, it) })
             }
         }
     }

@@ -342,6 +342,18 @@ def main():
             texts = [n.label() for n in nodes if n.label()]
             if ok:
                 record("Navigation", f"{name} tab opens", "PASS" if len(texts) > 3 else "WARN", f"{len(texts)} labels")
+            if ok and name == "Playlist":
+                smart = find_scrolling(r"New smart playlist", 3)
+                record("Playlists", "Smart playlist builder listed", "PASS" if smart else "FAIL")
+                if smart:
+                    tap_node(smart)
+                    sleep(2)
+                    dialog = dump("smart-dialog")
+                    screenshot("smart-dialog")
+                    record("Playlists", "Smart playlist dialog opens", "PASS" if find(dialog, r"songs? match") else "FAIL")
+                    back()
+                    sleep(1)
+                    check_alive("Playlists", "smart playlist dialog")
 
     # Videos during the welcome trial must be the real screen, not the "get Pro" page.
     open_tab("Video")
@@ -600,6 +612,18 @@ def main():
 
     def pro_locked_checks(phase):
         """Every check must see Pro LOCKED (no purchase is possible on this emulator)."""
+        # The one-time "Your free Pro has ended" dialog shows first after the trial: close it.
+        sleep(2)
+        ended = find(dump(f"{phase}-trial-ended"), r"Your free Pro has ended")
+        record("Pro lock", f"{phase}: trial-ended note", "PASS" if ended or phase != "day15" else "WARN", "" if ended else "not shown")
+        if ended:
+            screenshot(f"{phase}-trial-ended")
+            n = find(dump(), r"^Not now$")
+            if n:
+                tap_node(n)
+            else:
+                back()
+            sleep(1)
         open_tab("Video")
         nodes = dump(f"{phase}-videos")
         screenshot(f"{phase}-videos")

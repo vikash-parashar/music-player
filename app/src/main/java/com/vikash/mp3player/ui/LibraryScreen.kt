@@ -54,6 +54,12 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import com.vikash.mp3player.data.UserPlaylist
+import com.vikash.mp3player.data.SmartPlaylist
+import com.vikash.mp3player.data.SmartPlaylistStore
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -120,6 +126,9 @@ private enum class LibraryTab(@StringRes val labelRes: Int, val key: (Song) -> S
 /** openGroup prefix for one of the user's own playlists. */
 private const val USER_PLAYLIST = "playlist:"
 
+/** openGroup prefix for one of the user's rule-based smart playlists. */
+private const val SMART_RULES = "rules:"
+
 /** openGroup prefix for a smart list, followed by the enum name (not the translated title). */
 private const val SMART_LIST = "smart:"
 
@@ -180,6 +189,8 @@ fun LibraryScreen(
     onSort: (SongSort) -> Unit,
     /** The Playlist tab: only the playlists list, no sub-tabs. The Audio tab shows the rest. */
     playlistsOnly: Boolean = false,
+    isPro: Boolean = false,
+    onGetPro: () -> Unit = {},
 ) {
     if (!hasPermission) {
         EmptyMessage(stringResource(R.string.library_permission_needed)) {
@@ -201,6 +212,13 @@ fun LibraryScreen(
     var creatingPlaylist by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf<UserPlaylist?>(null) }
     var deleting by remember { mutableStateOf<UserPlaylist?>(null) }
+    // Smart playlists: rules that fill the list by themselves.
+    val smartStore = (LocalContext.current.applicationContext as com.vikash.mp3player.MusicApp).smartPlaylists
+    val smartLists by smartStore.lists.collectAsState()
+    var editingSmart by remember { mutableStateOf<SmartPlaylist?>(null) }
+    fun newSmart() {
+        if (!isPro && smartLists.size >= SmartPlaylistStore.FREE_LIMIT) onGetPro() else editingSmart = SmartPlaylist()
+    }
     val onAddToPlaylist: (List<Song>) -> Unit = { addingSongs = it }
 
     // M3U playlist files: export one of the user's playlists, or import one from another player.
@@ -343,6 +361,30 @@ fun LibraryScreen(
                     }
                     item {
                         Text(
+                            stringResource(R.string.smart_section), style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp),
+                        )
+                    }
+                    item {
+                        val locked = !isPro && smartLists.size >= SmartPlaylistStore.FREE_LIMIT
+                        PlaylistRow(
+                            stringResource(R.string.smart_new),
+                            stringResource(if (locked) R.string.smart_new_locked else R.string.smart_new_subtitle),
+                            if (locked) Icons.Default.Lock else Icons.Default.AutoAwesome, onClick = { newSmart() },
+                        )
+                    }
+                    items(smartLists, key = { "smart-" + it.id }) { sp ->
+                        val count = remember(state.songs, favorites, stats, sp) { sp.apply(state.songs, favorites, stats).size }
+                        PlaylistRow(
+                            sp.name,
+                            if (count > 0) pluralStringResource(R.plurals.library_song_count, count, count) else stringResource(R.string.library_empty_for_now),
+                            Icons.Default.AutoAwesome,
+                            onClick = { openGroup = SMART_RULES + sp.id },
+                        )
+                    }
+                    item {
+                        Text(
                             stringResource(R.string.library_your_playlists), style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp),
@@ -414,6 +456,49 @@ fun LibraryScreen(
                             onAddAllToQueue = onAddAllToQueue,
                             onAddFavorites = onAddFavorites,
                             onRemove = { playlistActions.removeFrom(playlist.id, it) },
+                            headerActions = headerActions,
+                        )
+                    }
+                }
+            }
+            current == LibraryTab.Playlists && openGroup?.startsWith(SMART_RULES) == true -> {
+                val sp = smartLists.firstOrNull { it.id == openGroup?.removePrefix(SMART_RULES) }
+                if (sp == null) {
+                    LaunchedEffect(Unit) { openGroup = null }
+                } else {
+                    val songs = remember(filtered, favorites, stats, sp) { sp.apply(filtered, favorites, stats) }
+                    val headerActions: @Composable () -> Unit = {
+                        IconButton(onClick = { editingSmart = sp }) { Icon(Icons.Default.Edit, stringResource(R.string.smart_edit)) }
+                        IconButton(onClick = { smartStore.delete(sp.id); openGroup = null }) { Icon(Icons.Default.Delete, stringResource(R.string.playlist_delete)) }
+                    }
+                    if (songs.isEmpty()) {
+                        Column(Modifier.fillMaxSize()) {
+                            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(onClick = { openGroup = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back)) }
+                                Text(sp.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                headerActions()
+                            }
+                            EmptyMessage(stringResource(R.string.smart_empty))
+                        }
+                    } else {
+                        SongList(
+                            title = sp.name,
+                            songs = songs,
+                            currentId = currentId,
+                            onBack = { openGroup = null },
+                            onPlay = onPlay,
+                            onPlayNext = onPlayNext,
+                            onAddToQueue = onAddToQueue,
+                            favorites = favorites,
+                            onToggleFavorite = onToggleFavorite,
+                            onSetRingtone = onSetRingtone,
+                            onMakeStatus = onMakeStatus,
+                            onEditTags = onEditTags,
+                            onDelete = onDelete,
+                            onMove = onMove,
+                            onAddToPlaylist = onAddToPlaylist,
+                            onAddAllToQueue = onAddAllToQueue,
+                            onAddFavorites = onAddFavorites,
                             headerActions = headerActions,
                         )
                     }
@@ -524,6 +609,11 @@ fun LibraryScreen(
     }
     }
 
+    editingSmart?.let { sp ->
+        SmartPlaylistDialog(sp, state.songs, favorites, stats,
+            onSave = { smartStore.save(it); editingSmart = null; openGroup = SMART_RULES + it.id },
+            onDismiss = { editingSmart = null })
+    }
     addingSongs?.let { list ->
         AddToPlaylistDialog(list, playlists, playlistActions, onDismiss = { addingSongs = null })
     }
@@ -617,6 +707,9 @@ private fun SongList(
     val setRingtoneLabel = stringResource(R.string.song_set_ringtone)
     val makeStatusLabel = stringResource(R.string.status_action)
     val editInfoLabel = stringResource(R.string.song_edit_info)
+    val songInfoLabel = stringResource(R.string.songinfo_title)
+    var infoSong by remember { mutableStateOf<Song?>(null) }
+    infoSong?.let { SongInfoDialog(it) { infoSong = null } }
     val deleteLabel = stringResource(R.string.song_delete_from_phone)
     val moveLabel = stringResource(R.string.song_move)
     val shareLabel = stringResource(R.string.song_share)
@@ -700,6 +793,7 @@ private fun SongList(
                     add(SongAction(setRingtoneLabel, Icons.Default.RingVolume) { onSetRingtone(song) })
                     if (!song.isOnline) add(SongAction(makeStatusLabel, Icons.Default.Movie) { onMakeStatus(song) })
                     add(SongAction(editInfoLabel, Icons.Default.Edit) { onEditTags(song) })
+                    if (!song.isOnline) add(SongAction(songInfoLabel, Icons.Default.Info) { infoSong = song })
                     if (!song.isOnline) add(SongAction(shareLabel, Icons.Default.Share) { shareSongs(context, listOf(song)) })
                     if (!song.isOnline) add(SongAction(moveLabel, Icons.Default.DriveFileMove) { onMove(listOf(song)) })
                     if (!song.isOnline) add(SongAction(deleteLabel, Icons.Default.Delete, danger = true) { onDelete(listOf(song)) })

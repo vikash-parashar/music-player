@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Smart playlists -->
+    <string name="smart_section">Smart playlists</string>
+    <string name="smart_new">New smart playlist</string>
+    <string name="smart_edit">Edit smart playlist</string>
+    <string name="smart_new_subtitle">Songs pick themselves from your rules</string>
+    <string name="smart_new_locked">One is free. Get Pro for as many as you like</string>
+    <string name="smart_empty">No songs match these rules yet. Tap edit to loosen them.</string>
+    <string name="smart_artist">Artist contains</string>
+    <string name="smart_genre">Genre contains</string>
+    <string name="smart_folder">Folder contains</string>
+    <string name="smart_year_from">Year from</string>
+    <string name="smart_year_to">Year to</string>
+    <string name="smart_favorites_only">Only favourites</string>
+    <string name="smart_never_played">Only never played</string>
+    <string name="smart_not_played">Not played in the last</string>
+    <string name="smart_added">Added in the last</string>
+    <string name="smart_min_plays">Played at least</string>
+    <string name="smart_any">Any</string>
+    <string name="smart_sort">Order</string>
+    <string name="smart_limit">Most songs</string>
+    <string name="smart_all">All</string>
+    <string name="smart_sort_random">Shuffle</string>
+    <string name="smart_sort_most">Most played</string>
+    <string name="smart_sort_newest">Newest added</string>
+    <string name="smart_sort_title">A to Z</string>
+    <string name="smart_sort_least_recent">Not heard longest</string>
+    <plurals name="smart_match_count">
+        <item quantity="one">%1$d song matches</item>
+        <item quantity="other">%1$d songs match</item>
+    </plurals>
+    <plurals name="smart_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+
+    <!-- Equaliser follows the headphones -->
+    <string name="eq_switched">Sound for %1$s is on</string>
+
+    <!-- Sleep fade -->
+    <string name="sleep_fade_title">Fade out slowly</string>
+    <string name="sleep_fade_desc">The last 30 seconds get quieter, so you are not woken by a sudden stop.</string>
+    <string name="sleep_fade_pro">Pro: the last 30 seconds get quieter instead of stopping at once.</string>
+
+    <!-- Song info -->
+    <string name="songinfo_title">Song info</string>
+    <string name="songinfo_title_row">Title</string>
+    <string name="songinfo_artist">Artist</string>
+    <string name="songinfo_album">Album</string>
+    <string name="songinfo_year">Year</string>
+    <string name="songinfo_genre">Genre</string>
+    <string name="songinfo_length">Length</string>
+    <string name="songinfo_format">Format</string>
+    <string name="songinfo_bitrate">Bitrate</string>
+    <string name="songinfo_sample_rate">Sample rate</string>
+    <string name="songinfo_channels">Channels</string>
+    <string name="songinfo_size">Size</string>
+    <string name="songinfo_path">File</string>
+
+    <!-- Pro pillars -->
+    <string name="pillar_sound">Sound</string>
+    <string name="pillar_sound_items">Pro Sound presets, 10-band EQ, headphone curves, Hi-Res and bit-perfect USB output.</string>
+    <string name="pillar_library">Smart library</string>
+    <string name="pillar_library_items">Unlimited smart playlists, smart shuffle, decade mixes, song recognition.</string>
+    <string name="pillar_looks">Looks</string>
+    <string name="pillar_looks_items">All app styles and colours, Dock, Tiles and Cassette bars, player styles, lock-screen covers, Pro widgets.</string>
+    <string name="pillar_car">Car, video and more</string>
+    <string name="pillar_car_items">No ads, music alarm, sleep fade, Video tab, Cast to TV, visualizer, car lights, HD status videos.</string>
+
+    <!-- Lock-screen covers -->
+    <string name="lockart_title">Lock-screen cover</string>
+    <string name="lockart_desc">For songs without album art. Vinyl is free; the rest come with Pro looks.</string>
+    <string name="lockart_vinyl">Vinyl</string>
+    <string name="lockart_cassette">Cassette</string>
+    <string name="lockart_gradient">Gradient</string>
+    <string name="lockart_minimal">Minimal</string>
+
+    <!-- Trial ending -->
+    <plurals name="trial_ending_title">
+        <item quantity="one">Free Pro ends in %1$d day</item>
+        <item quantity="other">Free Pro ends in %1$d days</item>
+    </plurals>
+    <string name="trial_ending_list">After that these stop: no-ads listening, Pro Sound and Hi-Res, extra smart playlists, Dock, Tiles and Cassette bars, music alarm and sleep fade, Video tab and Cast.</string>
+    <string name="trial_ending_cta">Keep Pro: pay once, play forever</string>
+    <string name="trial_ended_title">Your free Pro has ended</string>
+    <string name="trial_ended_body">Your music, playlists and the main player stay free. Pro is a one-time payment, no subscription.</string>
+    <string name="tryout_button">Try every Pro feature for %1$d minutes (once a day)</string>
+
+    <!-- Music alarm -->
+    <string name="alarm_title">Music alarm</string>
+    <string name="alarm_desc">Wake up to your music. It starts quiet and gets louder over 30 seconds.</string>
+    <string name="alarm_pro">Pro: wake up to your own music every morning.</string>
+    <string name="alarm_change_time">Change time</string>
+    <string name="alarm_favorites">Play my favourites</string>
+    <string name="alarm_needs_permission">Android needs your OK to ring at an exact time.</string>
+    <string name="alarm_allow">Allow alarms</string>
+    <string name="alarm_queue">Music alarm</string>
+</resources>

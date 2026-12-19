@@ -157,20 +157,7 @@ fun ProScreen(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
             )
-            Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Feature(Icons.Default.Block, R.string.pro_feature_no_ads, R.string.pro_feature_no_ads_desc)
-                Feature(Icons.Default.Cast, R.string.pro_feature_cast, R.string.pro_feature_cast_desc)
-                Feature(
-                    Icons.Default.Hearing,
-                    if (SongRecognizer.isConfigured) R.string.pro_feature_recognize else R.string.pro_feature_recognize_soon,
-                    R.string.pro_feature_recognize_desc,
-                )
-                Feature(Icons.Default.VideoLibrary, R.string.pro_feature_videos, R.string.pro_feature_videos_desc)
-                Feature(Icons.Default.AutoAwesome, R.string.pro_feature_styles, R.string.pro_feature_styles_desc)
-                Feature(Icons.Default.Equalizer, R.string.pro_feature_sound, R.string.pro_feature_sound_desc)
-                Feature(Icons.Default.Palette, R.string.pro_feature_looks, R.string.pro_feature_looks_desc)
-                Feature(Icons.Default.GraphicEq, R.string.pro_feature_visualizer, R.string.pro_feature_visualizer_desc)
-            }
+            ProPillars(Modifier.padding(horizontal = 16.dp))
 
             // What stays free
             Surface(
@@ -255,6 +242,7 @@ fun ProScreen(
                             Text(stringResource(R.string.trial_button, ProTrialHours))
                         }
                     }
+                    if (!trialActive) TryoutButton(onStarted = onClose)
                     TextButton(onClick = onRestore) { Text(stringResource(R.string.pro_restore)) }
                     if (BuildConfig.DEBUG) {
                         OutlinedButton(onClick = onTestPro) { Text(stringResource(R.string.pro_test_unlock)) }
