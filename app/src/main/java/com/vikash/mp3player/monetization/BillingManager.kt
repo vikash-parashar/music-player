@@ -426,6 +426,8 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     @Synchronized
     private fun report(kind: String, purchase: Purchase) {
         val sku = purchase.products.firstOrNull() ?: return
+        // Anonymous "days from install to purchase" (Firebase); it keeps its own once-per-token list.
+        com.vikash.mp3player.data.UsageStats.purchase(kind, sku, purchase.purchaseToken, purchase.purchaseTime)
         // Every launch re-checks purchases, so remember which tokens were already queued.
         val sent = prefs.getStringSet(KEY_REPORTED, emptySet()).orEmpty()
         if (purchase.purchaseToken in sent) return

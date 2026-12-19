@@ -48,6 +48,8 @@ android {
         // signatures. Not a secret. Empty = trust the billing library as before.
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"${prop("PLAY_LICENSE_KEY").filterNot { it.isWhitespace() }}\"")
         buildConfigField("long", "TESTER_PRO_UNTIL", "1796063400000L")
+        // Firebase Analytics, Play builds only (see release below). Test builds never send.
+        buildConfigField("boolean", "FIREBASE_ON", "false")
     }
 
     // One fixed key for test APKs. Without it every CI machine signs with a new random key,
@@ -108,6 +110,19 @@ android {
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"${prop("ADMOB_REWARDED_ID")}\"")
             // Blank until a Native ad unit exists in AdMob; the ad card under the Now Playing controls hides itself then.
             buildConfigField("String", "ADMOB_NATIVE_ID", "\"${prop("ADMOB_NATIVE_ID")}\"")
+            // Firebase Analytics (anonymous purchase timing, see data/UsageStats.kt). The values come
+            // from the Firebase console (Project settings > Your apps) as repo variables; they are
+            // public identifiers that ship inside every APK, not secrets. These resources are what
+            // the google-services plugin would generate, written here so no google-services.json is
+            // needed. Without FIREBASE_APP_ID nothing is set up and the app sends nothing.
+            val firebaseAppId = prop("FIREBASE_APP_ID").trim()
+            if (firebaseAppId.isNotEmpty()) {
+                resValue("string", "google_app_id", firebaseAppId)
+                resValue("string", "google_api_key", prop("FIREBASE_API_KEY").trim())
+                resValue("string", "project_id", prop("FIREBASE_PROJECT_ID").trim())
+                resValue("string", "gcm_defaultSenderId", prop("FIREBASE_SENDER_ID").trim())
+                buildConfigField("boolean", "FIREBASE_ON", "true")
+            }
         }
         // Same R8 settings as release, but test ads and the debug key so it installs over the test
         // APK on a phone: the build for checking that R8 removed nothing the app needs (Ampli-N-r8.apk).
@@ -119,6 +134,8 @@ android {
             buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
             buildConfigField("String", "ADMOB_NATIVE_ID", "\"ca-app-pub-3940256099942544/2247696110\"")
+            // A test build: never sends analytics, even though it copies release.
+            buildConfigField("boolean", "FIREBASE_ON", "false")
         }
     }
 
@@ -173,6 +190,8 @@ dependencies {
     implementation(libs.androidx.palette.ktx)
     implementation(libs.play.review.ktx)
     implementation(libs.play.app.update.ktx)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
 
     // JVM unit tests (./gradlew testQaUnitTest): Pro trial clock rules and purchase signatures.
     testImplementation("junit:junit:4.13.2")
