@@ -145,7 +145,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     // Stories open from Home over the tab content; the bottom bar and mini player stay.
     var showStories by rememberSaveable { mutableStateOf(false) }
     androidx.activity.compose.BackHandler(enabled = showStories) { showStories = false }
-    val navStyle by vm.prefs.navStyle.collectAsStateWithLifecycle()
+    val chosenNavStyle by vm.prefs.navStyle.collectAsStateWithLifecycle()
+    // Player Dock, Soft Tiles and Classic Cassette are Pro looks; N4 Audio Center is for everyone.
+    val navStyle = if (looksUnlocked) chosenNavStyle else com.vikash.mp3player.data.NavStyle.Center
     // Ringtone maker: the song stays set while the panel slides away.
     var ringtoneSong by remember { mutableStateOf<Song?>(null) }
     var tagSong by remember { mutableStateOf<Song?>(null) }
@@ -198,6 +200,20 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 CarLaunch.autoplayPending = false
             }
         }
+    }
+    // Pro music alarm: play favourites (or everything) shuffled, getting louder from quiet.
+    val alarmFired by com.vikash.mp3player.playback.MusicAlarm.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(alarmFired, player.connected, library.songs.isNotEmpty()) {
+        val alarm = com.vikash.mp3player.playback.MusicAlarm
+        if (alarmFired == 0 || !alarm.playPending || !player.connected || library.songs.isEmpty()) return@LaunchedEffect
+        alarm.playPending = false
+        if (!proUnlocked) return@LaunchedEffect
+        val local = library.songs.filter { !it.isOnline }
+        val favs = favorites.toSet()
+        val pick = if (alarm.settings(context).favoritesOnly) local.filter { it.id in favs }.ifEmpty { local } else local
+        if (pick.isEmpty()) return@LaunchedEffect
+        alarm.rampStart = System.currentTimeMillis()
+        vm.player.play(pick.shuffled(), 0, context.getString(R.string.alarm_queue))
     }
     // Quick Mixes widget: start the tapped mix once the player and library are ready.
     val widgetMix by com.vikash.mp3player.widget.WidgetLaunch.pending.collectAsStateWithLifecycle()
@@ -400,6 +416,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                         )
                         1 -> LibraryScreen(
                             playlistsOnly = true,
+                            isPro = proUnlocked,
+                            onGetPro = openPro,
                             state = library,
                             hasPermission = hasPermission,
                             currentId = currentId,
@@ -758,6 +776,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
 
         if (showSkinWelcome) SkinWelcomeDialog(onDismiss = { showSkinWelcome = false })
         if (!proUnlocked) SkinTrialEndedDialog(onGetPro = openPro)
+        TrialEndedDialog(proUnlocked, onGetPro = openPro)
     }
     }
 }

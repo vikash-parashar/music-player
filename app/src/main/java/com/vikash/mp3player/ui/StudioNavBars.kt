@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -205,7 +206,7 @@ fun StoriesPage(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit)
 
 /** Settings card: choose how the bottom bar looks. */
 @Composable
-fun NavStyleCard() {
+fun NavStyleCard(unlocked: Boolean = true, onGetPro: () -> Unit = {}) {
     val prefs = (androidx.compose.ui.platform.LocalContext.current.applicationContext as com.vikash.mp3player.MusicApp).prefs
     val current by prefs.navStyle.collectAsState()
     com.vikash.mp3player.ui.skin.SkinCard(Modifier.fillMaxWidth()) {
@@ -219,10 +220,12 @@ fun NavStyleCard() {
             com.vikash.mp3player.data.NavStyle.entries.chunked(2).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { style ->
+                        val locked = style.pro && !unlocked
                         androidx.compose.material3.FilterChip(
-                            selected = style == current,
-                            onClick = { prefs.setNavStyle(style) },
+                            selected = style == current && !locked,
+                            onClick = { if (locked) onGetPro() else prefs.setNavStyle(style) },
                             label = { Text(stringResource(style.labelRes)) },
+                            trailingIcon = if (locked) { { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.Lock, null, Modifier.size(16.dp)) } } else null,
                             modifier = Modifier.weight(1f),
                         )
                     }

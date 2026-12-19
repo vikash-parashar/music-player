@@ -103,6 +103,24 @@ object ProTrial {
         com.vikash.mp3player.data.OwnerHooks.event("pro_trial")
     }
 
+    const val TRYOUT_MINUTES = 10
+    private const val KEY_TRYOUT_DAY = "tryout_day"
+
+    /** "Try Pro for 10 minutes": once a calendar day, only when no longer free Pro is running. */
+    fun canTryout(context: Context, now: Long = System.currentTimeMillis()): Boolean =
+        !isActive(now) && context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getLong(KEY_TRYOUT_DAY, -1L) != now / 86_400_000L
+
+    fun startTryout(context: Context, now: Long = System.currentTimeMillis()): Boolean {
+        if (!canTryout(context, now)) return false
+        val end = now + TRYOUT_MINUTES * 60_000L
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putLong(KEY_UNTIL, end).putLong(KEY_SEEN, now).putLong(KEY_TRYOUT_DAY, now / 86_400_000L).apply()
+        _until.value = maxOf(end, _until.value)
+        com.vikash.mp3player.data.OwnerHooks.event("pro_tryout")
+        return true
+    }
+
     /** True while a trial runs; flips back to false the moment it ends. */
     @OptIn(ExperimentalCoroutinesApi::class)
     val active: Flow<Boolean> = _until.transformLatest { end ->

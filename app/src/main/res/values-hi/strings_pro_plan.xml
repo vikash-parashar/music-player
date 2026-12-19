@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_section">स्मार्ट प्लेलिस्ट</string>
+    <string name="smart_new">नई स्मार्ट प्लेलिस्ट</string>
+    <string name="smart_edit">स्मार्ट प्लेलिस्ट बदलें</string>
+    <string name="smart_new_subtitle">आपके नियमों से गाने अपने आप चुने जाते हैं</string>
+    <string name="smart_new_locked">एक मुफ़्त है। जितनी चाहें उतनी के लिए Pro लें</string>
+    <string name="smart_empty">इन नियमों से अभी कोई गाना नहीं मिला। नियम ढीले करने के लिए बदलें दबाएँ।</string>
+    <string name="smart_artist">कलाकार में हो</string>
+    <string name="smart_genre">जॉनर में हो</string>
+    <string name="smart_folder">फ़ोल्डर में हो</string>
+    <string name="smart_year_from">साल से</string>
+    <string name="smart_year_to">साल तक</string>
+    <string name="smart_favorites_only">सिर्फ़ पसंदीदा</string>
+    <string name="smart_never_played">सिर्फ़ कभी न सुने</string>
+    <string name="smart_not_played">इतने समय से नहीं सुने</string>
+    <string name="smart_added">इतने समय में जोड़े गए</string>
+    <string name="smart_min_plays">कम से कम इतनी बार सुने</string>
+    <string name="smart_any">कोई भी</string>
+    <string name="smart_sort">क्रम</string>
+    <string name="smart_limit">ज़्यादा से ज़्यादा गाने</string>
+    <string name="smart_all">सब</string>
+    <string name="smart_sort_random">शफ़ल</string>
+    <string name="smart_sort_most">सबसे ज़्यादा सुने</string>
+    <string name="smart_sort_newest">सबसे नए जोड़े</string>
+    <string name="smart_sort_title">A से Z</string>
+    <string name="smart_sort_least_recent">सबसे लंबे समय से न सुने</string>
+    <plurals name="smart_match_count">
+        <item quantity="one">%1$d गाना मिला</item>
+        <item quantity="other">%1$d गाने मिले</item>
+    </plurals>
+    <plurals name="smart_days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+
+    <string name="eq_switched">%1$s की साउंड चालू</string>
+
+    <string name="sleep_fade_title">धीरे-धीरे आवाज़ कम करें</string>
+    <string name="sleep_fade_desc">आख़िरी 30 सेकंड में आवाज़ धीमी होती है, ताकि अचानक रुकने से नींद न टूटे।</string>
+    <string name="sleep_fade_pro">Pro: आख़िरी 30 सेकंड में आवाज़ धीरे-धीरे कम होती है।</string>
+
+    <string name="songinfo_title">गाने की जानकारी</string>
+    <string name="songinfo_title_row">नाम</string>
+    <string name="songinfo_artist">कलाकार</string>
+    <string name="songinfo_album">एल्बम</string>
+    <string name="songinfo_year">साल</string>
+    <string name="songinfo_genre">जॉनर</string>
+    <string name="songinfo_length">लंबाई</string>
+    <string name="songinfo_format">फ़ॉर्मेट</string>
+    <string name="songinfo_bitrate">बिटरेट</string>
+    <string name="songinfo_sample_rate">सैंपल रेट</string>
+    <string name="songinfo_channels">चैनल</string>
+    <string name="songinfo_size">साइज़</string>
+    <string name="songinfo_path">फ़ाइल</string>
+
+    <string name="pillar_sound">साउंड</string>
+    <string name="pillar_sound_items">Pro Sound प्रीसेट, 10-बैंड EQ, हेडफ़ोन कर्व, Hi-Res और USB bit-perfect आउटपुट।</string>
+    <string name="pillar_library">स्मार्ट लाइब्रेरी</string>
+    <string name="pillar_library_items">अनलिमिटेड स्मार्ट प्लेलिस्ट, स्मार्ट शफ़ल, दशक मिक्स, गाना पहचानें।</string>
+    <string name="pillar_looks">लुक</string>
+    <string name="pillar_looks_items">सारे ऐप स्टाइल और रंग, Dock, Tiles और Cassette बार, प्लेयर स्टाइल, लॉक-स्क्रीन कवर, Pro विजेट।</string>
+    <string name="pillar_car">कार, वीडियो और बाकी</string>
+    <string name="pillar_car_items">कोई विज्ञापन नहीं, म्यूज़िक अलार्म, स्लीप फ़ेड, वीडियो टैब, TV पर Cast, विज़ुअलाइज़र, कार लाइट, HD स्टेटस वीडियो।</string>
+
+    <string name="lockart_title">लॉक-स्क्रीन कवर</string>
+    <string name="lockart_desc">बिना एल्बम आर्ट वाले गानों के लिए। Vinyl मुफ़्त है, बाकी Pro लुक के साथ।</string>
+    <string name="lockart_vinyl">Vinyl</string>
+    <string name="lockart_cassette">कैसेट</string>
+    <string name="lockart_gradient">ग्रेडिएंट</string>
+    <string name="lockart_minimal">मिनिमल</string>
+
+    <plurals name="trial_ending_title">
+        <item quantity="one">मुफ़्त Pro %1$d दिन में ख़त्म</item>
+        <item quantity="other">मुफ़्त Pro %1$d दिन में ख़त्म</item>
+    </plurals>
+    <string name="trial_ending_list">उसके बाद ये बंद होंगे: बिना विज्ञापन सुनना, Pro Sound और Hi-Res, एक से ज़्यादा स्मार्ट प्लेलिस्ट, Dock, Tiles और Cassette बार, म्यूज़िक अलार्म और स्लीप फ़ेड, वीडियो टैब और Cast।</string>
+    <string name="trial_ending_cta">Pro रखें: एक बार पेमेंट, हमेशा के लिए</string>
+    <string name="trial_ended_title">आपका मुफ़्त Pro ख़त्म हो गया</string>
+    <string name="trial_ended_body">आपके गाने, प्लेलिस्ट और मुख्य प्लेयर मुफ़्त ही रहेंगे। Pro एक बार का पेमेंट है, कोई सब्सक्रिप्शन नहीं।</string>
+    <string name="tryout_button">हर Pro फ़ीचर %1$d मिनट आज़माएँ (दिन में एक बार)</string>
+
+    <string name="alarm_title">म्यूज़िक अलार्म</string>
+    <string name="alarm_desc">अपने गानों से जागें। धीमी आवाज़ से शुरू होकर 30 सेकंड में तेज़ होता है।</string>
+    <string name="alarm_pro">Pro: हर सुबह अपने गानों से जागें।</string>
+    <string name="alarm_change_time">समय बदलें</string>
+    <string name="alarm_favorites">मेरे पसंदीदा चलाएँ</string>
+    <string name="alarm_needs_permission">सही समय पर बजने के लिए Android को आपकी अनुमति चाहिए।</string>
+    <string name="alarm_allow">अलार्म की अनुमति दें</string>
+    <string name="alarm_queue">म्यूज़िक अलार्म</string>
+</resources>

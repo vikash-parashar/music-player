@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) CarLaunch.handle(intent)
+        if (savedInstanceState == null && com.vikash.mp3player.playback.MusicAlarm.handle(this, intent)) wakeForAlarm()
         if (savedInstanceState == null) com.vikash.mp3player.widget.WidgetLaunch.handle(intent)
 
         val billing = (application as MusicApp).billing
@@ -106,6 +107,20 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         CarLaunch.handle(intent)
         com.vikash.mp3player.widget.WidgetLaunch.handle(intent)
+        if (com.vikash.mp3player.playback.MusicAlarm.handle(this, intent)) wakeForAlarm()
+    }
+
+    /** The music alarm: show over the lock screen and turn the screen on. */
+    private fun wakeForAlarm() {
+        if (android.os.Build.VERSION.SDK_INT >= 27) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(
+                android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
+            )
+        }
     }
 
     override fun onResume() {
