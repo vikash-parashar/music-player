@@ -83,6 +83,8 @@ fun HomeScreen(
     loading: Boolean = false,
     hasPermission: Boolean = true,
     onRequestPermission: () -> Unit = {},
+    /** Opens Ampli Wrapped (listening stats). */
+    onOpenStats: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val allStories by com.vikash.mp3player.data.StoriesRepository.series.collectAsStateWithLifecycle()
@@ -134,6 +136,8 @@ fun HomeScreen(
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { Greeting() }
+        item(key = "whats-new") { WhatsNewCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+        item(key = "wrapped") { WrappedBanner(stats, onOpenStats, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         if (data.quick.isNotEmpty()) item {
             Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 data.quick.chunked(2).forEach { row ->

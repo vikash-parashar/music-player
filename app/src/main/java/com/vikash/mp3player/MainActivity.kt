@@ -48,7 +48,9 @@ class MainActivity : ComponentActivity() {
                 engagement.markUpdateChecked()
                 AppUpdates.check(this, updateLauncher)
             }
-            if (engagement.shouldAskReview()) {
+            // Only ask people who have really listened: at least 10 counted plays.
+            val plays = (application as MusicApp).playStats.data.value.songs.values.sumOf { it.plays }
+            if (plays >= 10 && engagement.shouldAskReview()) {
                 // Ask after the user has had time to enjoy the app, never on the first screen.
                 window.decorView.postDelayed({
                     if (!isFinishing && !isDestroyed) PlayReview.ask(this) { engagement.markReviewAsked() }

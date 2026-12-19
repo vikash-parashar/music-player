@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">What\'s new in Ampli</string>
+    <string name="whatsnew_close">Got it</string>
+    <string name="whatsnew_1">New Studio look: clean white by day, soft lilac by night.</string>
+    <string name="whatsnew_2">Settings in 8 simple groups, with search.</string>
+    <string name="whatsnew_3">Like songs right from the lock screen.</string>
+    <string name="whatsnew_4">Buttons that press like real buttons.</string>
+    <string name="wrapped_kicker">AMPLI WRAPPED %1$d</string>
+    <string name="wrapped_title">Your %1$d in music</string>
+    <plurals name="wrapped_hours">
+        <item quantity="one">%1$d hour of music. See your top songs →</item>
+        <item quantity="other">%1$d hours of music. See your top songs →</item>
+    </plurals>
+</resources>

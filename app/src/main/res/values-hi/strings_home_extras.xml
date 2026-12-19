@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">Ampli में नया क्या है</string>
+    <string name="whatsnew_close">ठीक है</string>
+    <string name="whatsnew_1">नया Studio लुक: दिन में साफ़ सफ़ेद, रात में हल्का लाइलैक।</string>
+    <string name="whatsnew_2">सेटिंग्स अब 8 आसान ग्रुप में, खोज के साथ।</string>
+    <string name="whatsnew_3">लॉक स्क्रीन से ही गाना पसंद करें।</string>
+    <string name="whatsnew_4">बटन अब असली बटन की तरह दबते हैं।</string>
+    <string name="wrapped_kicker">AMPLI WRAPPED %1$d</string>
+    <string name="wrapped_title">आपका %1$d संगीत में</string>
+    <plurals name="wrapped_hours">
+        <item quantity="one">%1$d घंटा संगीत। अपने टॉप गाने देखें →</item>
+        <item quantity="other">%1$d घंटे संगीत। अपने टॉप गाने देखें →</item>
+    </plurals>
+</resources>

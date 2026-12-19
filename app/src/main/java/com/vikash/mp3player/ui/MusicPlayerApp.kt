@@ -393,6 +393,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             onPlay = playWithDisc,
                             onGetPro = openPro,
                             onOpenStories = { showStories = true },
+                            onOpenStats = { showStats = true },
                             loading = library.loading,
                             hasPermission = hasPermission,
                             onRequestPermission = { permissionLauncher.launch(launchPermissions) },
