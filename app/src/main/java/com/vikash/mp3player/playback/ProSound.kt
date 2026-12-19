@@ -22,6 +22,12 @@ object ProSound {
     val FREQUENCIES = intArrayOf(31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000)
     const val MAX_DB = 12f
     const val MAX_STRENGTH = 1000
+    const val MAX_BOOST_DB = 10f
+    /** Above this volume boost Ampli shows a short hearing-safety note. */
+    const val LOUD_DB = 6f
+
+    /** Ampli Boost post-EQ bands: top edge of each band in Hz (sub bass, punch, body, presence, air). */
+    private val BOOST_CUTOFFS = floatArrayOf(60f, 150f, 1500f, 5000f, 20000f)
 
     /** Named curves, gains in dB for each of the 10 bands. */
     enum class Preset(val gains: FloatArray) {
@@ -45,7 +51,26 @@ object ProSound {
         val surround: Int = 0,
         /** Name of the headphone curve in use (AutoEq), or null for a preset or hand-set curve. */
         val headphone: String? = null,
-    )
+        /** Ampli Boost: one-tap louder, punchier sound. Balanced is free; other modes and sliders are Pro. */
+        val boostOn: Boolean = false,
+        val boostMode: BoostMode = BoostMode.Balanced,
+        val boost: BoostLevels = BoostMode.Balanced.levels,
+    ) {
+        /** The boost really runs: switched on, the phone supports it, and the mode is free or Pro is unlocked. */
+        val boostActive: Boolean get() = boostOn && eqAvailable && (unlocked || boostMode.free)
+    }
+
+    /** Volume in dB (0..MAX_BOOST_DB); the other three are 0..1. */
+    data class BoostLevels(val volumeDb: Float, val bass: Float, val vocal: Float, val detail: Float)
+
+    enum class BoostMode(val levels: BoostLevels, val free: Boolean = false) {
+        Balanced(BoostLevels(4f, 0.4f, 0.3f, 0.3f), free = true),
+        BassMax(BoostLevels(5f, 1f, 0.2f, 0.3f)),
+        Vocal(BoostLevels(4f, 0.2f, 1f, 0.4f)),
+        Live(BoostLevels(4f, 0.6f, 0.5f, 0.7f)),
+        Night(BoostLevels(2f, 0.3f, 0.7f, 0.1f)),
+        Custom(BoostLevels(4f, 0.5f, 0.5f, 0.5f)),
+    }
 
     private const val PREFS = "pro_sound"
     private val _state = MutableStateFlow(State())
@@ -73,6 +98,14 @@ object ProSound {
             bass = p.getInt("bass", 0),
             surround = p.getInt("surround", 0),
             headphone = p.getString("headphone", null),
+            boostOn = p.getBoolean("boost_on", false),
+            boostMode = BoostMode.entries.firstOrNull { it.name == p.getString("boost_mode", null) } ?: BoostMode.Balanced,
+            boost = BoostLevels(
+                p.getFloat("boost_vol", BoostMode.Balanced.levels.volumeDb),
+                p.getFloat("boost_bass", BoostMode.Balanced.levels.bass),
+                p.getFloat("boost_vocal", BoostMode.Balanced.levels.vocal),
+                p.getFloat("boost_detail", BoostMode.Balanced.levels.detail),
+            ),
         )
         apply()
     }
@@ -129,6 +162,38 @@ object ProSound {
         apply()
     }
 
+    fun setBoostOn(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("boost_on", on).apply()
+        _state.value = _state.value.copy(boostOn = on)
+        apply()
+    }
+
+    /** Picks a ready-made mode; its levels replace the sliders. Custom keeps the current sliders. */
+    fun setBoostMode(context: Context, mode: BoostMode) {
+        val levels = if (mode == BoostMode.Custom) _state.value.boost else mode.levels
+        saveBoost(context, mode, levels)
+    }
+
+    /** Moving any slider switches to Custom (a Pro mode). */
+    fun setBoostLevels(context: Context, levels: BoostLevels) {
+        val clean = BoostLevels(
+            levels.volumeDb.coerceIn(0f, MAX_BOOST_DB), levels.bass.coerceIn(0f, 1f),
+            levels.vocal.coerceIn(0f, 1f), levels.detail.coerceIn(0f, 1f),
+        )
+        saveBoost(context, BoostMode.Custom, clean)
+    }
+
+    private fun saveBoost(context: Context, mode: BoostMode, levels: BoostLevels) {
+        prefs(context).edit()
+            .putString("boost_mode", mode.name)
+            .putFloat("boost_vol", levels.volumeDb).putFloat("boost_bass", levels.bass)
+            .putFloat("boost_vocal", levels.vocal).putFloat("boost_detail", levels.detail)
+            .apply()
+        _state.value = _state.value.copy(boostMode = mode, boost = levels, boostOn = true)
+        prefs(context).edit().putBoolean("boost_on", true).apply()
+        apply()
+    }
+
     fun release() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) runCatching { (dynamics as? DynamicsProcessing)?.release() }
         dynamics = null
@@ -164,7 +229,7 @@ object ProSound {
             /* channelCount = */ 2,
             /* preEqInUse = */ true, /* preEqBandCount = */ FREQUENCIES.size,
             /* mbcInUse = */ false, /* mbcBandCount = */ 0,
-            /* postEqInUse = */ false, /* postEqBandCount = */ 0,
+            /* postEqInUse = */ true, /* postEqBandCount = */ BOOST_CUTOFFS.size,
             /* limiterInUse = */ true,
         ).build()
         return DynamicsProcessing(0, sessionId, config).also { dp ->
@@ -177,12 +242,21 @@ object ProSound {
     private fun applyDynamics(s: State) {
         val dp = dynamics as? DynamicsProcessing ?: return
         runCatching {
+            val eqOn = s.unlocked && s.eqEnabled
             FREQUENCIES.forEachIndexed { i, centre ->
                 // Each band reaches up to halfway (geometrically) to the next centre.
                 val cutoff = if (i == FREQUENCIES.lastIndex) 20000f else sqrt(centre.toFloat() * FREQUENCIES[i + 1])
-                dp.setPreEqBandAllChannelsTo(i, DynamicsProcessing.EqBand(true, cutoff, s.gains[i]))
+                dp.setPreEqBandAllChannelsTo(i, DynamicsProcessing.EqBand(true, cutoff, if (eqOn) s.gains[i] else 0f))
             }
-            dp.setEnabled(s.unlocked && s.eqEnabled)
+            val b = if (s.boostActive) s.boost else BoostLevels(0f, 0f, 0f, 0f)
+            // Deep bass lifts the sub and punch bands, vocal clarity the presence band (with a
+            // little dip in the boomy body), instrument detail the air band.
+            val boostGains = floatArrayOf(b.bass * 9f, b.bass * 5f, -b.vocal * 1.5f, b.vocal * 6f, b.detail * 6f)
+            BOOST_CUTOFFS.forEachIndexed { i, cutoff ->
+                dp.setPostEqBandAllChannelsTo(i, DynamicsProcessing.EqBand(true, cutoff, boostGains[i]))
+            }
+            dp.setInputGainAllChannelsTo(b.volumeDb)
+            dp.setEnabled(eqOn || s.boostActive)
         }
     }
 
