@@ -65,6 +65,7 @@ class MusicApp : Application(), SingletonImageLoader.Factory {
         val onboarded = getSharedPreferences("ampli_prefs", MODE_PRIVATE).getBoolean("welcome_done", false) ||
             checkSelfPermission(audio) == android.content.pm.PackageManager.PERMISSION_GRANTED
         com.vikash.mp3player.data.OwnerHooks.init(this, onboarded)
+        com.vikash.mp3player.data.UsageStats.init(this, onboarded)
         // Lite mode switched in Settings: the widget's disc, bars and glow stop or start.
         appScope.launch { prefs.liteMode.drop(1).collect { com.vikash.mp3player.widget.WidgetState.redraw(this@MusicApp) } }
         // The style widgets show the heart, the sleep timer and Pro state: redraw when those change in the app.
