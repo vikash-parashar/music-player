@@ -129,6 +129,13 @@ class AppPrefs(context: Context) {
             if (prefs.getString(KEY_UI_SKIN, null) == UiSkin.Studio.id) edit.remove(KEY_UI_SKIN)
             edit.apply()
         }
+        // 2026-12-19: the owner approved the new Ampli design as the default. Phones still on the
+        // old default (Neumorphic) move to it once; anyone who picked another look keeps it.
+        if (!prefs.getBoolean(KEY_SKIN_RESET_AMPLI, false)) {
+            val edit = prefs.edit().putBoolean(KEY_SKIN_RESET_AMPLI, true)
+            if (prefs.getString(KEY_UI_SKIN, null) == UiSkin.Neu.id) edit.remove(KEY_UI_SKIN)
+            edit.apply()
+        }
         prefs.getString(KEY_UI_SKIN, null)?.let { UiSkin.from(it) } ?: UiSkin.Default
     })
     val uiSkin: StateFlow<UiSkin> = _uiSkin.asStateFlow()
@@ -266,6 +273,7 @@ class AppPrefs(context: Context) {
         const val KEY_LITE = "lite_mode"
         const val KEY_UI_SKIN = "ui_skin"
         const val KEY_SKIN_RESET_2612 = "skin_reset_2612"
+        const val KEY_SKIN_RESET_AMPLI = "skin_reset_ampli"
         const val KEY_NAV_STYLE = "nav_style"
         const val KEY_SKIN_HAPTICS = "skin_haptics"
         const val KEY_KEY_COLOR = "key_color"

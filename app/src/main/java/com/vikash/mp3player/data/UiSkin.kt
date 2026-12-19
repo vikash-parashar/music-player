@@ -9,6 +9,9 @@ import com.vikash.mp3player.R
  */
 enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
     Classic("classic", R.string.skin_classic),
+    // Ampli (owner approved 2026-12-19): calm off-white by day with one rose accent, deep plum by
+    // night with a rose glow. The default for everyone.
+    Ampli("ampli", R.string.skin_ampli),
     // Studio: Studio White by day, Soft Lilac by night. A free option (default 18-20 Dec 2026 only).
     Studio("studio", R.string.skin_studio),
     // Neumorphism, the classic Ampli background: the default for everyone (owner, 2026-11-02; back as default 2026-12-20).
@@ -30,11 +33,11 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
     Bento("bento", R.string.skin_bento);
 
     /** Looks everyone can use without Pro. */
-    val free: Boolean get() = this == Classic || this == Neu || this == Studio
+    val free: Boolean get() = this == Classic || this == Ampli || this == Neu || this == Studio
 
     companion object {
         /** What the app opens in until the user picks something else. */
-        val Default = Neu
+        val Default = Ampli
 
         fun from(id: String?): UiSkin = entries.firstOrNull { it.id == id } ?: Classic
     }
