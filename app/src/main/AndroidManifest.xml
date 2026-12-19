@@ -81,6 +81,12 @@
         <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" tools:replace="android:value" />
         <meta-data android:name="google_analytics_default_allow_ad_personalization" android:value="false" tools:replace="android:value" />
 
+        <!-- AdMob and Firebase Analytics both declare this; keep AdMob's (Google's documented fix). -->
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/gma_ad_services_config"
+            tools:replace="android:resource" />
+
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
