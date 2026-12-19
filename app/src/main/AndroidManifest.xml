@@ -72,14 +72,14 @@
         <!-- Firebase Analytics starts switched off. data/UsageStats.kt turns it on only in Play
              builds, after the first-run screens, while Settings > Share usage statistics is on.
              No advertising ID, no Android ID, no ad personalisation, no automatic screen tracking. -->
-        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
-        <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_personalization" android:value="false" />
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" tools:replace="android:value" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization" android:value="false" tools:replace="android:value" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
