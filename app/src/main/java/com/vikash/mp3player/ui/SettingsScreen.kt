@@ -102,6 +102,8 @@ fun SettingsScreen(
     onOpenNetwork: () -> Unit = {},
     menuStyle: MenuStyle = MenuStyle.Raised,
     onMenuStyle: (MenuStyle) -> Unit = {},
+    vaultSongs: List<com.vikash.mp3player.data.Song> = emptyList(),
+    onPlayVault: (List<com.vikash.mp3player.data.Song>, Int) -> Unit = { _, _ -> },
 ) {
     // Settings home lists groups; each group opens its own page with that group's cards. A lazy
     // list on both pages keeps opening and scrolling smooth.
@@ -175,6 +177,7 @@ fun SettingsScreen(
                 }
                 SettingsGroup.Playback -> {
                     item { SleepTimerCard() }
+                    item { SleepSoundsCard(proUnlocked, onRemoveAds) }
                     item { MusicAlarmCard(proUnlocked, onRemoveAds) }
                     item { KeepGoingCard() }
                     item { AutoPlayCard() }
@@ -184,6 +187,7 @@ fun SettingsScreen(
                 }
                 SettingsGroup.Library -> {
                     item { FoldersCard(folders, hiddenFolders, onFolderHidden) }
+                    item { PrivateVaultCard(proUnlocked, onRemoveAds, vaultSongs, onPlayVault) }
                     item { LibraryCleanCard(onLibraryChanged) }
                     item { DuplicatesCard(onOpenDuplicates) }
                     item { FindMissingArtCard(songs) }

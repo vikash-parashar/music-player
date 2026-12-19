@@ -711,6 +711,10 @@ private fun SongList(
     var infoSong by remember { mutableStateOf<Song?>(null) }
     infoSong?.let { SongInfoDialog(it) { infoSong = null } }
     val deleteLabel = stringResource(R.string.song_delete_from_phone)
+    val vaultLabel = stringResource(R.string.vault_move)
+    val vaultPro = stringResource(R.string.vault_pro_only)
+    val vaultDone = stringResource(R.string.vault_moved)
+    val vaultUnlocked by (LocalContext.current.applicationContext as com.vikash.mp3player.MusicApp).proUnlocked.collectAsState()
     val moveLabel = stringResource(R.string.song_move)
     val shareLabel = stringResource(R.string.song_share)
     val context = LocalContext.current
@@ -796,6 +800,12 @@ private fun SongList(
                     if (!song.isOnline) add(SongAction(songInfoLabel, Icons.Default.Info) { infoSong = song })
                     if (!song.isOnline) add(SongAction(shareLabel, Icons.Default.Share) { shareSongs(context, listOf(song)) })
                     if (!song.isOnline) add(SongAction(moveLabel, Icons.Default.DriveFileMove) { onMove(listOf(song)) })
+                    if (!song.isOnline) add(SongAction(vaultLabel, Icons.Default.Lock) {
+                        if (vaultUnlocked) {
+                            com.vikash.mp3player.data.Vault.add(context, listOf(song.id))
+                            android.widget.Toast.makeText(context, vaultDone, android.widget.Toast.LENGTH_SHORT).show()
+                        } else android.widget.Toast.makeText(context, vaultPro, android.widget.Toast.LENGTH_SHORT).show()
+                    })
                     if (!song.isOnline) add(SongAction(deleteLabel, Icons.Default.Delete, danger = true) { onDelete(listOf(song)) })
                 },
                 isFavorite = fav,

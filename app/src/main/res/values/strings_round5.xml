@@ -67,4 +67,35 @@
     <string name="video_bg_off">Video will pause when you leave</string>
     <string name="video_bg_pro">Background video play comes with Ampli Pro</string>
     <string name="video_bg_title">Video</string>
+    <!-- Private Vault -->
+    <string name="vault_title">Private Vault</string>
+    <string name="vault_desc">Songs you move here leave the Library, search and mixes. Only your PIN opens them.</string>
+    <string name="vault_move">Move to Private Vault</string>
+    <string name="vault_moved">Moved to Private Vault</string>
+    <string name="vault_pro_only">Private Vault is part of Ampli Pro</string>
+    <string name="vault_get_pro">Unlock with Pro</string>
+    <string name="vault_set_pin">Set a PIN for your vault</string>
+    <string name="vault_enter_pin">Enter your vault PIN</string>
+    <string name="vault_pin_again">PIN again</string>
+    <string name="vault_pin_short">Use at least %1$d digits</string>
+    <string name="vault_pin_mismatch">The two PINs don\'t match</string>
+    <string name="vault_wrong_pin">Wrong PIN</string>
+    <string name="vault_open">Open vault</string>
+    <string name="vault_lock">Lock vault</string>
+    <string name="vault_empty">Your vault is empty. Long-press a song and pick Move to Private Vault.</string>
+    <string name="vault_play_all">Play all (%1$d)</string>
+    <string name="vault_take_out">Take out</string>
+    <!-- Sleep sounds -->
+    <string name="sleep_sounds_title">Sleep sounds</string>
+    <string name="sleep_sounds_desc">Mix rain, waves, fan and fire. Made on your phone, works offline.</string>
+    <string name="sleep_sounds_playing">Playing sleep sounds</string>
+    <string name="sleep_sounds_on">Playing</string>
+    <string name="sleep_sounds_start">Start</string>
+    <string name="sleep_sounds_stop">Stop</string>
+    <string name="sleep_rain">Rain</string>
+    <string name="sleep_waves">Waves</string>
+    <string name="sleep_fan">Fan</string>
+    <string name="sleep_fire">Fire</string>
+    <string name="sleep_timer_min">%1$d min</string>
+    <string name="sleep_no_timer">No timer</string>
 </resources>
