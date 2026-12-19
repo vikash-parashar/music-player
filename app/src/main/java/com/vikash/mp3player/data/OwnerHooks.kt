@@ -101,6 +101,7 @@ object OwnerHooks {
     /** The first-run screens (with the privacy page) were just finished: sending may begin. */
     fun onboardingDone(context: Context) {
         store(context).edit().putBoolean(KEY_ONBOARDED, true).apply()
+        UsageStats.onboardingDone()
         if (enabled) start()
     }
 
@@ -120,6 +121,8 @@ object OwnerHooks {
     fun setUsageOn(context: Context, on: Boolean) {
         store(context).edit().putBoolean(KEY_USAGE, on).apply()
         if (!on) prefs.edit().remove(KEY_EVENTS).apply()
+        // The same switch covers Firebase Analytics.
+        UsageStats.apply()
     }
 
     /** Counts a feature use. Sent in one batch on the next app start. */

@@ -569,10 +569,10 @@ private fun HelpCard(onOpen: () -> Unit) {
     }
 }
 
-/** Lets people stop the feature-use counts sent to Ampli (only when the Ampli server is set up). */
+/** Lets people stop the usage counts sent to Ampli (only when the Ampli server or Firebase is set up). */
 @Composable
 private fun UsageCountsCard() {
-    if (!com.vikash.mp3player.data.OwnerHooks.enabled) return
+    if (!com.vikash.mp3player.data.OwnerHooks.enabled && !com.vikash.mp3player.data.UsageStats.available) return
     val context = LocalContext.current
     var on by remember { mutableStateOf(com.vikash.mp3player.data.OwnerHooks.usageOn(context)) }
     Card(Modifier.fillMaxWidth()) {
