@@ -35,4 +35,22 @@
     <string name="space_speed">Rotation speed</string>
     <string name="space_room">Room size</string>
     <string name="space_unlock">Unlock 3D and 8D sound</string>
+    <string name="studio_badge_pro">AMPLI PRO · MEMBER</string>
+    <string name="studio_badge_supporter">AMPLI PRO · SUPPORTER</string>
+    <string name="studio_thanks">Thank you</string>
+    <string name="studio_thanks_desc">You keep Ampli ad-free and offline. Everything here is yours forever.</string>
+    <string name="studio_stat_listened">listened</string>
+    <string name="studio_stat_zero_fee">0</string>
+    <string name="studio_stat_monthly">monthly fee</string>
+    <string name="studio_stat_ads">ads</string>
+    <string name="studio_tools">Your studio</string>
+    <string name="studio_on">On</string>
+    <string name="studio_off">Off</string>
+    <string name="studio_chrome">Studio Chrome</string>
+    <string name="whypro_title">Why Pro?</string>
+    <string name="whypro_sub_a">A music subscription, 1 year</string>
+    <string name="whypro_sub_b">A video subscription, 1 year</string>
+    <string name="whypro_ampli">Ampli Pro</string>
+    <string name="whypro_once">%1$s once</string>
+    <string name="whypro_note">Pay once and keep it forever. No monthly fee, no ads, works offline.</string>
 </resources>

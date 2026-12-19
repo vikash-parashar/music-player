@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -146,7 +147,9 @@ private fun TactileButton(
                     radius = if (s.corner < 12.dp) 6.dp else 14.dp,
                     down = down,
                 )
-                else Modifier.emboss(shape, keyFace(accent), down, glow = if (accent) s.tactileAccent.copy(alpha = 0.3f) else Color.Transparent, depth = 5.dp)
+                // Owner, 2026-12-19: no wide colour glow round accent buttons; a thin rose line instead.
+                else Modifier.emboss(shape, keyFace(accent), down, glow = Color.Transparent, depth = 5.dp)
+                    .then(if (accent) Modifier.border(1.5.dp, s.tactileAccent.copy(alpha = 0.55f), shape) else Modifier)
             )
             .clickable(source, indication = null, enabled = enabled, role = Role.Button) { if (!pairHaptics) haptic(); onClick() },
         contentAlignment = Alignment.Center,

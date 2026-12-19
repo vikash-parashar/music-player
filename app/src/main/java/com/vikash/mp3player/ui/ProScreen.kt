@@ -130,9 +130,10 @@ fun ProScreen(
             }
 
             if (isPro) {
-                ThankYou(supporter)
+                ProStudioCard(supporter)
             } else {
                 TrialBanner(trialUntil)
+                WhyProPriceCard(price)
                 Text(
                     stringResource(R.string.tier_title),
                     style = MaterialTheme.typography.titleMedium,
