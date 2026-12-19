@@ -121,7 +121,16 @@ class AppPrefs(context: Context) {
     }
 
     /** Whole-app look (Pro). Classic is today's free look. */
-    private val _uiSkin = MutableStateFlow(prefs.getString(KEY_UI_SKIN, null)?.let { UiSkin.from(it) } ?: UiSkin.Default)
+    private val _uiSkin = MutableStateFlow(run {
+        // 2026-12-20: the owner brought the old Ampli background back as the default. Phones that
+        // got Studio while it was the default (builds 281-29x) go back to it once.
+        if (!prefs.getBoolean(KEY_SKIN_RESET_2612, false)) {
+            val edit = prefs.edit().putBoolean(KEY_SKIN_RESET_2612, true)
+            if (prefs.getString(KEY_UI_SKIN, null) == UiSkin.Studio.id) edit.remove(KEY_UI_SKIN)
+            edit.apply()
+        }
+        prefs.getString(KEY_UI_SKIN, null)?.let { UiSkin.from(it) } ?: UiSkin.Default
+    })
     val uiSkin: StateFlow<UiSkin> = _uiSkin.asStateFlow()
 
     fun setUiSkin(skin: UiSkin) {
@@ -256,6 +265,7 @@ class AppPrefs(context: Context) {
         const val KEY_WALLPAPER = "wallpaper_colors"
         const val KEY_LITE = "lite_mode"
         const val KEY_UI_SKIN = "ui_skin"
+        const val KEY_SKIN_RESET_2612 = "skin_reset_2612"
         const val KEY_NAV_STYLE = "nav_style"
         const val KEY_SKIN_HAPTICS = "skin_haptics"
         const val KEY_KEY_COLOR = "key_color"

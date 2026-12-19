@@ -9,9 +9,9 @@ import com.vikash.mp3player.R
  */
 enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
     Classic("classic", R.string.skin_classic),
-    // Studio (owner's pick, 2026-12-19): Studio White by day, Soft Lilac by night. The default look.
+    // Studio: Studio White by day, Soft Lilac by night. A free option (default 18-20 Dec 2026 only).
     Studio("studio", R.string.skin_studio),
-    // Neumorphism: the default look for everyone, free users included (owner, 2026-11-02).
+    // Neumorphism, the classic Ampli background: the default for everyone (owner, 2026-11-02; back as default 2026-12-20).
     Neu("neu", R.string.skin_neu),
     // Tactile themes (2026-11-02): paper cards, buttons rising out of them with a red/green ring.
     Paper("paper", R.string.skin_paper),
@@ -34,7 +34,7 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
 
     companion object {
         /** What the app opens in until the user picks something else. */
-        val Default = Studio
+        val Default = Neu
 
         fun from(id: String?): UiSkin = entries.firstOrNull { it.id == id } ?: Classic
     }

@@ -350,7 +350,7 @@ def main():
                     sleep(2)
                     dialog = dump("smart-dialog")
                     screenshot("smart-dialog")
-                    record("Playlists", "Smart playlist dialog opens", "PASS" if find(dialog, r"songs? match") else "FAIL")
+                    record("Playlists", "Smart playlist dialog opens", "PASS" if (find(dialog, r"songs? match") and find(dialog, r"Artist contains")) else "FAIL")
                     back()
                     sleep(1)
                     check_alive("Playlists", "smart playlist dialog")
