@@ -192,7 +192,13 @@ def scroll_top(times=12):
 
 def crashed_since_mark():
     log_txt = adb("logcat", "-d", "-v", "brief", timeout=60)
-    crash = "FATAL EXCEPTION" in log_txt and PKG in log_txt
+    # Only our own process counts: uiautomator's dump can itself die with a FATAL EXCEPTION when a
+    # node disappears mid-dump, and that log mentions no "Process: <our package>" line.
+    lines = log_txt.splitlines()
+    crash = any(
+        "FATAL EXCEPTION" in line and any(f"Process: {PKG}" in nxt for nxt in lines[i + 1:i + 4])
+        for i, line in enumerate(lines)
+    )
     anr = bool(re.search(rf"ANR in {re.escape(PKG)}|Input dispatching timed out.*{re.escape(PKG)}", log_txt))
     return crash, anr, log_txt
 
