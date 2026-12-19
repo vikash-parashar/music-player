@@ -55,4 +55,16 @@
     <string name="whypro_note">Pay once and keep it forever. No monthly fee, no ads, works offline.</string>
     <string name="karaoke_title">Karaoke</string>
     <string name="karaoke_desc">Cuts the singer\'s voice and keeps the music. Works best on songs with the voice in the centre.</string>
+    <string name="video_subs_button">CC</string>
+    <string name="video_subs_load">Load subtitles (.srt)</string>
+    <string name="video_subs_bigger">Bigger subtitles</string>
+    <string name="video_subs_smaller">Smaller subtitles</string>
+    <string name="video_subs_off">Remove subtitles</string>
+    <string name="video_subs_loaded">Subtitles added</string>
+    <string name="video_bg_turn_on">Keep playing in background</string>
+    <string name="video_bg_turn_off">Stop when I leave the video</string>
+    <string name="video_bg_on">Video sound will keep playing in the background</string>
+    <string name="video_bg_off">Video will pause when you leave</string>
+    <string name="video_bg_pro">Background video play comes with Ampli Pro</string>
+    <string name="video_bg_title">Video</string>
 </resources>
