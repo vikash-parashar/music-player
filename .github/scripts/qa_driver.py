@@ -192,8 +192,16 @@ def scroll_top(times=12):
 
 def crashed_since_mark():
     log_txt = adb("logcat", "-d", "-v", "brief", timeout=60)
-    crash = "FATAL EXCEPTION" in log_txt and PKG in log_txt
+    # Only our own process counts: uiautomator's dump can itself die with a FATAL EXCEPTION when a
+    # node disappears mid-dump, and that log mentions no "Process: <our package>" line.
+    lines = log_txt.splitlines()
+    starts = [i for i, line in enumerate(lines) if "FATAL EXCEPTION" in line]
+    crash_at = next((i for i in starts if any(f"Process: {PKG}" in nxt for nxt in lines[i + 1:i + 12])), None)
+    crash = crash_at is not None
     anr = bool(re.search(rf"ANR in {re.escape(PKG)}|Input dispatching timed out.*{re.escape(PKG)}", log_txt))
+    if crash:
+        # Point the report at our own crash, not an earlier uiautomator one.
+        log_txt = "\n".join(lines[crash_at:])
     return crash, anr, log_txt
 
 
@@ -211,7 +219,10 @@ def check_alive(area, step):
         adb("logcat", "-c")
         return False
     if not sh(f"pidof {PKG}").strip():
-        record(area, f"{step}: app still running", "FAIL", "process gone")
+        why = [l for l in log_txt.splitlines() if PKG in l and re.search(r"Kill|kill|died|Died|FATAL|Exception|ANR|lowmemory|Force", l)]
+        record(area, f"{step}: app still running", "FAIL", "process gone | " + " | ".join(why[-12:])[:1400])
+        with open(f"{OUT}/gone-{step.replace(' ', '_')}.txt", "w") as f:
+            f.write(log_txt[-20000:])
         return False
     return True
 
@@ -639,7 +650,14 @@ def main():
         back()
         sleep(1)
         open_group("Look & feel")
+        # Round 5: the Pro looks sit under a "More looks" fold.
+        more = find_scrolling(r"^More looks")
+        if more:
+            tap_node(more)
+            sleep(1.5)
         amoled = find_scrolling(r"Pure black")
+        if not amoled:
+            record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "FAIL", "Pure black row not found")
         if amoled:
             # The switch sits at the right end of the "Pure black" row.
             sw = [n for n in dump() if n.checkable and amoled.cy - 40 <= n.cy <= amoled.cy + 160]
@@ -652,7 +670,8 @@ def main():
             screenshot(f"{phase}-tap-pro-setting")
             # The Pro screen itself (not the small "Get Pro" chip in the top bar).
             paywall = find(nodes, r"LIFETIME PLAN|Pay once, keep it forever|Get .* · ")
-            record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "PASS" if paywall else "FAIL")
+            record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "PASS" if paywall else "FAIL",
+                   "" if paywall else f"tapped switch at {sw[0].bounds if sw else 'row'}")
             if paywall:
                 n = find(nodes, r"Get .* · |Get Pro for|Get Ampli Pro")
                 if n:

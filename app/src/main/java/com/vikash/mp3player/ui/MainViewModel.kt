@@ -50,9 +50,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val prefs = musicApp.prefs
     /** Every song on the phone, before hidden folders are taken out. */
     private val _library = MutableStateFlow(LibraryState())
-    val library: StateFlow<LibraryState> = combine(_library, prefs.hiddenFolders) { lib, hidden ->
-        if (hidden.isEmpty()) lib else lib.copy(songs = lib.songs.filterNot { it.folder.ifBlank { INTERNAL_STORAGE } in hidden })
+    val library: StateFlow<LibraryState> = combine(_library, prefs.hiddenFolders, com.vikash.mp3player.data.Vault.ids) { lib, hidden, vault ->
+        if (hidden.isEmpty() && vault.isEmpty()) lib
+        else lib.copy(songs = lib.songs.filterNot { it.id in vault || it.folder.ifBlank { INTERNAL_STORAGE } in hidden })
     }.stateIn(viewModelScope, SharingStarted.Eagerly, LibraryState())
+
+    /** Songs in the Private Vault (Pro); shown only behind its PIN. */
+    val vaultSongs: StateFlow<List<Song>> = combine(_library, com.vikash.mp3player.data.Vault.ids) { lib, vault ->
+        if (vault.isEmpty()) emptyList() else lib.songs.filter { it.id in vault }
+    }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     /** All folders with their song counts, hidden ones included, for Settings. */
     val folders: StateFlow<List<Pair<String, Int>>> = _library.map { lib ->

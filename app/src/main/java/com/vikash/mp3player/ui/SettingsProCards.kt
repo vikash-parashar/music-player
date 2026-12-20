@@ -219,7 +219,20 @@ fun ProSoundCard(unlocked: Boolean, onGetPro: () -> Unit) {
     val s by ProSound.state.collectAsState()
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
+            val activePreset = ProSound.Preset.entries.firstOrNull { p ->
+                s.headphone == null && p.gains.indices.all { kotlin.math.abs(p.gains[it] - s.gains[it]) < 0.05f }
+            }
             CardTitle(stringResource(R.string.prosound_title), pro = true, unlocked = unlocked) {
+                if (s.eqAvailable && s.eqEnabled) {
+                    ModeBadge(
+                        when {
+                            s.headphone != null -> s.headphone!!
+                            activePreset != null -> stringResource(presetLabel(activePreset))
+                            else -> stringResource(R.string.prosound_custom)
+                        },
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
                 if (s.eqAvailable) Switch(checked = s.eqEnabled, onCheckedChange = { ProSound.setEqEnabled(context, it) })
             }
             Text(
@@ -240,10 +253,11 @@ fun ProSoundCard(unlocked: Boolean, onGetPro: () -> Unit) {
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ProSound.Preset.entries.forEach { p ->
-                        AssistChip(
-                            onClick = { ProSound.usePreset(context, p) },
-                            label = { Text(stringResource(presetLabel(p))) },
+                        SelectChip(
+                            label = stringResource(presetLabel(p)),
+                            selected = s.eqEnabled && p == activePreset,
                             enabled = s.eqEnabled,
+                            onClick = { ProSound.usePreset(context, p) },
                         )
                     }
                 }
@@ -297,7 +311,7 @@ fun ProSoundCard(unlocked: Boolean, onGetPro: () -> Unit) {
     }
 }
 
-private fun presetLabel(p: ProSound.Preset): Int = when (p) {
+internal fun presetLabel(p: ProSound.Preset): Int = when (p) {
     ProSound.Preset.Flat -> R.string.prosound_preset_flat
     ProSound.Preset.Bass -> R.string.prosound_preset_bass
     ProSound.Preset.Vocal -> R.string.prosound_preset_vocal
@@ -414,5 +428,46 @@ fun InviteCard() {
                 runCatching { context.startActivity(Intent.createChooser(send, context.getString(R.string.invite_title))) }
             }) { Text(stringResource(R.string.invite_button)) }
         }
+    }
+}
+
+/** Small tinted pill that names the mode in use, e.g. "On: Bass". */
+@Composable
+internal fun ModeBadge(name: String) {
+    Text(
+        stringResource(R.string.mode_on_badge, name),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.primary,
+        maxLines = 1,
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+    )
+}
+
+/** A mode chip with a clear selected state: filled accent + tick when chosen, soft outline when not. */
+@Composable
+internal fun SelectChip(label: String, selected: Boolean, enabled: Boolean = true, locked: Boolean = false, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val bg = if (selected) cs.primary else cs.surfaceVariant.copy(alpha = 0.6f)
+    val fg = if (selected) cs.onPrimary else cs.onSurfaceVariant
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (enabled) bg else bg.copy(alpha = 0.4f))
+            .then(if (selected) Modifier else Modifier.border(1.dp, cs.outline.copy(alpha = 0.35f), RoundedCornerShape(14.dp)))
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        if (selected) {
+            Icon(Icons.Default.Check, null, Modifier.size(16.dp), tint = fg)
+            Spacer(Modifier.width(4.dp))
+        } else if (locked) {
+            Icon(Icons.Default.Lock, null, Modifier.size(14.dp), tint = fg)
+            Spacer(Modifier.width(4.dp))
+        }
+        Text(label, style = MaterialTheme.typography.labelLarge, color = if (enabled) fg else fg.copy(alpha = 0.5f))
     }
 }

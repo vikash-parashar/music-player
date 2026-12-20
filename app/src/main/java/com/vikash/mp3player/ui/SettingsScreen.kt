@@ -102,11 +102,14 @@ fun SettingsScreen(
     onOpenNetwork: () -> Unit = {},
     menuStyle: MenuStyle = MenuStyle.Raised,
     onMenuStyle: (MenuStyle) -> Unit = {},
+    vaultSongs: List<com.vikash.mp3player.data.Song> = emptyList(),
+    onPlayVault: (List<com.vikash.mp3player.data.Song>, Int) -> Unit = { _, _ -> },
 ) {
     // Settings home lists groups; each group opens its own page with that group's cards. A lazy
     // list on both pages keeps opening and scrolling smooth.
     var groupId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var moreLooks by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val group = SettingsGroup.from(groupId)
     androidx.activity.compose.BackHandler(enabled = group != null) { groupId = null }
     val groupTexts = SettingsGroup.entries.associateWith { g ->
@@ -137,33 +140,44 @@ fun SettingsScreen(
             }
             item { SettingsGroupList(shown) { groupId = it.id } }
             if (words.isEmpty()) {
+                // Owner, 2026-12-20: the Ampli line-up sits at the very bottom of Settings.
                 item { DoNotDieCard() }
+                item { MoreFromAmpliCard() }
                 if (BuildConfig.DEBUG) item { TestProCard(adsRemoved, onTestPro, playReport) }
             }
         } else {
             item { SettingsGroupBar(group) { groupId = null } }
             when (group) {
                 SettingsGroup.Look -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
-                    item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
-                    item { NavStyleCard(looksUnlocked, onRemoveAds) }
-                    item { LockArtStyleCard(looksUnlocked, onRemoveAds) }
+                    // Owner, 2026-12-19: too many look settings confused people. The three that
+                    // matter come first (background, day/night, language); the rest fold away.
+                    item { AmpliLookCard() }
                     item { AppearanceCard(themeMode, onThemeMode) }
-                    item { MenuStyleCard(menuStyle, onMenuStyle) }
-                    item { ProLookCard(looksUnlocked, onRemoveAds) }
-                    item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
-                    item { DiscAnimationCard() }
-                    item { LiteModeCard() }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
+                    item { MoreLooksRow(open = moreLooks) { moreLooks = !moreLooks } }
+                    if (moreLooks) {
+                        item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
+                        item { ProLookCard(looksUnlocked, onRemoveAds) }
+                        item { NavStyleCard(looksUnlocked, onRemoveAds) }
+                        item { LockArtStyleCard(looksUnlocked, onRemoveAds) }
+                        item { MenuStyleCard(menuStyle, onMenuStyle) }
+                        item { SeekStyleCard(seekStyle, isPro = looksUnlocked, onPick = onSeekStyle, onGetPro = onRemoveAds) }
+                        item { DiscAnimationCard() }
+                        item { LiteModeCard() }
+                    }
                 }
                 SettingsGroup.Sound -> {
                     item { EqualizerCard() }
                     item { ProSoundCard(proUnlocked, onRemoveAds) }
+                    item { AmpliBoostCard(proUnlocked, onRemoveAds) }
+                    item { AmpliSpaceCard(proUnlocked, onRemoveAds) }
                     item { FadeCard() }
                     item { EvenVolumeCard() }
                     item { AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds) }
                 }
                 SettingsGroup.Playback -> {
                     item { SleepTimerCard() }
+                    item { SleepSoundsCard(proUnlocked, onRemoveAds) }
                     item { MusicAlarmCard(proUnlocked, onRemoveAds) }
                     item { KeepGoingCard() }
                     item { AutoPlayCard() }
@@ -173,6 +187,7 @@ fun SettingsScreen(
                 }
                 SettingsGroup.Library -> {
                     item { FoldersCard(folders, hiddenFolders, onFolderHidden) }
+                    item { PrivateVaultCard(proUnlocked, onRemoveAds, vaultSongs, onPlayVault) }
                     item { LibraryCleanCard(onLibraryChanged) }
                     item { DuplicatesCard(onOpenDuplicates) }
                     item { FindMissingArtCard(songs) }
@@ -752,6 +767,9 @@ private fun LanguageCard() {
         "te" to stringResource(R.string.settings_language_telugu),
         "bn" to stringResource(R.string.settings_language_bengali),
         "mr" to stringResource(R.string.settings_language_marathi),
+        "de" to stringResource(R.string.settings_language_german),
+        "ru" to stringResource(R.string.settings_language_russian),
+        "zh-CN" to stringResource(R.string.settings_language_chinese),
     )
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 16.dp)) {
@@ -770,7 +788,7 @@ private fun LanguageCard() {
                     Modifier.fillMaxWidth().clickable { pick(tag) }.padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    RadioButton(selected = current == tag, onClick = { pick(tag) })
+                    RadioButton(selected = current == tag.substringBefore('-'), onClick = { pick(tag) })
                     Text(label, style = MaterialTheme.typography.bodyLarge)
                 }
             }

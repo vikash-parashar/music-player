@@ -23,6 +23,17 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.MimeTypes
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import android.content.ComponentName
+import android.widget.PopupMenu
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.vikash.mp3player.MusicApp
+import com.vikash.mp3player.playback.PlaybackService
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
@@ -36,6 +47,89 @@ import androidx.media3.ui.PlayerView
 class VideoPlayerActivity : ComponentActivity() {
 
     private var player: ExoPlayer? = null
+    private var uris: List<Uri> = emptyList()
+    private var subtitleScale = 1f
+    private var handedOff = false
+
+    /** Subtitles (owner, 2026-12-19): pick a .srt / .vtt / .ass file; Ampli remembers it for the video. */
+    private val pickSubtitle = registerForActivityResult(ActivityResultContracts.OpenDocument()) { sub ->
+        val p = player ?: return@registerForActivityResult
+        val video = p.currentMediaItem?.localConfiguration?.uri ?: return@registerForActivityResult
+        if (sub == null) return@registerForActivityResult
+        runCatching { contentResolver.takePersistableUriPermission(sub, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        subPrefs().edit().putString(video.toString(), sub.toString()).apply()
+        reloadCurrent()
+        Toast.makeText(this, R.string.video_subs_loaded, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun subPrefs() = getSharedPreferences("video_subtitles", MODE_PRIVATE)
+
+    private fun mediaItemFor(uri: Uri): MediaItem {
+        val b = MediaItem.Builder().setUri(uri)
+        val sub = subPrefs().getString(uri.toString(), null)?.let(Uri::parse)
+        if (sub != null) {
+            val name = sub.lastPathSegment.orEmpty().lowercase()
+            val mime = when {
+                name.endsWith(".vtt") -> MimeTypes.TEXT_VTT
+                name.endsWith(".ass") || name.endsWith(".ssa") -> MimeTypes.TEXT_SSA
+                else -> MimeTypes.APPLICATION_SUBRIP
+            }
+            b.setSubtitleConfigurations(
+                listOf(
+                    MediaItem.SubtitleConfiguration.Builder(sub).setMimeType(mime)
+                        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT).setLanguage("und").build(),
+                ),
+            )
+        }
+        return b.build()
+    }
+
+    private fun reloadCurrent() {
+        val p = player ?: return
+        val i = p.currentMediaItemIndex
+        val pos = p.currentPosition
+        p.setMediaItems(uris.map(::mediaItemFor), i, pos)
+        p.prepare()
+        p.play()
+    }
+
+    private fun showSubtitleMenu(anchor: android.view.View) {
+        PopupMenu(this, anchor).apply {
+            menu.add(0, 1, 0, R.string.video_subs_load)
+            menu.add(0, 2, 1, R.string.video_subs_bigger)
+            menu.add(0, 3, 2, R.string.video_subs_smaller)
+            menu.add(0, 4, 3, R.string.video_subs_off)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                menu.add(0, 5, 4, if (VideoBackground.isOn(this@VideoPlayerActivity)) R.string.video_bg_turn_off else R.string.video_bg_turn_on)
+            }
+            setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    1 -> pickSubtitle.launch(arrayOf("application/x-subrip", "text/*", "application/octet-stream", "*/*"))
+                    2 -> { subtitleScale = (subtitleScale + 0.2f).coerceAtMost(2.2f); applySubtitleSize() }
+                    3 -> { subtitleScale = (subtitleScale - 0.2f).coerceAtLeast(0.6f); applySubtitleSize() }
+                    4 -> {
+                        val video = player?.currentMediaItem?.localConfiguration?.uri
+                        if (video != null) { subPrefs().edit().remove(video.toString()).apply(); reloadCurrent() }
+                    }
+                    5 -> {
+                        val pro = (application as MusicApp).proUnlocked.value
+                        if (!pro) Toast.makeText(this@VideoPlayerActivity, R.string.video_bg_pro, Toast.LENGTH_LONG).show()
+                        else {
+                            val on = !VideoBackground.isOn(this@VideoPlayerActivity)
+                            VideoBackground.set(this@VideoPlayerActivity, on)
+                            Toast.makeText(this@VideoPlayerActivity, if (on) R.string.video_bg_on else R.string.video_bg_off, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                true
+            }
+            show()
+        }
+    }
+
+    private fun applySubtitleSize() {
+        view.subtitleView?.setFractionalTextSize(androidx.media3.ui.SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * subtitleScale)
+    }
     private lateinit var view: PlayerView
     private lateinit var zoom: ZoomLayout
 
@@ -101,6 +195,17 @@ class VideoPlayerActivity : ComponentActivity() {
                 hint.animate().alpha(0f).setStartDelay(700).setDuration(300).start()
             }
         }
+        val cc = TextView(this).apply {
+            text = getString(R.string.video_subs_button)
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            setTypeface(typeface, Typeface.BOLD)
+            setPadding(dp(12), dp(6), dp(12), dp(6))
+            background = GradientDrawable().apply { cornerRadius = dp(14).toFloat(); setColor(0x99000000.toInt()) }
+            setOnClickListener { showSubtitleMenu(it) }
+        }
+        zoom.addView(cc, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { topMargin = dp(40); marginEnd = dp(16) })
+        view.setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { v -> cc.visibility = v })
         setContentView(zoom)
         start(intent, savedInstanceState?.getLong(KEY_POSITION) ?: 0L, savedInstanceState?.getInt(KEY_INDEX) ?: -1)
     }
@@ -114,6 +219,8 @@ class VideoPlayerActivity : ComponentActivity() {
     private fun start(intent: Intent, positionMs: Long, savedIndex: Int) {
         val uris: List<Uri> = intent.getStringArrayListExtra(EXTRA_URIS)?.map(Uri::parse)
             ?: listOfNotNull(intent.data)
+        this.uris = uris
+        handedOff = false
         if (uris.isEmpty()) { finish(); return }
         val index = (if (savedIndex >= 0) savedIndex else intent.getIntExtra(EXTRA_INDEX, 0)).coerceIn(0, uris.lastIndex)
 
@@ -125,7 +232,7 @@ class VideoPlayerActivity : ComponentActivity() {
             .setHandleAudioBecomingNoisy(true)
             .build()
             .also { player = it; view.player = it; it.addListener(listener) }
-        p.setMediaItems(uris.map { MediaItem.fromUri(it) }, index, positionMs)
+        p.setMediaItems(uris.map(::mediaItemFor), index, positionMs)
         p.prepare()
         p.play()
     }
@@ -156,8 +263,49 @@ class VideoPlayerActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        // Closing the PiP window stops the video too.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || !isInPictureInPictureMode) player?.pause()
+        val inPip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode
+        if (inPip) return
+        val p = player
+        // Pro: keep listening with the screen off. The sound moves to the music player (it has the
+        // notification and lock-screen controls); the picture stops.
+        if (p != null && p.isPlaying && !isChangingConfigurations && VideoBackground.isOn(this) &&
+            (application as MusicApp).proUnlocked.value && !handedOff
+        ) {
+            handedOff = true
+            handOffToMusic(p.currentMediaItemIndex, p.currentPosition)
+        }
+        p?.pause()
+    }
+
+    private fun handOffToMusic(index: Int, positionMs: Long) {
+        val items = uris.mapIndexed { i, u ->
+            val name = u.lastPathSegment?.substringAfterLast('/')?.substringBeforeLast('.') ?: getString(R.string.video_bg_title)
+            MediaItem.Builder().setMediaId("video:$u").setUri(u)
+                .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(u).build())
+                .setMediaMetadata(MediaMetadata.Builder().setTitle(videoTitle(u) ?: name).setArtist(getString(R.string.video_bg_title)).setIsPlayable(true).setIsBrowsable(false).build())
+                .build()
+        }
+        val app = applicationContext
+        val future = MediaController.Builder(app, SessionToken(app, ComponentName(app, PlaybackService::class.java))).buildAsync()
+        future.addListener({
+            val c = runCatching { future.get() }.getOrNull() ?: return@addListener
+            c.setMediaItems(items, index.coerceIn(0, items.lastIndex), positionMs)
+            c.prepare()
+            c.play()
+            c.release()
+        }, ContextCompat.getMainExecutor(app))
+    }
+
+    /** The video's file name from the media store, without the extension. */
+    private fun videoTitle(u: Uri): String? = runCatching {
+        contentResolver.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0)?.substringBeforeLast('.') else null
+        }
+    }.getOrNull()
+
+    override fun onStart() {
+        super.onStart()
+        handedOff = false
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -182,6 +330,13 @@ class VideoPlayerActivity : ComponentActivity() {
             v < 1 / 2.39f -> Rational(100, 239)
             else -> this
         }
+    }
+
+    /** Pro: video sound keeps playing in the background. On by default for Pro owners. */
+    object VideoBackground {
+        private const val KEY = "video_bg"
+        fun isOn(context: Context) = context.getSharedPreferences("video_prefs", MODE_PRIVATE).getBoolean(KEY, true)
+        fun set(context: Context, on: Boolean) = context.getSharedPreferences("video_prefs", MODE_PRIVATE).edit().putBoolean(KEY, on).apply()
     }
 
     companion object {

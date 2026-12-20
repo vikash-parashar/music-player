@@ -84,6 +84,7 @@ private val launchPermissions = buildList {
 fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     val context = LocalContext.current
     val library by vm.library.collectAsStateWithLifecycle()
+    val vaultSongs by vm.vaultSongs.collectAsStateWithLifecycle()
     val online by vm.online.collectAsStateWithLifecycle()
     val player by vm.player.state.collectAsStateWithLifecycle()
     val adsRemoved by vm.billing.adsRemoved.collectAsStateWithLifecycle()
@@ -490,6 +491,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             tipsReceived = tipsReceived,
                             onTip = onTip,
                             songs = library.songs,
+                            vaultSongs = vaultSongs,
+                            onPlayVault = { list, i -> vm.player.play(list, i) },
                         )
                     }
                 }

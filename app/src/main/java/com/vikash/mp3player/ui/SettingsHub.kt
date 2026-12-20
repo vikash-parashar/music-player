@@ -176,7 +176,7 @@ fun SettingsGroupBar(group: SettingsGroup, onBack: () -> Unit) {
 /** Our own game, promoted from the music player. Opens its Play page (or our Play developer page). */
 object DoNotDiePromo {
     /** Set to the game's package name once known; until then the card opens a Play search for it. */
-    const val PACKAGE = ""
+    const val PACKAGE = "com.ampli.oopsnaut"
     private const val PREFS = "ampli_promo"
     private const val KEY_HIDDEN_AT = "dnd_home_hidden_at"
     private const val WEEK_MS = 7L * 24 * 60 * 60 * 1000

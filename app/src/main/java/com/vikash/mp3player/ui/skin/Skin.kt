@@ -92,6 +92,21 @@ fun skinSpec(skin: UiSkin, dark: Boolean, hapticsOn: Boolean = true): SkinSpec =
         tactile = Color(0xFFCCD0D4), tactileInk = Color(0x73000000), tactileAccent = Color(0xFFE11D48),
         accentHue = 350f, haptic = TICK, hapticsOn = false,
     )
+    // Ampli (owner approved 2026-12-19): flat cards with a hairline edge, one rose accent. Night is
+    // a deep plum with a soft rose glow at the top, never pure black.
+    UiSkin.Ampli -> if (dark) SkinSpec(
+        skin, true, SurfaceStyle.Tile,
+        Brush.verticalGradient(0f to Color(0xFF34162A), 0.35f to Color(0xFF16121B), 1f to Color(0xFF16121B)),
+        card = Color(0xFF211B28), edge = Color(0xFF2C2535), corner = 16.dp,
+        shadowDark = Color(0x66000000),
+        tactile = Color(0xFF2A2333), tactileInk = Color(0xFFF3EEF6), tactileAccent = Color(0xFFFF4D6D), onTactileAccent = Color.White,
+        accentHue = 350f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
+    ) else SkinSpec(
+        skin, false, SurfaceStyle.Tile, null, card = Color.White, edge = Color(0xFFECECEF), corner = 16.dp,
+        shadowDark = Color(0x14000000),
+        tactile = Color(0xFFF0F0F2), tactileInk = Color(0xFF121214), tactileAccent = Color(0xFFE11D48), onTactileAccent = Color.White,
+        accentHue = 350f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
+    )
     // Studio (owner's pick, 2026-12-19): Studio White by day (white, ink, one orange), Soft Lilac
     // by night (violet-black, lavender). Flat surfaces, hairline edges, no emboss.
     UiSkin.Studio -> if (dark) SkinSpec(
@@ -290,6 +305,8 @@ private fun scheme(
 /** Colour scheme for a Pro look, or null for Classic (which keeps the brand / colour themes). */
 fun skinColorScheme(skin: UiSkin, dark: Boolean): ColorScheme? = when (skin) {
     UiSkin.Classic -> null
+    UiSkin.Ampli -> if (dark) scheme(true, Color(0xFFFF4D6D), Color.White, Color(0xFF16121B), Color(0xFF211B28), Color(0xFF241D2B), Color(0xFFF3EEF6), Color(0xFFA39BAD), Color(0xFF3A3244))
+        else scheme(false, Color(0xFFE11D48), Color.White, Color(0xFFFAFAF9), Color.White, Color.White, Color(0xFF121214), Color(0xFF6B6B73), Color(0xFFE4E4E8))
     UiSkin.Studio -> if (dark) scheme(true, Color(0xFFA88DFF), Color(0xFF14111D), Color(0xFF14111D), Color(0xFF1E1A2B), Color(0xFF1E1A2B), Color(0xFFEEEAF7), Color(0xFFA8A1BF), Color(0xFF2B253D))
         else scheme(false, Color(0xFFFF5A1F), Color.White, Color(0xFFF4F4F1), Color.White, Color.White, Color(0xFF111111), Color(0xFF62625E), Color(0xFFE4E4DF))
     UiSkin.Paper -> if (dark) scheme(true, Color(0xFFA78BFA), Color(0xFF1E1530), Color(0xFF1E1A22), Color(0xFF2A2530), Color(0xFF2E2934), Color(0xFFEEE8F4), Color(0xFFA69DB2), Color(0xFF3E3746))
@@ -325,6 +342,7 @@ fun skinShapes(skin: UiSkin): Shapes? {
         UiSkin.Classic -> return null
         UiSkin.Minimal -> listOf(2, 4, 6, 8, 12)
         UiSkin.Studio -> listOf(6, 8, 12, 16, 22)
+        UiSkin.Ampli -> listOf(8, 12, 16, 20, 24)
         UiSkin.Glass, UiSkin.Neu, UiSkin.Paper, UiSkin.Midnight -> listOf(12, 16, 20, 24, 28)
         UiSkin.Keys -> listOf(6, 8, 12, 14, 16)
         UiSkin.Jelly, UiSkin.Bubble -> listOf(16, 20, 24, 28, 32)
@@ -362,6 +380,7 @@ fun skinTypography(skin: UiSkin, base: Typography): Typography? = when (skin) {
     UiSkin.Minimal -> base.headings { it.copy(fontFamily = light, fontWeight = FontWeight.Normal, letterSpacing = (-0.2).sp) }
     UiSkin.Glass -> base.headings { it.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp) }
     UiSkin.Studio -> base.headings { it.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.4).sp) }
+    UiSkin.Ampli -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp) }
     UiSkin.Neu -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Paper -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Midnight -> base.headings { it.copy(fontWeight = FontWeight.SemiBold) }

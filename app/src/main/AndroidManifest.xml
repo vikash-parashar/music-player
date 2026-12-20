@@ -262,6 +262,12 @@
             </intent-filter>
         </service>
 
+        <!-- Sleep sounds mixer (Pro): rain/waves/fan/fire made on the phone, runs with the screen off. -->
+        <service
+            android:name=".playback.SleepSoundService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <!-- Play/pause from earbuds, the car or the lock-screen media card after Android closed
              the app: Media3 restarts the service and asks onPlaybackResumption for the last queue. -->
         <receiver
