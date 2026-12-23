@@ -11,5 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/privacy/naukri/`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${site.url}/privacy/kavach/`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${site.url}/privacy/oopsnaut/`, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${site.url}/privacy/construction-calc/`, changeFrequency: "monthly", priority: 0.3 },
   ];
 }
