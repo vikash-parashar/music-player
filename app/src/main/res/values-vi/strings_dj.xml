@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Không lưu được bản ghi.</string>
     <string name="dj_rec_saved">Đã lưu bản mix vào Music/Ampli DJ</string>
     <string name="dj_share">Chia sẻ</string>
+    <string name="dj_play_both">PHÁT A + B</string>
+    <string name="dj_stop_both">DỪNG A + B</string>
+    <string name="dj_load_both">Hãy tải bài hát lên deck A và deck B trước</string>
 </resources>

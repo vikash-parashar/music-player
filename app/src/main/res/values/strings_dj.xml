@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">Couldn\'t save the recording.</string>
     <string name="dj_rec_saved">Mix saved in Music/Ampli DJ</string>
     <string name="dj_share">Share</string>
+    <string name="dj_play_both">PLAY A + B</string>
+    <string name="dj_stop_both">STOP A + B</string>
+    <string name="dj_load_both">Load a song on deck A and deck B first</string>
 </resources>

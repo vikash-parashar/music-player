@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">No se pudo guardar la grabación.</string>
     <string name="dj_rec_saved">Mezcla guardada en Music/Ampli DJ</string>
     <string name="dj_share">Compartir</string>
+    <string name="dj_play_both">REPRODUCIR A + B</string>
+    <string name="dj_stop_both">DETENER A + B</string>
+    <string name="dj_load_both">Primero carga una canción en el deck A y en el deck B</string>
 </resources>

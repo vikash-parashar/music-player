@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Rakaman tidak dapat disimpan.</string>
     <string name="dj_rec_saved">Mix disimpan dalam Music/Ampli DJ</string>
     <string name="dj_share">Kongsi</string>
+    <string name="dj_play_both">MAIN A + B</string>
+    <string name="dj_stop_both">HENTI A + B</string>
+    <string name="dj_load_both">Muatkan lagu pada dek A dan dek B dahulu</string>
 </resources>

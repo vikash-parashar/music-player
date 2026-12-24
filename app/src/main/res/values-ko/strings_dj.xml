@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">녹음을 저장하지 못했습니다.</string>
     <string name="dj_rec_saved">믹스를 Music/Ampli DJ에 저장했습니다</string>
     <string name="dj_share">공유</string>
+    <string name="dj_play_both">A + B 재생</string>
+    <string name="dj_stop_both">A + B 정지</string>
+    <string name="dj_load_both">먼저 덱 A와 덱 B에 곡을 불러오세요</string>
 </resources>

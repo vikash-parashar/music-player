@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">రికార్డింగ్‌ను సేవ్ చేయలేకపోయాం.</string>
     <string name="dj_rec_saved">మిక్స్ Music/Ampli DJలో సేవ్ అయింది</string>
     <string name="dj_share">షేర్ చేయండి</string>
+    <string name="dj_play_both">A + B ప్లే చేయండి</string>
+    <string name="dj_stop_both">A + B ఆపండి</string>
+    <string name="dj_load_both">ముందుగా డెక్ A, డెక్ Bలో పాటను లోడ్ చేయండి</string>
 </resources>

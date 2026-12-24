@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">تعذّر حفظ التسجيل.</string>
     <string name="dj_rec_saved">تم حفظ المزج في Music/Ampli DJ</string>
     <string name="dj_share">مشاركة</string>
+    <string name="dj_play_both">تشغيل A + B</string>
+    <string name="dj_stop_both">إيقاف A + B</string>
+    <string name="dj_load_both">حمّل أغنية على المنصة A والمنصة B أولًا</string>
 </resources>
