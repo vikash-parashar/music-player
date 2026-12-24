@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Aura</string>
+    <string name="pstyle_polaroid">Polaroid</string>
+    <string name="pstyle_sleeve">Plak kılıfı</string>
+    <string name="pstyle_chrome">Sıvı krom</string>
+    <string name="pstyle_orbit">Yörünge</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Durgun su</string>
+    <string name="pstyle_prism">Cam prizma</string>
+    <string name="np_more">Daha fazla</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Uyku</string>
+    <string name="np_tools_title">Araçlar</string>
+    <string name="np_tools_hint">Çubuğa sabitlemek için bir araca uzun basın.</string>
+    <string name="np_more_options">Diğer seçenekler</string>
+    <string name="np_style_current">Stil: %1$s</string>
+</resources>

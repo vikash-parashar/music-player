@@ -216,12 +216,11 @@ fun SkinCheckbox(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifi
     Box(
         modifier.padding(6.dp).size(30.dp)
             .graphicsLayer { rotationX = flip; cameraDistance = 12f * density }
-            .then(if (checked) Modifier.dropShadow(CircleShape, Color.Black.copy(alpha = 0.2f), 3.dp, 3.dp, 3.dp) else Modifier)
+            .then(if (checked) Modifier.dropShadow(CircleShape, Color.Black.copy(alpha = 0.2f), blur = 4.dp, spread = 1.dp) else Modifier)
             .background(bg, CircleShape)
             .then(
                 if (!checked) Modifier
-                    .innerShadow(CircleShape, Color(0xFFB3B3B3), 8.dp, 8.dp, 8.dp)
-                    .innerShadow(CircleShape, Color.White, (-8).dp, (-8).dp, 8.dp)
+                    .innerShadow(CircleShape, Color(0xFFB3B3B3), blur = 8.dp, spread = 1.dp)
                 else Modifier,
             )
             .then(toggle),

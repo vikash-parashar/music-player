@@ -25,4 +25,11 @@
     <string name="dj_load_to">Muatkan ke dek %1$s</string>
     <string name="dj_card_title">Mod DJ</string>
     <string name="dj_card_sub">Adun 2–3 lagu seperti DJ: bes, kelantangan, kelajuan dan crossfader</string>
+    <string name="dj_rec">RAKAM</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Rentak satu lagu masih dibaca. Cuba lagi sebentar nanti.</string>
+    <string name="dj_sync_too_far">Kelajuan kedua-dua lagu ini terlalu berbeza untuk dipadankan.</string>
+    <string name="dj_rec_failed">Rakaman tidak dapat disimpan.</string>
+    <string name="dj_rec_saved">Mix disimpan dalam Music/Ampli DJ</string>
+    <string name="dj_share">Kongsi</string>
 </resources>

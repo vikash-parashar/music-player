@@ -45,6 +45,7 @@ import androidx.compose.material.icons.filled.Loop
 import androidx.compose.material.icons.filled.Lyrics
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -111,7 +112,7 @@ fun NowPlayingScreen(
     introToken: Int = 0,
     introShown: Int = 0,
     onIntroShown: (Int) -> Unit = {},
-    playerStyle: com.vikash.mp3player.data.PlayerStyle = com.vikash.mp3player.data.PlayerStyle.Car,
+    playerStyle: com.vikash.mp3player.data.PlayerStyle = com.vikash.mp3player.data.PlayerStyle.Tape,
     stylesUnlocked: Boolean = false,
     onPickStyle: (com.vikash.mp3player.data.PlayerStyle) -> Unit = {},
     /** Free users: a native ad card under the controls. */
@@ -132,6 +133,11 @@ fun NowPlayingScreen(
     var showLyrics by rememberSaveable { mutableStateOf(false) }
     var showBookmarks by remember { mutableStateOf(false) }
     var showStyles by remember { mutableStateOf(false) }
+    var showTools by remember { mutableStateOf(false) }
+    var showSleep by remember { mutableStateOf(false) }
+    var showMenu by remember { mutableStateOf(false) }
+    val dockCtx = androidx.compose.ui.platform.LocalContext.current
+    var dockTools by remember { mutableStateOf(NpDock.load(dockCtx)) }
     // Free users: a locked style plays for a few seconds ("Pro preview"), then asks to unlock.
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var previewStyle by remember { mutableStateOf<com.vikash.mp3player.data.PlayerStyle?>(null) }
@@ -217,15 +223,41 @@ fun NowPlayingScreen(
         Column(Modifier.fillMaxSize().coverWash(coverTint, washStrength).systemBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onClose) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.player_close)) }
-                Text(if (showQueue) stringResource(R.string.player_queue) else stringResource(R.string.player_now_playing), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                IconButton(onClick = { showCast = true }) {
-                    Icon(if (casting) Icons.Default.CastConnected else Icons.Default.Cast, stringResource(R.string.cast_play_on_tv),
-                        tint = if (casting) MaterialTheme.colorScheme.primary else androidx.compose.material3.LocalContentColor.current)
+                // One line for the title; Cast, Party, Car mode and Ringtone live in the ⋮ menu so it
+                // never wraps (owner, 2026-12-24). The cast icon stays out while casting.
+                Text(
+                    if (showQueue) stringResource(R.string.player_queue) else stringResource(R.string.player_now_playing),
+                    Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                if (casting) IconButton(onClick = { showCast = true }) {
+                    Icon(Icons.Default.CastConnected, stringResource(R.string.cast_play_on_tv), tint = MaterialTheme.colorScheme.primary)
                 }
-                IconButton(onClick = onParty) { Icon(Icons.Default.Groups, stringResource(R.string.party_title)) }
-                IconButton(onClick = onCarMode) { Icon(Icons.Default.DirectionsCar, stringResource(R.string.car_mode)) }
-                IconButton(onClick = onSetRingtone) { Icon(Icons.Default.RingVolume, stringResource(R.string.song_set_ringtone)) }
                 IconButton(onClick = { showQueue = !showQueue }) { Icon(Icons.Default.QueueMusic, stringResource(R.string.player_queue)) }
+                androidx.compose.foundation.layout.Box {
+                    IconButton(onClick = { showMenu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.np_more_options)) }
+                    androidx.compose.material3.DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(stringResource(R.string.cast_play_on_tv)) },
+                            leadingIcon = { Icon(if (casting) Icons.Default.CastConnected else Icons.Default.Cast, null) },
+                            onClick = { showMenu = false; showCast = true },
+                        )
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(stringResource(R.string.party_title)) },
+                            leadingIcon = { Icon(Icons.Default.Groups, null) },
+                            onClick = { showMenu = false; onParty() },
+                        )
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(stringResource(R.string.car_mode)) },
+                            leadingIcon = { Icon(Icons.Default.DirectionsCar, null) },
+                            onClick = { showMenu = false; onCarMode() },
+                        )
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(stringResource(R.string.song_set_ringtone)) },
+                            leadingIcon = { Icon(Icons.Default.RingVolume, null) },
+                            onClick = { showMenu = false; onSetRingtone() },
+                        )
+                    }
+                }
             }
 
             if (showQueue) {
@@ -383,7 +415,7 @@ fun NowPlayingScreen(
                 } else {
                     // The chosen player style; Pro styles show the record when Pro isn't active,
                     // except during a free user's short Pro preview (or its unlock card that follows).
-                    val chosen = if (!playerStyle.pro || stylesUnlocked) playerStyle else com.vikash.mp3player.data.PlayerStyle.Car
+                    val chosen = if (!playerStyle.pro || stylesUnlocked) playerStyle else com.vikash.mp3player.data.PlayerStyle.Tape
                     val style = previewStyle ?: lockedStyle ?: chosen
                     // Swipe the picture sideways for the next or previous song.
                     androidx.compose.foundation.layout.Box(
@@ -416,6 +448,16 @@ fun NowPlayingScreen(
                             onBack = { lockedStyle = null },
                         )
                     }
+                    }
+                    // Style switch right under the picture, so changing it is one tap (owner, 2026-12-24).
+                    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.Center) {
+                        androidx.compose.material3.AssistChip(
+                            onClick = { showStyles = true },
+                            leadingIcon = { Icon(Icons.Default.Palette, null, Modifier.size(18.dp)) },
+                            trailingIcon = { Icon(Icons.Default.KeyboardArrowDown, null, Modifier.size(18.dp)) },
+                            label = { Text(stringResource(R.string.np_style_current, stringResource(playerStyleLabel(style))), maxLines = 1) },
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+                        )
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -494,91 +536,58 @@ fun NowPlayingScreen(
                 }
             }
 
-            // Extra tools: speed/pitch, lyrics and A-B repeat.
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.Center) {
-                val normal = state.speed == 1f && state.pitch == 1f
-                val eqOn by com.vikash.mp3player.playback.EqualizerController.state.collectAsState()
-                val proEqOn by com.vikash.mp3player.playback.ProSound.state.collectAsState()
-                FilterChip(
-                    selected = eqOn.enabled || proEqOn.eqEnabled,
-                    onClick = { showSound = true },
-                    leadingIcon = { Icon(Icons.Default.Equalizer, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.settings_equalizer)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = !normal,
-                    onClick = { showSpeed = true },
-                    leadingIcon = { Icon(Icons.Default.Speed, null, Modifier.size(18.dp)) },
-                    label = { Text("%.2f".format(java.util.Locale.US, state.speed).trimEnd('0').trimEnd('.') + "x") },
-                )
-                // Practice: A-B loop sits next to Speed (owner, 2026-12-19).
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = abLoop.aMs != null,
-                    onClick = onCycleAb,
-                    leadingIcon = { Icon(Icons.Default.Loop, null, Modifier.size(18.dp)) },
-                    label = {
-                        Text(
-                            when {
-                                abLoop.active -> stringResource(R.string.player_ab_on)
-                                abLoop.aMs != null -> stringResource(R.string.player_ab_set_b)
-                                else -> stringResource(R.string.player_ab_repeat)
-                            }
-                        )
-                    },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = state.smartShuffle,
-                    onClick = { onSmartShuffle(!state.smartShuffle) },
-                    leadingIcon = { Icon(Icons.Default.AutoAwesome, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.smart_shuffle)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = false,
-                    onClick = onStartRadio,
-                    leadingIcon = { Icon(Icons.Default.Radio, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.song_start_radio)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = playerStyle != com.vikash.mp3player.data.PlayerStyle.Car,
-                    onClick = { showLyrics = false; showStyles = true },
-                    leadingIcon = { Icon(Icons.Default.Palette, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.pstyle_chip)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = showLyrics,
-                    onClick = { showLyrics = !showLyrics },
-                    leadingIcon = { Icon(Icons.Default.Lyrics, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.lyrics_title)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                val marks = allBookmarks[current.mediaId].orEmpty()
-                FilterChip(
-                    selected = marks.isNotEmpty(),
-                    onClick = { showBookmarks = true },
-                    leadingIcon = { Icon(Icons.Default.Bookmark, null, Modifier.size(18.dp)) },
-                    label = { Text(if (marks.isEmpty()) stringResource(R.string.bookmarks_title) else "${stringResource(R.string.bookmarks_title)} · ${marks.size}") },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = false,
-                    onClick = onVisualizer,
-                    leadingIcon = { Icon(Icons.Default.GraphicEq, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.visualizer_title)) },
-                )
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = false,
-                    onClick = onMakeStatus,
-                    leadingIcon = { Icon(Icons.Default.Movie, null, Modifier.size(18.dp)) },
-                    label = { Text(stringResource(R.string.status_chip)) },
-                )
+            // Tools: the pinned four and More (owner picked "Tool Dock + More sheet", 2026-12-24).
+            val eqOn by com.vikash.mp3player.playback.EqualizerController.state.collectAsState()
+            val proEqOn by com.vikash.mp3player.playback.ProSound.state.collectAsState()
+            val sleepEnds by com.vikash.mp3player.playback.SleepTimer.endsAtMillis.collectAsState()
+            val sleepAfterSong by com.vikash.mp3player.playback.SleepTimer.stopAfterSong.collectAsState()
+            val marks = allBookmarks[current.mediaId].orEmpty()
+            val toolActive: (NpTool) -> Boolean = { t ->
+                when (t) {
+                    NpTool.LYRICS -> showLyrics
+                    NpTool.EQ -> eqOn.enabled || proEqOn.eqEnabled
+                    NpTool.SPEED -> state.speed != 1f || state.pitch != 1f
+                    NpTool.SLEEP -> sleepEnds != null || sleepAfterSong
+                    NpTool.AB -> abLoop.aMs != null
+                    NpTool.SMART -> state.smartShuffle
+                    NpTool.BOOKMARK -> marks.isNotEmpty()
+                    NpTool.RADIO, NpTool.VISUALIZER, NpTool.STATUS, NpTool.STYLE -> false
+                }
             }
+            val toolLabel: @Composable (NpTool) -> String = { t ->
+                when (t) {
+                    NpTool.SPEED -> "%.2f".format(java.util.Locale.US, state.speed).trimEnd('0').trimEnd('.') + "x"
+                    NpTool.AB -> when {
+                        abLoop.active -> stringResource(R.string.player_ab_on)
+                        abLoop.aMs != null -> stringResource(R.string.player_ab_set_b)
+                        else -> stringResource(R.string.player_ab_repeat)
+                    }
+                    NpTool.BOOKMARK -> if (marks.isEmpty()) stringResource(R.string.bookmarks_title) else "${stringResource(R.string.bookmarks_title)} · ${marks.size}"
+                    else -> stringResource(t.label)
+                }
+            }
+            val useTool: (NpTool) -> Unit = { t ->
+                showTools = false
+                when (t) {
+                    NpTool.LYRICS -> showLyrics = !showLyrics
+                    NpTool.EQ -> showSound = true
+                    NpTool.SPEED -> showSpeed = true
+                    NpTool.SLEEP -> showSleep = true
+                    NpTool.AB -> onCycleAb()
+                    NpTool.SMART -> onSmartShuffle(!state.smartShuffle)
+                    NpTool.RADIO -> onStartRadio()
+                    NpTool.BOOKMARK -> showBookmarks = true
+                    NpTool.VISUALIZER -> onVisualizer()
+                    NpTool.STATUS -> onMakeStatus()
+                    NpTool.STYLE -> { showLyrics = false; showStyles = true }
+                }
+            }
+            ToolDock(dockTools, toolActive, toolLabel, useTool, onMore = { showTools = true })
+            if (showTools) ToolsSheet(
+                pinned = dockTools, isActive = toolActive, label = toolLabel, onTool = useTool,
+                onTogglePin = { t -> haptics.tick(); dockTools = NpDock.toggle(dockCtx, dockTools, t) },
+                onDismiss = { showTools = false },
+            )
 
             // Free users: one native ad, kept well clear of the playback buttons (AdMob placement rules).
             if (showAd && !showQueue) {
@@ -588,7 +597,13 @@ fun NowPlayingScreen(
         }
     }
 
+    if (showSleep) SleepSheet { showSleep = false }
     if (showStyles) PlayerStyleSheet(
+        artworkUri = current.artworkUri,
+        songId = current.mediaId,
+        title = current.title,
+        artist = current.artist,
+        isPro = isPro,
         current = playerStyle,
         unlocked = stylesUnlocked,
         onPick = onPickStyle,
@@ -726,5 +741,14 @@ private fun HiResBadge(isPro: Boolean) {
             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
         )
+    }
+}
+
+/** The sleep timer from Settings, in a sheet over Now Playing. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun SleepSheet(onDismiss: () -> Unit) {
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp)) { SleepTimerCard() }
     }
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">オーラ</string>
+    <string name="pstyle_polaroid">ポラロイド</string>
+    <string name="pstyle_sleeve">レコードジャケット</string>
+    <string name="pstyle_chrome">リキッドクローム</string>
+    <string name="pstyle_orbit">オービット</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">静かな水面</string>
+    <string name="pstyle_prism">ガラスプリズム</string>
+    <string name="np_more">その他</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">スリープ</string>
+    <string name="np_tools_title">ツール</string>
+    <string name="np_tools_hint">ツールを長押しするとバーに固定できます。</string>
+    <string name="np_more_options">その他のオプション</string>
+    <string name="np_style_current">スタイル: %1$s</string>
+</resources>

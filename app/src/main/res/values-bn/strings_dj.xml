@@ -24,4 +24,11 @@
     <string name="dj_load_to">ডেক %1$s-এ লাগান</string>
     <string name="dj_card_title">DJ মোড</string>
     <string name="dj_card_sub">DJ-এর মতো ২–৩টি গান মেশান: বেস, ভলিউম, গতি আর ক্রসফেডার</string>
+    <string name="dj_rec">রেকর্ড</string>
+    <string name="dj_sync">সিঙ্ক</string>
+    <string name="dj_sync_no_bpm">একটি গানের বিট এখনও পড়া হচ্ছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="dj_sync_too_far">এই দুটি গানের গতিতে অনেক পার্থক্য, মেলানো যাবে না।</string>
+    <string name="dj_rec_failed">রেকর্ডিং সেভ করা যায়নি।</string>
+    <string name="dj_rec_saved">মিক্স Music/Ampli DJ-তে সেভ হয়েছে</string>
+    <string name="dj_share">শেয়ার করুন</string>
 </resources>

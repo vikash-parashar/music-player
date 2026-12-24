@@ -532,7 +532,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 isPro = proUnlocked,
                 onGetPro = openPro,
                 onClose = { showPlayer = false },
-                onVisualizer = { if (proUnlocked) showVisualizer = true else openPro() },
+                // Neon Sun is free; Pro visualisers can be tried for 30 s inside the screen.
+                onVisualizer = { showVisualizer = true },
                 onMakeStatus = {
                     val song = library.songs.firstOrNull { it.id == player.current?.mediaId }
                     if (song != null) { statusSong = song; showStatus = true }
@@ -759,7 +760,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 title = player.current?.title.orEmpty(),
                 artist = player.current?.artist.orEmpty(),
                 isPlaying = player.isPlaying,
+                isPro = proUnlocked,
                 onTogglePlay = vm.player::togglePlay,
+                onGetPro = openPro,
                 onClose = { showVisualizer = false },
             )
         }

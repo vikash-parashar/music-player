@@ -38,6 +38,11 @@ object VisualizerTap : TeeAudioProcessor.AudioBufferSink {
     /** Bar heights from 0 to 1, low frequencies first. */
     val levels: StateFlow<FloatArray> = _levels.asStateFlow()
 
+    /** The latest [WAVE] raw samples (about -1..1), for waveform-style visualisers. */
+    const val WAVE = 256
+    private val _wave = MutableStateFlow(FloatArray(WAVE))
+    val wave: StateFlow<FloatArray> = _wave.asStateFlow()
+
     // How many screens (visualiser, dance buddy) want levels right now; no work is done at zero.
     private val listeners = java.util.concurrent.atomic.AtomicInteger(0)
     val listening: Boolean get() = listeners.get() > 0
@@ -127,6 +132,7 @@ object VisualizerTap : TeeAudioProcessor.AudioBufferSink {
             out[bar] = smooth[bar]
         }
         _levels.value = out
+        _wave.value = FloatArray(WAVE) { window[it * (N / WAVE)] }
     }
 
     /** In-place iterative radix-2 FFT. */

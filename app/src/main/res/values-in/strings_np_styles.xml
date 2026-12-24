@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Aura</string>
+    <string name="pstyle_polaroid">Polaroid</string>
+    <string name="pstyle_sleeve">Sampul piringan</string>
+    <string name="pstyle_chrome">Krom cair</string>
+    <string name="pstyle_orbit">Orbit</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Air tenang</string>
+    <string name="pstyle_prism">Prisma kaca</string>
+    <string name="np_more">Lainnya</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Tidur</string>
+    <string name="np_tools_title">Alat</string>
+    <string name="np_tools_hint">Tekan lama alat untuk menyematkannya ke bilah.</string>
+    <string name="np_more_options">Opsi lainnya</string>
+    <string name="np_style_current">Gaya: %1$s</string>
+</resources>

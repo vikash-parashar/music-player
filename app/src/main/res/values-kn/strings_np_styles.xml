@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">ಆರಾ</string>
+    <string name="pstyle_polaroid">ಪೋಲರಾಯ್ಡ್</string>
+    <string name="pstyle_sleeve">ವಿನೈಲ್ ಸ್ಲೀವ್</string>
+    <string name="pstyle_chrome">ಲಿಕ್ವಿಡ್ ಕ್ರೋಮ್</string>
+    <string name="pstyle_orbit">ಆರ್ಬಿಟ್</string>
+    <string name="pstyle_hifi">ಹೈ-ಫೈ</string>
+    <string name="pstyle_water">ಶಾಂತ ನೀರು</string>
+    <string name="pstyle_prism">ಗಾಜಿನ ಪ್ರಿಸಂ</string>
+    <string name="np_more">ಇನ್ನಷ್ಟು</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">ನಿದ್ರೆ</string>
+    <string name="np_tools_title">ಟೂಲ್‌ಗಳು</string>
+    <string name="np_tools_hint">ಬಾರ್‌ಗೆ ಪಿನ್ ಮಾಡಲು ಟೂಲ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.</string>
+    <string name="np_more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
+    <string name="np_style_current">ಶೈಲಿ: %1$s</string>
+</resources>

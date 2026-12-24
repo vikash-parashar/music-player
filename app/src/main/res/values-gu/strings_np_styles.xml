@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">ઓરા</string>
+    <string name="pstyle_polaroid">પોલરોઇડ</string>
+    <string name="pstyle_sleeve">વિનાઇલ સ્લીવ</string>
+    <string name="pstyle_chrome">લિક્વિડ ક્રોમ</string>
+    <string name="pstyle_orbit">ઓર્બિટ</string>
+    <string name="pstyle_hifi">હાઇ-ફાઇ</string>
+    <string name="pstyle_water">શાંત પાણી</string>
+    <string name="pstyle_prism">કાચનો પ્રિઝમ</string>
+    <string name="np_more">વધુ</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">સ્લીપ</string>
+    <string name="np_tools_title">ટૂલ્સ</string>
+    <string name="np_tools_hint">ટૂલને બારમાં લગાવવા તેને દબાવી રાખો.</string>
+    <string name="np_more_options">વધુ વિકલ્પો</string>
+    <string name="np_style_current">સ્ટાઇલ: %1$s</string>
+</resources>

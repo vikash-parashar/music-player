@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AssistChip
 import com.vikash.mp3player.ui.skin.SkinButton as Button
 import com.vikash.mp3player.ui.skin.SkinCard as Card
 import androidx.compose.material3.FilterChip
@@ -430,8 +429,13 @@ internal fun SleepTimerCard() {
                     onClick = { SleepTimer.setStopAfterSong(!afterSong) },
                     label = { Text(stringResource(R.string.settings_sleep_end_of_song)) },
                 )
+                val pickedMinutes by SleepTimer.minutes.collectAsState()
                 listOf(15, 30, 45, 60, 90).forEach { m ->
-                    AssistChip(onClick = { SleepTimer.start(m) }, label = { Text(stringResource(R.string.settings_minutes, m)) })
+                    FilterChip(
+                        selected = endsAt != null && pickedMinutes == m,
+                        onClick = { SleepTimer.start(m) },
+                        label = { Text(stringResource(R.string.settings_minutes, m)) },
+                    )
                 }
                 if (endsAt != null || afterSong) OutlinedButton(onClick = SleepTimer::cancel) { Text(stringResource(R.string.common_cancel)) }
             }
@@ -461,6 +465,11 @@ internal fun EqualizerCard() {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.settings_equalizer), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                if (eq.available && eq.enabled) {
+                    // Same "On: <mode>" badge as Ampli Boost, so the chosen sound is clear at a glance.
+                    ModeBadge(eq.presets.getOrNull(eq.currentPreset) ?: stringResource(R.string.prosound_custom))
+                    Spacer(Modifier.width(8.dp))
+                }
                 if (eq.available) Switch(checked = eq.enabled, onCheckedChange = { EqualizerController.setEnabled(context, it) })
             }
             if (!eq.available) {
@@ -478,10 +487,11 @@ internal fun EqualizerCard() {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 eq.presets.forEachIndexed { i, name ->
-                    AssistChip(
-                        onClick = { EqualizerController.usePreset(context, i.toShort()) },
-                        label = { Text(name) },
+                    SelectChip(
+                        label = name,
+                        selected = eq.enabled && i == eq.currentPreset,
                         enabled = eq.enabled,
+                        onClick = { EqualizerController.usePreset(context, i.toShort()) },
                     )
                 }
             }

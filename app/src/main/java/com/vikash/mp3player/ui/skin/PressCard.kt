@@ -159,6 +159,5 @@ fun Modifier.skinPressSurface(
     }
     return faced
         .innerShadow(shape, paperLight(paper, s.dark).copy(alpha = up), offsetY = 1.5.dp, blur = 1.dp)
-        .innerShadow(shape, paperShade(paper, s.dark).copy(alpha = 0.8f * down), 4.dp, 4.dp, 10.dp)
-        .innerShadow(shape, paperLight(paper, s.dark).copy(alpha = down), (-4).dp, (-4).dp, 10.dp)
+        .innerShadow(shape, paperShade(paper, s.dark).copy(alpha = 0.8f * down), blur = 10.dp, spread = 1.dp)
 }

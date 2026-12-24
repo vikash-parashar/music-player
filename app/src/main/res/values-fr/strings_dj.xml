@@ -25,4 +25,11 @@
     <string name="dj_load_to">Charger sur la platine %1$s</string>
     <string name="dj_card_title">Mode DJ</string>
     <string name="dj_card_sub">Mixez 2 à 3 titres comme un DJ : basses, volume, vitesse et crossfader</string>
+    <string name="dj_rec">REC</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Le rythme d\'un morceau est encore en cours d\'analyse. Réessaie dans un instant.</string>
+    <string name="dj_sync_too_far">Ces deux morceaux ont des tempos trop différents pour être calés.</string>
+    <string name="dj_rec_failed">Impossible d\'enregistrer le mix.</string>
+    <string name="dj_rec_saved">Mix enregistré dans Music/Ampli DJ</string>
+    <string name="dj_share">Partager</string>
 </resources>

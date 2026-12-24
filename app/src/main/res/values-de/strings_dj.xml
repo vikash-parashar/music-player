@@ -24,4 +24,11 @@
     <string name="dj_load_to">Auf Deck %1$s laden</string>
     <string name="dj_card_title">DJ-Modus</string>
     <string name="dj_card_sub">Mische 2–3 Songs wie ein DJ: Bass, Lautstärke, Tempo und Crossfader</string>
+    <string name="dj_rec">REC</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Der Beat eines Songs wird noch gelesen. Versuch es gleich noch einmal.</string>
+    <string name="dj_sync_too_far">Die beiden Songs sind im Tempo zu weit auseinander.</string>
+    <string name="dj_rec_failed">Die Aufnahme konnte nicht gespeichert werden.</string>
+    <string name="dj_rec_saved">Mix in Music/Ampli DJ gespeichert</string>
+    <string name="dj_share">Teilen</string>
 </resources>
