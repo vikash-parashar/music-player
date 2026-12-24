@@ -1,0 +1,25 @@
+name: Play products
+
+# Creates and activates the one-time products in distribution/play-products/products.json
+# (Cataclysm Plan and its Pro upgrade). Existing products are left as they are.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - distribution/play-products/**
+      - .github/workflows/play-products.yml
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-auth requests
+      - name: Create and activate products
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: python distribution/play-products/sync.py
