@@ -198,6 +198,30 @@ private val PIECES: List<Piece> = run {
 }
 
 private fun ease(x: Float) = (x * x * (3 - 2 * x)).coerceIn(0f, 1f)
+/**
+ * A flat band around a planet, like Saturn's ring, tilted by [tiltDeg]. Drawn in two halves:
+ * the back half before the planet and the front half after it, so the planet sits inside the ring.
+ * With [split] the band is gold on the left and that colour on the right.
+ */
+private fun DrawScope.drawOrbitRing(center: Offset, diam: Float, color: Color, tiltDeg: Float, front: Boolean, alpha: Float, split: Color? = null) {
+    if (alpha <= 0f) return
+    val rw = diam * 1.62f
+    val rh = diam * 0.37f
+    val topLeft = Offset(center.x - rw / 2f, center.y - rh / 2f)
+    val size = androidx.compose.ui.geometry.Size(rw, rh)
+    val start = if (front) 0f else 180f
+    rotate(tiltDeg, pivot = center) {
+        if (split == null) {
+            drawArc(color.copy(alpha = 0.22f * alpha), start, 180f, false, topLeft, size, style = Stroke(diam * 0.09f))
+            drawArc(color.copy(alpha = 0.8f * alpha), start, 180f, false, topLeft, size, style = Stroke(diam * 0.035f))
+        } else {
+            // 0..90 is lower-right, 90..180 lower-left (angles run clockwise from 3 o'clock)
+            drawArc(split.copy(alpha = 0.85f * alpha), start, 90f, false, topLeft, size, style = Stroke(diam * 0.035f))
+            drawArc(color.copy(alpha = 0.85f * alpha), start + 90f, 90f, false, topLeft, size, style = Stroke(diam * 0.035f))
+        }
+    }
+}
+
 private fun span(p: Float, a: Float, b: Float) = if (b <= a) (if (p >= b) 1f else 0f) else ((p - a) / (b - a)).coerceIn(0f, 1f)
 
 private var pathsFor = -1f
@@ -314,19 +338,29 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
 
     if (p < hitP || dur <= 0) {
         if (earths != null && rise > 0f) {
-            drawEarth(earths.gold, t, 4, left, diam * (0.6f + 0.4f * rise), rise)
-            drawEarth(earths.green, t, 3, right, diam * (0.6f + 0.4f * rise), rise)
+            val dl = diam * (0.6f + 0.4f * rise)
+            drawOrbitRing(left, dl, gold, -16f, front = false, alpha = rise)
+            drawOrbitRing(right, dl, green, 16f, front = false, alpha = rise)
+            drawEarth(earths.gold, t, 4, left, dl, rise)
+            drawEarth(earths.green, t, 3, right, dl, rise)
+            drawOrbitRing(left, dl, gold, -16f, front = true, alpha = rise)
+            drawOrbitRing(right, dl, green, 16f, front = true, alpha = rise)
         } else {
             drawCircle(gold.copy(alpha = 0.35f), diam / 2.4f, left, style = Stroke(2f))
             drawCircle(green.copy(alpha = 0.40f), diam / 2.4f, right, style = Stroke(2f))
         }
+        // No light at all while the smoke fights and the Earths rise; it starts with the surge.
+        val surgeStart = smokeEnd * 1.1f
+        val lit = dur <= 0 || p >= surgeStart
         // glowing seam where the two worlds will meet
+        if (lit) {
         val seam = Path().apply {
             moveTo(w * 0.5f, h * 0.15f); lineTo(w * 0.49f, h * 0.38f); lineTo(w * 0.515f, h * 0.55f); lineTo(w * 0.488f, h * 0.75f); lineTo(w * 0.505f, h * 0.95f)
         }
         drawPath(seam, Color(0xFFFFF4D6).copy(alpha = 0.3f + 0.25f * wave(t, 5) + 0.3f * approach), style = Stroke(3f, join = StrokeJoin.Round))
+        }
         // soft gold lightning on the left, twice per loop, only once the smoke fight is over
-        val strike = if (dur > 0 && p < smokeEnd) 0f else listOf(0.18f, 0.66f).maxOf { s -> (1f - kotlin.math.abs(t - s) / 0.012f).coerceIn(0f, 1f) }
+        val strike = if (!lit) 0f else listOf(0.18f, 0.66f).maxOf { s -> (1f - kotlin.math.abs(t - s) / 0.012f).coerceIn(0f, 1f) }
         if (strike > 0f) {
             val bolt = Path().apply {
                 moveTo(w * 0.14f, 0f); lineTo(w * 0.19f, h * 0.22f); lineTo(w * 0.15f, h * 0.23f); lineTo(w * 0.23f, h * 0.48f); lineTo(w * 0.19f, h * 0.49f); lineTo(w * 0.30f, h * 0.78f)
@@ -337,7 +371,7 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
         // The moment the collision begins (smoke settles, Earths appear): a surge of golden light
         // from above with a few bolts, flickering a couple of times. No light while the smoke fights.
         if (dur > 0) {
-            val sp = span(p, smokeEnd * 0.95f, smokeEnd * 0.95f + 0.05f)
+            val sp = span(p, surgeStart, surgeStart + 0.05f)
             if (sp > 0f && sp < 1f) {
                 val flick = if (sp < 0.15f) sp / 0.15f else if (sp < 0.25f) 0.4f else if (sp < 0.35f) 1f else if (sp < 0.45f) 0.55f else 1f - ease((sp - 0.45f) / 0.55f)
                 drawRect(
@@ -366,6 +400,7 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
             val rr = diam * 0.47f
             drawCircle(gold.copy(alpha = 0.55f * whole), rr, centre + Offset(-3f, 0f), style = Stroke(6f))
             drawCircle(green.copy(alpha = 0.55f * whole), rr, centre + Offset(3f, 0f), style = Stroke(6f))
+            drawOrbitRing(centre, diam * 1.02f, gold, -12f, front = true, alpha = whole, split = green)
         }
     }
     // the flash of impact, a soft glow only around the meeting point
