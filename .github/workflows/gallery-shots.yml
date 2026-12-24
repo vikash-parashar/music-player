@@ -75,7 +75,9 @@ jobs:
           script: python3 .github/scripts/gallery_shots.py ampli-qa.apk ${{ matrix.shard }}
 
       - if: always()
-        run: echo "apk: $APK_TAG" >> gallery/${{ matrix.shard }}/log.txt
+        run: |
+          mkdir -p gallery/${{ matrix.shard }}
+          echo "apk: $APK_TAG" >> gallery/${{ matrix.shard }}/log.txt
 
       - if: always()
         uses: actions/upload-artifact@v4
