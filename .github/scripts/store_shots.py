@@ -124,8 +124,16 @@ def tab(key):
     return False
 
 
+def at_settings_hub():
+    return bool(find(re.escape(S("settings_search_hint"))))
+
+
 def group(key):
     tab("nav_settings")
+    for _ in range(3):
+        if at_settings_hub():
+            break
+        q.back()
     q.scroll_top(6)
     n = q.find_scrolling("^" + rx(key) + r"(,|\n|$)", 8)
     if n:
@@ -163,6 +171,44 @@ def open_now_playing():
         q.tap_node(max(hits, key=lambda n: n.cy))
         q.sleep(3)
     return bool(find(rx("player_close"), "desc"))
+
+
+def chip(key, wait=3.0):
+    """Now Playing tool chips sit in a sideways-scrolling row near the bottom."""
+    pat = rx(key)
+    for i in range(8):
+        nodes = q.dump()
+        n = q.find(nodes, pat)
+        if n:
+            q.tap_node(n)
+            q.sleep(wait)
+            return n
+        anchor = q.find(nodes, rx("settings_equalizer", True)) or q.find(nodes, rx("player_ab_repeat"))
+        y = anchor.cy if anchor else int(q.H * 0.93)
+        if i < 5:
+            q.sh(f"input swipe {int(q.W * 0.85)} {y} {int(q.W * 0.2)} {y} 300")
+        else:
+            q.sh(f"input swipe {int(q.W * 0.2)} {y} {int(q.W * 0.85)} {y} 300")
+        q.sleep(0.8)
+    log(f"[{lang[0]}] chip not found {key}")
+    return None
+
+
+def dismiss_import_card():
+    for _ in range(2):
+        nodes = q.dump()
+        head = q.find(nodes, rx("import_home_title"))
+        if not head:
+            return
+        closes = [n for n in nodes if n.desc and abs(n.cy - head.cy) < 120 and n.cx > q.W * 0.7]
+        if not closes:
+            return
+        q.tap_node(closes[0])
+        q.sleep(1.5)
+
+
+def log_screen(tag):
+    log(f"[{lang[0]}] {tag}: " + " | ".join(n.label() for n in q.dump() if n.label())[:900])
 
 
 def play(title):
@@ -214,6 +260,8 @@ def run_language(code):
     def s_home():
         tab("nav_home")
         q.scroll_top(4)
+        dismiss_import_card()
+        q.scroll_top(2)
         shot("home")
 
     def s_library():
@@ -246,12 +294,12 @@ def run_language(code):
             q.sh("input keyevent 85")
 
     def s_player_style():
-        if open_now_playing() and tap(rx("pstyle_chip"), 2.5, scroll=True):
+        if open_now_playing() and chip("pstyle_chip"):
             shot("player-styles")
             q.back()
 
     def s_lyrics():
-        if open_now_playing() and tap("^" + rx("lyrics_title") + "$", 3, scroll=True):
+        if open_now_playing() and chip("lyrics_title"):
             shot("lyrics")
             q.back()
 
@@ -266,20 +314,25 @@ def run_language(code):
     def s_visualizer():
         if open_now_playing():
             q.sh("input keyevent 126")  # play
-            if tap(rx("visualizer_title"), 4, scroll=True):
+            if chip("visualizer_title", 4):
                 shot("visualizer")
                 q.back()
 
     def s_status():
-        if open_now_playing() and tap("^" + rx("status_chip") + "$", 4, scroll=True):
+        if open_now_playing() and chip("status_chip", 4):
             shot("status-maker")
             q.back()
 
     def s_party():
+        play("Neon Monsoon")
         if open_now_playing():
+            q.sh("cmd media_session dispatch play")
+            q.sleep(1)
             if tap(rx("party_title", True), 2.5, attr="desc"):
                 shot("party-start")
-                if tap(rx("party_start", True), 6):
+                if tap(rx("party_start", True), 8):
+                    log_screen("party after start")
+                    close_popups()
                     shot("party-live")
                     q.back()
                 q.back()
@@ -298,18 +351,24 @@ def run_language(code):
             q.tap_node(n)
             q.sleep(4)
             shot("dj-empty")
-            # Load a song on each deck: tap the first "load/pick" area, then a song from the picker.
-            for deck in range(2):
+            # Each deck has a LOAD button; the picker lists songs with A / B buttons per row.
+            for deck, title in (("A", "Velvet Skyline"), ("B", "Coastal Drive")):
                 nodes = q.dump()
-                picks = [x for x in nodes if re.search(r"load|pick|add|choose|song", x.label(), re.I) and x.clickable]
-                if len(picks) > deck:
-                    q.tap_node(picks[deck])
+                loads = sorted([x for x in nodes if re.search(rx("dj_load", True), x.label())], key=lambda x: x.cx)
+                if loads:
+                    q.tap_node(loads[0])
                     q.sleep(2.5)
-                    title = ("Velvet Skyline", "Coastal Drive")[deck]
-                    s = q.find_scrolling("^" + re.escape(title) + "$", 6)
-                    if s:
-                        q.tap_node(s)
+                row = q.find_scrolling("^" + re.escape(title) + "$", 8)
+                if row:
+                    to = S("dj_load_to").replace("%1$s", deck)
+                    btns = [x for x in q.dump() if (x.label() == deck or x.label() == to) and abs(x.cy - row.cy) < 70]
+                    if btns:
+                        q.tap_node(btns[0])
                         q.sleep(3)
+                log_screen(f"dj after deck {deck}")
+                if find(re.escape(S("dj_title")) + "|DJ"):
+                    pass
+            q.sleep(2)
             shot("dj-loaded")
             q.back()
             q.back()
@@ -317,10 +376,35 @@ def run_language(code):
 
     def s_import():
         if group("sg_backup"):
-            shot("settings-backup")
-            if tap(rx("import_settings_button", True), 3, scroll=True) or tap(rx("import_settings_title"), 3, scroll=True):
+            if tap(rx("import_settings_button", True), 3, scroll=True):
                 shot("import")
-                q.back()
+                if tap(rx("import_src_paste", True), 2.5, scroll=True):
+                    lines = ["Neon Monsoon - Neon Harbor", "Glass River - The Night Quartet", "Coastal Drive - Kabir Nights",
+                             "Saffron Sky - Mira Sol", "Rooftop Rain - Mira Sol", "Velvet Skyline - Lumen Coast",
+                             "Morning Ferry - Kabir Nights", "Late Night Static - Lumen Coast", "Silver Kite - Velvet Echo"]
+                    hint = find(rx("import_paste_hint")[:30])
+                    if hint:
+                        q.tap_node(hint)
+                        q.sleep(1)
+                    for i, line in enumerate(lines):
+                        q.sh("input text " + line.replace(" ", "%s"))
+                        if i < len(lines) - 1:
+                            q.sh("input keyevent 66")
+                    q.sleep(1)
+                    shot("import-paste")
+                    q.sh("input keyevent 111")  # hide keyboard
+                    q.sleep(1)
+                    if tap(rx("import_read_list", True), 5, scroll=True):
+                        for k in range(4):
+                            log_screen(f"import step {k}")
+                            shot(f"import-step{k}")
+                            btn = q.find(q.dump(), r"Bring \d+|Next|Continue|Done|Save|" + re.escape(S("import_yes")))
+                            if not btn:
+                                break
+                            q.tap_node(btn)
+                            q.sleep(3)
+                for _ in range(4):
+                    q.back()
 
     def s_transfer():
         if group("sg_backup"):
@@ -418,7 +502,10 @@ def run_language(code):
         q.sh("cmd uimode night yes")
         q.sleep(3)
         restart()
+        q.sleep(4)
         tab("nav_home")
+        dismiss_import_card()
+        q.sleep(3)
         shot("night-home")
         play("Glass River")
         if open_now_playing():
@@ -434,10 +521,10 @@ def run_language(code):
     steps = [
         ("home", s_home), ("library", s_library), ("now playing", s_now_playing), ("styles", s_player_style),
         ("lyrics", s_lyrics), ("sound sheet", s_sound_sheet), ("visualizer", s_visualizer), ("status", s_status),
-        ("queue", s_queue), ("party", s_party), ("playlists", s_playlists), ("dj", s_dj), ("import", s_import),
+("party", s_party), ("playlists", s_playlists), ("dj", s_dj), ("import", s_import),
         ("transfer", s_transfer), ("sound settings", s_sound_settings), ("playback settings", s_playback_settings),
         ("library settings", s_library_settings), ("look", s_look), ("car", s_car), ("video", s_video),
-        ("stories", s_stories), ("stats", s_stats), ("pro", s_pro), ("night", s_night),
+        ("pro", s_pro), ("night", s_night),
     ]
     only = os.environ.get("STORE_ONLY", "")
     for name, fn in steps:

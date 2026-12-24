@@ -2,7 +2,11 @@
 
 Uses the Play Developer API directly (edits.insert -> listings.update per language ->
 edits.commit), so no build or version code is needed. Only the languages present as
-folders are touched; the India listing (en-IN, hi-IN) is left alone.
+folders are touched.
+
+Screenshots: if <lang>/images/phoneScreenshots/ holds PNG/JPG files, that language's phone
+screenshots are replaced by them (sorted by name, max 8). Same for
+<lang>/images/featureGraphic.png. Languages without an images folder keep theirs.
 
 Usage: PLAY_JSON=<service account json> python update_listings.py <listings_dir> <package>
 """
@@ -40,6 +44,7 @@ def main():
         }
         call("PUT", f"/edits/{edit}/listings/{lang_dir.name}", json=body)
         print(f"listing {lang_dir.name}: {body['title']}")
+        upload_images(call, session, package, edit, lang_dir)
     # With managed publishing on, the owner still presses "Publish changes" in Play Console.
     r = session.post(f"{API}/{package}/edits/{edit}:commit")
     if r.status_code >= 300 and "changesNotSentForReview" in r.text:
@@ -47,6 +52,37 @@ def main():
     if r.status_code >= 300:
         sys.exit(f"Commit failed ({r.status_code}): {r.text}")
     print("Committed. Check Play Console > Publishing overview.")
+
+
+UPLOAD = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications"
+
+
+def upload_images(call, session, package, edit, lang_dir):
+    lang = lang_dir.name
+    shots_dir = lang_dir / "images" / "phoneScreenshots"
+    shots = sorted(p for p in shots_dir.glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg")) if shots_dir.is_dir() else []
+    if shots:
+        if len(shots) > 8:
+            sys.exit(f"{lang}: Play allows at most 8 phone screenshots, found {len(shots)}")
+        call("DELETE", f"/edits/{edit}/listings/{lang}/phoneScreenshots")
+        for p in shots:
+            send(session, package, edit, lang, "phoneScreenshots", p)
+        print(f"  {lang}: {len(shots)} phone screenshots")
+    graphic = next((p for p in (lang_dir / "images").glob("featureGraphic.*")), None) if (lang_dir / "images").is_dir() else None
+    if graphic:
+        call("DELETE", f"/edits/{edit}/listings/{lang}/featureGraphic")
+        send(session, package, edit, lang, "featureGraphic", graphic)
+        print(f"  {lang}: feature graphic")
+
+
+def send(session, package, edit, lang, kind, path):
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    r = session.post(
+        f"{UPLOAD}/{package}/edits/{edit}/listings/{lang}/{kind}",
+        params={"uploadType": "media"}, data=path.read_bytes(), headers={"Content-Type": mime},
+    )
+    if r.status_code >= 300:
+        sys.exit(f"Upload {lang}/{kind}/{path.name} failed ({r.status_code}): {r.text}")
 
 
 if __name__ == "__main__":

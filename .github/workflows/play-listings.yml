@@ -1,9 +1,14 @@
 name: Update Play listings
 
-# Sends the store text in distribution/listings (en-US, de-DE, fr-FR, es-ES) to Play Console.
-# Manual only. Text only: never uploads a build or screenshots.
+# Sends the store listing in distribution/listings/<lang>/ (title, short and full description,
+# and phone screenshots + feature graphic where a language has an images/ folder) to Play Console.
+# Runs by hand, or by itself when a change to distribution/listings reaches main.
+# Never uploads a build.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["distribution/listings/**"]
 
 permissions:
   contents: read
