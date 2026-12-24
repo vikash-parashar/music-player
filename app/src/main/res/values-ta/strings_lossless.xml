@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">ஒலித் தரம்</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">புளூடூத்: %1$s</string>
+    <string name="out_wired">வயர் ஹெட்ஃபோன்கள்</string>
+    <string name="out_speaker">ஃபோன் ஸ்பீக்கர்</string>
+    <string name="lossless_badge_switch">லாஸ்லெஸ் குறி</string>
+    <string name="lossless_badge_desc">FLAC, WAV, ALAC பாடல்களில் குறி காட்டும். லாஸ்லெஸ் கோப்புகள் எப்போதும் முழுத் தரத்தில், இலவசமாக இயங்கும்.</string>
+    <string name="lossless_bt_note">லாஸ்லெஸ் கோப்பாக இருந்தாலும் புளூடூத் இயர்பட்களுக்கு ஒலியைச் சுருக்கி அனுப்புகிறது. முழுத் தரத்துக்கு வயர் ஹெட்ஃபோன் அல்லது USB DAC பயன்படுத்துங்கள்.</string>
+    <string name="lossless_bt_short">புளூடூத் இந்த ஒலியைச் சுருக்குகிறது. முழுத் தரத்துக்கு வயர் அல்லது USB பயன்படுத்துங்கள்.</string>
+    <string name="badge_lossless">லாஸ்லெஸ்</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · பிட்-பர்ஃபெக்ட்</string>
+    <string name="library_lossless">லாஸ்லெஸ்</string>
+    <string name="library_lossless_empty">இந்த ஃபோனில் இன்னும் FLAC, WAV அல்லது AIFF பாடல் இல்லை.</string>
+</resources>

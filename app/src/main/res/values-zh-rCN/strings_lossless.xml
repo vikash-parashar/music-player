@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">音质</string>
+    <string name="out_usb">USB：%1$s</string>
+    <string name="out_bluetooth">蓝牙：%1$s</string>
+    <string name="out_wired">有线耳机</string>
+    <string name="out_speaker">手机扬声器</string>
+    <string name="lossless_badge_switch">无损标志</string>
+    <string name="lossless_badge_desc">在 FLAC、WAV 和 ALAC 歌曲上显示标志。无损文件始终以完整音质免费播放。</string>
+    <string name="lossless_bt_note">即使是无损文件，蓝牙传到耳机时也会压缩声音。想要完整音质，请使用有线耳机或 USB DAC。</string>
+    <string name="lossless_bt_short">蓝牙会压缩此声音。要完整音质请用有线或 USB。</string>
+    <string name="badge_lossless">无损</string>
+    <string name="badge_hires">高解析</string>
+    <string name="badge_hires_bit_perfect">高解析 · 比特完美</string>
+    <string name="library_lossless">无损</string>
+    <string name="library_lossless_empty">这台手机上还没有 FLAC、WAV 或 AIFF 歌曲。</string>
+</resources>

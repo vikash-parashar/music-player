@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">Klangqualität</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Kabelkopfhörer</string>
+    <string name="out_speaker">Telefonlautsprecher</string>
+    <string name="lossless_badge_switch">Lossless-Kennzeichen</string>
+    <string name="lossless_badge_desc">Markiert FLAC-, WAV- und ALAC-Titel. Verlustfreie Dateien spielen immer in voller Qualität, kostenlos.</string>
+    <string name="lossless_bt_note">Bluetooth komprimiert den Klang auf dem Weg zu den Ohrhörern, auch bei verlustfreien Dateien. Für volle Qualität Kabelkopfhörer oder einen USB-DAC nutzen.</string>
+    <string name="lossless_bt_short">Bluetooth komprimiert diesen Klang. Für volle Qualität Kabel oder USB nutzen.</string>
+    <string name="badge_lossless">VERLUSTFREI</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFEKT</string>
+    <string name="library_lossless">Verlustfrei</string>
+    <string name="library_lossless_empty">Noch keine FLAC-, WAV- oder AIFF-Titel auf diesem Telefon.</string>
+</resources>

@@ -418,7 +418,7 @@ fun NowPlayingScreen(
                     Column(Modifier.weight(1f)) {
                         Text(current.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(current.artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        HiResBadge()
+                        HiResBadge(isPro)
                     }
                     FavoriteButton(
                         isFavorite = current.mediaId in favorites,
@@ -679,25 +679,48 @@ private fun SpeedPitchDialog(
 private fun snap(v: Float) = (Math.round(v * 20f) / 20f)
 
 
-/** "HI-RES · 24-bit · 96 kHz · FLAC" under the artist, only for files better than CD quality. */
+/**
+ * Under the artist: "HI-RES · 24-bit · 96 kHz · FLAC" for files better than CD quality, "LOSSLESS · 16-bit ·
+ * 44.1 kHz · FLAC" for CD-quality lossless files, nothing for MP3/AAC. Free users see a small PRO mark next to
+ * HI-RES, since full 24-bit output is Pro. On Bluetooth, one line says the link compresses the sound.
+ */
 @Composable
-private fun HiResBadge() {
+private fun HiResBadge(isPro: Boolean) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val info by com.vikash.mp3player.playback.AudioOutput.info.collectAsStateWithLifecycle()
-    if (!info.isHiRes) return
-    Row(
-        Modifier.padding(top = 6.dp)
-            .then(Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), androidx.compose.foundation.shape.RoundedCornerShape(6.dp)))
-            .padding(horizontal = 8.dp, vertical = 3.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            if (info.bitPerfect) "HI-RES · BIT-PERFECT" else "HI-RES",
-            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
-            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-        )
-        Text(
-            "  " + info.sourceLabel(),
+    val show by remember { com.vikash.mp3player.playback.AudioOutput.losslessBadge(context) }.collectAsStateWithLifecycle()
+    if (!show || !(info.isHiRes || info.isLossless)) return
+    val label = when {
+        info.isHiRes && info.bitPerfect -> stringResource(R.string.badge_hires_bit_perfect)
+        info.isHiRes -> stringResource(R.string.badge_hires)
+        else -> stringResource(R.string.badge_lossless)
+    }
+    Column {
+        Row(
+            Modifier.padding(top = 6.dp)
+                .then(Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), androidx.compose.foundation.shape.RoundedCornerShape(6.dp)))
+                .padding(horizontal = 8.dp, vertical = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+            )
+            Text(
+                "  " + info.sourceLabel(),
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (info.isHiRes && !isPro) Text(
+                "  PRO",
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+            )
+        }
+        if (info.isBluetooth) Text(
+            stringResource(R.string.lossless_bt_short),
             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
         )
     }
 }

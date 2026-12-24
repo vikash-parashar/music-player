@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">শব্দের মান</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">ব্লুটুথ: %1$s</string>
+    <string name="out_wired">তারযুক্ত হেডফোন</string>
+    <string name="out_speaker">ফোনের স্পিকার</string>
+    <string name="lossless_badge_switch">লসলেস চিহ্ন</string>
+    <string name="lossless_badge_desc">FLAC, WAV ও ALAC গানে চিহ্ন দেখায়। লসলেস ফাইল সবসময় পূর্ণ মানে, বিনামূল্যে বাজে।</string>
+    <string name="lossless_bt_note">লসলেস ফাইল হলেও ব্লুটুথ ইয়ারবাডে পাঠানোর সময় শব্দ সংকুচিত করে। পূর্ণ মানের জন্য তারযুক্ত হেডফোন বা USB DAC ব্যবহার করুন।</string>
+    <string name="lossless_bt_short">ব্লুটুথ এই শব্দ সংকুচিত করে। পূর্ণ মানের জন্য তার বা USB ব্যবহার করুন।</string>
+    <string name="badge_lossless">লসলেস</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · বিট-পারফেক্ট</string>
+    <string name="library_lossless">লসলেস</string>
+    <string name="library_lossless_empty">এই ফোনে এখনও কোনো FLAC, WAV বা AIFF গান নেই।</string>
+</resources>
