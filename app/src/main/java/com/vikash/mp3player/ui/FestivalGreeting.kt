@@ -4,9 +4,7 @@ import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.media.AudioAttributes
-import android.os.Handler
-import android.os.Looper
-import android.speech.tts.TextToSpeech
+import android.media.MediaPlayer
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -51,7 +49,6 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -64,7 +61,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toSize
 import com.vikash.mp3player.R
 import java.util.Calendar
-import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -126,7 +122,14 @@ private class Spark(
 
 /** Firework shapes: round, ring, two rings, golden willow, crackling strobe, thick palm arms. */
 private enum class Shell { PEONY, RING, DOUBLE, WILLOW, CRACKLE, PALM }
-private class Rocket(val x: Float, var y: Float, val vy: Float, val targetY: Float, val shell: Shell)
+/** A rocket launched at [launch] s from the ground that bursts at ([x], [y]) (screen fractions). */
+private class Rocket(val launch: Float, val x: Float, val y: Float, val shell: Shell)
+
+private const val ROCKET_FLIGHT = 0.65f
+private val ROCKETS = listOf(
+    Rocket(4.4f, 0.3f, 0.2f, Shell.PEONY), Rocket(5.3f, 0.72f, 0.16f, Shell.RING), Rocket(6.2f, 0.45f, 0.12f, Shell.CRACKLE),
+    Rocket(7.1f, 0.6f, 0.22f, Shell.WILLOW), Rocket(8.0f, 0.35f, 0.18f, Shell.DOUBLE),
+)
 private class Confetti(var x: Float, var y: Float, var vx: Float, var vy: Float, var rot: Float, val w: Float, val color: Color)
 
 /** 0..1 progress of [t] between [start] and [start] + [dur]. */
@@ -142,7 +145,7 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
     val haptic = LocalHapticFeedback.current
     val title = if (xmas) stringResource(R.string.xmas_title) else stringResource(R.string.newyear_title, season.year)
     val message = if (xmas) stringResource(R.string.xmas_msg) else stringResource(R.string.newyear_msg, season.year)
-    FestiveVoice("$title. $message")
+    FestiveSound(xmas)
 
     var time by remember { mutableFloatStateOf(0f) }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
@@ -151,8 +154,7 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
     val stars = remember { mutableListOf<Star>() }
     val flakes = remember { mutableListOf<Flake>() }
     val sparks = remember { mutableListOf<Spark>() }
-    val rockets = remember { mutableListOf<Rocket>() }
-    val confetti = remember { mutableListOf<Confetti>() }
+        val confetti = remember { mutableListOf<Confetti>() }
 
     LaunchedEffect(canvasSize) {
         if (canvasSize == Size.Zero) return@LaunchedEffect
@@ -164,7 +166,7 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
         }
         val start = withFrameNanos { it }
         var last = start
-        var lastRocket = 0f
+        var rocketsFired = 0
         var lit = 0
         var lastTick = -1
         var lastBuzz = 0f
@@ -188,22 +190,33 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
                 }
             } else {
                 // Last digit rolls 0..6 (ticks), countdown 3-2-1 (ticks), then at 3 s the new year
-                // lands with a volley of six different shells and a "brr brr" buzz.
-                val tick = if (t < 1.4f) (t / 0.2f).toInt() else if (t < 3f) 10 + ((t - 1.5f) / 0.5f).toInt() else -1
+                // lands with a volley of six different shells and a "brr brr" buzz; then a chakri, an anar and five rockets.
+                val tick = if (t < 1.4f) floor(odometer(t, 6)).toInt() else if (t < 3f) 10 + ((t - 1.5f) / 0.5f).toInt() else -1
                 if (tick >= 0 && tick != lastTick) { lastTick = tick; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
                 if ((t in 3f..3.6f || t in 3.8f..4.3f) && t - lastBuzz > 0.08f) { lastBuzz = t; haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
                 VOLLEY.forEachIndexed { k, (fx, fy, shell) ->
                     if (k >= volleyFired && t >= 3f + k * 0.12f) { volleyFired = k + 1; flash = if (k == 0) 1f else maxOf(flash, 0.25f); burst(sparks, rnd, w * fx, h * fy, shell, px) }
                 }
-                if (t > 4.2f && t - lastRocket > 1f) {
-                    lastRocket = t
-                    rockets += Rocket(w * (0.15f + rnd.nextFloat() * 0.7f), h * 0.7f, -(9f + rnd.nextFloat() * 3f) * px, h * (0.08f + rnd.nextFloat() * 0.22f), SHELLS[rnd.nextInt(SHELLS.size)])
+                // A fixed show, so the sound track (res/raw/festive_newyear) matches what is seen.
+                ROCKETS.forEachIndexed { i, r ->
+                    if (rocketsFired and (1 shl i) == 0 && t >= r.launch + ROCKET_FLIGHT) {
+                        rocketsFired = rocketsFired or (1 shl i)
+                        burst(sparks, rnd, w * r.x, h * r.y, r.shell, px); flash = maxOf(flash, 0.25f)
+                    }
                 }
-                val itR = rockets.iterator()
-                while (itR.hasNext()) {
-                    val r = itR.next()
-                    r.y += r.vy * dt
-                    if (r.y <= r.targetY) { itR.remove(); burst(sparks, rnd, r.x, r.y, r.shell, px); flash = maxOf(flash, 0.25f) }
+                val groundY = h * 0.95f
+                if (t > 3.6f && t < 6.6f) { // chakri: a spinning wheel on the ground
+                    val cx0 = w * 0.2f
+                    for (k in 0 until 6) {
+                        val a = t * 24f + k * 1.047f
+                        sparks += Spark(cx0 + cos(a) * 12 * px, groundY + sin(a) * 12 * px * 0.45f, -sin(a) * 5 * px, cos(a) * 2 * px - 0.8f * px, 20f + rnd.nextFloat() * 14f, if (k % 2 == 1) Gold else Color(0xFF7BDFF2), 0.05f, 0.93f, 2.1f)
+                    }
+                }
+                if (t > 3.8f && t < 6.8f) { // anar: a fountain of sparks
+                    val power = minOf(1f, (t - 3.8f) / 0.6f) * minOf(1f, (6.8f - t) / 0.6f)
+                    repeat(6) {
+                        sparks += Spark(w * 0.8f, groundY - 8 * px, (rnd.nextFloat() * 3.2f - 1.6f) * px, -(4.5f + rnd.nextFloat() * 2.5f) * px * power, 30f + rnd.nextFloat() * 25f, if (rnd.nextFloat() < 0.6f) Color(0xFFFFD27A) else Color.White, 0.16f, 0.985f, 1.5f, strobe = rnd.nextFloat() < 0.3f)
+                    }
                 }
                 val trails = mutableListOf<Spark>()
                 val itS = sparks.iterator()
@@ -222,7 +235,7 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
                 if (!confettiDone && t >= 3f) {
                     confettiDone = true
                     repeat(90) { i ->
-                        confetti += Confetti(w / 2 + (rnd.nextFloat() - 0.5f) * 80 * px, h * 0.84f, (rnd.nextFloat() - 0.5f) * 8 * px, -(4f + rnd.nextFloat() * 6f) * px, rnd.nextFloat() * 6f, (3f + rnd.nextFloat() * 3f) * px, Lights[i % Lights.size])
+                        confetti += Confetti(w / 2 + (rnd.nextFloat() - 0.5f) * 80 * px, h * 0.78f, (rnd.nextFloat() - 0.5f) * 8 * px, -(4f + rnd.nextFloat() * 6f) * px, rnd.nextFloat() * 6f, (3f + rnd.nextFloat() * 3f) * px, Lights[i % Lights.size])
                     }
                 }
                 val itC = confetti.iterator()
@@ -263,9 +276,18 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
                 }
                 drawPath(ground, Color(0xFFE9F1FF))
             } else {
-                for (r in rockets) {
-                    drawRect(Color(0x80FFDC96), Offset(r.x - px, r.y), Size(2 * px, 24 * px))
-                    drawCircle(Gold, 3 * px, Offset(r.x, r.y))
+                for (r in ROCKETS) {
+                    val u = (t - r.launch) / ROCKET_FLIGHT
+                    if (u < 0f || u >= 1f) continue
+                    val ry = h * 0.9f + (h * r.y - h * 0.9f) * (1f - (1f - u) * (1f - u))
+                    drawRect(Color(0x99FFDC96), Offset(w * r.x - px, ry), Size(2 * px, 26 * px))
+                    drawCircle(Color(0xFFFFE7A3), 3 * px, Offset(w * r.x, ry))
+                }
+                val groundY = h * 0.95f
+                if (t > 3.6f && t < 6.6f) drawCircle(Color(0xFFFFF6D8), 5 * px, Offset(w * 0.2f, groundY))
+                if (t > 3.8f && t < 6.8f) {
+                    val ax = w * 0.8f
+                    drawPath(Path().apply { moveTo(ax - 8 * px, groundY + 4 * px); lineTo(ax + 8 * px, groundY + 4 * px); lineTo(ax + 3 * px, groundY - 10 * px); lineTo(ax - 3 * px, groundY - 10 * px); close() }, Color(0xFFB5482A))
                 }
                 for (p in sparks) {
                     var a = (p.life / 60f).coerceIn(0f, 1f)
@@ -339,7 +361,7 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
                 }
             }
             // Keep the words above the tree / year counter drawn in the lower part of the screen.
-            Spacer(Modifier.fillMaxHeight(if (xmas) 0.4f else 0.24f))
+            Spacer(Modifier.fillMaxHeight(if (xmas) 0.4f else 0.3f))
         }
     }
 }
@@ -409,8 +431,6 @@ private fun DrawScope.tree(t: Float, px: Float) {
     }
 }
 
-private val SHELLS = Shell.values()
-
 /** The opening volley at 3 s: (x, y) as fractions of the screen, and the shell. */
 private val VOLLEY = listOf(
     Triple(0.2f, 0.18f, Shell.PEONY), Triple(0.8f, 0.16f, Shell.RING), Triple(0.5f, 0.1f, Shell.CRACKLE),
@@ -433,98 +453,138 @@ private fun burst(out: MutableList<Spark>, rnd: Random, x: Float, y: Float, shel
     }
 }
 
+private fun easeOut(u: Float) = 1f - (1f - u).pow(3)
+private fun backOut(u: Float): Float { val c = 2.2f; val v = u - 1f; return 1f + (c + 1f) * v * v * v + c * v * v }
+
 /**
- * The year near the bottom: its last digit rolls 0..6, a big 3-2-1 counts down in the middle,
- * and at 3 s the new year's digit slams in, glowing gold.
+ * Position of the last odometer wheel: rolls 0 -> [prev] by 1.4 s, waits (shivering at the end)
+ * through the 3-2-1 countdown, then clicks one more step at 3 s with a small overshoot.
  */
-private fun DrawScope.yearCounter(year: Int, t: Float, px: Float) {
-    val cx = size.width / 2
-    val y = size.height * 0.84f
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = 64 * px
-        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        textAlign = Paint.Align.CENTER
-    }
-    val head = (year / 10).toString()
-    val last = year % 10
-    val prev = (last + 9) % 10
-    val digit = when {
-        t < 1.4f -> minOf(prev, (t / 0.2f).toInt())
-        t < 3f -> prev
-        else -> last
-    }
-    val landed = t >= 3f
-    val scale = if (landed) 1f + 0.6f * (1f - (t - 3f) / 0.35f).coerceIn(0f, 1f) else 1f
-    val headW = paint.measureText(head)
-    val digitW = paint.measureText("0")
-    val left = cx - (headW + digitW) / 2
-    val base = y - (paint.ascent() + paint.descent()) / 2
-    drawIntoCanvas { canvas ->
-        val nc = canvas.nativeCanvas
-        paint.color = Color.White.copy(alpha = 0.9f).toArgb()
-        nc.drawText(head, left + headW / 2, base, paint)
-        nc.save()
-        nc.translate(left + headW + digitW / 2, y)
-        nc.scale(scale, scale)
-        paint.color = (if (landed) Gold else Color(0xFFFF7A9C)).toArgb()
-        if (landed) paint.setShadowLayer(24 * px, 0f, 0f, Gold.toArgb())
-        nc.drawText(digit.toString(), 0f, base - y, paint)
-        nc.restore()
-        paint.clearShadowLayer()
-        if (t >= 1.5f && t < 3f) {
-            val k = ((t - 1.5f) / 0.5f).toInt()
-            val f = ((t - 1.5f) % 0.5f) / 0.5f
-            val sc = 1.4f - 0.4f * minOf(1f, f * 3f)
-            val big = Paint(paint).apply {
-                textSize = 130 * px
-                color = Color(0xFFFFE7A3).copy(alpha = if (f < 0.8f) 1f else (1f - f) * 5f).toArgb()
-                setShadowLayer(30 * px, 0f, 0f, Color(0xFFFF7A9C).toArgb())
+private fun odometer(t: Float, prev: Int): Float = when {
+    t < 1.4f -> prev * easeOut(t / 1.4f)
+    t < 3f -> prev + if (t > 2.5f) 0.04f * sin(t * 40f) else 0f
+    else -> prev + backOut(((t - 3f) / 0.4f).coerceIn(0f, 1f))
+}
+
+private fun DrawScope.gear(c: Offset, r: Float, turn: Float) {
+    translate(c.x, c.y) {
+        rotate(turn * 57.2958f, pivot = Offset.Zero) {
+            val n = 12
+            val teeth = Path()
+            for (i in 0 until n * 2) {
+                val a = i * PI / n
+                val rr = if (i % 2 == 1) r else r * 0.8f
+                val p1 = Offset((cos(a - 0.12) * rr).toFloat(), (sin(a - 0.12) * rr).toFloat())
+                val p2 = Offset((cos(a + 0.12) * rr).toFloat(), (sin(a + 0.12) * rr).toFloat())
+                if (i == 0) teeth.moveTo(p1.x, p1.y) else teeth.lineTo(p1.x, p1.y)
+                teeth.lineTo(p2.x, p2.y)
             }
-            val cy = size.height * 0.42f
-            nc.save()
-            nc.translate(cx, cy)
-            nc.scale(sc, sc)
-            nc.drawText((3 - k).toString(), 0f, -(big.ascent() + big.descent()) / 2, big)
-            nc.restore()
+            teeth.close()
+            drawPath(teeth, Color(0xFF8A6A2E))
+            drawCircle(Gold, r * 0.55f, Offset.Zero)
+            drawCircle(Color(0xFF3A2A10), r * 0.18f, Offset.Zero)
         }
     }
 }
 
-/**
- * Speaks the wish with the phone's own text-to-speech voice in the app's language.
- * Starts as the title appears; stops when the screen closes. If the phone has no voice
- * for that language, the screen stays silent rather than reading it with a wrong voice.
- */
-@Composable
-private fun FestiveVoice(line: String) {
-    val context = LocalContext.current
-    val locale: Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
-    DisposableEffect(line) {
-        val handler = Handler(Looper.getMainLooper())
-        var tts: TextToSpeech? = null
-        var released = false
-        tts = TextToSpeech(context.applicationContext, TextToSpeech.OnInitListener init@{ status ->
-            val engine = tts
-            if (released || engine == null || status != TextToSpeech.SUCCESS) return@init
-            val ok = engine.setLanguage(locale)
-            if (ok == TextToSpeech.LANG_MISSING_DATA || ok == TextToSpeech.LANG_NOT_SUPPORTED) return@init
-            engine.setSpeechRate(0.92f)
-            engine.setPitch(1.05f)
-            engine.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build(),
-            )
-            handler.postDelayed({
-                if (!released) engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, "festive_wish")
-            }, 2200L)
-        })
-        onDispose {
-            released = true
-            handler.removeCallbacksAndMessages(null)
-            tts?.stop()
-            tts?.shutdown()
+/** One odometer wheel: digits on a drum seen through a window, at position [v] (7.0 shows "7"). */
+private fun DrawScope.wheel(cx: Float, cy: Float, w: Float, h: Float, v: Float, hot: Boolean, px: Float, paint: Paint) {
+    val left = cx - w / 2
+    val top = cy - h / 2
+    val corner = androidx.compose.ui.geometry.CornerRadius(8 * px)
+    drawRoundRect(Brush.verticalGradient(listOf(Color(0xFF05030A), Color(0xFF2A2233), Color(0xFF05030A)), startY = top, endY = top + h), Offset(left, top), Size(w, h), corner)
+    drawIntoCanvas { canvas ->
+        val nc = canvas.nativeCanvas
+        nc.save()
+        nc.clipRect(left, top, left + w, top + h)
+        val radius = h * 0.72f
+        val f = floor(v).toInt()
+        for (k in f - 2..f + 2) {
+            val ang = (k - v) * 0.95f
+            if (abs(ang) >= PI / 2) continue
+            val c = cos(ang)
+            val centre = abs(k - v) < 0.5f
+            paint.color = (if (hot && centre) Gold else Cream).copy(alpha = c * c * c).toArgb()
+            if (hot && centre) paint.setShadowLayer(18 * px, 0f, 0f, Gold.toArgb()) else paint.clearShadowLayer()
+            nc.save()
+            nc.translate(cx, cy + sin(ang) * radius)
+            nc.scale(1f, c)
+            nc.drawText(((k % 10 + 10) % 10).toString(), 0f, -(paint.ascent() + paint.descent()) / 2, paint)
+            nc.restore()
         }
+        paint.clearShadowLayer()
+        nc.restore()
+    }
+    drawRect(
+        Brush.verticalGradient(0f to Color(0xE6000000), 0.28f to Color.Transparent, 0.72f to Color.Transparent, 1f to Color(0xE6000000), startY = top, endY = top + h),
+        Offset(left, top), Size(w, h),
+    )
+    drawRoundRect(if (hot) Gold else Gold.copy(alpha = 0.45f), Offset(left, top), Size(w, h), corner, style = androidx.compose.ui.graphics.drawscope.Stroke(2 * px))
+}
+
+/**
+ * The year as an odometer near the bottom, with turning gears on both sides; a big 3-2-1
+ * counts down in the middle; at 3 s the last wheel clicks to the new year and everything turns gold.
+ */
+private fun DrawScope.yearCounter(year: Int, t: Float, px: Float) {
+    val cx = size.width / 2
+    val y = size.height * 0.78f
+    val w = 52 * px
+    val h = 76 * px
+    val gap = 8 * px
+    val total = 4 * w + 3 * gap
+    val prev = (year % 10 + 9) % 10
+    val v = odometer(t, prev)
+    val landed = t >= 3f
+    gear(Offset(cx + total / 2 + 6 * px, y), 18 * px, -v * 1.26f)
+    gear(Offset(cx - total / 2 - 6 * px, y), 18 * px, v * 1.26f)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textSize = 50 * px
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        textAlign = Paint.Align.CENTER
+    }
+    val head = (year / 10).toString().padStart(3, '0').takeLast(3)
+    head.forEachIndexed { i, ch -> wheel(cx - total / 2 + i * (w + gap) + w / 2, y, w, h, (ch - '0').toFloat(), landed, px, paint) }
+    wheel(cx - total / 2 + 3 * (w + gap) + w / 2, y, w, h, v, landed, px, paint)
+    if (t >= 1.5f && t < 3f) drawIntoCanvas { canvas ->
+        val nc = canvas.nativeCanvas
+        val k = ((t - 1.5f) / 0.5f).toInt()
+        val f = ((t - 1.5f) % 0.5f) / 0.5f
+        val sc = 1.4f - 0.4f * minOf(1f, f * 3f)
+        val big = Paint(paint).apply {
+            textSize = 130 * px
+            color = Color(0xFFFFE7A3).copy(alpha = if (f < 0.8f) 1f else (1f - f) * 5f).toArgb()
+            setShadowLayer(30 * px, 0f, 0f, Color(0xFFFF7A9C).toArgb())
+        }
+        nc.save()
+        nc.translate(cx, size.height * 0.45f)
+        nc.scale(sc, sc)
+        nc.drawText((3 - k).toString(), 0f, -(big.ascent() + big.descent()) / 2, big)
+        nc.restore()
+    }
+}
+
+/** Plays the season's short sound (Christmas bells / New Year ticks, countdown and fireworks) once. */
+@Composable
+private fun FestiveSound(xmas: Boolean) {
+    val context = LocalContext.current
+    DisposableEffect(xmas) {
+        val player = runCatching {
+            MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build(),
+                )
+                context.resources.openRawResourceFd(if (xmas) R.raw.festive_xmas else R.raw.festive_newyear).use {
+                    setDataSource(it.fileDescriptor, it.startOffset, it.length)
+                }
+                setVolume(0.8f, 0.8f)
+                prepare()
+                start()
+            }
+        }.getOrNull()
+        onDispose { runCatching { player?.stop() }; player?.release() }
     }
 }
