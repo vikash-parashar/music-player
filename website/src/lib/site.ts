@@ -36,6 +36,7 @@ export const footerLinks = [
   { href: "/privacy/naukri/", label: "Privacy (Naukri)" },
   { href: "/privacy/kavach/", label: "Privacy (Kavach)" },
   { href: "/privacy/oopsnaut/", label: "Privacy (Do Not Die)" },
+  { href: "/privacy/mehfil/", label: "Privacy (Mehfil)" },
 ];
 
 export type AppId = "mp3" | "carhub" | "kavach" | "naukri";
