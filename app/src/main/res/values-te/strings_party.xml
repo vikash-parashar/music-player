@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Party mode: many phones play one song in sync. -->
+<resources>
+    <string name="party_title">పార్టీ మోడ్</string>
+    <string name="party_tagline">ఒకే పాటను చాలా ఫోన్లలో ఒకే సెకనులో ప్లే చేయండి, ఒక పెద్ద స్పీకర్‌లా.</string>
+    <string name="party_start">పార్టీ ప్రారంభించండి</string>
+    <string name="party_start_desc">ఇప్పుడు వింటున్న పాట ప్లే అవుతుంది, తర్వాత మీ క్యూలోని మిగతా పాటలు. స్నేహితులు కోడ్‌తో చేరతారు.</string>
+    <string name="party_need_song">ముందుగా ఈ ఫోన్‌లో ఉన్న ఒక పాటను ప్లే చేసి, తర్వాత పార్టీ ప్రారంభించండి.</string>
+    <string name="party_join">పార్టీలో చేరండి</string>
+    <string name="party_code_hint">4 అంకెల పార్టీ కోడ్</string>
+    <string name="party_address_hint">హోస్ట్ చిరునామా (హోస్ట్ ఫోన్‌లో కనిపిస్తుంది)</string>
+    <string name="party_cant_find">పార్టీ కనిపించడం లేదా? చిరునామా టైప్ చేయండి</string>
+    <string name="party_join_button">చేరండి</string>
+    <string name="party_same_wifi">అన్ని ఫోన్లు ఒకే వై-ఫైలో ఉండాలి, లేదా హోస్ట్ ఫోన్ హాట్‌స్పాట్‌కు కనెక్ట్ అయి ఉండాలి. ఇంటర్నెట్ అవసరం లేదు. ప్రతి ఫోన్‌లో Ampli ఉండాలి.</string>
+    <string name="party_bt_note">ఫోన్ సొంత స్పీకర్‌లో బాగా వినిపిస్తుంది. బ్లూటూత్ ఇయర్‌ఫోన్లలో శబ్దం కొంచెం ఆలస్యంగా వస్తుంది; సమయ సర్దుబాటు స్లైడర్‌తో సరిచేయండి.</string>
+    <string name="party_ok">సరే</string>
+    <string name="party_full_free_ask_host">10 ఫోన్ల వరకు పార్టీ కోసం హోస్ట్‌ను Ampli Pro తీసుకోమని చెప్పండి.</string>
+    <string name="party_opening">పార్టీ తెరుచుకుంటోంది…</string>
+    <string name="party_searching">పార్టీ కోసం వెతుకుతోంది…</string>
+    <string name="party_cancel">రద్దు చేయి</string>
+    <string name="party_code_label">పార్టీ కోడ్</string>
+    <string name="party_address">చిరునామా: %1$s</string>
+    <string name="party_phones">%2$d లో %1$d ఫోన్లు</string>
+    <string name="party_pro_more">10 ఫోన్ల వరకు Pro పొందండి</string>
+    <string name="party_downloading">హోస్ట్ నుండి పాట వస్తోంది…</string>
+    <string name="party_waiting">హోస్ట్ కోసం వేచి ఉంది</string>
+    <string name="party_previous">మునుపటి</string>
+    <string name="party_play">ప్లే</string>
+    <string name="party_pause">పాజ్</string>
+    <string name="party_next">తదుపరి</string>
+    <string name="party_volume">వాల్యూమ్</string>
+    <string name="party_host_controls">హోస్ట్ మాత్రమే పాటను మార్చగలరు</string>
+    <string name="party_only_host">నేను మాత్రమే పాటను నియంత్రిస్తాను</string>
+    <string name="party_sync">ఈ ఫోన్ సమయ సర్దుబాటు</string>
+    <string name="party_sync_desc">ఈ ఫోన్ శబ్దం కొంచెం ముందు లేదా వెనుక ఉందా? సరిపోయే వరకు స్లైడర్ జరపండి.</string>
+    <string name="party_sync_value">%1$d మిల్లీసెకన్లు</string>
+    <string name="party_invite">స్నేహితులను ఆహ్వానించండి</string>
+    <string name="party_invite_text">Ampli లో నా మ్యూజిక్ పార్టీలో చేరండి: %1$s</string>
+    <string name="party_end">పార్టీ ముగించండి</string>
+    <string name="party_leave">పార్టీ నుండి వెళ్ళండి</string>
+    <string name="party_err_not_found">ఈ కోడ్‌తో పార్టీ కనిపించలేదు. కోడ్‌ను, రెండు ఫోన్లు ఒకే వై-ఫై లేదా హాట్‌స్పాట్‌లో ఉన్నాయో లేదో చూడండి.</string>
+    <string name="party_err_code">తప్పు పార్టీ కోడ్.</string>
+    <string name="party_err_full_free">ఈ పార్టీ నిండిపోయింది. ఉచిత పార్టీలో 3 ఫోన్ల వరకు ఉండవచ్చు.</string>
+    <string name="party_err_full">ఈ పార్టీ నిండిపోయింది (10 ఫోన్లు).</string>
+    <string name="party_err_lost">పార్టీతో కనెక్షన్ పోయింది.</string>
+    <string name="party_err_ended">హోస్ట్ పార్టీని ముగించారు.</string>
+    <string name="party_err_network">పార్టీ ప్రారంభించలేకపోయాం. వై-ఫై లేదా హాట్‌స్పాట్ ఆన్ చేసి మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="party_err_version">ఈ పార్టీలో చేరడానికి రెండు ఫోన్లలో Ampli ని అప్‌డేట్ చేయండి.</string>
+    <string name="party_settings_desc">చాలా ఫోన్లను ఒకే స్పీకర్‌గా మార్చండి: ప్రతి ఫోన్‌లో అదే పాట, అదే సెకనులో.</string>
+    <string name="party_open">పార్టీ మోడ్ తెరవండి</string>
+</resources>

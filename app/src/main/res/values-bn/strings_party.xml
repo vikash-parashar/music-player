@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Party mode: many phones play one song in sync. -->
+<resources>
+    <string name="party_title">পার্টি মোড</string>
+    <string name="party_tagline">একটি গান অনেক ফোনে একই সেকেন্ডে বাজান, যেন একটি বড় স্পিকার।</string>
+    <string name="party_start">পার্টি শুরু করুন</string>
+    <string name="party_start_desc">এখন যে গানটি চলছে সেটি বাজবে, তারপর আপনার সারির বাকি গান। বন্ধুরা কোড দিয়ে যোগ দেবে।</string>
+    <string name="party_need_song">আগে এই ফোনে রাখা একটি গান চালান, তারপর পার্টি শুরু করুন।</string>
+    <string name="party_join">পার্টিতে যোগ দিন</string>
+    <string name="party_code_hint">৪ অঙ্কের পার্টি কোড</string>
+    <string name="party_address_hint">হোস্টের ঠিকানা (হোস্টের ফোনে দেখা যায়)</string>
+    <string name="party_cant_find">পার্টি খুঁজে পাচ্ছেন না? ঠিকানা লিখুন</string>
+    <string name="party_join_button">যোগ দিন</string>
+    <string name="party_same_wifi">সব ফোন একই ওয়াই-ফাইতে থাকুক, অথবা হোস্ট ফোনের হটস্পটে যুক্ত থাকুক। ইন্টারনেট লাগবে না। প্রতিটি ফোনে Ampli থাকতে হবে।</string>
+    <string name="party_bt_note">ফোনের নিজের স্পিকারে সবচেয়ে ভালো শোনায়। ব্লুটুথ ইয়ারফোনে শব্দ একটু দেরিতে আসে, সময় মেলানোর স্লাইডার দিয়ে ঠিক করুন।</string>
+    <string name="party_ok">ঠিক আছে</string>
+    <string name="party_full_free_ask_host">১০টি ফোন পর্যন্ত পার্টির জন্য হোস্টকে Ampli Pro নিতে বলুন।</string>
+    <string name="party_opening">পার্টি খুলছে…</string>
+    <string name="party_searching">পার্টি খোঁজা হচ্ছে…</string>
+    <string name="party_cancel">বাতিল</string>
+    <string name="party_code_label">পার্টি কোড</string>
+    <string name="party_address">ঠিকানা: %1$s</string>
+    <string name="party_phones">%2$d-এর মধ্যে %1$dটি ফোন</string>
+    <string name="party_pro_more">১০টি ফোন পর্যন্ত Pro নিন</string>
+    <string name="party_downloading">হোস্ট থেকে গান আসছে…</string>
+    <string name="party_waiting">হোস্টের অপেক্ষা</string>
+    <string name="party_previous">আগের</string>
+    <string name="party_play">চালান</string>
+    <string name="party_pause">থামান</string>
+    <string name="party_next">পরের</string>
+    <string name="party_volume">ভলিউম</string>
+    <string name="party_host_controls">শুধু হোস্ট গান বদলাতে পারে</string>
+    <string name="party_only_host">শুধু আমি গান নিয়ন্ত্রণ করব</string>
+    <string name="party_sync">এই ফোনের সময় মেলানো</string>
+    <string name="party_sync_desc">এই ফোনের শব্দ একটু আগে বা পিছনে? মিলে না যাওয়া পর্যন্ত স্লাইডার সরান।</string>
+    <string name="party_sync_value">%1$d মিলিসেকেন্ড</string>
+    <string name="party_invite">বন্ধুদের ডাকুন</string>
+    <string name="party_invite_text">Ampli-তে আমার মিউজিক পার্টিতে যোগ দিন: %1$s</string>
+    <string name="party_end">পার্টি বন্ধ করুন</string>
+    <string name="party_leave">পার্টি ছাড়ুন</string>
+    <string name="party_err_not_found">এই কোডের কোনো পার্টি পাওয়া যায়নি। কোড দেখুন এবং দুটি ফোন একই ওয়াই-ফাই বা হটস্পটে আছে কিনা দেখুন।</string>
+    <string name="party_err_code">ভুল পার্টি কোড।</string>
+    <string name="party_err_full_free">এই পার্টি পূর্ণ। ফ্রি পার্টিতে ৩টি ফোন পর্যন্ত থাকতে পারে।</string>
+    <string name="party_err_full">এই পার্টি পূর্ণ (১০টি ফোন)।</string>
+    <string name="party_err_lost">পার্টির সঙ্গে সংযোগ বিচ্ছিন্ন।</string>
+    <string name="party_err_ended">হোস্ট পার্টি বন্ধ করেছেন।</string>
+    <string name="party_err_network">পার্টি শুরু করা যায়নি। ওয়াই-ফাই বা হটস্পট চালু করে আবার চেষ্টা করুন।</string>
+    <string name="party_err_version">এই পার্টিতে যোগ দিতে দুটি ফোনেই Ampli আপডেট করুন।</string>
+    <string name="party_settings_desc">অনেক ফোনকে একটি স্পিকার বানান: প্রতিটি ফোনে একই গান, একই সেকেন্ডে।</string>
+    <string name="party_open">পার্টি মোড খুলুন</string>
+</resources>

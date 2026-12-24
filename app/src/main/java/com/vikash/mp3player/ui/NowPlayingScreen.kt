@@ -85,6 +85,7 @@ import com.vikash.mp3player.playback.PlayerUiState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.input.pointer.pointerInput
@@ -119,6 +120,8 @@ fun NowPlayingScreen(
     onStartRadio: () -> Unit = {},
     /** Pro: Smart shuffle on/off (free users get the Pro screen). */
     onSmartShuffle: (Boolean) -> Unit = {},
+    /** Party mode: play this song on many phones at once. */
+    onParty: () -> Unit = {},
 ) {
     androidx.compose.runtime.LaunchedEffect(Unit) { com.vikash.mp3player.data.OwnerHooks.event("feature_record_player") }
     var showCast by remember { mutableStateOf(false) }
@@ -219,6 +222,7 @@ fun NowPlayingScreen(
                     Icon(if (casting) Icons.Default.CastConnected else Icons.Default.Cast, stringResource(R.string.cast_play_on_tv),
                         tint = if (casting) MaterialTheme.colorScheme.primary else androidx.compose.material3.LocalContentColor.current)
                 }
+                IconButton(onClick = onParty) { Icon(Icons.Default.Groups, stringResource(R.string.party_title)) }
                 IconButton(onClick = onCarMode) { Icon(Icons.Default.DirectionsCar, stringResource(R.string.car_mode)) }
                 IconButton(onClick = onSetRingtone) { Icon(Icons.Default.RingVolume, stringResource(R.string.song_set_ringtone)) }
                 IconButton(onClick = { showQueue = !showQueue }) { Icon(Icons.Default.QueueMusic, stringResource(R.string.player_queue)) }

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Party mode: many phones play one song in sync. -->
+<resources>
+    <string name="party_title">Partymodus</string>
+    <string name="party_tagline">Ein Song auf vielen Handys in derselben Sekunde, wie ein großer Lautsprecher.</string>
+    <string name="party_start">Party starten</string>
+    <string name="party_start_desc">Spielt den Song, den du gerade hörst, und dann den Rest deiner Warteschlange. Freunde treten mit einem Code bei.</string>
+    <string name="party_need_song">Spiele zuerst einen Song ab, der auf diesem Handy gespeichert ist, und starte dann die Party.</string>
+    <string name="party_join">Party beitreten</string>
+    <string name="party_code_hint">4-stelliger Party-Code</string>
+    <string name="party_address_hint">Host-Adresse (steht auf dem Host-Handy)</string>
+    <string name="party_cant_find">Party nicht gefunden? Adresse eingeben</string>
+    <string name="party_join_button">Beitreten</string>
+    <string name="party_same_wifi">Alle Handys müssen im selben WLAN sein oder mit dem Hotspot des Host-Handys verbunden. Kein Internet nötig. Jedes Handy braucht Ampli.</string>
+    <string name="party_bt_note">Klingt am besten über die eigenen Lautsprecher der Handys. Bluetooth-Kopfhörer spielen etwas verzögert; das lässt sich mit dem Timing-Regler ausgleichen.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Bitte den Host, Ampli Pro zu holen, für Partys mit bis zu 10 Handys.</string>
+    <string name="party_opening">Party wird geöffnet…</string>
+    <string name="party_searching">Party wird gesucht…</string>
+    <string name="party_cancel">Abbrechen</string>
+    <string name="party_code_label">Party-Code</string>
+    <string name="party_address">Adresse: %1$s</string>
+    <string name="party_phones">%1$d von %2$d Handys</string>
+    <string name="party_pro_more">Pro für bis zu 10 Handys holen</string>
+    <string name="party_downloading">Song wird vom Host geladen…</string>
+    <string name="party_waiting">Warten auf den Host</string>
+    <string name="party_previous">Zurück</string>
+    <string name="party_play">Abspielen</string>
+    <string name="party_pause">Pause</string>
+    <string name="party_next">Weiter</string>
+    <string name="party_volume">Lautstärke</string>
+    <string name="party_host_controls">Nur der Host kann die Musik ändern</string>
+    <string name="party_only_host">Nur ich steuere die Musik</string>
+    <string name="party_sync">Timing auf diesem Handy</string>
+    <string name="party_sync_desc">Klingt dieses Handy etwas zu spät oder zu früh? Verschiebe den Regler, bis es passt.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Freunde einladen</string>
+    <string name="party_invite_text">Komm zu meiner Musikparty in Ampli: %1$s</string>
+    <string name="party_end">Party beenden</string>
+    <string name="party_leave">Party verlassen</string>
+    <string name="party_err_not_found">Keine Party mit diesem Code gefunden. Prüfe den Code und ob beide Handys im selben WLAN oder Hotspot sind.</string>
+    <string name="party_err_code">Falscher Party-Code.</string>
+    <string name="party_err_full_free">Diese Party ist voll. Kostenlose Partys haben bis zu 3 Handys.</string>
+    <string name="party_err_full">Diese Party ist voll (10 Handys).</string>
+    <string name="party_err_lost">Verbindung zur Party verloren.</string>
+    <string name="party_err_ended">Der Host hat die Party beendet.</string>
+    <string name="party_err_network">Die Party konnte nicht starten. Schalte WLAN oder deinen Hotspot ein und versuche es erneut.</string>
+    <string name="party_err_version">Aktualisiere Ampli auf beiden Handys, um dieser Party beizutreten.</string>
+    <string name="party_settings_desc">Mach viele Handys zu einem Lautsprecher: derselbe Song, in derselben Sekunde, auf jedem Handy.</string>
+    <string name="party_open">Partymodus öffnen</string>
+</resources>
