@@ -4,4 +4,7 @@
     <string name="skin_dusk">Çöl Alacakaranlığı</string>
     <string name="skin_emerald">Demir Zümrüt</string>
     <string name="skin_collision">Çarpışma Modu</string>
+    <string name="skin_romance">Nostaljik Romantizm</string>
+    <string name="skin_siren">Siren Gecesi</string>
+    <string name="skin_quest">Kadim Yolculuk</string>
 </resources>

@@ -37,7 +37,14 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
     // Iron Emerald: steel plates with an emerald energy seam and a slow "time ring".
     Emerald("emerald", R.string.skin_emerald),
     // Collision Mode: two worlds meeting, soft gold lightning on the left, retro green signal on the right.
-    Collision("collision", R.string.skin_collision);
+    Collision("collision", R.string.skin_collision),
+    // Film-mood looks, round 2 (owner OK 2026-12-24), timed to big releases but with original art only.
+    // Vintage Romance: sepia brown, dusty rose and old gold; film-reel edges and drifting petals.
+    Romance("romance", R.string.skin_romance),
+    // Siren Night: midnight navy with red and blue light taking turns, light rain over a skyline.
+    Siren("siren", R.string.skin_siren),
+    // Ancient Quest: carved stone brown, gold and teal; a carved border, map paths and rising dust.
+    Quest("quest", R.string.skin_quest);
 
     /** Looks everyone can use without Pro. */
     val free: Boolean get() = this == Classic || this == Ampli || this == Neu || this == Studio
@@ -47,7 +54,7 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
         val Default = Ampli
 
         /** Looks that draw moving effects behind the screens (off in Battery Saver / no animations). */
-        val animated = setOf(Dusk, Emerald, Collision)
+        val animated = setOf(Dusk, Emerald, Collision, Romance, Siren, Quest)
 
         /**
          * Built but not offered yet. Collision Mode will be sold in the Cataclysm Plan, so it stays

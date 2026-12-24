@@ -4,4 +4,7 @@
     <string name="skin_dusk">Crépuscule du désert</string>
     <string name="skin_emerald">Émeraude de fer</string>
     <string name="skin_collision">Mode collision</string>
+    <string name="skin_romance">Romance rétro</string>
+    <string name="skin_siren">Nuit des sirènes</string>
+    <string name="skin_quest">Quête ancienne</string>
 </resources>

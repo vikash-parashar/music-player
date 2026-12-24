@@ -4,4 +4,7 @@
     <string name="skin_dusk">沙漠黄昏</string>
     <string name="skin_emerald">钢铁翡翠</string>
     <string name="skin_collision">碰撞模式</string>
+    <string name="skin_romance">复古浪漫</string>
+    <string name="skin_siren">警笛之夜</string>
+    <string name="skin_quest">远古探险</string>
 </resources>

@@ -152,6 +152,24 @@ fun skinSpec(skin: UiSkin, dark: Boolean, hapticsOn: Boolean = true): SkinSpec =
         tactile = Color(0xFF221F2A), tactileInk = Color(0xFFF1EEE6), tactileAccent = Color(0xFFF5C451), onTactileAccent = Color(0xFF0B0A10),
         accentHue = 45f, haptic = KEY, hapticsOn = hapticsOn, flat = true,
     )
+    UiSkin.Romance -> SkinSpec(
+        skin, true, SurfaceStyle.Tile, Brush.verticalGradient(0f to Color(0xFF3A231C), 0.4f to Color(0xFF241814), 1f to Color(0xFF241814)),
+        card = Color(0xFF35251E), edge = Color(0xFF4E382D), corner = 18.dp, shadowDark = Color(0x66000000),
+        tactile = Color(0xFF3D2B23), tactileInk = Color(0xFFF3E6D3), tactileAccent = Color(0xFFD9776A), onTactileAccent = Color(0xFF241814),
+        accentHue = 8f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
+    )
+    UiSkin.Siren -> SkinSpec(
+        skin, true, SurfaceStyle.Tile, Brush.verticalGradient(0f to Color(0xFF121A2E), 0.4f to Color(0xFF0A0E18), 1f to Color(0xFF0A0E18)),
+        card = Color(0xFF141A28), edge = Color(0xFF263048), corner = 14.dp, shadowDark = Color(0x66000000),
+        tactile = Color(0xFF1B2233), tactileInk = Color(0xFFE8EDF6), tactileAccent = Color(0xFFFF5A5F), onTactileAccent = Color(0xFF0A0E18),
+        accentHue = 358f, haptic = KEY, hapticsOn = hapticsOn, flat = true,
+    )
+    UiSkin.Quest -> SkinSpec(
+        skin, true, SurfaceStyle.Tile, Brush.verticalGradient(0f to Color(0xFF2E2414), 0.4f to Color(0xFF1C1710), 1f to Color(0xFF1C1710)),
+        card = Color(0xFF2A2318), edge = Color(0xFF453923), corner = 16.dp, shadowDark = Color(0x66000000),
+        tactile = Color(0xFF332A1C), tactileInk = Color(0xFFF2E5C8), tactileAccent = Color(0xFFD9A441), onTactileAccent = Color(0xFF1C1710),
+        accentHue = 40f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
+    )
     // Night look: always dark, the ring around each key glows like an LED.
     UiSkin.Midnight -> SkinSpec(
         skin, true, SurfaceStyle.Raised, Brush.verticalGradient(listOf(Color(0xFF16171C), Color(0xFF16171C))),
@@ -333,6 +351,9 @@ fun skinColorScheme(skin: UiSkin, dark: Boolean): ColorScheme? = when (skin) {
     UiSkin.Dusk -> scheme(true, Color(0xFFE8792B), Color(0xFF1B110C), Color(0xFF1B110C), Color(0xFF2A1B13), Color(0xFF2E1E15), Color(0xFFF4E6D0), Color(0xFFBFA588), Color(0xFF4A3324))
     UiSkin.Emerald -> scheme(true, Color(0xFF22B573), Color(0xFF0E1213), Color(0xFF0E1213), Color(0xFF172022), Color(0xFF1A2426), Color(0xFFE4EBEA), Color(0xFF98A8A8), Color(0xFF2C383B))
     UiSkin.Collision -> scheme(true, Color(0xFFF5C451), Color(0xFF0B0A10), Color(0xFF0B0A10), Color(0xFF16141C), Color(0xFF1A1820), Color(0xFFF1EEE6), Color(0xFFA9A3B4), Color(0xFF2A2633))
+    UiSkin.Romance -> scheme(true, Color(0xFFD9776A), Color(0xFF241814), Color(0xFF241814), Color(0xFF35251E), Color(0xFF3A2921), Color(0xFFF3E6D3), Color(0xFFCDB8A0), Color(0xFF4E382D))
+    UiSkin.Siren -> scheme(true, Color(0xFFFF5A5F), Color(0xFF0A0E18), Color(0xFF0A0E18), Color(0xFF141A28), Color(0xFF181F2F), Color(0xFFE8EDF6), Color(0xFFA3AEC2), Color(0xFF263048))
+    UiSkin.Quest -> scheme(true, Color(0xFFD9A441), Color(0xFF1C1710), Color(0xFF1C1710), Color(0xFF2A2318), Color(0xFF30281B), Color(0xFFF2E5C8), Color(0xFFC9B78F), Color(0xFF453923))
     UiSkin.Midnight -> scheme(true, Color(0xFFA78BFA), Color(0xFF16171C), Color(0xFF16171C), Color(0xFF1F2027), Color(0xFF22232B), Color(0xFFECEDF3), Color(0xFF9A9CAA), Color(0xFF2E3038))
     UiSkin.Keys -> if (dark) scheme(true, Color(0xFFFB923C), Color(0xFF24201A), Color(0xFF24201A), Color(0xFF332D24), Color(0xFF3B342A), Color(0xFFF1E7CF), Color(0xFFB3A68D), Color(0xFF4A4134))
         else scheme(false, Color(0xFFC2410C), Color.White, Color(0xFFEFE6D2), Color(0xFFFBF5E6), Color(0xFFFBF5E6), Color(0xFF2B2620), Color(0xFF6E6455), Color(0xFFD8CBAE))
@@ -365,8 +386,8 @@ fun skinShapes(skin: UiSkin): Shapes? {
         UiSkin.Minimal -> listOf(2, 4, 6, 8, 12)
         UiSkin.Studio -> listOf(6, 8, 12, 16, 22)
         UiSkin.Ampli -> listOf(8, 12, 16, 20, 24)
-        UiSkin.Glass, UiSkin.Neu, UiSkin.Paper, UiSkin.Midnight, UiSkin.Dusk -> listOf(12, 16, 20, 24, 28)
-        UiSkin.Emerald, UiSkin.Collision -> listOf(8, 12, 14, 18, 22)
+        UiSkin.Glass, UiSkin.Neu, UiSkin.Paper, UiSkin.Midnight, UiSkin.Dusk, UiSkin.Romance, UiSkin.Quest -> listOf(12, 16, 20, 24, 28)
+        UiSkin.Emerald, UiSkin.Collision, UiSkin.Siren -> listOf(8, 12, 14, 18, 22)
         UiSkin.Keys -> listOf(6, 8, 12, 14, 16)
         UiSkin.Jelly, UiSkin.Bubble -> listOf(16, 20, 24, 28, 32)
         UiSkin.Sticker, UiSkin.Arcade -> listOf(10, 14, 18, 22, 24)
@@ -408,6 +429,9 @@ fun skinTypography(skin: UiSkin, base: Typography): Typography? = when (skin) {
     UiSkin.Paper -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Midnight -> base.headings { it.copy(fontWeight = FontWeight.SemiBold) }
     UiSkin.Dusk -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp) }
+    UiSkin.Romance -> base.headings { it.copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold) }
+    UiSkin.Quest -> base.headings { it.copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp) }
+    UiSkin.Siren -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp) }
     UiSkin.Emerald, UiSkin.Collision -> base.headings { it.copy(fontFamily = condensed, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp) }
     UiSkin.Keys -> base.map { it.copy(fontFamily = FontFamily.Monospace) }
         .headings { it.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold) }
