@@ -1,0 +1,27 @@
+{
+  "packageName": "com.vikash.ampli",
+  "products": [
+    {
+      "productId": "ampli_cataclysm",
+      "purchaseOptionId": "lifetime",
+      "usd": "16.99",
+      "inr": "599",
+      "listings": {
+        "en-US": ["Cataclysm Plan", "Everything in Pro, plus the Collision look across the whole app and the Earth story in Now Playing. One-time purchase."],
+        "en-GB": ["Cataclysm Plan", "Everything in Pro, plus the Collision look across the whole app and the Earth story in Now Playing. One-time purchase."],
+        "hi-IN": ["Cataclysm Plan", "Pro की हर चीज़, साथ में पूरी app पर Collision look और Now Playing में पृथ्वी की कहानी। एक बार की खरीद।"]
+      }
+    },
+    {
+      "productId": "ampli_cataclysm_upgrade",
+      "purchaseOptionId": "lifetime",
+      "usd": "9.99",
+      "inr": "300",
+      "listings": {
+        "en-US": ["Cataclysm Plan upgrade", "For Ampli Pro owners: upgrade to the Cataclysm Plan by paying only the difference. One-time purchase."],
+        "en-GB": ["Cataclysm Plan upgrade", "For Ampli Pro owners: upgrade to the Cataclysm Plan by paying only the difference. One-time purchase."],
+        "hi-IN": ["Cataclysm Plan upgrade", "Ampli Pro वालों के लिए: सिर्फ़ बाकी रकम देकर Cataclysm Plan लें। एक बार की खरीद।"]
+      }
+    }
+  ]
+}
