@@ -21,6 +21,11 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import com.vikash.mp3player.R
 import androidx.compose.ui.platform.LocalContext
 import com.vikash.mp3player.data.UiSkin
 import kotlin.math.PI
@@ -55,11 +60,23 @@ private fun motionOff(ctx: Context): Boolean {
     }.getOrDefault(false)
 }
 
-fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float) {
+/** Two rotating Earth strips (36 frames of 160 px, from NASA Blue/Black Marble) for Collision Mode. */
+class MoodEarths(val gold: ImageBitmap, val green: ImageBitmap)
+
+@Composable
+fun rememberMoodEarths(): MoodEarths {
+    val gold = ImageBitmap.imageResource(R.drawable.mood_earth_gold)
+    val green = ImageBitmap.imageResource(R.drawable.mood_earth_green)
+    return remember(gold, green) { MoodEarths(gold, green) }
+}
+
+private const val EARTH_FRAMES = 36
+
+fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null) {
     when (skin) {
         UiSkin.Dusk -> drawDusk(t)
         UiSkin.Emerald -> drawTimeRing(t)
-        UiSkin.Collision -> drawCollision(t)
+        UiSkin.Collision -> drawCollision(t, earths)
         else -> Unit
     }
 }
@@ -114,17 +131,33 @@ private fun DrawScope.drawTimeRing(t: Float) {
 }
 
 /** Two worlds meeting: gold storm on the left, retro green signal on the right, a seam between. */
-private fun DrawScope.drawCollision(t: Float) {
+private fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float) {
+    val fw = img.width / EARTH_FRAMES
+    val f = ((t * turns * EARTH_FRAMES).toInt()) % EARTH_FRAMES
+    val d = diam.toInt()
+    drawImage(
+        img, srcOffset = IntOffset(f * fw, 0), srcSize = IntSize(fw, img.height),
+        dstOffset = IntOffset((center.x - d / 2f).toInt(), (center.y - d / 2f).toInt()), dstSize = IntSize(d, d),
+    )
+}
+
+private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?) {
     val w = size.width
     val h = size.height * 0.36f
     val push = w * 0.02f * wave(t, 2)
     val gold = Color(0xFFF5C451)
     val green = Color(0xFF3BE08A)
     val r = w * 0.24f
-    drawCircle(gold.copy(alpha = 0.10f), r, Offset(w * 0.32f + push, h * 0.55f))
-    drawCircle(gold.copy(alpha = 0.35f), r, Offset(w * 0.32f + push, h * 0.55f), style = Stroke(2f))
-    drawCircle(green.copy(alpha = 0.10f), r, Offset(w * 0.68f - push, h * 0.55f))
-    drawCircle(green.copy(alpha = 0.40f), r, Offset(w * 0.68f - push, h * 0.55f), style = Stroke(2f, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(14f, 9f))))
+    val left = Offset(w * 0.31f + push, h * 0.55f)
+    val right = Offset(w * 0.69f - push, h * 0.55f)
+    if (earths != null) {
+        // Real Earth on both sides, turning at slightly different speeds; the strip includes the glow.
+        drawEarth(earths.gold, t, 4, left, r * 2.25f)
+        drawEarth(earths.green, t, 3, right, r * 2.25f)
+    } else {
+        drawCircle(gold.copy(alpha = 0.35f), r, left, style = Stroke(2f))
+        drawCircle(green.copy(alpha = 0.40f), r, right, style = Stroke(2f))
+    }
     // retro scan lines on the right half, rolling down
     val step = 10f
     var y = (t * 12 % 1f) * step
