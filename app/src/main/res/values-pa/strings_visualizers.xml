@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 30 visualisers (Dec 2026). -->
+<resources>
+    <string name="viz_eclipse">ਸੂਰਜ ਗ੍ਰਹਿਣ</string>
+    <string name="viz_comet">ਪੂਛਲ ਤਾਰਾ</string>
+    <string name="viz_liquid_blob">ਤਰਲ ਬੁਲਬੁਲਾ</string>
+    <string name="viz_oscilloscope">ਔਸੀਲੋਸਕੋਪ</string>
+    <string name="viz_fountain">ਫੁਹਾਰਾ</string>
+    <string name="viz_star_warp">ਤਾਰਿਆਂ ਦੀ ਛਾਲ</string>
+    <string name="viz_tunnel">ਸੁਰੰਗ</string>
+    <string name="viz_hyperspace">ਹਾਈਪਰਸਪੇਸ</string>
+    <string name="viz_spectro">ਸਪੈਕਟ੍ਰੋ ਝਰਨਾ</string>
+    <string name="viz_neon_sun">ਨੀਓਨ ਸੂਰਜ</string>
+    <string name="viz_mandala">ਮੰਡਲ</string>
+    <string name="viz_galaxy">ਆਕਾਸ਼ ਗੰਗਾ</string>
+    <string name="viz_lava_lamp">ਲਾਵਾ ਲੈਂਪ</string>
+    <string name="viz_ripples">ਲਹਿਰਾਂ</string>
+    <string name="viz_hifi_led">ਹਾਈ-ਫਾਈ LED</string>
+    <string name="viz_northern_lights">ਧਰੁਵੀ ਰੋਸ਼ਨੀ</string>
+    <string name="viz_polar_bloom">ਧਰੁਵੀ ਫੁੱਲ</string>
+    <string name="viz_fireflies">ਜੁਗਨੂੰ</string>
+    <string name="viz_silk_waves">ਰੇਸ਼ਮੀ ਲਹਿਰਾਂ</string>
+    <string name="viz_planet_orbit">ਗ੍ਰਹਿ ਦਾ ਪੰਧ</string>
+    <string name="viz_constellation">ਤਾਰਾ ਮੰਡਲ</string>
+    <string name="viz_plasma">ਪਲਾਜ਼ਮਾ</string>
+    <string name="viz_sonar">ਸੋਨਾਰ</string>
+    <string name="viz_rain">ਮੀਂਹ</string>
+    <string name="viz_sound_city">ਸਾਊਂਡ ਸਿਟੀ</string>
+    <string name="viz_nebula">ਨੀਹਾਰਿਕਾ</string>
+    <string name="viz_meteor_shower">ਉਲਕਾ ਵਰਖਾ</string>
+    <string name="viz_wormhole">ਵਰਮਹੋਲ</string>
+    <string name="viz_bubbles">ਚਮਕਦੇ ਬੁਲਬੁਲੇ</string>
+    <string name="viz_pulsar">ਪਲਸਾਰ</string>
+    <string name="viz_trial_left">Pro ਅਜ਼ਮਾਇਸ਼ · %1$d ਸਕਿੰਟ</string>
+    <string name="viz_trial_over">ਤੁਹਾਡੀ 30 ਸਕਿੰਟ ਦੀ ਅਜ਼ਮਾਇਸ਼ ਖ਼ਤਮ ਹੋ ਗਈ। ਸਾਰੇ 30 ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਲਈ Pro ਲਓ।</string>
+    <string name="viz_get_pro">Pro ਲਓ</string>
+    <string name="viz_play">ਚਲਾਓ</string>
+    <string name="viz_pause">ਰੋਕੋ</string>
+    <string name="viz_pro_badge">Pro</string>
+</resources>

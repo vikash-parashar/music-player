@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 30 visualisers (Dec 2026). -->
+<resources>
+    <string name="viz_eclipse">સૂર્યગ્રહણ</string>
+    <string name="viz_comet">ધૂમકેતુ</string>
+    <string name="viz_liquid_blob">પ્રવાહી પરપોટો</string>
+    <string name="viz_oscilloscope">ઓસિલોસ્કોપ</string>
+    <string name="viz_fountain">ફુવારો</string>
+    <string name="viz_star_warp">તારાઓની છલાંગ</string>
+    <string name="viz_tunnel">ટનલ</string>
+    <string name="viz_hyperspace">હાયપરસ્પેસ</string>
+    <string name="viz_spectro">સ્પેક્ટ્રો ધોધ</string>
+    <string name="viz_neon_sun">નિયોન સૂરજ</string>
+    <string name="viz_mandala">મંડલ</string>
+    <string name="viz_galaxy">આકાશગંગા</string>
+    <string name="viz_lava_lamp">લાવા લેમ્પ</string>
+    <string name="viz_ripples">તરંગો</string>
+    <string name="viz_hifi_led">હાઈ-ફાઈ LED</string>
+    <string name="viz_northern_lights">ધ્રુવીય પ્રકાશ</string>
+    <string name="viz_polar_bloom">ધ્રુવીય ફૂલ</string>
+    <string name="viz_fireflies">આગિયા</string>
+    <string name="viz_silk_waves">રેશમી મોજાં</string>
+    <string name="viz_planet_orbit">ગ્રહની કક્ષા</string>
+    <string name="viz_constellation">નક્ષત્રમંડળ</string>
+    <string name="viz_plasma">પ્લાઝ્મા</string>
+    <string name="viz_sonar">સોનાર</string>
+    <string name="viz_rain">વરસાદ</string>
+    <string name="viz_sound_city">સાઉન્ડ સિટી</string>
+    <string name="viz_nebula">નિહારિકા</string>
+    <string name="viz_meteor_shower">ઉલ્કા વર્ષા</string>
+    <string name="viz_wormhole">વર્મહોલ</string>
+    <string name="viz_bubbles">ચમકતા પરપોટા</string>
+    <string name="viz_pulsar">પલ્સર</string>
+    <string name="viz_trial_left">Pro અજમાયશ · %1$d સે</string>
+    <string name="viz_trial_over">તમારી 30 સેકન્ડની અજમાયશ પૂરી થઈ. બધા 30 વિઝ્યુઅલાઇઝર માટે Pro લો.</string>
+    <string name="viz_get_pro">Pro લો</string>
+    <string name="viz_play">ચલાવો</string>
+    <string name="viz_pause">રોકો</string>
+    <string name="viz_pro_badge">Pro</string>
+</resources>
