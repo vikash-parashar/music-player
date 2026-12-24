@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">ഓറ</string>
+    <string name="pstyle_polaroid">പോളറോയ്ഡ്</string>
+    <string name="pstyle_sleeve">വിനൈൽ സ്ലീവ്</string>
+    <string name="pstyle_chrome">ലിക്വിഡ് ക്രോം</string>
+    <string name="pstyle_orbit">ഓർബിറ്റ്</string>
+    <string name="pstyle_hifi">ഹൈ-ഫൈ</string>
+    <string name="pstyle_water">ശാന്തമായ വെള്ളം</string>
+    <string name="pstyle_prism">ഗ്ലാസ് പ്രിസം</string>
+    <string name="np_more">കൂടുതൽ</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">ഉറക്കം</string>
+    <string name="np_tools_title">ടൂളുകൾ</string>
+    <string name="np_tools_hint">ബാറിൽ പിൻ ചെയ്യാൻ ടൂൾ അമർത്തിപ്പിടിക്കുക.</string>
+    <string name="np_more_options">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="np_style_current">സ്റ്റൈൽ: %1$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">اورا</string>
+    <string name="pstyle_polaroid">پولرائڈ</string>
+    <string name="pstyle_sleeve">ونائل سلیو</string>
+    <string name="pstyle_chrome">مائع کروم</string>
+    <string name="pstyle_orbit">مدار</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">ساکت پانی</string>
+    <string name="pstyle_prism">شیشے کا منشور</string>
+    <string name="np_more">مزید</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">نیند</string>
+    <string name="np_tools_title">ٹولز</string>
+    <string name="np_tools_hint">کسی ٹول کو بار میں لگانے کے لیے اسے دیر تک دبائیں۔</string>
+    <string name="np_more_options">مزید اختیارات</string>
+    <string name="np_style_current">اسٹائل: %1$s</string>
+</resources>

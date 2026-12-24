@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Аура</string>
+    <string name="pstyle_polaroid">Полароид</string>
+    <string name="pstyle_sleeve">Конверт пластинки</string>
+    <string name="pstyle_chrome">Жидкий хром</string>
+    <string name="pstyle_orbit">Орбита</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Тихая вода</string>
+    <string name="pstyle_prism">Стеклянная призма</string>
+    <string name="np_more">Ещё</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Сон</string>
+    <string name="np_tools_title">Инструменты</string>
+    <string name="np_tools_hint">Удерживайте инструмент, чтобы закрепить его на панели.</string>
+    <string name="np_more_options">Другие параметры</string>
+    <string name="np_style_current">Стиль: %1$s</string>
+</resources>
