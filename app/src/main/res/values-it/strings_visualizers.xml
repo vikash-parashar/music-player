@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 30 visualisers (Dec 2026). -->
+<resources>
+    <string name="viz_eclipse">Eclissi</string>
+    <string name="viz_comet">Cometa</string>
+    <string name="viz_liquid_blob">Goccia liquida</string>
+    <string name="viz_oscilloscope">Oscilloscopio</string>
+    <string name="viz_fountain">Fontana</string>
+    <string name="viz_star_warp">Salto stellare</string>
+    <string name="viz_tunnel">Tunnel</string>
+    <string name="viz_hyperspace">Iperspazio</string>
+    <string name="viz_spectro">Cascata spettrale</string>
+    <string name="viz_neon_sun">Sole al neon</string>
+    <string name="viz_mandala">Mandala</string>
+    <string name="viz_galaxy">Galassia</string>
+    <string name="viz_lava_lamp">Lampada lava</string>
+    <string name="viz_ripples">Increspature</string>
+    <string name="viz_hifi_led">LED Hi-Fi</string>
+    <string name="viz_northern_lights">Aurora boreale</string>
+    <string name="viz_polar_bloom">Fiore polare</string>
+    <string name="viz_fireflies">Lucciole</string>
+    <string name="viz_silk_waves">Onde di seta</string>
+    <string name="viz_planet_orbit">Orbita planetaria</string>
+    <string name="viz_constellation">Costellazione</string>
+    <string name="viz_plasma">Plasma</string>
+    <string name="viz_sonar">Sonar</string>
+    <string name="viz_rain">Pioggia</string>
+    <string name="viz_sound_city">Città del suono</string>
+    <string name="viz_nebula">Nebulosa</string>
+    <string name="viz_meteor_shower">Pioggia di meteore</string>
+    <string name="viz_wormhole">Wormhole</string>
+    <string name="viz_bubbles">Bolle luminose</string>
+    <string name="viz_pulsar">Pulsar</string>
+    <string name="viz_trial_left">Prova Pro · %1$d s</string>
+    <string name="viz_trial_over">La prova di 30 secondi è finita. Passa a Pro per tenere tutti i 30 visualizzatori.</string>
+    <string name="viz_get_pro">Passa a Pro</string>
+    <string name="viz_play">Riproduci</string>
+    <string name="viz_pause">Pausa</string>
+    <string name="viz_pro_badge">Pro</string>
+</resources>

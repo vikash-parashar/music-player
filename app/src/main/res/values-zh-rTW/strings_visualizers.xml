@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 30 visualisers (Dec 2026). -->
+<resources>
+    <string name="viz_eclipse">日蝕</string>
+    <string name="viz_comet">彗星</string>
+    <string name="viz_liquid_blob">流體泡</string>
+    <string name="viz_oscilloscope">示波器</string>
+    <string name="viz_fountain">噴泉</string>
+    <string name="viz_star_warp">星際躍遷</string>
+    <string name="viz_tunnel">隧道</string>
+    <string name="viz_hyperspace">超空間</string>
+    <string name="viz_spectro">頻譜瀑布</string>
+    <string name="viz_neon_sun">霓虹太陽</string>
+    <string name="viz_mandala">曼陀羅</string>
+    <string name="viz_galaxy">銀河</string>
+    <string name="viz_lava_lamp">熔岩燈</string>
+    <string name="viz_ripples">漣漪</string>
+    <string name="viz_hifi_led">Hi-Fi LED</string>
+    <string name="viz_northern_lights">北極光</string>
+    <string name="viz_polar_bloom">極地花</string>
+    <string name="viz_fireflies">螢火蟲</string>
+    <string name="viz_silk_waves">絲綢波浪</string>
+    <string name="viz_planet_orbit">行星軌道</string>
+    <string name="viz_constellation">星座</string>
+    <string name="viz_plasma">電漿</string>
+    <string name="viz_sonar">聲納</string>
+    <string name="viz_rain">雨</string>
+    <string name="viz_sound_city">聲音之城</string>
+    <string name="viz_nebula">星雲</string>
+    <string name="viz_meteor_shower">流星雨</string>
+    <string name="viz_wormhole">蟲洞</string>
+    <string name="viz_bubbles">發光氣泡</string>
+    <string name="viz_pulsar">脈衝星</string>
+    <string name="viz_trial_left">Pro 試用 · %1$d 秒</string>
+    <string name="viz_trial_over">30 秒試用已結束。取得 Pro 即可保留全部 30 種視覺效果。</string>
+    <string name="viz_get_pro">取得 Pro</string>
+    <string name="viz_play">播放</string>
+    <string name="viz_pause">暫停</string>
+    <string name="viz_pro_badge">Pro</string>
+</resources>
