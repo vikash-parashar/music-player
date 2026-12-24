@@ -1,6 +1,6 @@
 Ampli lit la musique déjà présente sur votre téléphone. Pas de compte, pas d'inscription, pas besoin d'internet. Vos titres et vos écoutes restent sur votre appareil.
 
-Les fonctions de base sont gratuites. Ampli Pro, achat unique sans abonnement, retire les pubs et débloque les extras (Pro). Les nouveaux utilisateurs ont Pro gratuit pendant 14 jours.
+Les fonctions de base sont gratuites. Ampli Pro, achat unique sans abonnement, retire les pubs et débloque les extras (Pro). Pro offert 14 jours aux nouveaux utilisateurs.
 
 ★ VOTRE BIBLIOTHÈQUE, HORS LIGNE
 • Trouve chaque titre sur le téléphone et la carte SD : MP3, FLAC, WAV, M4A, AAC, OGG, OPUS et plus
@@ -8,7 +8,7 @@ Les fonctions de base sont gratuites. Ampli Pro, achat unique sans abonnement, r
 • Masquez les notes vocales, les enregistrements d'appels ou tout dossier
 • Listes intelligentes : favoris, les plus écoutés, ajoutés récemment, jamais écoutés
 • NOUVEAU : badge Lossless et liste Lossless pour les titres FLAC, WAV et ALAC, en pleine qualité
-• NOUVEAU : importez vos playlists d'autres applis musicales. Ampli les recrée avec les titres de votre téléphone et garde une liste d'envies pour ceux qui manquent
+• NOUVEAU : importez vos playlists d'autres applis musicales. Ampli les recrée avec vos titres et note ceux qui manquent
 • Éditeur de tags, recherche de pochettes, doublons, import M3U
 • Playlists intelligentes qui se remplissent seules (1 gratuite, illimitées avec Pro)
 • Coffre privé : cachez des titres derrière un code PIN (Pro)
@@ -19,8 +19,9 @@ Les fonctions de base sont gratuites. Ampli Pro, achat unique sans abonnement, r
 • Paroles synchronisées depuis vos fichiers .lrc, cartes de paroles à partager
 • File d'attente, minuteur de sommeil, secouer pour passer, boutons du casque, reprise là où vous étiez
 • Commandes sur l'écran de verrouillage, widgets (2 gratuits, plus avec Pro)
-• Styles de lecteur cassette, vinyle et voiture (styles en plus avec Pro)
-• Visualiseur plein écran et lecture aléatoire intelligente (Pro)
+• Styles de lecteur : Ampli Tape, Record, Aura, Polaroid gratuits, 9 de plus avec Pro
+• 30 visualiseurs plein écran : Neon Sun gratuit, 29 avec Pro
+• Lecture aléatoire intelligente (Pro)
 
 ★ SON
 • Égaliseur avec préréglages pour chaque haut-parleur, casque et appareil Bluetooth
@@ -30,26 +31,25 @@ Les fonctions de base sont gratuites. Ampli Pro, achat unique sans abonnement, r
 • Sortie Hi-Res et lecture bit-perfect sur DAC USB, sur les téléphones compatibles (Pro)
 
 ★ NOUVEAU : MODE DJ (Pro)
-Mixez 2 ou 3 titres comme un DJ : formes d'onde, crossfader, basses, volume et vitesse pour chaque platine.
+Mixez 2 ou 3 titres comme un DJ : formes d'onde, crossfader, SYNC du tempo, basses et vitesse par platine. Enregistrez votre mix.
 
 ★ NOUVEAU : MODE FÊTE
 Un même titre sur plusieurs téléphones à la même seconde, comme une grande enceinte. Même Wi-Fi ou point d'accès, sans internet. Jusqu'à 3 téléphones gratuits, jusqu'à 10 avec Pro.
 
 ★ SUR LA ROUTE
-• Mode voiture avec grands boutons et recherche vocale
-• Compatible Android Auto
+• Mode voiture avec grands boutons et recherche vocale, Android Auto
 
 ★ ET AUSSI
 • Transfert Wi-Fi : envoyez des titres depuis l'ordinateur, sans câble
 • Créateur de sonneries et de vidéos de statut (HD avec Pro)
 • Sauvegarde et restauration des playlists, favoris et réglages
-• Réveil en musique et mixeur de sons pour dormir : pluie, vagues, ventilateur et feu (Pro)
+• Réveil en musique et sons pour dormir : pluie, vagues, feu (Pro)
 • Lecteur vidéo avec sous-titres, image dans l'image et lecture en arrière-plan (Pro)
 • Diffusion sur TV ou enceinte avec Chromecast (Pro)
 • NOUVEAU : 30 langues, dont le français
 
 ★ APPARENCE
-Thèmes clair et sombre. Thèmes, barres, couvertures d'écran de verrouillage et looks cassette en plus avec Pro ou le Cassette & Themes Pack.
+Thèmes clair et sombre. NOUVEAU, animés avec Pro : Desert Dusk, Iron Emerald, Vintage Romance, Siren Night, Ancient Quest. Thèmes, barres, couvertures et looks cassette en plus avec Pro ou le Cassette & Themes Pack.
 
 ★ FORMULES
 • Gratuit : tout ce qui n'est pas marqué (Pro) ci-dessus, avec des pubs.

@@ -8,7 +8,7 @@ Alle Grundfunktionen sind kostenlos. Ampli Pro ist ein einmaliger Kauf, kein Abo
 • Sprachnachrichten, Anrufaufnahmen oder beliebige Ordner ausblenden
 • Intelligente Listen: Favoriten, meistgespielt, neu hinzugefügt, nie gespielt
 • NEU: Lossless-Abzeichen und eine Lossless-Liste für FLAC-, WAV- und ALAC-Songs, in voller Qualität
-• NEU: Playlists aus anderen Musik-Apps mitnehmen. Ampli baut sie aus den Songs auf deinem Handy nach und merkt sich fehlende Songs auf einer Wunschliste
+• NEU: Playlists aus anderen Musik-Apps mitnehmen. Ampli baut sie aus deinen Songs nach und merkt sich fehlende
 • Tag-Editor, Cover-Suche, Duplikat-Finder, M3U-Import
 • Smarte Playlists, die sich selbst füllen (1 kostenlos, unbegrenzt mit Pro)
 • Privater Tresor: Songs hinter einer PIN verstecken (Pro)
@@ -19,8 +19,9 @@ Alle Grundfunktionen sind kostenlos. Ampli Pro ist ein einmaliger Kauf, kein Abo
 • Synchronisierte Songtexte aus deinen .lrc-Dateien, Songtext-Karten zum Teilen
 • Warteschlange, Sleep-Timer, Schütteln zum Überspringen, Headset-Tasten, Fortsetzen an der letzten Stelle
 • Steuerung auf dem Sperrbildschirm und in der Benachrichtigung, Widgets (2 kostenlos, mehr mit Pro)
-• Kassetten-, Schallplatten- und Auto-Playerstile (weitere Stile mit Pro)
-• Vollbild-Visualizer und Smart Shuffle (Pro)
+• Playerstile: Ampli Tape, Record, Aura, Polaroid gratis, 9 weitere mit Pro
+• 30 Vollbild-Visualizer: Neon Sun gratis, 29 mit Pro
+• Smart Shuffle (Pro)
 
 ★ SOUND
 • Equalizer mit Presets für jeden Lautsprecher, Kopfhörer und jedes Bluetooth-Gerät
@@ -30,28 +31,27 @@ Alle Grundfunktionen sind kostenlos. Ampli Pro ist ein einmaliger Kauf, kein Abo
 • Hi-Res-Ausgabe und bitgenaue Wiedergabe über USB-DAC auf unterstützten Handys (Pro)
 
 ★ NEU: DJ-MODUS (Pro)
-Mische 2 oder 3 Songs wie ein DJ: Wellenformen, Crossfader, Bass, Lautstärke und Tempo pro Deck.
+Mische 2 oder 3 Songs wie ein DJ: Wellenformen, Crossfader, Beat-SYNC, Bass und Tempo pro Deck. Mix aufnehmen.
 
 ★ NEU: PARTY-MODUS
 Ein Song auf vielen Handys in derselben Sekunde, wie ein großer Lautsprecher. Im selben WLAN oder Hotspot, ohne Internet. Bis zu 3 Handys kostenlos, bis zu 10 mit Pro.
 
 ★ FÜR UNTERWEGS
-• Automodus mit großen Tasten und Sprachsuche
-• Android Auto wird unterstützt
-• Automodus öffnet sich auf Wunsch, sobald das Auto-Bluetooth verbunden ist
+• Automodus mit großen Tasten und Sprachsuche, Android Auto
+• Öffnet sich auf Wunsch mit dem Auto-Bluetooth
 
 ★ MEHR
 • WLAN-Übertragung: Songs vom Computer senden, ohne Kabel
 • Klingelton-Ersteller und Status-Video-Ersteller (HD mit Pro)
 • Hörstatistiken und dein Musikjahr
 • Sicherung und Wiederherstellung von Playlists, Favoriten und Einstellungen
-• Musik-Wecker und Schlafklänge-Mixer: Regen, Wellen, Ventilator und Feuer (Pro)
+• Musik-Wecker und Schlafklänge: Regen, Wellen, Feuer (Pro)
 • Videoplayer mit Untertiteln, Bild-im-Bild und Hintergrundwiedergabe (Pro)
 • Auf Fernseher oder Lautsprecher abspielen mit Chromecast (Pro)
-• NEU: 30 App-Sprachen, darunter Deutsch, Französisch, Spanisch, Türkisch und Polnisch
+• NEU: 30 App-Sprachen, darunter Deutsch und Türkisch
 
 ★ LOOKS
-Helles und dunkles Design. Weitere Designs, Leisten, Sperrbildschirm-Cover und Kassetten-Looks mit Pro oder dem Cassette & Themes Pack.
+Helles und dunkles Design. NEU, animiert mit Pro: Desert Dusk, Iron Emerald, Vintage Romance, Siren Night, Ancient Quest. Weitere Designs, Leisten, Sperrbildschirm-Cover und Kassetten-Looks mit Pro oder dem Cassette & Themes Pack.
 
 ★ PLÄNE
 • Kostenlos: alles oben, was nicht mit (Pro) markiert ist, mit Werbung.

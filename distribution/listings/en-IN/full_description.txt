@@ -20,8 +20,9 @@ Every core feature is free. Ampli Pro is a one-time purchase, not a subscription
 • Synced lyrics from your .lrc files, lyric cards to share
 • Queue, sleep timer, shake to skip, headset button shortcuts, resume where you left off
 • Lock-screen and notification controls, home-screen widgets (2 free, more with Pro)
-• Cassette, record and car player styles (extra styles with Pro)
-• Full-screen visualizer and smart shuffle (Pro)
+• Player styles: Ampli Tape, Record, Aura and Polaroid free, 9 more with Pro
+• 30 full-screen visualizers: Neon Sun free, 29 with Pro
+• Smart shuffle (Pro)
 
 ★ SOUND
 • Equalizer with presets for each speaker, headphone and Bluetooth device
@@ -31,29 +32,28 @@ Every core feature is free. Ampli Pro is a one-time purchase, not a subscription
 • Hi-Res output and bit-perfect USB DAC playback on supported phones (Pro)
 
 ★ NEW: DJ MODE (Pro)
-Mix 2 or 3 songs like a DJ: waveforms, crossfader, bass, volume and speed for each deck.
+Mix 2 or 3 songs like a DJ: waveforms, crossfader, beat SYNC, bass and speed for each deck. Record your mix.
 
 ★ NEW: PARTY MODE
 Play one song on many phones at the same second, like one big speaker. Works on the same Wi-Fi or hotspot, no internet. Up to 3 phones free, up to 10 with Pro.
 
 ★ MADE FOR THE ROAD
-• Car mode with big buttons and voice search
-• Android Auto support
-• Car mode can open by itself when your phone connects to the car's Bluetooth
+• Car mode with big buttons and voice search, Android Auto support
+• Opens by itself when your phone joins the car's Bluetooth
 
 ★ MORE
 • Wi-Fi transfer: send songs from your computer, no cable
 • Ringtone maker and Status video maker (HD with Pro)
-• Listening stats and your year in music
+• Listening stats, your year in music
 • Ampli Stories: audio series in short episodes, first episodes free
 • Backup and restore of playlists, favourites and settings
 • Music alarm and sleep sounds mixer: rain, waves, fan and fire (Pro)
 • Video player with subtitles, picture-in-picture and background play (Pro)
 • Play on your TV or speaker with Chromecast (Pro)
-• NEW: 30 app languages, including Hindi, Bengali, Tamil, Telugu, Marathi, Arabic, Urdu, Spanish, French, German, Russian, Japanese and Chinese
+• NEW: 30 app languages, including Hindi, Tamil, Arabic, Spanish and Japanese
 
 ★ LOOKS
-Light and dark themes with a soft night colour. Extra themes, bottom bars, lock-screen covers, seek bars and cassette looks come with Pro or the small Cassette & Themes Pack.
+Light and dark themes. NEW animated Pro looks: Desert Dusk, Iron Emerald, Vintage Romance, Siren Night, Ancient Quest. More themes, bottom bars, lock-screen covers, seek bars and cassette looks come with Pro or the small Cassette & Themes Pack.
 
 ★ PLANS
 • Free: everything above that is not marked (Pro), with ads.

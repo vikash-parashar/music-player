@@ -8,7 +8,7 @@ Las funciones básicas son gratis. Ampli Pro, una compra única sin suscripción
 • Oculta notas de voz, grabaciones de llamadas o cualquier carpeta
 • Listas inteligentes: favoritas, más escuchadas, añadidas hace poco, nunca escuchadas
 • NUEVO: insignia Lossless y lista Lossless para canciones FLAC, WAV y ALAC, a máxima calidad
-• NUEVO: trae tus listas de otras apps de música. Ampli las rehace con las canciones de tu móvil y guarda una lista de deseos con las que faltan
+• NUEVO: trae tus listas de otras apps de música. Ampli las rehace con tus canciones y apunta las que faltan
 • Editor de etiquetas, buscador de portadas, duplicados, importación M3U
 • Listas inteligentes que se llenan solas (1 gratis, ilimitadas con Pro)
 • Caja fuerte privada: oculta canciones tras un PIN (Pro)
@@ -19,8 +19,9 @@ Las funciones básicas son gratis. Ampli Pro, una compra única sin suscripción
 • Letras sincronizadas desde tus archivos .lrc, tarjetas de letras para compartir
 • Cola, temporizador de apagado, agitar para saltar, botones del auricular, sigue donde lo dejaste
 • Controles en la pantalla de bloqueo, widgets (2 gratis, más con Pro)
-• Estilos de reproductor casete, vinilo y coche (más estilos con Pro)
-• Visualizador a pantalla completa y aleatorio inteligente (Pro)
+• Estilos de reproductor: Ampli Tape, Record, Aura, Polaroid gratis, 9 más con Pro
+• 30 visualizadores a pantalla completa: Neon Sun gratis, 29 con Pro
+• Aleatorio inteligente (Pro)
 
 ★ SONIDO
 • Ecualizador con ajustes para cada altavoz, auricular y dispositivo Bluetooth
@@ -30,28 +31,27 @@ Las funciones básicas son gratis. Ampli Pro, una compra única sin suscripción
 • Salida Hi-Res y reproducción bit-perfect por DAC USB en móviles compatibles (Pro)
 
 ★ NUEVO: MODO DJ (Pro)
-Mezcla 2 o 3 canciones como un DJ: formas de onda, crossfader, graves, volumen y velocidad en cada plato.
+Mezcla 2 o 3 canciones como un DJ: formas de onda, crossfader, SYNC de ritmo, graves y velocidad en cada plato. Graba tu mezcla.
 
 ★ NUEVO: MODO FIESTA
 Una canción en muchos móviles en el mismo segundo, como un gran altavoz. En la misma Wi-Fi o punto de acceso, sin internet. Hasta 3 móviles gratis, hasta 10 con Pro.
 
 ★ PARA LA CARRETERA
-• Modo coche con botones grandes y búsqueda por voz
-• Compatible con Android Auto
-• El modo coche puede abrirse solo al conectar el Bluetooth del coche
+• Modo coche con botones grandes y búsqueda por voz, Android Auto
+• Se abre solo al conectar el Bluetooth del coche
 
 ★ Y ADEMÁS
 • Transferencia Wi-Fi: envía canciones desde el ordenador, sin cable
 • Creador de tonos y de vídeos de estado (HD con Pro)
 • Estadísticas de escucha y tu año en música
 • Copia de seguridad de listas, favoritas y ajustes
-• Alarma musical y mezclador de sonidos para dormir: lluvia, olas, ventilador y fuego (Pro)
+• Alarma musical y sonidos para dormir: lluvia, olas, fuego (Pro)
 • Reproductor de vídeo con subtítulos, imagen en imagen y reproducción en segundo plano (Pro)
 • Envía a tu TV o altavoz con Chromecast (Pro)
 • NUEVO: 30 idiomas, incluido el español
 
 ★ ASPECTO
-Temas claro y oscuro. Más temas, barras, portadas de bloqueo y estilos casete con Pro o el Cassette & Themes Pack.
+Temas claro y oscuro. NUEVO, animados con Pro: Desert Dusk, Iron Emerald, Vintage Romance, Siren Night, Ancient Quest. Más temas, barras, portadas de bloqueo y estilos casete con Pro o el Cassette & Themes Pack.
 
 ★ PLANES
 • Gratis: todo lo anterior que no lleva (Pro), con anuncios.
