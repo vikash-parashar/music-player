@@ -49,6 +49,9 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
     /** Looks everyone can use without Pro. */
     val free: Boolean get() = this == Classic || this == Ampli || this == Neu || this == Studio
 
+    /** True if the look has a light (day) form; night-only looks are always dark. */
+    val hasDay: Boolean get() = this !in nightOnly
+
     companion object {
         /** What the app opens in until the user picks something else. */
         val Default = Ampli
@@ -61,6 +64,12 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
          * out of the pickers until that plan ships (Pro buyers should not get it and then lose it).
          */
         val hidden = setOf(Collision)
+
+        /**
+         * Looks that only come in a dark form. The App style picker lists them under Night only, and
+         * the app runs in night mode while one is on, so the Day/Night switch and the look agree.
+         */
+        val nightOnly = setOf(Midnight, Arcade, Dusk, Emerald, Collision, Romance, Siren, Quest)
 
         /** Looks shown in the pickers. */
         val offered: List<UiSkin> get() = entries.filter { it !in hidden }
