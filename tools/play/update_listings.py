@@ -46,9 +46,14 @@ def main():
         print(f"listing {lang_dir.name}: {body['title']}")
         upload_images(call, session, package, edit, lang_dir)
     # With managed publishing on, the owner still presses "Publish changes" in Play Console.
-    r = session.post(f"{API}/{package}/edits/{edit}:commit")
+    # Never cancel an app update that is already in Google review (the API default would cancel
+    # it and resubmit everything, which restarts the review). If something is in review, stop.
+    safe = {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"}
+    r = session.post(f"{API}/{package}/edits/{edit}:commit", params=safe)
     if r.status_code >= 300 and "changesNotSentForReview" in r.text:
-        r = session.post(f"{API}/{package}/edits/{edit}:commit", params={"changesNotSentForReview": "true"})
+        r = session.post(f"{API}/{package}/edits/{edit}:commit", params={**safe, "changesNotSentForReview": "true"})
+    if r.status_code >= 300 and "review" in r.text.lower():
+        sys.exit(f"Not published: an update is in Google review right now. Re-run after it is approved. ({r.status_code}): {r.text}")
     if r.status_code >= 300:
         sys.exit(f"Commit failed ({r.status_code}): {r.text}")
     print("Committed. Check Play Console > Publishing overview.")
