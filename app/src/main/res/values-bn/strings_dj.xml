@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ মোড</string>
+    <string name="dj_deck_c">+ ডেক C</string>
+    <string name="dj_auto">অটো মিক্স</string>
+    <string name="dj_mix_secs">মিক্স %1$d সে.</string>
+    <string name="dj_cue">কিউ</string>
+    <string name="dj_load">গান</string>
+    <string name="dj_tempo">গতি</string>
+    <string name="dj_hi">হাই</string>
+    <string name="dj_mid">মিড</string>
+    <string name="dj_bass">বেস</string>
+    <string name="dj_empty_deck">ডেক %1$s খালি</string>
+    <string name="dj_tap_load">গান বাছতে \"গান\" চাপুন</string>
+    <string name="dj_lock_title">DJ মোড একটি Pro ফিচার</string>
+    <string name="dj_lock_body">জগ হুইল, EQ, ক্রসফেডার আর হট কিউ দিয়ে একসাথে ২–৩টি গান মেশান। একবার কিনুন, চিরকাল রাখুন।</string>
+    <string name="dj_try">আজ %1$d মিনিট বিনামূল্যে চেষ্টা করুন</string>
+    <string name="dj_pick">গান বাছুন</string>
+    <string name="dj_all">সব গান</string>
+    <string name="dj_playlists">প্লেলিস্ট</string>
+    <string name="dj_favorites">প্রিয়</string>
+    <string name="dj_search">গান খুঁজুন</string>
+    <string name="dj_no_songs">এখানে কোনো গান নেই</string>
+    <string name="dj_load_to">ডেক %1$s-এ লাগান</string>
+    <string name="dj_card_title">DJ মোড</string>
+    <string name="dj_card_sub">DJ-এর মতো ২–৩টি গান মেশান: বেস, ভলিউম, গতি আর ক্রসফেডার</string>
+</resources>
