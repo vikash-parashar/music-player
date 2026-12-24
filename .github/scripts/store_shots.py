@@ -147,19 +147,23 @@ def at_settings_hub():
 
 
 def group(key):
+    q.sh("cmd statusbar collapse")
     tab("nav_settings")
     for _ in range(3):
         if at_settings_hub():
             break
         q.back()
-    q.scroll_top(6)
+        tab("nav_settings")
+    # Only swipe up from the middle: a swipe that starts near the top opens the notification shade.
     for pattern in ("^" + rx(key) + r"(,|\n|$)", rx(key)):
         n = q.find_scrolling(pattern, 10)
         if n:
             q.tap_node(n)
             q.sleep(1.8)
             return True
-        q.scroll_top(6)
+        for _ in range(4):
+            q.sh(f"input swipe {q.W // 2} {int(q.H * 0.45)} {q.W // 2} {int(q.H * 0.85)} 200")
+    q.sh("cmd statusbar collapse")
     log_screen(f"group not found {key}")
     return False
 
@@ -242,6 +246,7 @@ def play(title):
 
 
 def step(name, fn):
+    q.sh("cmd statusbar collapse")
     dismiss_anr()
     try:
         fn()
