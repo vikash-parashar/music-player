@@ -230,6 +230,7 @@ fun NavStyleCard(unlocked: Boolean = true, onGetPro: () -> Unit = {}) {
                             modifier = Modifier.weight(1f),
                         )
                     }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
