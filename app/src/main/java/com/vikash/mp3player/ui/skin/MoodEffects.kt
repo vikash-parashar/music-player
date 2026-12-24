@@ -325,14 +325,33 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
             moveTo(w * 0.5f, h * 0.15f); lineTo(w * 0.49f, h * 0.38f); lineTo(w * 0.515f, h * 0.55f); lineTo(w * 0.488f, h * 0.75f); lineTo(w * 0.505f, h * 0.95f)
         }
         drawPath(seam, Color(0xFFFFF4D6).copy(alpha = 0.3f + 0.25f * wave(t, 5) + 0.3f * approach), style = Stroke(3f, join = StrokeJoin.Round))
-        // soft gold lightning on the left, twice per loop, short and never full screen
-        val strike = listOf(0.18f, 0.66f).maxOf { s -> (1f - kotlin.math.abs(t - s) / 0.012f).coerceIn(0f, 1f) }
+        // soft gold lightning on the left, twice per loop, only once the smoke fight is over
+        val strike = if (dur > 0 && p < smokeEnd) 0f else listOf(0.18f, 0.66f).maxOf { s -> (1f - kotlin.math.abs(t - s) / 0.012f).coerceIn(0f, 1f) }
         if (strike > 0f) {
             val bolt = Path().apply {
                 moveTo(w * 0.14f, 0f); lineTo(w * 0.19f, h * 0.22f); lineTo(w * 0.15f, h * 0.23f); lineTo(w * 0.23f, h * 0.48f); lineTo(w * 0.19f, h * 0.49f); lineTo(w * 0.30f, h * 0.78f)
             }
             drawRect(gold.copy(alpha = 0.06f * strike), size = androidx.compose.ui.geometry.Size(w * 0.5f, h))
             drawPath(bolt, gold.copy(alpha = 0.9f * strike), style = Stroke(4f, join = StrokeJoin.Round, cap = StrokeCap.Round))
+        }
+        // The moment the collision begins (smoke settles, Earths appear): a surge of golden light
+        // from above with a few bolts, flickering a couple of times. No light while the smoke fights.
+        if (dur > 0) {
+            val sp = span(p, smokeEnd * 0.95f, smokeEnd * 0.95f + 0.05f)
+            if (sp > 0f && sp < 1f) {
+                val flick = if (sp < 0.15f) sp / 0.15f else if (sp < 0.25f) 0.4f else if (sp < 0.35f) 1f else if (sp < 0.45f) 0.55f else 1f - ease((sp - 0.45f) / 0.55f)
+                drawRect(
+                    Brush.radialGradient(listOf(Color(0xFFFFE7A3).copy(alpha = 0.8f * flick), gold.copy(alpha = 0.3f * flick), Color.Transparent), Offset(w * 0.5f, 0f), h * 1.1f),
+                    size = androidx.compose.ui.geometry.Size(w, h * 1.1f),
+                )
+                val surge = Path().apply {
+                    moveTo(w * 0.5f, 0f); lineTo(w * 0.465f, h * 0.17f); lineTo(w * 0.515f, h * 0.19f); lineTo(w * 0.435f, h * 0.39f); lineTo(w * 0.49f, h * 0.4f); lineTo(w * 0.38f, h * 0.66f)
+                    moveTo(w * 0.5f, 0f); lineTo(w * 0.545f, h * 0.2f); lineTo(w * 0.495f, h * 0.22f); lineTo(w * 0.59f, h * 0.43f); lineTo(w * 0.54f, h * 0.45f); lineTo(w * 0.64f, h * 0.69f)
+                    moveTo(w * 0.35f, 0f); lineTo(w * 0.325f, h * 0.12f); lineTo(w * 0.36f, h * 0.13f); lineTo(w * 0.285f, h * 0.31f)
+                    moveTo(w * 0.67f, 0f); lineTo(w * 0.695f, h * 0.13f); lineTo(w * 0.66f, h * 0.15f); lineTo(w * 0.74f, h * 0.33f)
+                }
+                drawPath(surge, Color(0xFFFFF1C2).copy(alpha = flick), style = Stroke(4f, join = StrokeJoin.Round, cap = StrokeCap.Round))
+            }
         }
     } else if (earths != null) {
         val out = span(p, hitP, scatterEnd)
