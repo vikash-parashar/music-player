@@ -244,6 +244,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     var showRecognize by remember { mutableStateOf(false) }
     // Right after Pro starts (purchase or trial), offer the app styles once.
     var showSkinWelcome by remember { mutableStateOf(false) }
+    // One-time Christmas / New Year greeting (null outside the season or once seen).
+    var festive by remember { mutableStateOf(FestivalGreeting.toShow(context)) }
     var wasPro by remember { mutableStateOf(proUnlocked) }
     LaunchedEffect(proUnlocked) {
         if (proUnlocked && !wasPro) showSkinWelcome = true
@@ -818,10 +820,24 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
             )
         }
 
+        val festiveSeason = festive
+        AnimatedVisibility(
+            visible = festiveSeason != null && welcomeDone && switchDone,
+            enter = fadeIn(),
+            exit = fadeOut(),
+        ) {
+            // Keep the last season while fading out, so the screen doesn't vanish mid-animation.
+            val season = remember { festiveSeason } ?: return@AnimatedVisibility
+            FestiveGreetingScreen(season, onDone = {
+                FestivalGreeting.markSeen(context, season)
+                festive = null
+            })
+        }
+
         // Ask once, the first time music plays, on brands that kill background playback.
         var showBatteryHelp by remember { mutableStateOf(false) }
-        LaunchedEffect(player.isPlaying, welcomeDone, switchDone) {
-            if (player.isPlaying && welcomeDone && switchDone && BatteryHelp.shouldShow(context)) {
+        LaunchedEffect(player.isPlaying, welcomeDone, switchDone, festive) {
+            if (player.isPlaying && welcomeDone && switchDone && festive == null && BatteryHelp.shouldShow(context)) {
                 kotlinx.coroutines.delay(4_000)
                 showBatteryHelp = true
             }

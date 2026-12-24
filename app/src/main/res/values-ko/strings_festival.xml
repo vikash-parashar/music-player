@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-time Christmas / New Year greeting (ui/FestivalGreeting.kt). %1$d = the year that is starting. -->
+<resources>
+    <string name="xmas_title">메리 크리스마스</string>
+    <string name="xmas_msg">당신과 가족에게 기쁨과 따뜻함, 멋진 음악이 가득한 크리스마스가 되길 바랍니다.</string>
+    <string name="newyear_title">%1$d 새해 복 많이 받으세요</string>
+    <string name="newyear_msg">%1$d년에는 새로운 노래, 새로운 꿈, 그리고 많은 행복이 함께하길 바랍니다.</string>
+    <string name="festive_sig">— Ampli 팀</string>
+    <string name="festive_cta">음악 듣기</string>
+</resources>

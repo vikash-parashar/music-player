@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-time Christmas / New Year greeting (ui/FestivalGreeting.kt). %1$d = the year that is starting. -->
+<resources>
+    <string name="xmas_title">नाताळच्या शुभेच्छा</string>
+    <string name="xmas_msg">तुम्हाला आणि तुमच्या कुटुंबाला आनंद, आपुलकी आणि गोड संगीताने भरलेल्या नाताळच्या शुभेच्छा.</string>
+    <string name="newyear_title">नववर्ष %1$d च्या शुभेच्छा</string>
+    <string name="newyear_msg">%1$d तुमच्यासाठी नवी गाणी, नवी स्वप्ने आणि भरपूर आनंद घेऊन येवो.</string>
+    <string name="festive_sig">— टीम Ampli</string>
+    <string name="festive_cta">चला, संगीत ऐकूया</string>
+</resources>

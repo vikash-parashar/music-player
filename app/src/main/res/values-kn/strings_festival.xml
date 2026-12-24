@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-time Christmas / New Year greeting (ui/FestivalGreeting.kt). %1$d = the year that is starting. -->
+<resources>
+    <string name="xmas_title">ಕ್ರಿಸ್‌ಮಸ್ ಶುಭಾಶಯಗಳು</string>
+    <string name="xmas_msg">ನಿಮಗೂ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೂ ಸಂತೋಷ, ಆತ್ಮೀಯತೆ ಮತ್ತು ಮಧುರ ಸಂಗೀತದಿಂದ ತುಂಬಿದ ಕ್ರಿಸ್‌ಮಸ್ ಶುಭಾಶಯಗಳು.</string>
+    <string name="newyear_title">ಹೊಸ ವರ್ಷ %1$dರ ಶುಭಾಶಯಗಳು</string>
+    <string name="newyear_msg">%1$d ನಿಮಗೆ ಹೊಸ ಹಾಡುಗಳು, ಹೊಸ ಕನಸುಗಳು ಮತ್ತು ಸಾಕಷ್ಟು ಸಂತೋಷವನ್ನು ತರಲಿ.</string>
+    <string name="festive_sig">— Ampli ತಂಡ</string>
+    <string name="festive_cta">ಸಂಗೀತ ಕೇಳೋಣ</string>
+</resources>
