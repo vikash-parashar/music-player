@@ -343,8 +343,7 @@ fun Switch3D(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: 
             .size(w, h)
             .alpha(if (enabled) 1f else 0.5f)
             .background(s.tactile, pill)
-            .innerShadow(pill, Color.Black.copy(alpha = 0.18f), 4.dp, 4.dp, 4.dp)
-            .innerShadow(pill, Color.White.copy(alpha = if (s.dark) 0.15f else 0.75f), (-4).dp, (-4).dp, 4.dp)
+            .innerShadow(pill, Color.Black.copy(alpha = 0.18f), blur = 5.dp, spread = 1.dp)
             .then(toggle),
     ) {
         Box(

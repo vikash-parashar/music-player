@@ -78,7 +78,6 @@ internal fun Modifier.emboss(shape: Shape, face: Brush, down: Float, glow: Color
     val s = LocalSkin.current
     val paper = LocalPaper.current.takeOrElse { paperColor() }
     val up = 1f - down
-    val lift = depth * up
     // A soft grey ring between the key and the card, so the key reads as rising out of it.
     // Ring around the key (owner, 2026-11-02): red while the key is up, green while it is pressed
     // or while a toggle is on. A small contact shadow sits right under the key.
@@ -107,13 +106,14 @@ internal fun Modifier.emboss(shape: Shape, face: Brush, down: Float, glow: Color
         .then(if (s.look == TactileLook.Arcade) Modifier.dropShadow(shape, lerp(if (glow.alpha > 0f) s.tactileAccent else s.tactile, Color.Black, 0.5f), offsetY = 6.dp * up + 1.dp) else Modifier)
         .then(if (keysEdge) Modifier.dropShadow(shape, paperShade(paper, s.dark).copy(alpha = up), offsetY = 4.dp * up) else Modifier)
         .dropShadow(shape, Color.Black.copy(alpha = (if (s.dark) 0.5f else 0.3f) * up), offsetY = 2.dp, blur = 3.dp)
-        .dropShadow(shape, paperShade(paper, s.dark).copy(alpha = up), lift, lift, depth * 2)
-        .dropShadow(shape, paperLight(paper, s.dark).copy(alpha = up), -lift, -lift, depth * 2)
+        // Lift shadow sits evenly all round the key (owner, 2026-12-24: the old light-top-left /
+        // shade-bottom-right pair looked crooked, "should be soft on every side").
+        .dropShadow(shape, paperShade(paper, s.dark).copy(alpha = up), blur = depth * 2, spread = 1.dp)
         .dropShadow(shape, glow.copy(alpha = glow.alpha * up), offsetY = depth - 1.dp, blur = depth * 2.2f)
         .background(face, shape)
         .then(if (s.look == TactileLook.Jelly) Modifier.innerShadow(shape, Color.White.copy(alpha = 0.55f * up), offsetY = 3.dp, blur = 4.dp) else Modifier)
-        .innerShadow(shape, paperShade(paper, s.dark).copy(alpha = 0.9f * down), 4.dp, 4.dp, 8.dp)
-        .innerShadow(shape, paperLight(paper, s.dark).copy(alpha = down), (-4).dp, (-4).dp, 8.dp)
+        // Pressed in: an even inner shade on every side, not pushed to one corner.
+        .innerShadow(shape, paperShade(paper, s.dark).copy(alpha = 0.9f * down), blur = 8.dp, spread = 1.dp)
 }
 
 /** Ring colours per look: red while a key is up, green while pressed or on. */
