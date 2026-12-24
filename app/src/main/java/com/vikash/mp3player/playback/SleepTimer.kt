@@ -9,8 +9,13 @@ object SleepTimer {
     private val _endsAtMillis = MutableStateFlow<Long?>(null)
     val endsAtMillis: StateFlow<Long?> = _endsAtMillis.asStateFlow()
 
+    /** The length the user picked (15, 30...), so the matching chip can show as selected. */
+    private val _minutes = MutableStateFlow<Int?>(null)
+    val minutes: StateFlow<Int?> = _minutes.asStateFlow()
+
     fun start(minutes: Int) {
         com.vikash.mp3player.data.OwnerHooks.event("feature_sleep_timer")
+        _minutes.value = minutes
         _endsAtMillis.value = System.currentTimeMillis() + minutes * 60_000L
     }
 

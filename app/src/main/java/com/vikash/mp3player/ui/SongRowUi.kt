@@ -65,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
@@ -361,39 +362,30 @@ private fun RaisedActionButton(action: SongAction, index: Int, base: Color, modi
         Box(
             Modifier.size(56.dp).drawBehind {
                 val r = size.minDimension / 2
-                val spread = 9.dp.toPx()
-                val lift = (1f - press)
-                val edge = r / (r + spread)
+                val lift = 1f - press
+                // Everything is drawn around the same centre, so the glow is even on every side.
+                // (The old light-top-left / shadow-bottom-right look came out lopsided on dark sheets.)
                 if (lift > 0.01f) {
-                    // Shadow below right, light above left: the circle seems to rise out of the sheet.
-                    val off = 5.dp.toPx() * lift
+                    val spread = 7.dp.toPx()
                     drawCircle(
                         Brush.radialGradient(
-                            0f to dark.copy(alpha = 0.7f * lift), edge to dark.copy(alpha = 0.7f * lift), 1f to Color.Transparent,
-                            center = center + androidx.compose.ui.geometry.Offset(off, off), radius = r + spread,
+                            0f to dark.copy(alpha = 0.55f * lift),
+                            r / (r + spread) to dark.copy(alpha = 0.55f * lift),
+                            1f to Color.Transparent,
+                            center = center, radius = r + spread,
                         ),
-                        radius = r + spread, center = center + androidx.compose.ui.geometry.Offset(off, off),
-                    )
-                    drawCircle(
-                        Brush.radialGradient(
-                            0f to light.copy(alpha = 0.55f * lift), edge to light.copy(alpha = 0.55f * lift), 1f to Color.Transparent,
-                            center = center - androidx.compose.ui.geometry.Offset(off, off), radius = r + spread,
-                        ),
-                        radius = r + spread, center = center - androidx.compose.ui.geometry.Offset(off, off),
+                        radius = r + spread,
                     )
                 }
-                drawCircle(base, radius = r)
-                if (press > 0.01f) {
-                    // Pressed in: dark on the top left, light on the bottom right.
-                    drawCircle(
-                        Brush.linearGradient(
-                            listOf(dark.copy(alpha = 0.55f * press), Color.Transparent, light.copy(alpha = 0.45f * press)),
-                            start = androidx.compose.ui.geometry.Offset.Zero,
-                            end = androidx.compose.ui.geometry.Offset(size.width, size.height),
-                        ),
-                        radius = r,
-                    )
-                }
+                // Face: a gentle top-to-bottom shade, never an off-centre spot.
+                drawCircle(
+                    Brush.verticalGradient(
+                        listOf(lerpColor(base, light, 0.18f * lift), lerpColor(base, dark, 0.25f + 0.35f * press)),
+                    ),
+                    radius = r,
+                )
+                // Thin accent rim, a little brighter while held.
+                drawCircle(ink.copy(alpha = 0.22f + 0.3f * press), radius = r - 0.75.dp.toPx(), style = Stroke(1.5.dp.toPx()))
             },
             contentAlignment = Alignment.Center,
         ) {
