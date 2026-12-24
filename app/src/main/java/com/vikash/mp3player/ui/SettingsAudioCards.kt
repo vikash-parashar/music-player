@@ -47,6 +47,15 @@ fun AudioOutput.Info.outputLabel(): String = listOfNotNull(
     outputRate.takeIf { it > 0 }?.let { khz(it) },
 ).joinToString(" · ")
 
+/** "Bluetooth: OnePlus Buds", "Phone speaker"... in the app's language. */
+@Composable
+fun AudioOutput.Info.deviceLabel(): String = when (deviceKind) {
+    AudioOutput.DeviceKind.Usb -> stringResource(R.string.out_usb, device)
+    AudioOutput.DeviceKind.Bluetooth -> stringResource(R.string.out_bluetooth, device)
+    AudioOutput.DeviceKind.Wired -> stringResource(R.string.out_wired)
+    AudioOutput.DeviceKind.Speaker -> stringResource(R.string.out_speaker)
+}
+
 private fun khz(hz: Int) = if (hz % 1000 == 0) "${hz / 1000} kHz" else "%.1f kHz".format(hz / 1000.0)
 
 /** Hi-Res output and USB DAC bit-perfect playback (Pro), plus a live readout of the signal path. */
@@ -57,17 +66,18 @@ fun AudioOutputCard(isPro: Boolean, onGetPro: () -> Unit) {
     var hiRes by remember { mutableStateOf(AudioOutput.hiResEnabled(context)) }
     var bitPerfect by remember { mutableStateOf(AudioOutput.bitPerfectEnabled(context)) }
     val startedWith = remember { AudioOutput.hiResEnabled(context) }
+    val badge by remember { AudioOutput.losslessBadge(context) }.collectAsStateWithLifecycle()
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.GraphicEq, null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.hires_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.sound_quality_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 if (!isPro) Icon(Icons.Default.Lock, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             // Signal path: device, then what the file is, then what reaches Android.
-            Text(stringResource(R.string.hires_device, info.device.ifBlank { "-" }), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.hires_device, info.deviceLabel()), style = MaterialTheme.typography.bodyMedium)
             if (info.sourceLabel().isNotBlank()) Text(
                 stringResource(R.string.hires_path, info.sourceLabel(), info.outputLabel().ifBlank { "-" }),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -76,6 +86,16 @@ fun AudioOutputCard(isPro: Boolean, onGetPro: () -> Unit) {
                 color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
 
             Spacer(Modifier.height(4.dp))
+            // Free for everyone: marks lossless and hi-res files. Playing them at full quality is free too.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.lossless_badge_switch), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.lossless_badge_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = badge, onCheckedChange = { AudioOutput.setLosslessBadge(context, it) })
+            }
+            if (info.isBluetooth) Text(stringResource(R.string.lossless_bt_note), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.hires_switch), style = MaterialTheme.typography.titleSmall)

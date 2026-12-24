@@ -56,6 +56,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -183,6 +184,18 @@ internal fun SongRowContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val showTag by remember { com.vikash.mp3player.playback.AudioOutput.losslessBadge(ctx) }.collectAsStateWithLifecycle()
+            val tag = if (showTag) com.vikash.mp3player.data.LosslessFiles.tag(song) else null
+            if (tag != null) Text(
+                tag,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 6.dp)
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), RoundedCornerShape(5.dp))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+            )
             if (selected != null) {
                 Checkbox(checked = selected, onCheckedChange = { onClick() }, modifier = Modifier.padding(end = 8.dp))
             } else {

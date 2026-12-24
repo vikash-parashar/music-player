@@ -33,9 +33,13 @@ object AudioOutput {
     private const val KEY_HIRES = "hires_output"
     private const val KEY_BIT_PERFECT = "usb_bit_perfect"
 
+    /** Where the sound goes; the UI turns it into translated text. */
+    enum class DeviceKind { Speaker, Wired, Bluetooth, Usb }
+
     data class Info(
-        /** Output name, e.g. "Speaker", "Bluetooth: OnePlus Buds" or "USB: FiiO KA3". */
+        /** Product name of the output, e.g. "OnePlus Buds" or "FiiO KA3"; empty for the speaker and wired. */
         val device: String = "",
+        val deviceKind: DeviceKind = DeviceKind.Speaker,
         val isUsb: Boolean = false,
         val isBluetooth: Boolean = false,
         /** Source file: codec label and sample rate (0 when unknown). */
@@ -49,6 +53,30 @@ object AudioOutput {
     ) {
         /** 24-bit or above 48 kHz: worth a "Hi-Res" badge. */
         val isHiRes: Boolean get() = sourceBits >= 24 || sourceRate > 48_000
+
+        /** The file keeps every bit of the original (FLAC, ALAC, WAV/PCM). MP3, AAC, Opus are lossy. */
+        val isLossless: Boolean get() = codec in LOSSLESS_CODECS
+    }
+
+    private val LOSSLESS_CODECS = setOf("FLAC", "ALAC", "PCM", "AIFF")
+
+    private const val KEY_LOSSLESS_BADGE = "lossless_badge"
+    private val _losslessBadge = MutableStateFlow(true)
+    private var badgeLoaded = false
+
+    /** Free: show LOSSLESS / HI-RES marks on Now Playing and song rows (on by default). */
+    fun losslessBadge(context: Context): StateFlow<Boolean> {
+        if (!badgeLoaded) {
+            badgeLoaded = true
+            _losslessBadge.value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LOSSLESS_BADGE, true)
+        }
+        return _losslessBadge.asStateFlow()
+    }
+
+    fun setLosslessBadge(context: Context, on: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_LOSSLESS_BADGE, on).apply()
+        badgeLoaded = true
+        _losslessBadge.value = on
     }
 
     private val _info = MutableStateFlow(Info())
@@ -119,13 +147,13 @@ object AudioOutput {
             val usb = usbDevice()
             val bt = list.firstOrNull { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || (Build.VERSION.SDK_INT >= 31 && it.type == AudioDeviceInfo.TYPE_BLE_HEADSET) }
             val wired = list.firstOrNull { it.type == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || it.type == AudioDeviceInfo.TYPE_WIRED_HEADSET }
-            val name = when {
-                usb != null -> "USB: ${usb.productName}"
-                bt != null -> "Bluetooth: ${bt.productName}"
-                wired != null -> "Wired headphones"
-                else -> "Phone speaker"
+            val (kind, name) = when {
+                usb != null -> DeviceKind.Usb to usb.productName.toString()
+                bt != null -> DeviceKind.Bluetooth to bt.productName.toString()
+                wired != null -> DeviceKind.Wired to ""
+                else -> DeviceKind.Speaker to ""
             }
-            _info.update { it.copy(device = name, isUsb = usb != null, isBluetooth = usb == null && bt != null) }
+            _info.update { it.copy(device = name, deviceKind = kind, isUsb = usb != null, isBluetooth = usb == null && bt != null) }
             if (Build.VERSION.SDK_INT >= 34) applyBitPerfect()
         }
 
