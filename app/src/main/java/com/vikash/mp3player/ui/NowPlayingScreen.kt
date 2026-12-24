@@ -210,7 +210,7 @@ fun NowPlayingScreen(
                 clip = k > 0f
             }
             .dragDownToClose(enabled = !showQueue, onClose = onClose)
-            .skinBackdrop(story = true),
+            .skinBackdrop(),
         color = skinScreenColor(),
         contentColor = MaterialTheme.colorScheme.onBackground,
     ) {
@@ -390,7 +390,12 @@ fun NowPlayingScreen(
                         Modifier.fillMaxWidth().weight(1f).padding(vertical = 8.dp)
                             .then(if (lockedStyle == null) Modifier.swipeToSkip(onNext = { player.next() }, onPrevious = { player.previous() }) else Modifier),
                     ) {
-                    PlayerPicture(
+                    // Collision look: the Earth story takes the picture's place, so no player style
+                    // (cassette, record, ...) can sit in front of it (owner, build 383). Previews of a
+                    // style and its unlock card still show the style.
+                    if (LocalSkin.current.skin == com.vikash.mp3player.data.UiSkin.Collision && previewStyle == null && lockedStyle == null) {
+                        com.vikash.mp3player.ui.skin.CollisionStage(Modifier.fillMaxSize())
+                    } else PlayerPicture(
                         style = style,
                         artworkUri = current.artworkUri,
                         songId = current.mediaId,

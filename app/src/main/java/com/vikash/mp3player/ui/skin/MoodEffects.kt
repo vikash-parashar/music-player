@@ -8,6 +8,9 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
@@ -42,6 +45,26 @@ import kotlin.math.sin
  * never flashes the whole screen and strikes at most once every few seconds. In Battery Saver, or
  * when the phone has animations turned off, the picture stays still.
  */
+
+/**
+ * The Collision story (smoke, Earths, collision, pieces, new world) drawn in Now Playing's picture
+ * slot, in a rounded frame, following the song through [LocalSongProgress].
+ */
+@Composable
+fun CollisionStage(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+    val mood = rememberMoodClock()
+    val earths = rememberMoodEarths()
+    val song = LocalSongProgress.current
+    androidx.compose.foundation.Canvas(
+        modifier
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .background(
+                Brush.horizontalGradient(listOf(Color(0xFF241B08), Color(0xFF0B0A10), Color(0xFF07201A))),
+            ),
+    ) {
+        drawMoodEffect(UiSkin.Collision, mood.value, earths, song.value, story = true, storyHeight = 1f)
+    }
+}
 
 /** 0..1 looping clock for the mood effects, or a still value when motion should stay off. */
 @Composable
@@ -78,11 +101,11 @@ fun rememberMoodEarths(): MoodEarths {
 
 private const val EARTH_FRAMES = 36
 
-fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null, song: SongProgress = SongProgress(), story: Boolean = true) {
+fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null, song: SongProgress = SongProgress(), story: Boolean = true, storyHeight: Float = 0.36f) {
     when (skin) {
         UiSkin.Dusk -> drawDusk(t)
         UiSkin.Emerald -> drawTimeRing(t)
-        UiSkin.Collision -> if (story) drawCollision(t, earths, song) else drawCollisionCalm(t)
+        UiSkin.Collision -> if (story) drawCollision(t, earths, song, storyHeight) else drawCollisionCalm(t)
         else -> Unit
     }
 }
@@ -329,13 +352,13 @@ private fun DrawScope.drawPieces(img: ImageBitmap, from: Offset, diam: Float, ou
  * pieces come together into one new world (gold on one side, green on the other). A new song
  * starts the story again. With no song or no duration the two Earths rest apart.
  */
-private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongProgress) {
+private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongProgress, area: Float = 0.36f) {
     val w = size.width
-    val h = size.height * 0.36f
+    val h = size.height * area
     val gold = Color(0xFFF5C451)
     val green = Color(0xFF3BE08A)
-    val diam = w * 0.42f
-    val centre = Offset(w * 0.5f, h * 0.55f)
+    val diam = minOf(w * 0.42f, h * 0.62f)
+    val centre = Offset(w * 0.5f, h * (if (area >= 1f) 0.5f else 0.55f))
 
     val dur = song.durMs
     val p = if (dur > 0) (song.posMs.toFloat() / dur).coerceIn(0f, 1f) else 0f
@@ -446,5 +469,5 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
             diam * (0.4f + 0.5f * flash), centre,
         )
     }
-    drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF0B0A10), startY = h * 0.8f, endY = h * 1.3f), topLeft = Offset(0f, h * 0.8f))
+    if (area < 1f) drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF0B0A10), startY = h * 0.8f, endY = h * 1.3f), topLeft = Offset(0f, h * 0.8f))
 }
