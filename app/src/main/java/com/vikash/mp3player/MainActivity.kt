@@ -78,10 +78,14 @@ class MainActivity : ComponentActivity() {
             val haptics by app.prefs.skinHaptics.collectAsState()
             val keyColor by app.prefs.keyColor.collectAsState()
             // Pro looks fall back to the brand theme if Pro (or the trial) ends.
+            val skin = skinTrial ?: if (pro || chosenSkin.free) chosenSkin else com.vikash.mp3player.data.UiSkin.Default
             Mp3PlayerTheme(
-                themeMode, amoledBlack = pro && amoled, wallpaperColors = pro && wallpaper,
+                // A night-only look always runs in night mode, also on Auto, so text and icons
+                // (and the status bar) follow its dark colours.
+                if (skin.hasDay) themeMode else com.vikash.mp3player.data.ThemeMode.Dark,
+                amoledBlack = pro && amoled, wallpaperColors = pro && wallpaper,
                 profile = if (pro) profile else ColorProfile.Ampli,
-                skin = skinTrial ?: if (pro || chosenSkin.free) chosenSkin else com.vikash.mp3player.data.UiSkin.Default,
+                skin = skin,
                 skinHaptics = haptics,
                 keyColor = if (pro) keyColor else com.vikash.mp3player.data.KeyColor.Theme,
             ) {

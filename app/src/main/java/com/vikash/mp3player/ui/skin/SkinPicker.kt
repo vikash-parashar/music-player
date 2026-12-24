@@ -17,6 +17,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -92,8 +100,7 @@ object SkinTrial {
 
 /** A small live sample of a look: its background with one card on it, drawn in that look. */
 @Composable
-private fun SkinSwatch(skin: UiSkin, selected: Boolean, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val dark = isDarkTheme()
+private fun SkinSwatch(skin: UiSkin, dark: Boolean, selected: Boolean, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val spec = skinSpec(skin, dark)
     val shape = RoundedCornerShape(14.dp)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.padding(horizontal = 4.dp)) {
@@ -132,12 +139,37 @@ private fun SkinSwatch(skin: UiSkin, selected: Boolean, locked: Boolean, modifie
     }
 }
 
+/**
+ * The looks, split into Day (light looks) and Night (dark looks). Looks with both forms are in both
+ * lists, drawn in that form; night-only looks are only under Night. [onPick] gets the look and
+ * whether it was picked from the Night list, so the app's Day/Night mode can follow it.
+ */
 @Composable
-fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin) -> Unit) {
+fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin, Boolean) -> Unit) {
+    val nowDark = isDarkTheme()
+    var night by rememberSaveable { mutableStateOf(nowDark) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        UiSkin.offered.chunked(4).forEach { row ->
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            listOf(false, true).forEachIndexed { i, n ->
+                SegmentedButton(
+                    selected = night == n,
+                    onClick = { night = n },
+                    shape = SegmentedButtonDefaults.itemShape(i, 2),
+                    icon = { Icon(if (n) Icons.Default.DarkMode else Icons.Default.LightMode, null, Modifier.size(18.dp)) },
+                ) { Text(stringResource(if (n) R.string.settings_theme_night else R.string.settings_theme_day)) }
+            }
+        }
+        val looks = if (night) UiSkin.offered else UiSkin.offered.filter { it.hasDay }
+        looks.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth()) {
-                row.forEach { k -> SkinSwatch(k, k == current, locked = !unlocked && !k.free, Modifier.weight(1f)) { onPick(k) } }
+                row.forEach { k ->
+                    SkinSwatch(
+                        k, dark = night, selected = k == current && night == nowDark,
+                        locked = !unlocked && !k.free, modifier = Modifier.weight(1f),
+                    ) { onPick(k, night) }
+                }
+                // Keep the last row's swatches the same size as the others.
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -163,9 +195,9 @@ fun SkinPickerCard(unlocked: Boolean, onGetPro: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(14.dp))
-            SkinGrid(current, unlocked) { k ->
+            SkinGrid(current, unlocked) { k, night ->
                 when {
-                    unlocked || k.free -> { SkinTrial.stop(); prefs.setUiSkin(k) }
+                    unlocked || k.free -> { SkinTrial.stop(); prefs.pickLook(k, night) }
                     else -> SkinTrial.start(k)
                 }
             }
@@ -271,7 +303,7 @@ fun SkinWelcomeDialog(onDismiss: () -> Unit) {
             Column {
                 Text(stringResource(R.string.skin_welcome_body), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(14.dp))
-                SkinGrid(chosen, unlocked = true) { SkinTrial.stop(); prefs.setUiSkin(it) }
+                SkinGrid(chosen, unlocked = true) { k, night -> SkinTrial.stop(); prefs.pickLook(k, night) }
             }
         },
         confirmButton = { SkinButton(onClick = onDismiss) { Text(stringResource(R.string.skin_done)) } },
