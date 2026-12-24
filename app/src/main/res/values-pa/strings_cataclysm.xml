@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">ਅੱਪਗ੍ਰੇਡ</string>
+    <string name="cataclysm_upgrade_desc">ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ Pro ਹੈ, ਇਸ ਲਈ ਸਿਰਫ਼ ਬਾਕੀ ਰਕਮ ਦੇਣੀ ਹੈ।</string>
+    <string name="cataclysm_upgrade_button">%1$s ਵਿੱਚ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
+    <string name="cataclysm_unlocked">ਪਲਾਨ ਅਨਲੌਕ ਹੋ ਗਿਆ</string>
+    <string name="cataclysm_changed">ਇਹ ਬਦਲਿਆ ਹੈ</string>
+    <string name="cataclysm_item_screens">ਹਰ ਸਕ੍ਰੀਨ ਬਦਲ ਗਈ</string>
+    <string name="cataclysm_item_screens_desc">ਹੋਮ, ਪਲੇਲਿਸਟ, ਆਡੀਓ, ਵੀਡੀਓ ਅਤੇ ਸੈਟਿੰਗਾਂ ਹੁਣ ਟੱਕਰ ਮੋਡ ਲੁੱਕ ਵਿੱਚ</string>
+    <string name="cataclysm_item_story">ਧਰਤੀ ਦੀ ਲਾਈਵ ਕਹਾਣੀ</string>
+    <string name="cataclysm_item_story_desc">ਹਰ ਗੀਤ ਨਾਲ ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ ਵਿੱਚ ਦੋ ਦੁਨੀਆਂ ਟਕਰਾਉਂਦੀਆਂ ਹਨ</string>
+    <string name="cataclysm_item_battery">ਬੈਟਰੀ ਤੇ ਹਲਕਾ</string>
+    <string name="cataclysm_item_battery_desc">ਬੈਟਰੀ ਸੇਵਰ ਵਿੱਚ ਇਫੈਕਟ ਰੁਕ ਜਾਂਦੇ ਹਨ</string>
+    <string name="cataclysm_enter">ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="cataclysm_skip">ਛੱਡੋ</string>
+    <string name="tier_cataclysm_desc">ਪੂਰਾ Pro, ਨਾਲ ਹਰ ਸਕ੍ਰੀਨ ਤੇ ਟੱਕਰ ਮੋਡ ਲੁੱਕ ਅਤੇ ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ ਵਿੱਚ ਧਰਤੀ ਦੀ ਲਾਈਵ ਕਹਾਣੀ</string>
+</resources>

@@ -59,11 +59,8 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
         /** Looks that draw moving effects behind the screens (off in Battery Saver / no animations). */
         val animated = setOf(Dusk, Emerald, Collision, Romance, Siren, Quest)
 
-        /**
-         * Built but not offered yet. Collision Mode will be sold in the Cataclysm Plan, so it stays
-         * out of the pickers until that plan ships (Pro buyers should not get it and then lose it).
-         */
-        val hidden = setOf(Collision)
+        /** Looks that come only with the Cataclysm Plan (not with Pro or the looks pack). */
+        val cataclysmOnly = setOf(Collision)
 
         /**
          * Looks that only come in a dark form. The App style picker lists them under Night only, and
@@ -71,9 +68,9 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
          */
         val nightOnly = setOf(Midnight, Arcade, Dusk, Emerald, Collision, Romance, Siren, Quest)
 
-        /** Looks shown in the pickers. */
-        val offered: List<UiSkin> get() = entries.filter { it !in hidden }
+        /** Looks shown in the pickers: the Cataclysm looks only to people who own the plan. */
+        fun offered(cataclysm: Boolean): List<UiSkin> = entries.filter { cataclysm || it !in cataclysmOnly }
 
-        fun from(id: String?): UiSkin = entries.firstOrNull { it.id == id && it !in hidden } ?: Classic
+        fun from(id: String?): UiSkin = entries.firstOrNull { it.id == id } ?: Classic
     }
 }

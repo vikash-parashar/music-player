@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">மேம்படுத்து</string>
+    <string name="cataclysm_upgrade_desc">உங்களிடம் ஏற்கனவே Pro உள்ளது, அதனால் மீதித் தொகை மட்டும் செலுத்தினால் போதும்.</string>
+    <string name="cataclysm_upgrade_button">%1$s-க்கு மேம்படுத்து</string>
+    <string name="cataclysm_unlocked">திட்டம் திறக்கப்பட்டது</string>
+    <string name="cataclysm_changed">என்ன மாறியது</string>
+    <string name="cataclysm_item_screens">ஒவ்வொரு திரையும் மாறியது</string>
+    <string name="cataclysm_item_screens_desc">முகப்பு, பிளேலிஸ்ட், ஆடியோ, வீடியோ, அமைப்புகள் இப்போது மோதல் பயன்முறை தோற்றத்தில்</string>
+    <string name="cataclysm_item_story">பூமியின் நேரடிக் கதை</string>
+    <string name="cataclysm_item_story_desc">ஒவ்வொரு பாடலிலும் இப்போது இயங்குவது-இல் இரு உலகங்கள் மோதுகின்றன</string>
+    <string name="cataclysm_item_battery">பேட்டரிக்கு இலகு</string>
+    <string name="cataclysm_item_battery_desc">பேட்டரி சேவரில் விளைவுகள் நின்றுவிடும்</string>
+    <string name="cataclysm_enter">உள்ளே செல்</string>
+    <string name="cataclysm_skip">தவிர்</string>
+    <string name="tier_cataclysm_desc">முழு Pro, கூடவே ஒவ்வொரு திரையிலும் மோதல் பயன்முறை தோற்றம், இப்போது இயங்குவது-இல் பூமியின் நேரடிக் கதை</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">升級</string>
+    <string name="cataclysm_upgrade_desc">你已擁有 Pro，只需補差價。</string>
+    <string name="cataclysm_upgrade_button">以 %1$s 升級</string>
+    <string name="cataclysm_unlocked">方案已解鎖</string>
+    <string name="cataclysm_changed">以下是變化</string>
+    <string name="cataclysm_item_screens">每個畫面都變了</string>
+    <string name="cataclysm_item_screens_desc">首頁、播放清單、音訊、影片和設定現在都是 碰撞模式 風格</string>
+    <string name="cataclysm_item_story">地球即時故事</string>
+    <string name="cataclysm_item_story_desc">每首歌在 正在播放 中兩個世界相撞</string>
+    <string name="cataclysm_item_battery">省電</string>
+    <string name="cataclysm_item_battery_desc">省電模式下特效會暫停</string>
+    <string name="cataclysm_enter">進入</string>
+    <string name="cataclysm_skip">略過</string>
+    <string name="tier_cataclysm_desc">Pro 的全部功能，加上每個畫面的 碰撞模式 風格和 正在播放 中的地球即時故事</string>
+</resources>

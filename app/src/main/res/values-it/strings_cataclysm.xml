@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Passa al piano</string>
+    <string name="cataclysm_upgrade_desc">Hai già Pro, quindi paghi solo la differenza.</string>
+    <string name="cataclysm_upgrade_button">Passa per %1$s</string>
+    <string name="cataclysm_unlocked">PIANO SBLOCCATO</string>
+    <string name="cataclysm_changed">Ecco cosa è cambiato</string>
+    <string name="cataclysm_item_screens">Ogni schermata è cambiata</string>
+    <string name="cataclysm_item_screens_desc">Home, playlist, audio, video e impostazioni ora hanno lo stile Modalità collisione</string>
+    <string name="cataclysm_item_story">Storia della Terra dal vivo</string>
+    <string name="cataclysm_item_story_desc">In In riproduzione due mondi si scontrano a ogni brano</string>
+    <string name="cataclysm_item_battery">Leggero sulla batteria</string>
+    <string name="cataclysm_item_battery_desc">Gli effetti si fermano con il Risparmio batteria</string>
+    <string name="cataclysm_enter">Entra</string>
+    <string name="cataclysm_skip">Salta</string>
+    <string name="tier_cataclysm_desc">Tutto Pro, più lo stile Modalità collisione su ogni schermata e la storia della Terra dal vivo in In riproduzione</string>
+</resources>

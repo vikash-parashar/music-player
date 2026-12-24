@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Nâng cấp</string>
+    <string name="cataclysm_upgrade_desc">Bạn đã có Pro nên chỉ cần trả phần chênh lệch.</string>
+    <string name="cataclysm_upgrade_button">Nâng cấp với %1$s</string>
+    <string name="cataclysm_unlocked">ĐÃ MỞ KHÓA GÓI</string>
+    <string name="cataclysm_changed">Đây là những gì đã đổi</string>
+    <string name="cataclysm_item_screens">Mọi màn hình đã đổi</string>
+    <string name="cataclysm_item_screens_desc">Trang chủ, danh sách phát, âm thanh, video và cài đặt giờ mang phong cách Chế độ va chạm</string>
+    <string name="cataclysm_item_story">Câu chuyện Trái Đất trực tiếp</string>
+    <string name="cataclysm_item_story_desc">Hai thế giới va chạm trong Đang phát với mỗi bài hát</string>
+    <string name="cataclysm_item_battery">Nhẹ cho pin</string>
+    <string name="cataclysm_item_battery_desc">Hiệu ứng tạm dừng khi bật Tiết kiệm pin</string>
+    <string name="cataclysm_enter">Vào</string>
+    <string name="cataclysm_skip">Bỏ qua</string>
+    <string name="tier_cataclysm_desc">Toàn bộ Pro, cùng phong cách Chế độ va chạm trên mọi màn hình và câu chuyện Trái Đất trực tiếp trong Đang phát</string>
+</resources>

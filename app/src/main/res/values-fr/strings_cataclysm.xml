@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Passer au niveau supérieur</string>
+    <string name="cataclysm_upgrade_desc">Vous avez déjà Pro, vous payez seulement la différence.</string>
+    <string name="cataclysm_upgrade_button">Passer pour %1$s</string>
+    <string name="cataclysm_unlocked">PLAN DÉBLOQUÉ</string>
+    <string name="cataclysm_changed">Voici ce qui change</string>
+    <string name="cataclysm_item_screens">Chaque écran a changé</string>
+    <string name="cataclysm_item_screens_desc">Accueil, playlists, audio, vidéo et réglages adoptent le style Mode collision</string>
+    <string name="cataclysm_item_story">L’histoire de la Terre en direct</string>
+    <string name="cataclysm_item_story_desc">Deux mondes se percutent dans En cours de lecture à chaque chanson</string>
+    <string name="cataclysm_item_battery">Léger pour la batterie</string>
+    <string name="cataclysm_item_battery_desc">Les effets s’arrêtent en mode Économie d’énergie</string>
+    <string name="cataclysm_enter">Entrer</string>
+    <string name="cataclysm_skip">Passer</string>
+    <string name="tier_cataclysm_desc">Tout Pro, plus le style Mode collision sur chaque écran et l’histoire de la Terre en direct dans En cours de lecture</string>
+</resources>

@@ -8,6 +8,9 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
@@ -22,6 +25,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.imageResource
@@ -43,6 +47,26 @@ import kotlin.math.sin
  * when the phone has animations turned off, the picture stays still.
  */
 
+/**
+ * The Collision story (smoke, Earths, collision, pieces, new world) drawn in Now Playing's picture
+ * slot, in a rounded frame, following the song through [LocalSongProgress].
+ */
+@Composable
+fun CollisionStage(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+    val mood = rememberMoodClock()
+    val earths = rememberMoodEarths()
+    val song = LocalSongProgress.current
+    androidx.compose.foundation.Canvas(
+        modifier
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .background(
+                Brush.horizontalGradient(listOf(Color(0xFF241B08), Color(0xFF0B0A10), Color(0xFF07201A))),
+            ),
+    ) {
+        drawMoodEffect(UiSkin.Collision, mood.value, earths, song.value, story = true, storyHeight = 1f)
+    }
+}
+
 /** 0..1 looping clock for the mood effects, or a still value when motion should stay off. */
 @Composable
 fun rememberMoodClock(): State<Float> {
@@ -54,7 +78,7 @@ fun rememberMoodClock(): State<Float> {
     return t.animateFloat(0f, 1f, infiniteRepeatable(tween(12_000, easing = LinearEasing), RepeatMode.Restart), label = "moodClock")
 }
 
-private fun motionOff(ctx: Context): Boolean {
+internal fun motionOff(ctx: Context): Boolean {
     val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
     if (pm?.isPowerSaveMode == true) return true
     return runCatching {
@@ -78,11 +102,11 @@ fun rememberMoodEarths(): MoodEarths {
 
 private const val EARTH_FRAMES = 36
 
-fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null, song: SongProgress = SongProgress()) {
+fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null, song: SongProgress = SongProgress(), story: Boolean = true, storyHeight: Float = 0.36f) {
     when (skin) {
         UiSkin.Dusk -> drawDusk(t)
         UiSkin.Emerald -> drawTimeRing(t)
-        UiSkin.Collision -> drawCollision(t, earths, song)
+        UiSkin.Collision -> if (story) drawCollision(t, earths, song, storyHeight) else drawCollisionCalm(t)
         UiSkin.Romance -> drawRomance(t)
         UiSkin.Siren -> drawSiren(t)
         UiSkin.Quest -> drawQuest(t)
@@ -91,6 +115,41 @@ fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null,
 }
 
 private fun wave(t: Float, cycles: Int = 1) = sin(2 * PI * t * cycles).toFloat()
+
+/**
+ * The Collision look behind the lists (Home, playlists, audio, video, settings): gold light from
+ * the top-left, green from the top-right, faint green scan lines, two edge lines and a few embers
+ * drifting up. Quiet enough that every row stays easy to read; the Earth story is for Now Playing.
+ */
+private fun DrawScope.drawCollisionCalm(t: Float) {
+    val w = size.width
+    val h = size.height
+    val gold = Color(0xFFF5C451)
+    val green = Color(0xFF3BE08A)
+    drawRect(Brush.radialGradient(listOf(gold.copy(alpha = 0.20f), Color.Transparent), Offset(0f, 0f), w * 0.9f))
+    drawRect(Brush.radialGradient(listOf(green.copy(alpha = 0.18f), Color.Transparent), Offset(w, 0f), w * 0.9f))
+    // scan lines on the green half, drifting down slowly and fading out
+    val step = 6f * density
+    val shift = (t * 10f % 1f) * step
+    var y = shift
+    val band = h * 0.28f
+    while (y < band) {
+        val a = 0.06f * (1f - y / band)
+        drawRect(green.copy(alpha = a), Offset(w * 0.5f, y), androidx.compose.ui.geometry.Size(w * 0.5f, 2f * density))
+        y += step
+    }
+    // edge lines
+    val edge = 3f * density
+    drawRect(Brush.verticalGradient(listOf(gold.copy(alpha = 0.7f), Color.Transparent), 0f, h * 0.7f), Offset(0f, 0f), androidx.compose.ui.geometry.Size(edge, h))
+    drawRect(Brush.verticalGradient(listOf(green.copy(alpha = 0.7f), Color.Transparent), 0f, h * 0.7f), Offset(w - edge, 0f), androidx.compose.ui.geometry.Size(edge, h))
+    // embers
+    val embers = listOf(0.10f to 0f, 0.21f to 0.36f, 0.31f to 0.69f, 0.74f to 0.17f, 0.85f to 0.51f, 0.64f to 0.83f)
+    embers.forEachIndexed { i, (x, phase) ->
+        val k = ((t * 1.7f) + phase) % 1f
+        val a = if (k < 0.15f) k / 0.15f * 0.8f else 0.8f * (1f - (k - 0.15f) / 0.85f)
+        drawCircle(if (i < 3) gold.copy(alpha = a) else green.copy(alpha = a), 1.6f * density, Offset(w * x, h * 0.36f - k * h * 0.2f))
+    }
+}
 
 /** A low sun with a breathing halo over two dune lines, in the top third. */
 private fun DrawScope.drawDusk(t: Float) {
@@ -159,7 +218,7 @@ fun rememberSongProgress(player: com.vikash.mp3player.playback.PlayerConnection,
     return st
 }
 
-private fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float, alpha: Float = 1f) {
+internal fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float, alpha: Float = 1f) {
     val fw = img.width / EARTH_FRAMES
     val f = ((t * turns * EARTH_FRAMES).toInt()) % EARTH_FRAMES
     val d = diam.toInt()
@@ -206,7 +265,7 @@ private fun ease(x: Float) = (x * x * (3 - 2 * x)).coerceIn(0f, 1f)
  * the back half before the planet and the front half after it, so the planet sits inside the ring.
  * With [split] the band is gold on the left and that colour on the right.
  */
-private fun DrawScope.drawOrbitRing(center: Offset, diam: Float, color: Color, tiltDeg: Float, front: Boolean, alpha: Float, split: Color? = null) {
+internal fun DrawScope.drawOrbitRing(center: Offset, diam: Float, color: Color, tiltDeg: Float, front: Boolean, alpha: Float, split: Color? = null) {
     if (alpha <= 0f) return
     val rw = diam * 1.62f
     val rh = diam * 0.37f
@@ -297,13 +356,13 @@ private fun DrawScope.drawPieces(img: ImageBitmap, from: Offset, diam: Float, ou
  * pieces come together into one new world (gold on one side, green on the other). A new song
  * starts the story again. With no song or no duration the two Earths rest apart.
  */
-private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongProgress) {
+private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongProgress, area: Float = 0.36f) {
     val w = size.width
-    val h = size.height * 0.36f
+    val h = size.height * area
     val gold = Color(0xFFF5C451)
     val green = Color(0xFF3BE08A)
-    val diam = w * 0.42f
-    val centre = Offset(w * 0.5f, h * 0.55f)
+    val diam = minOf(w * 0.42f, h * 0.62f)
+    val centre = Offset(w * 0.5f, h * (if (area >= 1f) 0.5f else 0.55f))
 
     val dur = song.durMs
     val p = if (dur > 0) (song.posMs.toFloat() / dur).coerceIn(0f, 1f) else 0f
@@ -399,6 +458,32 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
         drawPieces(earths.greenPiece, Offset(centre.x + near, centre.y), diam, out, drift, gather, isGold = false, centre = centre, seed = seed)
         // the new world glows gold on one side and green on the other once it is whole
         val whole = ease(span(p, mergeP - (mergeP - gatherStart) * 0.15f, mergeP))
+        // Over the rebuilt pieces, the new world turns into one real rotating Earth: gold on the
+        // left, green on the right, blended softly in the middle (no hard seam or cross), with
+        // sphere shading so it reads as 3D, not as flat tiles (owner, build 383).
+        if (whole > 0f) {
+            drawEarth(earths.gold, t, 2, centre, diam, whole)
+            val slices = 8
+            val band = diam * 0.24f
+            for (i in 0 until slices) {
+                val x0 = centre.x - band / 2f + band * i / slices
+                val a = whole * (i + 1f) / (slices + 1f)
+                clipRect(left = x0, right = x0 + band / slices + 1f) { drawEarth(earths.green, t, 2, centre, diam, a) }
+            }
+            clipRect(left = centre.x + band / 2f) { drawEarth(earths.green, t, 2, centre, diam, whole) }
+        }
+        val shade = ease(span(p, gatherStart, mergeP))
+        if (shade > 0f) {
+            drawCircle(
+                Brush.radialGradient(
+                    0f to Color.White.copy(alpha = 0.22f * shade),
+                    0.45f to Color.Transparent,
+                    1f to Color.Black.copy(alpha = 0.6f * shade),
+                    center = centre + Offset(-diam * 0.16f, -diam * 0.18f), radius = diam * 0.72f,
+                ),
+                radius = diam / 2f, center = centre,
+            )
+        }
         if (whole > 0f) {
             val rr = diam * 0.47f
             drawCircle(gold.copy(alpha = 0.55f * whole), rr, centre + Offset(-3f, 0f), style = Stroke(6f))
@@ -414,7 +499,7 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
             diam * (0.4f + 0.5f * flash), centre,
         )
     }
-    drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF0B0A10), startY = h * 0.8f, endY = h * 1.3f), topLeft = Offset(0f, h * 0.8f))
+    if (area < 1f) drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF0B0A10), startY = h * 0.8f, endY = h * 1.3f), topLeft = Offset(0f, h * 0.8f))
 }
 
 

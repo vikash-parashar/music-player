@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cataclysm Plan (owner, 2026-12-24): plan name is a brand, the same in every language. -->
+    <string name="tier_cataclysm_name" translatable="false">Cataclysm Plan</string>
+    <string name="tier_cataclysm_price" translatable="false">₹599</string>
+    <string name="cataclysm_upgrade_price" translatable="false">₹300</string>
+    <string name="cataclysm_upgrade_title">Upgrade</string>
+    <string name="cataclysm_upgrade_desc">You already own Pro, so you pay only the difference.</string>
+    <string name="cataclysm_upgrade_button">Upgrade for %1$s</string>
+    <string name="cataclysm_unlocked">PLAN UNLOCKED</string>
+    <string name="cataclysm_changed">Here is what changed</string>
+    <string name="cataclysm_item_screens">Every screen changed</string>
+    <string name="cataclysm_item_screens_desc">Home, playlists, audio, video and settings now wear the Collision look</string>
+    <string name="cataclysm_item_story">Live Earth story</string>
+    <string name="cataclysm_item_story_desc">Two worlds collide in Now Playing with every song</string>
+    <string name="cataclysm_item_battery">Light on battery</string>
+    <string name="cataclysm_item_battery_desc">Effects pause in Battery Saver</string>
+    <string name="cataclysm_enter">Enter</string>
+    <string name="cataclysm_skip">Skip</string>
+    <string name="tier_cataclysm_desc">All of Pro, plus the Collision look on every screen and a live Earth story in Now Playing</string>
+</resources>
