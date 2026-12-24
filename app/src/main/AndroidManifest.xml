@@ -38,6 +38,10 @@
 
     <!-- Car mode checks for a speech engine so it can hide the mic where there is none. -->
     <queries>
+        <!-- Playlist import: show "bring your playlists" only for streaming apps that are installed. -->
+        <package android:name="com.spotify.music" />
+        <package android:name="com.amazon.mp3" />
+        <package android:name="com.google.android.apps.youtube.music" />
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
