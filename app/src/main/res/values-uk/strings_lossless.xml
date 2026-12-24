@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Якість звуку</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Дротові навушники</string>
+    <string name="out_speaker">Динамік телефона</string>
+    <string name="lossless_badge_switch">Значок без втрат</string>
+    <string name="lossless_badge_desc">Позначає пісні FLAC, WAV і ALAC. Файли без втрат завжди відтворюються в повній якості, безкоштовно.</string>
+    <string name="lossless_bt_note">Bluetooth стискає звук на шляху до навушників, навіть для файлів без втрат. Для повної якості використовуйте дротові навушники або USB DAC.</string>
+    <string name="lossless_bt_short">Bluetooth стискає цей звук. Для повної якості використовуйте дріт або USB.</string>
+    <string name="badge_lossless">БЕЗ ВТРАТ</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Без втрат</string>
+    <string name="library_lossless_empty">На цьому телефоні ще немає пісень FLAC, WAV чи AIFF.</string>
+</resources>

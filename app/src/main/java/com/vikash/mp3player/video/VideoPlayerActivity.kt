@@ -46,6 +46,11 @@ import androidx.media3.ui.PlayerView
  */
 class VideoPlayerActivity : ComponentActivity() {
 
+    // Android 12 and older: show this screen in the language picked in Ampli's Settings.
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.vikash.mp3player.AppLanguage.wrap(newBase))
+    }
+
     private var player: ExoPlayer? = null
     private var uris: List<Uri> = emptyList()
     private var subtitleScale = 1f

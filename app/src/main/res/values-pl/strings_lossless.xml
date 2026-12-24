@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Jakość dźwięku</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Słuchawki przewodowe</string>
+    <string name="out_speaker">Głośnik telefonu</string>
+    <string name="lossless_badge_switch">Odznaka bezstratna</string>
+    <string name="lossless_badge_desc">Oznacza utwory FLAC, WAV i ALAC. Pliki bezstratne zawsze grają w pełnej jakości, za darmo.</string>
+    <string name="lossless_bt_note">Bluetooth kompresuje dźwięk w drodze do słuchawek, nawet dla plików bezstratnych. Dla pełnej jakości użyj słuchawek przewodowych lub przetwornika USB DAC.</string>
+    <string name="lossless_bt_short">Bluetooth kompresuje ten dźwięk. Dla pełnej jakości użyj przewodu lub USB.</string>
+    <string name="badge_lossless">BEZSTRATNY</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Bezstratne</string>
+    <string name="library_lossless_empty">Na tym telefonie nie ma jeszcze utworów FLAC, WAV ani AIFF.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">અવાજની ગુણવત્તા</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">વાયરવાળા હેડફોન</string>
+    <string name="out_speaker">ફોન સ્પીકર</string>
+    <string name="lossless_badge_switch">લૉસલેસ બૅજ</string>
+    <string name="lossless_badge_desc">FLAC, WAV અને ALAC ગીતો પર નિશાન. લૉસલેસ ફાઇલો હંમેશાં પૂરી ગુણવત્તામાં વાગે છે, મફત.</string>
+    <string name="lossless_bt_note">Bluetooth ઇયરફોન સુધી પહોંચતાં અવાજને સંકોચે છે, લૉસલેસ ફાઇલોને પણ. પૂરી ગુણવત્તા માટે વાયરવાળા હેડફોન અથવા USB DAC વાપરો.</string>
+    <string name="lossless_bt_short">Bluetooth આ અવાજને સંકોચે છે. પૂરી ગુણવત્તા માટે વાયર અથવા USB વાપરો.</string>
+    <string name="badge_lossless">લૉસલેસ</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">લૉસલેસ</string>
+    <string name="library_lossless_empty">આ ફોનમાં હજી કોઈ FLAC, WAV અથવા AIFF ગીત નથી.</string>
+</resources>

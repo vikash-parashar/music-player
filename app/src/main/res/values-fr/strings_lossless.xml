@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Qualité du son</string>
+    <string name="out_usb">USB : %1$s</string>
+    <string name="out_bluetooth">Bluetooth : %1$s</string>
+    <string name="out_wired">Casque filaire</string>
+    <string name="out_speaker">Haut-parleur du téléphone</string>
+    <string name="lossless_badge_switch">Badge sans perte</string>
+    <string name="lossless_badge_desc">Signale les titres FLAC, WAV et ALAC. Les fichiers sans perte sont toujours lus en pleine qualité, gratuitement.</string>
+    <string name="lossless_bt_note">Le Bluetooth compresse le son vers vos écouteurs, même pour les fichiers sans perte. Pour la pleine qualité, utilisez un casque filaire ou un DAC USB.</string>
+    <string name="lossless_bt_short">Le Bluetooth compresse ce son. Passez en filaire ou en USB pour la pleine qualité.</string>
+    <string name="badge_lossless">SANS PERTE</string>
+    <string name="badge_hires">HAUTE RÉSOLUTION</string>
+    <string name="badge_hires_bit_perfect">HAUTE RÉSOLUTION · BIT-PERFECT</string>
+    <string name="library_lossless">Sans perte</string>
+    <string name="library_lossless_empty">Aucun titre FLAC, WAV ou AIFF sur ce téléphone pour l\'instant.</string>
+</resources>

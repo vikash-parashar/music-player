@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Modo festa</string>
+    <string name="party_tagline">Toque uma música em vários celulares no mesmo segundo, como uma grande caixa de som.</string>
+    <string name="party_start">Começar uma festa</string>
+    <string name="party_start_desc">Toca a música que você está ouvindo agora e depois o resto da fila. Os amigos entram com um código.</string>
+    <string name="party_need_song">Primeiro toque uma música salva neste celular e depois comece a festa.</string>
+    <string name="party_join">Entrar numa festa</string>
+    <string name="party_code_hint">Código da festa de 4 dígitos</string>
+    <string name="party_address_hint">Endereço do anfitrião (mostrado no celular dele)</string>
+    <string name="party_cant_find">Não encontra a festa? Digite o endereço</string>
+    <string name="party_join_button">Entrar</string>
+    <string name="party_same_wifi">Todos os celulares precisam estar na mesma Wi-Fi ou conectados ao roteador do celular do anfitrião. Não precisa de internet. Cada celular precisa do Ampli.</string>
+    <string name="party_bt_note">Soa melhor nos alto-falantes dos próprios celulares. Fones Bluetooth tocam um pouco atrasados; ajuste isso com o controle de sincronia.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Peça ao anfitrião para ter o Ampli Pro para festas de até 10 celulares.</string>
+    <string name="party_opening">Abrindo a festa…</string>
+    <string name="party_searching">Procurando a festa…</string>
+    <string name="party_cancel">Cancelar</string>
+    <string name="party_code_label">Código da festa</string>
+    <string name="party_address">Endereço: %1$s</string>
+    <string name="party_phones">%1$d de %2$d celulares</string>
+    <string name="party_pro_more">Tenha Pro para até 10 celulares</string>
+    <string name="party_downloading">Recebendo a música do anfitrião…</string>
+    <string name="party_waiting">Aguardando o anfitrião</string>
+    <string name="party_previous">Anterior</string>
+    <string name="party_play">Tocar</string>
+    <string name="party_pause">Pausar</string>
+    <string name="party_next">Próxima</string>
+    <string name="party_volume">Volume</string>
+    <string name="party_host_controls">Só o anfitrião pode mudar a música</string>
+    <string name="party_only_host">Só eu controlo a música</string>
+    <string name="party_sync">Sincronia neste celular</string>
+    <string name="party_sync_desc">O som está um pouco atrasado ou adiantado neste celular? Mova o controle até combinar.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Convidar amigos</string>
+    <string name="party_invite_text">Entre na minha festa musical no Ampli: %1$s</string>
+    <string name="party_end">Encerrar festa</string>
+    <string name="party_leave">Sair da festa</string>
+    <string name="party_err_not_found">Nenhuma festa encontrada com este código. Confira o código e se os dois celulares estão na mesma Wi-Fi ou roteador.</string>
+    <string name="party_err_code">Código da festa errado.</string>
+    <string name="party_err_full_free">Esta festa está cheia. Festas grátis têm até 3 celulares.</string>
+    <string name="party_err_full">Esta festa está cheia (10 celulares).</string>
+    <string name="party_err_lost">A conexão com a festa caiu.</string>
+    <string name="party_err_ended">O anfitrião encerrou a festa.</string>
+    <string name="party_err_network">Não foi possível começar a festa. Ligue a Wi-Fi ou o roteador do celular e tente de novo.</string>
+    <string name="party_err_version">Atualize o Ampli nos dois celulares para entrar nesta festa.</string>
+    <string name="party_settings_desc">Transforme vários celulares em uma só caixa de som: a mesma música, no mesmo segundo, em cada celular.</string>
+    <string name="party_open">Abrir modo festa</string>
+</resources>

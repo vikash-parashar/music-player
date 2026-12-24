@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">음질</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">블루투스: %1$s</string>
+    <string name="out_wired">유선 헤드폰</string>
+    <string name="out_speaker">휴대폰 스피커</string>
+    <string name="lossless_badge_switch">무손실 배지</string>
+    <string name="lossless_badge_desc">FLAC, WAV, ALAC 노래에 표시합니다. 무손실 파일은 항상 최고 음질로, 무료로 재생됩니다.</string>
+    <string name="lossless_bt_note">블루투스는 무손실 파일이라도 이어폰으로 가는 동안 소리를 압축합니다. 최고 음질을 원하면 유선 헤드폰이나 USB DAC를 사용하세요.</string>
+    <string name="lossless_bt_short">블루투스가 이 소리를 압축합니다. 최고 음질은 유선이나 USB로.</string>
+    <string name="badge_lossless">무손실</string>
+    <string name="badge_hires">하이레스</string>
+    <string name="badge_hires_bit_perfect">하이레스 · 비트퍼펙트</string>
+    <string name="library_lossless">무손실</string>
+    <string name="library_lossless_empty">이 휴대폰에는 아직 FLAC, WAV, AIFF 노래가 없어요.</string>
+</resources>

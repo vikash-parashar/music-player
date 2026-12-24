@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Qualidade do som</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Fones com fio</string>
+    <string name="out_speaker">Alto-falante do celular</string>
+    <string name="lossless_badge_switch">Selo sem perdas</string>
+    <string name="lossless_badge_desc">Marca músicas FLAC, WAV e ALAC. Arquivos sem perdas sempre tocam em qualidade máxima, grátis.</string>
+    <string name="lossless_bt_note">O Bluetooth comprime o som a caminho dos seus fones, mesmo em arquivos sem perdas. Para qualidade máxima use fones com fio ou um DAC USB.</string>
+    <string name="lossless_bt_short">O Bluetooth comprime este som. Use fio ou USB para qualidade máxima.</string>
+    <string name="badge_lossless">SEM PERDAS</string>
+    <string name="badge_hires">ALTA RESOLUÇÃO</string>
+    <string name="badge_hires_bit_perfect">ALTA RESOLUÇÃO · BIT-PERFECT</string>
+    <string name="library_lossless">Sem perdas</string>
+    <string name="library_lossless_empty">Ainda não há músicas FLAC, WAV ou AIFF neste celular.</string>
+</resources>
