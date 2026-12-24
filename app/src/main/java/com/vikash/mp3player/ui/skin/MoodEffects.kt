@@ -83,6 +83,9 @@ fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null,
         UiSkin.Dusk -> drawDusk(t)
         UiSkin.Emerald -> drawTimeRing(t)
         UiSkin.Collision -> drawCollision(t, earths, song)
+        UiSkin.Romance -> drawRomance(t)
+        UiSkin.Siren -> drawSiren(t)
+        UiSkin.Quest -> drawQuest(t)
         else -> Unit
     }
 }
@@ -412,4 +415,104 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
         )
     }
     drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF0B0A10), startY = h * 0.8f, endY = h * 1.3f), topLeft = Offset(0f, h * 0.8f))
+}
+
+
+/*
+ * Film-mood looks, round 2 (owner OK 2026-12-24). Original drawings only: no film names, characters,
+ * logos or stills. Same rules as above: top of the screen, soft, still in Battery Saver.
+ */
+
+/** Vintage Romance: faint film-reel sprockets down both edges, rose petals drifting down slowly. */
+private fun DrawScope.drawRomance(t: Float) {
+    val w = size.width
+    val h = size.height
+    val strip = w * 0.05f
+    val hole = Color(0xFF4E382D).copy(alpha = 0.55f)
+    drawRect(Color(0xFF1A110E).copy(alpha = 0.6f), Offset.Zero, androidx.compose.ui.geometry.Size(strip, h))
+    drawRect(Color(0xFF1A110E).copy(alpha = 0.6f), Offset(w - strip, 0f), androidx.compose.ui.geometry.Size(strip, h))
+    val step = strip * 1.6f
+    val roll = (t * step * 6f) % step
+    var y = -step + roll
+    while (y < h) {
+        val hs = androidx.compose.ui.geometry.Size(strip * 0.45f, strip * 0.6f)
+        val cr = androidx.compose.ui.geometry.CornerRadius(strip * 0.12f)
+        drawRoundRect(hole, Offset(strip * 0.27f, y), hs, cr)
+        drawRoundRect(hole, Offset(w - strip * 0.72f, y), hs, cr)
+        y += step
+    }
+    val rose = Color(0xFFD9776A)
+    for (i in 0 until 8) {
+        val seed = i * 0.618f % 1f
+        val ph = (t + seed) % 1f
+        val px = w * (0.12f + 0.76f * seed) + w * 0.04f * wave(ph, 2)
+        val py = h * 0.45f * ph
+        val a = 0.45f * (1f - ph)
+        rotate(ph * 360f + i * 40f, Offset(px, py)) {
+            drawOval(rose.copy(alpha = a), Offset(px - 9f, py - 5f), androidx.compose.ui.geometry.Size(18f, 10f))
+        }
+    }
+    // soft warm vignette at the top, like an old projector
+    drawRect(Brush.radialGradient(listOf(Color(0xFFD9B26F).copy(alpha = 0.10f), Color.Transparent), Offset(w * 0.5f, 0f), w * 0.8f))
+}
+
+/** Siren Night: red light on the left and blue on the right take turns, light rain over a skyline. */
+private fun DrawScope.drawSiren(t: Float) {
+    val w = size.width
+    val h = size.height * 0.36f
+    val beat = wave(t, 8)
+    val red = 0.10f + 0.16f * ((beat + 1f) / 2f)
+    val blue = 0.10f + 0.16f * ((1f - beat) / 2f)
+    drawRect(Brush.radialGradient(listOf(Color(0xFFFF5A5F).copy(alpha = red), Color.Transparent), Offset(0f, 0f), w * 0.75f))
+    drawRect(Brush.radialGradient(listOf(Color(0xFF4D8DFF).copy(alpha = blue), Color.Transparent), Offset(w, 0f), w * 0.75f))
+    // rain: thin slanted streaks that fall and loop
+    val rain = Color(0xFFA3AEC2).copy(alpha = 0.16f)
+    for (i in 0 until 18) {
+        val seed = (i * 0.381966f) % 1f
+        val x = w * seed
+        val yy = ((t * 9f + seed * 3f) % 1f) * h
+        drawLine(rain, Offset(x, yy), Offset(x - 6f, yy + 22f), strokeWidth = 1.5f)
+    }
+    // skyline silhouette fading into the background
+    val base = h * 0.95f
+    val tops = floatArrayOf(.72f, .6f, .8f, .55f, .7f, .62f, .85f, .58f, .75f, .66f)
+    val p = Path().apply {
+        moveTo(0f, h * 1.2f)
+        val bw = w / tops.size
+        for (k in tops.indices) { lineTo(k * bw, base * tops[k] + h * 0.25f); lineTo((k + 1) * bw, base * tops[k] + h * 0.25f) }
+        lineTo(w, h * 1.2f); close()
+    }
+    drawPath(p, Color(0xFF060910).copy(alpha = 0.7f))
+    drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF0A0E18), startY = h * 0.9f, endY = h * 1.25f), topLeft = Offset(0f, h * 0.9f))
+}
+
+/** Ancient Quest: a carved border along the top, faint map paths and gold dust rising slowly. */
+private fun DrawScope.drawQuest(t: Float) {
+    val w = size.width
+    val h = size.height * 0.4f
+    val gold = Color(0xFFD9A441)
+    val band = w * 0.035f
+    drawRect(gold.copy(alpha = 0.20f), Offset.Zero, androidx.compose.ui.geometry.Size(w, band))
+    val tooth = band * 1.4f
+    var x = 0f
+    val teeth = Path()
+    while (x < w) { teeth.moveTo(x, band); teeth.lineTo(x + tooth / 2f, band + tooth * 0.6f); teeth.lineTo(x + tooth, band); teeth.close(); x += tooth }
+    drawPath(teeth, gold.copy(alpha = 0.20f))
+    val path = Path().apply {
+        moveTo(0f, h * 0.35f)
+        cubicTo(w * 0.25f, h * 0.15f, w * 0.45f, h * 0.6f, w * 0.65f, h * 0.38f)
+        cubicTo(w * 0.8f, h * 0.22f, w * 0.9f, h * 0.3f, w, h * 0.45f)
+    }
+    drawPath(path, gold.copy(alpha = 0.16f), style = Stroke(width = 2f, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(6f, 12f), -t * 180f)))
+    val c = Offset(w * 0.82f, h * 0.72f)
+    drawCircle(gold.copy(alpha = 0.12f), w * 0.11f, c, style = Stroke(width = 2f))
+    rotate(t * 360f, c) { drawLine(Color(0xFF4FA69A).copy(alpha = 0.35f), Offset(c.x, c.y - w * 0.08f), Offset(c.x, c.y + w * 0.08f), strokeWidth = 3f, cap = StrokeCap.Round) }
+    for (i in 0 until 12) {
+        val seed = (i * 0.7548f) % 1f
+        val ph = (t * 2f + seed) % 1f
+        val px = w * seed + w * 0.02f * wave(ph, 3)
+        val py = h * (1.1f - ph)
+        drawCircle(Color(0xFFF2E5C8).copy(alpha = 0.30f * kotlin.math.sin(PI * ph).toFloat()), 2.2f, Offset(px, py))
+    }
+    drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xFF1C1710), startY = h * 0.85f, endY = h * 1.2f), topLeft = Offset(0f, h * 0.85f))
 }

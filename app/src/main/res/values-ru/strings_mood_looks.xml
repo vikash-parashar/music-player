@@ -4,4 +4,7 @@
     <string name="skin_dusk">Пустынный закат</string>
     <string name="skin_emerald">Железный изумруд</string>
     <string name="skin_collision">Режим столкновения</string>
+    <string name="skin_romance">Винтажный роман</string>
+    <string name="skin_siren">Ночь сирен</string>
+    <string name="skin_quest">Древний поход</string>
 </resources>

@@ -4,4 +4,7 @@
     <string name="skin_dusk">Пустельні сутінки</string>
     <string name="skin_emerald">Залізний смарагд</string>
     <string name="skin_collision">Режим зіткнення</string>
+    <string name="skin_romance">Вінтажний роман</string>
+    <string name="skin_siren">Ніч сирен</string>
+    <string name="skin_quest">Давня мандрівка</string>
 </resources>

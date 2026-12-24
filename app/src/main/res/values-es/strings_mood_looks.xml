@@ -4,4 +4,7 @@
     <string name="skin_dusk">Atardecer del desierto</string>
     <string name="skin_emerald">Esmeralda de hierro</string>
     <string name="skin_collision">Modo colisión</string>
+    <string name="skin_romance">Romance vintage</string>
+    <string name="skin_siren">Noche de sirenas</string>
+    <string name="skin_quest">Búsqueda antigua</string>
 </resources>

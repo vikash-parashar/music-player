@@ -4,4 +4,7 @@
     <string name="skin_dusk">Crepuscolo del deserto</string>
     <string name="skin_emerald">Smeraldo di ferro</string>
     <string name="skin_collision">Modalità collisione</string>
+    <string name="skin_romance">Romanticismo vintage</string>
+    <string name="skin_siren">Notte di sirene</string>
+    <string name="skin_quest">Ricerca antica</string>
 </resources>

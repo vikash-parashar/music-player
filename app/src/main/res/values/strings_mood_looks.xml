@@ -4,4 +4,7 @@
     <string name="skin_dusk">Desert Dusk</string>
     <string name="skin_emerald">Iron Emerald</string>
     <string name="skin_collision">Collision Mode</string>
+    <string name="skin_romance">Vintage Romance</string>
+    <string name="skin_siren">Siren Night</string>
+    <string name="skin_quest">Ancient Quest</string>
 </resources>
