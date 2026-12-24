@@ -231,7 +231,7 @@ fun DoNotDieCard() {
             Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(accent)
                 .clickable { DoNotDiePromo.open(context) }.padding(vertical = 12.dp),
             contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.dnd_cta), color = MaterialTheme.colorScheme.onPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+        ) { Text(stringResource(R.string.more_apps_get_play), color = MaterialTheme.colorScheme.onPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
     }
 }
 
