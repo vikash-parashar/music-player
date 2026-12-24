@@ -1,0 +1,136 @@
+[
+ {
+  "id": "hero",
+  "shots": [
+   "now-playing",
+   "player-styles",
+   "night-now-playing"
+  ],
+  "en": {
+   "title": "Your music.<br><em>No internet needed.</em>",
+   "sub": "Cassette, record and car player styles. No account needed."
+  },
+  "hi": {
+   "title": "आपका संगीत,<br><em>बिना इंटरनेट</em>",
+   "sub": "कैसेट, रिकॉर्ड और कार प्लेयर शैलियाँ। कोई खाता नहीं।"
+  }
+ },
+ {
+  "id": "library",
+  "shots": [
+   "library-songs",
+   "lossless-list",
+   "playlists"
+  ],
+  "en": {
+   "title": "Every song, <em>every format</em>",
+   "sub": "MP3 to FLAC, Lossless badge, smart playlists"
+  },
+  "hi": {
+   "title": "हर गाना, <em>हर फ़ॉर्मैट</em>",
+   "sub": "MP3 से FLAC तक, लॉसलेस बैज, स्मार्ट प्लेलिस्ट"
+  }
+ },
+ {
+  "id": "sound",
+  "shots": [
+   "sound-sheet",
+   "settings-prosound",
+   "settings-space"
+  ],
+  "en": {
+   "title": "Sound made <em>for your ears</em>",
+   "sub": "Equalizer, Ampli Boost, Pro Sound, 3D, 8D, Karaoke"
+  },
+  "hi": {
+   "title": "आपके कानों के लिए <em>बनी आवाज़</em>",
+   "sub": "इक्वलाइज़र, Ampli Boost, Pro Sound, 3D, 8D, कराओके"
+  },
+  "shots_hi": [
+   "settings-sound",
+   "settings-prosound",
+   "settings-space"
+  ]
+ },
+ {
+  "id": "dj",
+  "shots": [
+   "dj-loaded"
+  ],
+  "pro": true,
+  "en": {
+   "title": "<em>DJ Mode</em>",
+   "sub": "Mix 2 or 3 songs with a crossfader"
+  },
+  "hi": {
+   "title": "<em>DJ मोड</em>",
+   "sub": "2 या 3 गाने क्रॉसफ़ेडर से मिलाएँ"
+  }
+ },
+ {
+  "id": "party",
+  "shots": [
+   "party-live",
+   "party-start"
+  ],
+  "en": {
+   "title": "<em>Party Mode</em>",
+   "sub": "One song on many phones, in sync"
+  },
+  "hi": {
+   "title": "<em>पार्टी मोड</em>",
+   "sub": "एक गाना, कई फ़ोन, एक साथ"
+  }
+ },
+ {
+  "id": "import",
+  "shots": [
+   "import-clean"
+  ],
+  "en": {
+   "title": "Bring your <em>playlists</em>",
+   "sub": "From other music apps, rebuilt from your songs"
+  },
+  "hi": {
+   "title": "अपनी <em>प्लेलिस्ट</em> साथ लाएँ",
+   "sub": "दूसरे ऐप की प्लेलिस्ट, आपके गानों से"
+  }
+ },
+ {
+  "id": "car",
+  "shots": [
+   "car-mode",
+   "lyrics",
+   "visualizer"
+  ],
+  "en": {
+   "title": "Drive, sing, <em>watch it move</em>",
+   "sub": "Car mode, synced lyrics, visualizer, Android Auto"
+  },
+  "hi": {
+   "title": "चलाएँ, गाएँ, <em>झूमें</em>",
+   "sub": "कार मोड, साथ चलते बोल, विज़ुअलाइज़र, Android Auto"
+  },
+  "shots_hi": [
+   "car-mode",
+   "lyrics",
+   "settings-playback"
+  ]
+ },
+ {
+  "id": "more",
+  "shots": [
+   "language-picker",
+   "videos",
+   "settings-sleep-sounds"
+  ],
+  "en": {
+   "title": "30 languages <em>and much more</em>",
+   "sub": "Video player, sleep sounds, vault, Wi-Fi transfer"
+  },
+  "hi": {
+   "title": "30 भाषाएँ <em>और बहुत कुछ</em>",
+   "sub": "वीडियो प्लेयर, नींद की ध्वनियाँ, तिजोरी, वाई-फ़ाई ट्रांसफ़र"
+  }
+ }
+]

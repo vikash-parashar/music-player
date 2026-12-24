@@ -1,33 +1,66 @@
-Ampli plays the music already on your phone. No account, no sign-up, no subscription. Your library and what you listen to stay on your device.
+Ampli plays the music already on your phone. No account, no sign-up, no internet needed. Your songs and your listening stay on your device.
 
-★ Your whole library, offline
-• Finds every song automatically: MP3, FLAC, M4A, OGG, WAV, OPUS and more
-• Songs, albums, artists, folders and playlists, with SD card support
-• Gapless playback, smooth crossfades, ReplayGain and a sleep timer
-• Synced lyrics from your own .lrc files, plus a tag editor
+Every core feature is free. Ampli Pro is a one-time purchase, not a subscription. It removes ads and unlocks the extras marked (Pro). New users get 14 days of Pro free.
 
-★ Sound tuned to your headphones
-• 10-band equalizer with presets, bass boost and 3D surround
-• Headphone presets for 800+ models, measured by AutoEq: pick yours and Ampli corrects its sound
-• Even volume, so loud and quiet songs play at the same level
-• Hi-Res output on supported phones (Pro)
+★ YOUR LIBRARY, OFFLINE
+• Finds every song on the phone and SD card: MP3, FLAC, WAV, M4A, AAC, OGG, OPUS and more
+• Songs, albums, artists, genres, folders and playlists, with fast search and voice search
+• Search in Hinglish or Hindi: "tum hi ho" also finds "तुम ही हो"
+• Hide voice notes, call recordings or any folder you don't want
+• Smart lists: favourites, most played, recently added, never played
+• NEW: Lossless badge and a Lossless list for FLAC, WAV and ALAC songs, played at full quality
+• NEW: Bring playlists from other music apps. Ampli rebuilds them from the songs on your phone and keeps a wishlist of the missing ones
+• Tag editor, album art finder, duplicate finder, M3U import
+• Smart playlists that fill themselves (1 free, unlimited with Pro)
+• Private Vault: hide songs behind a PIN (Pro)
+• Network folders: play music from your PC or NAS over Wi-Fi (Pro)
 
-★ Made for the road
-• Android Auto: browse your library or just say "Hey Google, play Coldplay on Ampli"
-• Car mode with big buttons and a spinning record
+★ PLAYER
+• Gapless playback, crossfade, even volume, A-B repeat, bookmarks, speed and pitch
+• Synced lyrics from your .lrc files, lyric cards to share
+• Queue, sleep timer, shake to skip, headset button shortcuts, resume where you left off
+• Lock-screen and notification controls, home-screen widgets (2 free, more with Pro)
+• Cassette, record and car player styles (extra styles with Pro)
+• Full-screen visualizer and smart shuffle (Pro)
 
-★ Last.fm scrobbling
-• Every song you finish is added to your Last.fm profile
-• Plays made offline are sent when you are back online
+★ SOUND
+• Equalizer with presets for each speaker, headphone and Bluetooth device
+• Ampli Boost: louder, punchier sound with a safety limiter (Balanced mode free, all modes Pro)
+• Pro Sound: tuned presets, bass, surround and correction curves for hundreds of headphone models (Pro)
+• Ampli Space: 3D Wide, 8D Rotate, Concert Hall and Karaoke voice remover (Pro)
+• Hi-Res output and bit-perfect USB DAC playback on supported phones (Pro)
 
-★ Share and move music
-• Send songs from your computer over Wi-Fi, no cable needed
-• Ringtone maker, Chromecast (Pro) and a built-in video player (Pro)
-• Back up and restore playlists, favorites and settings
+★ NEW: DJ MODE (Pro)
+Mix 2 or 3 songs like a DJ: waveforms, crossfader, bass, volume and speed for each deck.
 
-★ Pay once, play forever
-Every core feature is free. In the US, UK and Europe there is no bottom banner: just one small ad card on the player screen and optional rewarded ads. Ampli Pro removes all ads and unlocks the visualizer, extra themes and player styles, Chromecast and more. One payment, no monthly fee, ever.
+★ NEW: PARTY MODE
+Play one song on many phones at the same second, like one big speaker. Works on the same Wi-Fi or hotspot, no internet. Up to 3 phones free, up to 10 with Pro.
 
-Ampli never downloads music from YouTube or other sites. It plays the music you already own.
+★ MADE FOR THE ROAD
+• Car mode with big buttons and voice search
+• Android Auto support
+• Car mode can open by itself when your phone connects to the car's Bluetooth
 
-Made by Ampli Studio. Questions: support@ampliapps.in
+★ MORE
+• Wi-Fi transfer: send songs from your computer, no cable
+• Ringtone maker and Status video maker (HD with Pro)
+• Listening stats and your year in music
+• Ampli Stories: audio series in short episodes, first episodes free
+• Backup and restore of playlists, favourites and settings
+• Music alarm and sleep sounds mixer: rain, waves, fan and fire (Pro)
+• Video player with subtitles, picture-in-picture and background play (Pro)
+• Play on your TV or speaker with Chromecast (Pro)
+• NEW: 30 app languages, including Hindi, Bengali, Tamil, Telugu, Marathi, Arabic, Urdu, Spanish, French, German, Russian, Japanese and Chinese
+
+★ LOOKS
+Light and dark themes with a soft night colour. Extra themes, bottom bars, lock-screen covers, seek bars and cassette looks come with Pro or the small Cassette & Themes Pack.
+
+★ PLANS
+• Free: everything above that is not marked (Pro), with ads.
+• Cassette & Themes Pack: all Pro widgets, cassette looks, themes and seek bars.
+• Ampli Pro (one-time, no subscription): no ads, plus every (Pro) feature, on all phones with your Google account.
+• Pro + Supporter: everything in Pro, plus a supporter badge and a big thank-you from the Ampli team.
+
+Ampli never downloads music from video or streaming sites. It plays the music you already own.
+
+Made by Ampli Studio. Questions or ideas: support@ampliapps.in

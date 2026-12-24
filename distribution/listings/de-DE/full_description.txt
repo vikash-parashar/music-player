@@ -1,33 +1,64 @@
-Ampli spielt die Musik, die schon auf deinem Handy ist. Kein Konto, keine Anmeldung, kein Abo. Deine Bibliothek und was du hörst bleiben auf deinem Gerät.
+Ampli spielt die Musik, die schon auf deinem Handy ist. Kein Konto, keine Anmeldung, kein Internet nötig. Deine Songs und dein Hörverhalten bleiben auf deinem Gerät.
 
-★ Deine ganze Bibliothek, offline
-• Findet jeden Song automatisch: MP3, FLAC, M4A, OGG, WAV, OPUS und mehr
-• Titel, Alben, Künstler, Ordner und Playlists, auch auf der SD-Karte
-• Lückenlose Wiedergabe, sanfte Überblendungen, ReplayGain und Sleep-Timer
-• Synchronisierte Songtexte aus deinen eigenen .lrc-Dateien und ein Tag-Editor
+Alle Grundfunktionen sind kostenlos. Ampli Pro ist ein einmaliger Kauf, kein Abo. Es entfernt die Werbung und schaltet die mit (Pro) markierten Extras frei. Neue Nutzer bekommen Pro 14 Tage gratis.
 
-★ Klang, abgestimmt auf deine Kopfhörer
-• 10-Band-Equalizer mit Presets, Bass-Boost und 3D-Surround
-• Kopfhörer-Presets für über 800 Modelle, gemessen von AutoEq: Modell wählen, Ampli korrigiert den Klang
-• Gleiche Lautstärke für laute und leise Songs
-• Hi-Res-Ausgabe auf unterstützten Handys (Pro)
+★ DEINE BIBLIOTHEK, OFFLINE
+• Findet jeden Song auf Handy und SD-Karte: MP3, FLAC, WAV, M4A, AAC, OGG, OPUS und mehr
+• Songs, Alben, Künstler, Genres, Ordner und Playlists, mit schneller Suche und Sprachsuche
+• Sprachnachrichten, Anrufaufnahmen oder beliebige Ordner ausblenden
+• Intelligente Listen: Favoriten, meistgespielt, neu hinzugefügt, nie gespielt
+• NEU: Lossless-Abzeichen und eine Lossless-Liste für FLAC-, WAV- und ALAC-Songs, in voller Qualität
+• NEU: Playlists aus anderen Musik-Apps mitnehmen. Ampli baut sie aus den Songs auf deinem Handy nach und merkt sich fehlende Songs auf einer Wunschliste
+• Tag-Editor, Cover-Suche, Duplikat-Finder, M3U-Import
+• Smarte Playlists, die sich selbst füllen (1 kostenlos, unbegrenzt mit Pro)
+• Privater Tresor: Songs hinter einer PIN verstecken (Pro)
+• Netzwerkordner: Musik vom PC oder NAS über WLAN abspielen (Pro)
 
-★ Für unterwegs
-• Android Auto: Bibliothek durchsuchen oder einfach sagen „Hey Google, spiele Coldplay auf Ampli“
-• Automodus mit großen Tasten und drehender Schallplatte
+★ PLAYER
+• Lückenlose Wiedergabe, Überblenden, gleichmäßige Lautstärke, A-B-Wiederholung, Lesezeichen, Tempo und Tonhöhe
+• Synchronisierte Songtexte aus deinen .lrc-Dateien, Songtext-Karten zum Teilen
+• Warteschlange, Sleep-Timer, Schütteln zum Überspringen, Headset-Tasten, Fortsetzen an der letzten Stelle
+• Steuerung auf dem Sperrbildschirm und in der Benachrichtigung, Widgets (2 kostenlos, mehr mit Pro)
+• Kassetten-, Schallplatten- und Auto-Playerstile (weitere Stile mit Pro)
+• Vollbild-Visualizer und Smart Shuffle (Pro)
 
-★ Last.fm-Scrobbling
-• Jeder gehörte Song landet in deinem Last.fm-Profil
-• Offline gehörte Songs werden gesendet, sobald du wieder online bist
+★ SOUND
+• Equalizer mit Presets für jeden Lautsprecher, Kopfhörer und jedes Bluetooth-Gerät
+• Ampli Boost: lauter und druckvoller, mit Schutzlimiter (Modus Balanced kostenlos, alle Modi Pro)
+• Pro Sound: abgestimmte Presets, Bass, Surround und Korrekturkurven für Hunderte Kopfhörermodelle (Pro)
+• Ampli Space: 3D Wide, 8D Rotate, Concert Hall und Karaoke-Stimmentferner (Pro)
+• Hi-Res-Ausgabe und bitgenaue Wiedergabe über USB-DAC auf unterstützten Handys (Pro)
 
-★ Musik teilen und übertragen
-• Songs per WLAN vom Computer senden, ganz ohne Kabel
-• Klingelton-Editor, Chromecast (Pro) und Videoplayer (Pro)
-• Playlists, Favoriten und Einstellungen sichern und wiederherstellen
+★ NEU: DJ-MODUS (Pro)
+Mische 2 oder 3 Songs wie ein DJ: Wellenformen, Crossfader, Bass, Lautstärke und Tempo pro Deck.
 
-★ Einmal zahlen, für immer hören
-Alle Grundfunktionen sind kostenlos. In Europa gibt es kein Banner unten: nur eine kleine Werbekarte im Player und freiwillige Werbung gegen Belohnung. Ampli Pro entfernt alle Werbung und schaltet Visualizer, weitere Designs und Player-Stile, Chromecast und mehr frei. Einmal zahlen, keine monatlichen Kosten.
+★ NEU: PARTY-MODUS
+Ein Song auf vielen Handys in derselben Sekunde, wie ein großer Lautsprecher. Im selben WLAN oder Hotspot, ohne Internet. Bis zu 3 Handys kostenlos, bis zu 10 mit Pro.
 
-Ampli lädt niemals Musik von YouTube oder anderen Seiten herunter. Es spielt die Musik, die dir schon gehört.
+★ FÜR UNTERWEGS
+• Automodus mit großen Tasten und Sprachsuche
+• Android Auto wird unterstützt
+• Automodus öffnet sich auf Wunsch, sobald das Auto-Bluetooth verbunden ist
 
-Von Ampli Studio. Fragen: support@ampliapps.in
+★ MEHR
+• WLAN-Übertragung: Songs vom Computer senden, ohne Kabel
+• Klingelton-Ersteller und Status-Video-Ersteller (HD mit Pro)
+• Hörstatistiken und dein Musikjahr
+• Sicherung und Wiederherstellung von Playlists, Favoriten und Einstellungen
+• Musik-Wecker und Schlafklänge-Mixer: Regen, Wellen, Ventilator und Feuer (Pro)
+• Videoplayer mit Untertiteln, Bild-im-Bild und Hintergrundwiedergabe (Pro)
+• Auf Fernseher oder Lautsprecher abspielen mit Chromecast (Pro)
+• NEU: 30 App-Sprachen, darunter Deutsch, Französisch, Spanisch, Türkisch und Polnisch
+
+★ LOOKS
+Helles und dunkles Design. Weitere Designs, Leisten, Sperrbildschirm-Cover und Kassetten-Looks mit Pro oder dem Cassette & Themes Pack.
+
+★ PLÄNE
+• Kostenlos: alles oben, was nicht mit (Pro) markiert ist, mit Werbung.
+• Cassette & Themes Pack: alle Pro-Widgets, Kassetten-Looks, Designs und Fortschrittsbalken.
+• Ampli Pro (einmalig, kein Abo): keine Werbung, dazu jede (Pro)-Funktion, auf allen Handys mit deinem Google-Konto.
+• Pro + Supporter: alles aus Pro, dazu ein Supporter-Abzeichen und ein großes Dankeschön vom Ampli-Team.
+
+Ampli lädt nie Musik von Video- oder Streaming-Seiten herunter. Es spielt die Musik, die dir schon gehört.
+
+Von Ampli Studio. Fragen oder Ideen: support@ampliapps.in

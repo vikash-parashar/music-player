@@ -1,23 +1,27 @@
-# Play Store listings (US, Germany, France, Spain)
+# Play Store listings
 
-Text for four extra store languages, in the folder layout fastlane uses:
-`<language>/title.txt` (30 chars max), `short_description.txt` (80), `full_description.txt` (4000).
+One folder per store language, in the layout fastlane uses:
+`<language>/title.txt` (30 chars max), `short_description.txt` (80), `full_description.txt` (4000),
+and optionally `images/phoneScreenshots/*.png` (max 8, sent in name order) and `images/featureGraphic.png`.
 
-The India listing (en-IN, hi-IN) stays as it is in Play Console; these folders do not touch it.
+Languages: en-IN (default), hi-IN, en-US, de-DE, fr-FR, es-ES.
 
-## Add them
+Rules kept in every language: no prices, no other apps' names, no "best"/"#1", and only features
+that are in the build that is live on Play.
 
-Either:
+## How it reaches Play
 
-1. **Automatic**: GitHub, Actions, "Update Play listings", Run workflow. It uses the same
-   `PLAY_SERVICE_ACCOUNT_JSON` secret as the build upload and sends only these four languages' text
-   through the Play Developer API (no screenshots, no APK). Then press "Publish changes" in Play Console if managed publishing is on.
-2. **By hand**: Play Console, Grow users, Store presence, Main store listing, Manage translations,
-   add English (United States), German, French, Spanish (Spain), and paste each file.
+Merging a change under `distribution/listings/` into main runs the "Update Play listings" workflow
+(it can also be run by hand from Actions). It uses the `PLAY_SERVICE_ACCOUNT_JSON` secret and the
+Play Developer API: text for every language folder, and screenshots/feature graphic for languages
+that have an `images/` folder (those replace the old ones). No build is uploaded.
+If managed publishing is on, press "Publish changes" in Play Console afterwards.
+
+So merge a listing change only once the app version it describes is live.
 
 ## Screenshots
 
-Play reuses the default screenshots for every language unless a language has its own. The current
-ones show Hindi song names and Hinglish search, so for these languages upload screenshots with
-English song titles (any copyright-free demo songs) and no Hindi text: record player, headphone
-presets, Car mode, Android Auto, Last.fm card. Upload them per language in Play Console.
+`.github/workflows/store-screenshots.yml` runs the real app on an emulator with an original demo
+library (`.github/scripts/store_media.py`: made-up songs, artists and cover art) and captures each
+feature screen in English and Hindi (`store_shots.py`). The raw screens land in a `store-shots-N`
+pre-release; the captioned 1080x1920 slides in `images/` are made from them.
