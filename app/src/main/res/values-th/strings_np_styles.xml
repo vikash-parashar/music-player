@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">ออร่า</string>
+    <string name="pstyle_polaroid">โพลารอยด์</string>
+    <string name="pstyle_sleeve">ซองแผ่นเสียง</string>
+    <string name="pstyle_chrome">โครมเหลว</string>
+    <string name="pstyle_orbit">วงโคจร</string>
+    <string name="pstyle_hifi">ไฮไฟ</string>
+    <string name="pstyle_water">น้ำนิ่ง</string>
+    <string name="pstyle_prism">ปริซึมแก้ว</string>
+    <string name="np_more">เพิ่มเติม</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">นอนหลับ</string>
+    <string name="np_tools_title">เครื่องมือ</string>
+    <string name="np_tools_hint">กดค้างที่เครื่องมือเพื่อปักหมุดไว้บนแถบ</string>
+    <string name="np_more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="np_style_current">สไตล์: %1$s</string>
+</resources>

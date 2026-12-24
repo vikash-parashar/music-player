@@ -82,7 +82,7 @@ fun StyleUnlockCard(styleName: String, onUnlock: () -> Unit, onBack: () -> Unit)
             Button(onClick = onUnlock) {
                 Text(stringResource(R.string.pstyle_unlock) + " · " + stringResource(R.string.pro_display_price))
             }
-            TextButton(onClick = onBack) { Text(stringResource(R.string.pstyle_back_record), color = Color.White.copy(alpha = 0.8f)) }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.common_back), color = Color.White.copy(alpha = 0.8f)) }
         }
     }
 }

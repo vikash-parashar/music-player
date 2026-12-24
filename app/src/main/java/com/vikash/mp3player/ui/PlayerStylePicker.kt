@@ -6,7 +6,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -32,30 +38,44 @@ import com.vikash.mp3player.data.PlayerStyle
 @StringRes
 fun playerStyleLabel(style: PlayerStyle): Int = when (style) {
     PlayerStyle.Tape -> R.string.pstyle_tape
-    PlayerStyle.Car -> R.string.pstyle_car
     PlayerStyle.Record -> R.string.pstyle_record
+    PlayerStyle.Aura -> R.string.pstyle_aura
+    PlayerStyle.Polaroid -> R.string.pstyle_polaroid
+    PlayerStyle.Sleeve -> R.string.pstyle_sleeve
+    PlayerStyle.Chrome -> R.string.pstyle_chrome
+    PlayerStyle.Orbit -> R.string.pstyle_orbit
+    PlayerStyle.HiFi -> R.string.pstyle_hifi
+    PlayerStyle.Water -> R.string.pstyle_water
+    PlayerStyle.Prism -> R.string.pstyle_prism
     PlayerStyle.Cassette -> R.string.pstyle_cassette
     PlayerStyle.Boombox -> R.string.pstyle_boombox
-    PlayerStyle.Jukebox -> R.string.pstyle_jukebox
-    PlayerStyle.ReelToReel -> R.string.pstyle_reel
-    PlayerStyle.Neon -> R.string.pstyle_neon
     PlayerStyle.Lyrics -> R.string.pstyle_lyrics
-    PlayerStyle.Radio -> R.string.pstyle_radio
-    PlayerStyle.ClickWheel -> R.string.pstyle_wheel
 }
 
-private fun styleIcon(style: PlayerStyle): String = when (style) {
-    PlayerStyle.Tape -> "📼"
-    PlayerStyle.Car -> "🏎"
-    PlayerStyle.Record -> "💿"
-    PlayerStyle.Cassette -> "📼"
-    PlayerStyle.Boombox -> "📻"
-    PlayerStyle.Jukebox -> "🎰"
-    PlayerStyle.ReelToReel -> "🎞"
-    PlayerStyle.Neon -> "🌀"
-    PlayerStyle.Lyrics -> "🎤"
-    PlayerStyle.Radio -> "📡"
-    PlayerStyle.ClickWheel -> "⭕"
+/**
+ * A still of the real style, drawn at Now Playing size and shrunk into the card, so the sheet shows
+ * what you get instead of an emoji (owner, 2026-12-24).
+ */
+@Composable
+private fun StyleThumb(style: PlayerStyle, artworkUri: android.net.Uri?, songId: String, title: String, artist: String, isPro: Boolean) {
+    androidx.compose.foundation.layout.BoxWithConstraints(
+        Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        val full = 320.dp
+        val k = maxWidth / full
+        Box(
+            Modifier.requiredSize(full).graphicsLayer { scaleX = k; scaleY = k },
+            contentAlignment = Alignment.Center,
+        ) {
+            PlayerPicture(
+                style = style, artworkUri = artworkUri, songId = songId, title = title, artist = artist,
+                isPlaying = false, positionMs = 0L, durationMs = 0L, onSeek = {}, onTogglePlay = {}, onNext = {}, onPrevious = {},
+                modifier = Modifier.fillMaxSize().padding(8.dp), isPro = isPro && style == PlayerStyle.Tape,
+            )
+        }
+    }
 }
 
 /** Bottom sheet with every Now Playing style. Picking a Pro style without Pro opens the Pro screen. */
@@ -69,6 +89,12 @@ fun PlayerStyleSheet(
     onDismiss: () -> Unit,
     /** A locked style was tapped: play its short Pro preview. Null falls back to [onGetPro]. */
     onPreview: ((PlayerStyle) -> Unit)? = null,
+    /** The playing song, drawn in each style's picture. */
+    artworkUri: android.net.Uri? = null,
+    songId: String = "",
+    title: String = "",
+    artist: String = "",
+    isPro: Boolean = false,
 ) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -102,13 +128,15 @@ fun PlayerStyleSheet(
                         border = BorderStroke(if (selected) 2.dp else 1.dp,
                             if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
                     ) {
-                        Column(Modifier.fillMaxWidth().height(104.dp).padding(8.dp),
+                        Column(Modifier.fillMaxWidth().padding(6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center) {
-                            Text(styleIcon(style), style = MaterialTheme.typography.headlineMedium)
+                            StyleThumb(style, artworkUri, songId, title, artist, isPro)
                             Text(stringResource(playerStyleLabel(style)), style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                textAlign = TextAlign.Center, maxLines = 2)
+                                textAlign = TextAlign.Center, maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 6.dp))
                             Text(
                                 stringResource(
                                     when {

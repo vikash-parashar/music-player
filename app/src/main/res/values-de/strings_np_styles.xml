@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Aura</string>
+    <string name="pstyle_polaroid">Polaroid</string>
+    <string name="pstyle_sleeve">Plattenhülle</string>
+    <string name="pstyle_chrome">Flüssiges Chrom</string>
+    <string name="pstyle_orbit">Orbit</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Stilles Wasser</string>
+    <string name="pstyle_prism">Glasprisma</string>
+    <string name="np_more">Mehr</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Schlaf</string>
+    <string name="np_tools_title">Werkzeuge</string>
+    <string name="np_tools_hint">Halte ein Werkzeug gedrückt, um es an die Leiste anzuheften.</string>
+    <string name="np_more_options">Weitere Optionen</string>
+    <string name="np_style_current">Stil: %1$s</string>
+</resources>

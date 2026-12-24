@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Aura</string>
+    <string name="pstyle_polaroid">Polaroid</string>
+    <string name="pstyle_sleeve">Copertina vinile</string>
+    <string name="pstyle_chrome">Cromo liquido</string>
+    <string name="pstyle_orbit">Orbita</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Acqua calma</string>
+    <string name="pstyle_prism">Prisma di vetro</string>
+    <string name="np_more">Altro</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Sonno</string>
+    <string name="np_tools_title">Strumenti</string>
+    <string name="np_tools_hint">Tieni premuto uno strumento per fissarlo alla barra.</string>
+    <string name="np_more_options">Altre opzioni</string>
+    <string name="np_style_current">Stile: %1$s</string>
+</resources>

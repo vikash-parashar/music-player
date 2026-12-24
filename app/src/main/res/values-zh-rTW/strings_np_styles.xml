@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">光暈</string>
+    <string name="pstyle_polaroid">拍立得</string>
+    <string name="pstyle_sleeve">黑膠封套</string>
+    <string name="pstyle_chrome">液態鉻</string>
+    <string name="pstyle_orbit">軌道</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">靜水</string>
+    <string name="pstyle_prism">玻璃稜鏡</string>
+    <string name="np_more">更多</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">睡眠</string>
+    <string name="np_tools_title">工具</string>
+    <string name="np_tools_hint">長按工具即可將其固定到工具列。</string>
+    <string name="np_more_options">更多選項</string>
+    <string name="np_style_current">樣式：%1$s</string>
+</resources>
