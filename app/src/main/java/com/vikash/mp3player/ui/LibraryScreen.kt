@@ -62,6 +62,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -85,6 +86,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -98,8 +102,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.ScrollableTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -325,11 +327,12 @@ fun LibraryScreen(
         if (skin.skin == UiSkin.Bento && filter.isEmpty() && openGroup == null) {
             BentoHeader(state.songs.size, favorites.size, playlists.size, stats, onOpenStats)
         }
-        if (!playlistsOnly) ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp, containerColor = if (skin.isClassic) TabRowDefaults.primaryContainerColor else Color.Transparent) {
-            LibraryTab.entries.filter { it != LibraryTab.Playlists }.forEachIndexed { i, t ->
-                Tab(selected = tab == i, onClick = { tab = i; openGroup = null }, text = { Text(stringResource(t.labelRes)) })
-            }
-        }
+        if (!playlistsOnly) LibraryTabStrip(
+            labels = LibraryTab.entries.filter { it != LibraryTab.Playlists }.map { stringResource(it.labelRes) },
+            selected = tab,
+            container = if (skin.isClassic) TabRowDefaults.primaryContainerColor else Color.Transparent,
+            onSelect = { tab = it; openGroup = null },
+        )
 
         when {
             state.loading && state.songs.isEmpty() ->
@@ -821,5 +824,56 @@ private fun SongList(
                 com.vikash.mp3player.monetization.ListAd(Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
             }
         } }
+    }
+}
+
+
+/**
+ * The Songs / Albums / Artists / Genres / Folders tabs. Material's scrollable row gives every tab at
+ * least 90 dp, so on a normal phone the last tab was cut to "Fol". Here each tab is only as wide as
+ * its word; when they fit, the spare room is shared out evenly, and only very long words (some
+ * languages) make the row scroll.
+ */
+@Composable
+private fun LibraryTabStrip(labels: List<String>, selected: Int, container: Color, onSelect: (Int) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(container)) {
+        val full = maxWidth
+        Column {
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()).widthIn(min = full).padding(horizontal = 4.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                labels.forEachIndexed { i, label ->
+                    val on = i == selected
+                    Column(
+                        Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .selectable(selected = on, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(i) }
+                            .padding(horizontal = 12.dp)
+                            .padding(top = 12.dp)
+                            .width(androidx.compose.foundation.layout.IntrinsicSize.Max),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = if (on) scheme.primary else scheme.onSurfaceVariant,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Box(
+                            Modifier
+                                .height(3.dp)
+                                .widthIn(min = 24.dp)
+                                .fillMaxWidth()
+                                .background(if (on) scheme.primary else Color.Transparent, RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)),
+                        )
+                    }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.outlineVariant.copy(alpha = 0.5f)))
+        }
     }
 }
