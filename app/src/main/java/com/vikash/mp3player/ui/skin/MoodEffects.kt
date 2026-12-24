@@ -155,10 +155,12 @@ private fun DrawScope.drawCollisionCalm(t: Float) {
 private fun DrawScope.drawDusk(t: Float) {
     val w = size.width
     val h = size.height * 0.34f
-    val sun = Offset(w * 0.7f, h * 0.55f)
-    val r = w * 0.16f
-    drawCircle(Color(0xFFF2B36B).copy(alpha = 0.10f + 0.06f * wave(t, 3)), r * 1.6f, sun)
-    drawCircle(Color(0xFFE8792B).copy(alpha = 0.55f), r, sun)
+    // The sun sits low behind the top bar and stays faint: a bright disc used to land on the search
+    // bar, the tab labels and the lyrics, and made them hard to read.
+    val sun = Offset(w * 0.82f, h * 0.30f)
+    val r = w * 0.11f
+    drawCircle(Color(0xFFF2B36B).copy(alpha = 0.06f + 0.04f * wave(t, 3)), r * 1.6f, sun)
+    drawCircle(Color(0xFFE8792B).copy(alpha = 0.22f), r, sun)
     val drift = w * 0.03f * wave(t)
     fun dune(y: Float, amp: Float, color: Color) {
         val p = Path().apply {
