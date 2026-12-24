@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.imageResource
@@ -454,6 +455,32 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
         drawPieces(earths.greenPiece, Offset(centre.x + near, centre.y), diam, out, drift, gather, isGold = false, centre = centre, seed = seed)
         // the new world glows gold on one side and green on the other once it is whole
         val whole = ease(span(p, mergeP - (mergeP - gatherStart) * 0.15f, mergeP))
+        // Over the rebuilt pieces, the new world turns into one real rotating Earth: gold on the
+        // left, green on the right, blended softly in the middle (no hard seam or cross), with
+        // sphere shading so it reads as 3D, not as flat tiles (owner, build 383).
+        if (whole > 0f) {
+            drawEarth(earths.gold, t, 2, centre, diam, whole)
+            val slices = 8
+            val band = diam * 0.24f
+            for (i in 0 until slices) {
+                val x0 = centre.x - band / 2f + band * i / slices
+                val a = whole * (i + 1f) / (slices + 1f)
+                clipRect(left = x0, right = x0 + band / slices + 1f) { drawEarth(earths.green, t, 2, centre, diam, a) }
+            }
+            clipRect(left = centre.x + band / 2f) { drawEarth(earths.green, t, 2, centre, diam, whole) }
+        }
+        val shade = ease(span(p, gatherStart, mergeP))
+        if (shade > 0f) {
+            drawCircle(
+                Brush.radialGradient(
+                    0f to Color.White.copy(alpha = 0.22f * shade),
+                    0.45f to Color.Transparent,
+                    1f to Color.Black.copy(alpha = 0.6f * shade),
+                    center = centre + Offset(-diam * 0.16f, -diam * 0.18f), radius = diam * 0.72f,
+                ),
+                radius = diam / 2f, center = centre,
+            )
+        }
         if (whole > 0f) {
             val rr = diam * 0.47f
             drawCircle(gold.copy(alpha = 0.55f * whole), rr, centre + Offset(-3f, 0f), style = Stroke(6f))
