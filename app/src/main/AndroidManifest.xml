@@ -19,6 +19,8 @@
     <!-- "Name that song" listens through the mic for a few seconds, only when the user taps it. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Party mode: lets this phone hear a party being announced on the local Wi-Fi (no location needed). -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <!-- Background playback with a media notification. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

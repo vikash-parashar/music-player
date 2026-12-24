@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Party mode: many phones play one song in sync. -->
+<resources>
+    <string name="party_title">派对模式</string>
+    <string name="party_tagline">一首歌在多部手机上同一秒播放，就像一个大音箱。</string>
+    <string name="party_start">开始派对</string>
+    <string name="party_start_desc">播放您正在听的歌曲，然后是队列中的其余歌曲。朋友输入代码即可加入。</string>
+    <string name="party_need_song">请先播放这部手机上保存的一首歌，然后开始派对。</string>
+    <string name="party_join">加入派对</string>
+    <string name="party_code_hint">4 位派对代码</string>
+    <string name="party_address_hint">主持人地址（显示在主持人手机上）</string>
+    <string name="party_cant_find">找不到派对？输入地址</string>
+    <string name="party_join_button">加入</string>
+    <string name="party_same_wifi">所有手机需连接同一个 Wi-Fi，或连接主持人手机的热点。无需互联网。每部手机都需要安装 Ampli。</string>
+    <string name="party_bt_note">用手机自带扬声器效果最好。蓝牙耳机会稍有延迟，可用同步滑块调整。</string>
+    <string name="party_ok">确定</string>
+    <string name="party_full_free_ask_host">请主持人购买 Ampli Pro，派对最多可有 10 部手机。</string>
+    <string name="party_opening">正在开启派对…</string>
+    <string name="party_searching">正在寻找派对…</string>
+    <string name="party_cancel">取消</string>
+    <string name="party_code_label">派对代码</string>
+    <string name="party_address">地址：%1$s</string>
+    <string name="party_phones">%2$d 部中的 %1$d 部手机</string>
+    <string name="party_pro_more">获取 Pro，最多 10 部手机</string>
+    <string name="party_downloading">正在从主持人处获取歌曲…</string>
+    <string name="party_waiting">等待主持人</string>
+    <string name="party_previous">上一首</string>
+    <string name="party_play">播放</string>
+    <string name="party_pause">暂停</string>
+    <string name="party_next">下一首</string>
+    <string name="party_volume">音量</string>
+    <string name="party_host_controls">只有主持人可以更改音乐</string>
+    <string name="party_only_host">只有我能控制音乐</string>
+    <string name="party_sync">本机同步</string>
+    <string name="party_sync_desc">这部手机的声音稍快或稍慢？移动滑块直到对齐。</string>
+    <string name="party_sync_value">%1$d 毫秒</string>
+    <string name="party_invite">邀请朋友</string>
+    <string name="party_invite_text">来 Ampli 加入我的音乐派对：%1$s</string>
+    <string name="party_end">结束派对</string>
+    <string name="party_leave">离开派对</string>
+    <string name="party_err_not_found">未找到使用此代码的派对。请检查代码，并确认两部手机在同一个 Wi-Fi 或热点上。</string>
+    <string name="party_err_code">派对代码错误。</string>
+    <string name="party_err_full_free">派对已满。免费派对最多 3 部手机。</string>
+    <string name="party_err_full">派对已满（10 部手机）。</string>
+    <string name="party_err_lost">与派对的连接已断开。</string>
+    <string name="party_err_ended">主持人已结束派对。</string>
+    <string name="party_err_network">无法开始派对。请打开 Wi-Fi 或热点后重试。</string>
+    <string name="party_err_version">请在两部手机上更新 Ampli 后再加入此派对。</string>
+    <string name="party_settings_desc">让多部手机变成一个音箱：每部手机同一首歌，同一秒播放。</string>
+    <string name="party_open">打开派对模式</string>
+</resources>
