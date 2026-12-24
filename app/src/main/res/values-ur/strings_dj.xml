@@ -25,4 +25,11 @@
     <string name="dj_load_to">ڈیک %1$s پر لوڈ کریں</string>
     <string name="dj_card_title">DJ موڈ</string>
     <string name="dj_card_sub">DJ کی طرح 2–3 گانے مکس کریں: باس، آواز، رفتار اور کراس فیڈر</string>
+    <string name="dj_rec">ریکارڈ</string>
+    <string name="dj_sync">سنک</string>
+    <string name="dj_sync_no_bpm">ایک گانے کی بیٹ ابھی پڑھی جا رہی ہے۔ تھوڑی دیر میں دوبارہ کوشش کریں۔</string>
+    <string name="dj_sync_too_far">ان دونوں گانوں کی رفتار میں بہت فرق ہے، انہیں ملایا نہیں جا سکتا۔</string>
+    <string name="dj_rec_failed">ریکارڈنگ محفوظ نہیں ہو سکی۔</string>
+    <string name="dj_rec_saved">مکس Music/Ampli DJ میں محفوظ ہو گیا</string>
+    <string name="dj_share">شیئر کریں</string>
 </resources>

@@ -25,4 +25,11 @@
     <string name="dj_load_to">デッキ %1$s にロード</string>
     <string name="dj_card_title">DJ モード</string>
     <string name="dj_card_sub">DJ のように 2〜3 曲をミックス：低音、音量、速度、クロスフェーダー</string>
+    <string name="dj_rec">録音</string>
+    <string name="dj_sync">シンク</string>
+    <string name="dj_sync_no_bpm">曲のビートをまだ解析中です。少ししてからもう一度お試しください。</string>
+    <string name="dj_sync_too_far">この2曲はテンポの差が大きすぎて合わせられません。</string>
+    <string name="dj_rec_failed">録音を保存できませんでした。</string>
+    <string name="dj_rec_saved">ミックスを Music/Ampli DJ に保存しました</string>
+    <string name="dj_share">共有</string>
 </resources>

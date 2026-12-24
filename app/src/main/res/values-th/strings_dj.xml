@@ -25,4 +25,11 @@
     <string name="dj_load_to">โหลดลงเด็ค %1$s</string>
     <string name="dj_card_title">โหมด DJ</string>
     <string name="dj_card_sub">มิกซ์ 2–3 เพลงแบบ DJ: เบส ระดับเสียง ความเร็ว และครอสเฟดเดอร์</string>
+    <string name="dj_rec">อัด</string>
+    <string name="dj_sync">ซิงก์</string>
+    <string name="dj_sync_no_bpm">กำลังอ่านจังหวะของเพลงหนึ่งอยู่ ลองอีกครั้งในอีกสักครู่</string>
+    <string name="dj_sync_too_far">ความเร็วของสองเพลงนี้ต่างกันมากเกินกว่าจะจับคู่ได้</string>
+    <string name="dj_rec_failed">บันทึกไฟล์อัดไม่ได้</string>
+    <string name="dj_rec_saved">บันทึกมิกซ์ไว้ใน Music/Ampli DJ แล้ว</string>
+    <string name="dj_share">แชร์</string>
 </resources>

@@ -25,4 +25,11 @@
     <string name="dj_load_to">덱 %1$s에 불러오기</string>
     <string name="dj_card_title">DJ 모드</string>
     <string name="dj_card_sub">DJ처럼 2~3곡 믹스: 저음, 볼륨, 속도, 크로스페이더</string>
+    <string name="dj_rec">녹음</string>
+    <string name="dj_sync">싱크</string>
+    <string name="dj_sync_no_bpm">한 곡의 비트를 아직 분석 중입니다. 잠시 후 다시 시도하세요.</string>
+    <string name="dj_sync_too_far">두 곡의 템포 차이가 너무 커서 맞출 수 없습니다.</string>
+    <string name="dj_rec_failed">녹음을 저장하지 못했습니다.</string>
+    <string name="dj_rec_saved">믹스를 Music/Ampli DJ에 저장했습니다</string>
+    <string name="dj_share">공유</string>
 </resources>

@@ -24,4 +24,11 @@
     <string name="dj_load_to">載入到碟機 %1$s</string>
     <string name="dj_card_title">DJ 模式</string>
     <string name="dj_card_sub">像 DJ 一樣混合 2–3 首歌：低音、音量、速度和交叉推子</string>
+    <string name="dj_rec">錄製</string>
+    <string name="dj_sync">同步</string>
+    <string name="dj_sync_no_bpm">仍在分析其中一首歌的節拍，請稍後再試。</string>
+    <string name="dj_sync_too_far">這兩首歌的速度相差太大，無法對齊。</string>
+    <string name="dj_rec_failed">無法儲存錄音。</string>
+    <string name="dj_rec_saved">混音已儲存到 Music/Ampli DJ</string>
+    <string name="dj_share">分享</string>
 </resources>

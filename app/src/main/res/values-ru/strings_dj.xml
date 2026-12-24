@@ -24,4 +24,11 @@
     <string name="dj_load_to">Загрузить на деку %1$s</string>
     <string name="dj_card_title">Режим DJ</string>
     <string name="dj_card_sub">Сводите 2–3 песни как DJ: бас, громкость, темп и кроссфейдер</string>
+    <string name="dj_rec">ЗАПИСЬ</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Ритм одной из песен ещё определяется. Попробуйте через минуту.</string>
+    <string name="dj_sync_too_far">Темп этих песен слишком разный, их не свести.</string>
+    <string name="dj_rec_failed">Не удалось сохранить запись.</string>
+    <string name="dj_rec_saved">Микс сохранён в Music/Ampli DJ</string>
+    <string name="dj_share">Поделиться</string>
 </resources>

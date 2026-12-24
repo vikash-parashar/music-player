@@ -25,4 +25,11 @@
     <string name="dj_load_to">Laden op deck %1$s</string>
     <string name="dj_card_title">DJ-modus</string>
     <string name="dj_card_sub">Mix 2–3 nummers als een DJ: bas, volume, snelheid en crossfader</string>
+    <string name="dj_rec">REC</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Het ritme van een nummer wordt nog gelezen. Probeer het zo opnieuw.</string>
+    <string name="dj_sync_too_far">Deze twee nummers verschillen te veel in tempo om gelijk te zetten.</string>
+    <string name="dj_rec_failed">De opname kon niet worden opgeslagen.</string>
+    <string name="dj_rec_saved">Mix opgeslagen in Music/Ampli DJ</string>
+    <string name="dj_share">Delen</string>
 </resources>

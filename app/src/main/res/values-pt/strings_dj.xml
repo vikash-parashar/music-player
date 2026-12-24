@@ -25,4 +25,11 @@
     <string name="dj_load_to">Carregar no deck %1$s</string>
     <string name="dj_card_title">Modo DJ</string>
     <string name="dj_card_sub">Mixe 2–3 músicas como um DJ: graves, volume, velocidade e crossfader</string>
+    <string name="dj_rec">GRAVAR</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Ainda lendo o ritmo de uma música. Tente de novo em instantes.</string>
+    <string name="dj_sync_too_far">Essas duas músicas têm velocidades diferentes demais para combinar.</string>
+    <string name="dj_rec_failed">Não foi possível salvar a gravação.</string>
+    <string name="dj_rec_saved">Mix salvo em Music/Ampli DJ</string>
+    <string name="dj_share">Compartilhar</string>
 </resources>

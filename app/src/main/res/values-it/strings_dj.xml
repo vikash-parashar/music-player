@@ -25,4 +25,11 @@
     <string name="dj_load_to">Carica sul deck %1$s</string>
     <string name="dj_card_title">Modalità DJ</string>
     <string name="dj_card_sub">Mixa 2–3 brani come un DJ: bassi, volume, velocità e crossfader</string>
+    <string name="dj_rec">REC</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Sto ancora leggendo il ritmo di un brano. Riprova tra un attimo.</string>
+    <string name="dj_sync_too_far">Questi due brani hanno velocità troppo diverse per essere allineati.</string>
+    <string name="dj_rec_failed">Impossibile salvare la registrazione.</string>
+    <string name="dj_rec_saved">Mix salvato in Music/Ampli DJ</string>
+    <string name="dj_share">Condividi</string>
 </resources>

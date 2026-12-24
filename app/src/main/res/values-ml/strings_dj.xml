@@ -25,4 +25,11 @@
     <string name="dj_load_to">ഡെക്ക് %1$s ലേക്ക് ലോഡ് ചെയ്യുക</string>
     <string name="dj_card_title">DJ മോഡ്</string>
     <string name="dj_card_sub">DJ പോലെ 2–3 പാട്ടുകൾ മിക്സ് ചെയ്യൂ: ബാസ്, ശബ്ദം, വേഗത, ക്രോസ്ഫേഡർ</string>
+    <string name="dj_rec">റെക്കോർഡ്</string>
+    <string name="dj_sync">സിങ്ക്</string>
+    <string name="dj_sync_no_bpm">ഒരു പാട്ടിന്റെ ബീറ്റ് ഇപ്പോഴും വായിക്കുന്നു. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="dj_sync_too_far">ഈ രണ്ട് പാട്ടുകളുടെ വേഗതയിൽ വലിയ വ്യത്യാസമുണ്ട്, പൊരുത്തപ്പെടുത്താനാവില്ല.</string>
+    <string name="dj_rec_failed">റെക്കോർഡിംഗ് സേവ് ചെയ്യാനായില്ല.</string>
+    <string name="dj_rec_saved">മിക്സ് Music/Ampli DJ-ൽ സേവ് ചെയ്തു</string>
+    <string name="dj_share">പങ്കിടുക</string>
 </resources>

@@ -25,4 +25,11 @@
     <string name="dj_load_to">Nạp vào bàn %1$s</string>
     <string name="dj_card_title">Chế độ DJ</string>
     <string name="dj_card_sub">Trộn 2–3 bài như DJ: âm trầm, âm lượng, tốc độ và crossfader</string>
+    <string name="dj_rec">GHI</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Đang đọc nhịp của một bài. Hãy thử lại sau giây lát.</string>
+    <string name="dj_sync_too_far">Tốc độ của hai bài này chênh lệch quá nhiều để khớp.</string>
+    <string name="dj_rec_failed">Không lưu được bản ghi.</string>
+    <string name="dj_rec_saved">Đã lưu bản mix vào Music/Ampli DJ</string>
+    <string name="dj_share">Chia sẻ</string>
 </resources>

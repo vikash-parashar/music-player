@@ -24,4 +24,11 @@
     <string name="dj_load_to">டெக் %1$s-இல் ஏற்று</string>
     <string name="dj_card_title">DJ பயன்முறை</string>
     <string name="dj_card_sub">DJ போல 2–3 பாடல்களைக் கலக்குங்கள்: பேஸ், ஒலி, வேகம், கிராஸ்ஃபேடர்</string>
+    <string name="dj_rec">பதிவு</string>
+    <string name="dj_sync">ஒத்திசை</string>
+    <string name="dj_sync_no_bpm">ஒரு பாடலின் துடிப்பு இன்னும் படிக்கப்படுகிறது. சிறிது நேரத்தில் மீண்டும் முயலவும்.</string>
+    <string name="dj_sync_too_far">இந்த இரண்டு பாடல்களின் வேகத்தில் அதிக வேறுபாடு உள்ளது, பொருத்த முடியாது.</string>
+    <string name="dj_rec_failed">பதிவைச் சேமிக்க முடியவில்லை.</string>
+    <string name="dj_rec_saved">மிக்ஸ் Music/Ampli DJ-இல் சேமிக்கப்பட்டது</string>
+    <string name="dj_share">பகிர்</string>
 </resources>

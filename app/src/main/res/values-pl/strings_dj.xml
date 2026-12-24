@@ -25,4 +25,11 @@
     <string name="dj_load_to">Wczytaj na deck %1$s</string>
     <string name="dj_card_title">Tryb DJ</string>
     <string name="dj_card_sub">Miksuj 2–3 utwory jak DJ: bas, głośność, tempo i crossfader</string>
+    <string name="dj_rec">NAGRAJ</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Rytm jednego utworu jest jeszcze analizowany. Spróbuj za chwilę.</string>
+    <string name="dj_sync_too_far">Te dwa utwory różnią się zbyt mocno tempem, by je dopasować.</string>
+    <string name="dj_rec_failed">Nie udało się zapisać nagrania.</string>
+    <string name="dj_rec_saved">Miks zapisany w Music/Ampli DJ</string>
+    <string name="dj_share">Udostępnij</string>
 </resources>

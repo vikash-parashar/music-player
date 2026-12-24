@@ -15,9 +15,9 @@ import kotlin.math.max
 
 /**
  * A song's loudness, [PER_SEC] values a second (0..1), for the scrolling waveform, plus a tempo
- * guess in BPM (0 when unsure). Made once per song by decoding it at full speed in the background.
+ * guess in BPM (0 when unsure) and where the first beat of that grid falls, for SYNC. Made once per song by decoding it at full speed in the background.
  */
-class Waveform(val peaks: FloatArray, val bpm: Float) {
+class Waveform(val peaks: FloatArray, val bpm: Float, val firstBeatMs: Float = 0f) {
     companion object {
         const val PER_SEC = 50
         private const val MAX_SECONDS = 20 * 60
@@ -102,12 +102,43 @@ class Waveform(val peaks: FloatArray, val bpm: Float) {
                 if (out.isEmpty()) return null
                 val top = out.max().coerceAtLeast(0.01f)
                 val peaks = FloatArray(out.size) { (out[it] / top).coerceIn(0f, 1f) }
-                return Waveform(peaks, guessBpm(peaks))
+                val bpm = guessBpm(peaks)
+                return Waveform(peaks, bpm, guessFirstBeat(peaks, bpm))
             } finally {
                 runCatching { codec?.stop() }
                 runCatching { codec?.release() }
                 ex.release()
             }
+        }
+
+        /**
+         * Where the beats sit: the offset (ms, within one beat) whose grid lands on the most onsets,
+         * refined between the 20 ms steps with a parabola.
+         */
+        internal fun guessFirstBeat(p: FloatArray, bpm: Float): Float {
+            if (bpm <= 0f || p.size < PER_SEC * 10) return 0f
+            val period = 60f * PER_SEC / bpm
+            val on = FloatArray(p.size) { if (it == 0) 0f else max(0f, p[it] - p[it - 1]) }
+            val steps = period.toInt().coerceAtLeast(2)
+            val score = FloatArray(steps)
+            for (s in 0 until steps) {
+                var sum = 0f
+                var t = s.toFloat()
+                while (t < on.size - 1) {
+                    val i = t.toInt(); val f = t - i
+                    sum += on[i] * (1 - f) + on[i + 1] * f
+                    t += period
+                }
+                score[s] = sum
+            }
+            var best = 0
+            for (s in 1 until steps) if (score[s] > score[best]) best = s
+            val a = score[(best - 1 + steps) % steps]; val b = score[best]; val c = score[(best + 1) % steps]
+            val d = a - 2 * b + c
+            val shift = if (d != 0f) (0.5f * (a - c) / d).coerceIn(-0.5f, 0.5f) else 0f
+            val ms = (best + shift) * 1000f / PER_SEC
+            val beatMs = 60_000f / bpm
+            return ((ms % beatMs) + beatMs) % beatMs
         }
 
         /**
