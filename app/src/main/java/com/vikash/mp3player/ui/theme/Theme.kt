@@ -270,6 +270,13 @@ fun Mp3PlayerTheme(
         typography = skinTypography(skin, AmpliTypography) ?: AmpliTypography,
         shapes = shapes ?: MaterialTheme.shapes,
     ) {
-        CompositionLocalProvider(LocalSkin provides spec, content = content)
+        // Pro looks paint their own backdrop, so screens sit on a transparent Scaffold/Surface, and
+        // Compose then takes text colour from LocalContentColor, which defaults to black. Give it the
+        // look's own ink so titles stay readable on dark looks (owner, 2026-12-24: black "Look & feel").
+        CompositionLocalProvider(
+            LocalSkin provides spec,
+            androidx.compose.material3.LocalContentColor provides scheme.onBackground,
+            content = content,
+        )
     }
 }

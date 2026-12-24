@@ -341,6 +341,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     Box(Modifier.fillMaxSize().skinBackdrop()) {
         Scaffold(
             containerColor = skinScreenColor(),
+            // Transparent container: name the text colour, or it falls back to black on dark looks.
+            contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
             topBar = { BrandHeader(showAdFreePill = !adFree, onAdFreeClick = openPro, onRecognize = { showRecognize = true }, onHelp = { showHelp = true }) },
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
