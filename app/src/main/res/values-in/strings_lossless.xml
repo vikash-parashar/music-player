@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Kualitas suara</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Headphone kabel</string>
+    <string name="out_speaker">Speaker ponsel</string>
+    <string name="lossless_badge_switch">Lencana lossless</string>
+    <string name="lossless_badge_desc">Menandai lagu FLAC, WAV, dan ALAC. File lossless selalu diputar dengan kualitas penuh, gratis.</string>
+    <string name="lossless_bt_note">Bluetooth memampatkan suara dalam perjalanan ke earbud, bahkan untuk file lossless. Untuk kualitas penuh gunakan headphone kabel atau USB DAC.</string>
+    <string name="lossless_bt_short">Bluetooth memampatkan suara ini. Gunakan kabel atau USB untuk kualitas penuh.</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">Belum ada lagu FLAC, WAV, atau AIFF di ponsel ini.</string>
+</resources>

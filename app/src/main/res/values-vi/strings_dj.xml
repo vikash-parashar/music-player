@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">Chế độ DJ</string>
+    <string name="dj_deck_c">+ Bàn C</string>
+    <string name="dj_auto">TỰ TRỘN</string>
+    <string name="dj_mix_secs">TRỘN %1$d giây</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">NẠP</string>
+    <string name="dj_tempo">NHỊP</string>
+    <string name="dj_hi">CAO</string>
+    <string name="dj_mid">TRUNG</string>
+    <string name="dj_bass">TRẦM</string>
+    <string name="dj_empty_deck">Bàn %1$s đang trống</string>
+    <string name="dj_tap_load">Chạm NẠP để chọn bài hát</string>
+    <string name="dj_lock_title">Chế độ DJ là tính năng Pro</string>
+    <string name="dj_lock_body">Trộn 2–3 bài cùng lúc với bánh xe jog, EQ, crossfader và hot cue. Trả một lần, dùng mãi mãi.</string>
+    <string name="dj_try">Dùng thử miễn phí %1$d phút hôm nay</string>
+    <string name="dj_pick">Nạp bài hát</string>
+    <string name="dj_all">Tất cả bài hát</string>
+    <string name="dj_playlists">Danh sách phát</string>
+    <string name="dj_favorites">Yêu thích</string>
+    <string name="dj_search">Tìm bài hát</string>
+    <string name="dj_no_songs">Không có bài hát nào</string>
+    <string name="dj_load_to">Nạp vào bàn %1$s</string>
+    <string name="dj_card_title">Chế độ DJ</string>
+    <string name="dj_card_sub">Trộn 2–3 bài như DJ: âm trầm, âm lượng, tốc độ và crossfader</string>
+</resources>

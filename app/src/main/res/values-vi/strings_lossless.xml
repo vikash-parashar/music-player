@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Chất lượng âm thanh</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Tai nghe có dây</string>
+    <string name="out_speaker">Loa điện thoại</string>
+    <string name="lossless_badge_switch">Huy hiệu lossless</string>
+    <string name="lossless_badge_desc">Đánh dấu bài FLAC, WAV và ALAC. Tệp lossless luôn phát ở chất lượng đầy đủ, miễn phí.</string>
+    <string name="lossless_bt_note">Bluetooth nén âm thanh trên đường tới tai nghe, kể cả tệp lossless. Để có chất lượng đầy đủ, hãy dùng tai nghe có dây hoặc USB DAC.</string>
+    <string name="lossless_bt_short">Bluetooth nén âm thanh này. Dùng dây hoặc USB để có chất lượng đầy đủ.</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">Chưa có bài FLAC, WAV hoặc AIFF nào trên điện thoại này.</string>
+</resources>

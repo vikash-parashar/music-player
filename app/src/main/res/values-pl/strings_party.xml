@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Tryb imprezy</string>
+    <string name="party_tagline">Odtwarzaj jeden utwór na wielu telefonach w tej samej sekundzie, jak jeden duży głośnik.</string>
+    <string name="party_start">Rozpocznij imprezę</string>
+    <string name="party_start_desc">Odtwarza utwór, którego teraz słuchasz, a potem resztę kolejki. Znajomi dołączają kodem.</string>
+    <string name="party_need_song">Najpierw odtwórz utwór zapisany na tym telefonie, a potem rozpocznij imprezę.</string>
+    <string name="party_join">Dołącz do imprezy</string>
+    <string name="party_code_hint">4-cyfrowy kod imprezy</string>
+    <string name="party_address_hint">Adres gospodarza (widoczny na telefonie gospodarza)</string>
+    <string name="party_cant_find">Nie możesz znaleźć imprezy? Wpisz adres</string>
+    <string name="party_join_button">Dołącz</string>
+    <string name="party_same_wifi">Wszystkie telefony muszą być w tej samej sieci Wi-Fi lub połączone z hotspotem telefonu gospodarza. Internet nie jest potrzebny. Każdy telefon potrzebuje Ampli.</string>
+    <string name="party_bt_note">Najlepiej brzmi z głośników samych telefonów. Słuchawki Bluetooth grają z lekkim opóźnieniem; możesz to poprawić suwakiem synchronizacji.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Poproś gospodarza o Ampli Pro, aby imprezy mogły mieć do 10 telefonów.</string>
+    <string name="party_opening">Otwieranie imprezy…</string>
+    <string name="party_searching">Szukanie imprezy…</string>
+    <string name="party_cancel">Anuluj</string>
+    <string name="party_code_label">Kod imprezy</string>
+    <string name="party_address">Adres: %1$s</string>
+    <string name="party_phones">Telefony: %1$d z %2$d</string>
+    <string name="party_pro_more">Kup Pro dla maksymalnie 10 telefonów</string>
+    <string name="party_downloading">Pobieranie utworu od gospodarza…</string>
+    <string name="party_waiting">Czekanie na gospodarza</string>
+    <string name="party_previous">Poprzedni</string>
+    <string name="party_play">Odtwórz</string>
+    <string name="party_pause">Wstrzymaj</string>
+    <string name="party_next">Następny</string>
+    <string name="party_volume">Głośność</string>
+    <string name="party_host_controls">Tylko gospodarz może zmieniać muzykę</string>
+    <string name="party_only_host">Tylko ja steruję muzyką</string>
+    <string name="party_sync">Synchronizacja na tym telefonie</string>
+    <string name="party_sync_desc">Dźwięk na tym telefonie trochę się spóźnia lub wyprzedza? Przesuń suwak, aż będzie zgodnie.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Zaproś znajomych</string>
+    <string name="party_invite_text">Dołącz do mojej muzycznej imprezy w Ampli: %1$s</string>
+    <string name="party_end">Zakończ imprezę</string>
+    <string name="party_leave">Opuść imprezę</string>
+    <string name="party_err_not_found">Nie znaleziono imprezy z tym kodem. Sprawdź kod i czy oba telefony są w tej samej sieci Wi-Fi lub na tym samym hotspocie.</string>
+    <string name="party_err_code">Błędny kod imprezy.</string>
+    <string name="party_err_full_free">Ta impreza jest pełna. Darmowe imprezy mają do 3 telefonów.</string>
+    <string name="party_err_full">Ta impreza jest pełna (10 telefonów).</string>
+    <string name="party_err_lost">Utracono połączenie z imprezą.</string>
+    <string name="party_err_ended">Gospodarz zakończył imprezę.</string>
+    <string name="party_err_network">Nie udało się rozpocząć imprezy. Włącz Wi-Fi lub hotspot i spróbuj ponownie.</string>
+    <string name="party_err_version">Zaktualizuj Ampli na obu telefonach, aby dołączyć do tej imprezy.</string>
+    <string name="party_settings_desc">Zamień wiele telefonów w jeden głośnik: ten sam utwór, w tej samej sekundzie, na każdym telefonie.</string>
+    <string name="party_open">Otwórz tryb imprezy</string>
+</resources>

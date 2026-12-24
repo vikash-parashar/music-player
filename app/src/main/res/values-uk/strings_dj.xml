@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">Режим DJ</string>
+    <string name="dj_deck_c">+ Дека C</string>
+    <string name="dj_auto">АВТОМІКС</string>
+    <string name="dj_mix_secs">МІКС %1$d с</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">ЗАВАНТАЖИТИ</string>
+    <string name="dj_tempo">ТЕМП</string>
+    <string name="dj_hi">ВИСОКІ</string>
+    <string name="dj_mid">СЕРЕДНІ</string>
+    <string name="dj_bass">БАС</string>
+    <string name="dj_empty_deck">Дека %1$s порожня</string>
+    <string name="dj_tap_load">Торкніться ЗАВАНТАЖИТИ, щоб вибрати пісню</string>
+    <string name="dj_lock_title">Режим DJ — це функція Pro</string>
+    <string name="dj_lock_body">Міксуйте 2–3 пісні одночасно з джог-колесами, еквалайзером, кросфейдером і хот-кью. Заплатіть раз і користуйтеся завжди.</string>
+    <string name="dj_try">Спробуйте безкоштовно %1$d хв сьогодні</string>
+    <string name="dj_pick">Завантажити пісню</string>
+    <string name="dj_all">Усі пісні</string>
+    <string name="dj_playlists">Плейлисти</string>
+    <string name="dj_favorites">Улюблені</string>
+    <string name="dj_search">Шукати пісні</string>
+    <string name="dj_no_songs">Тут немає пісень</string>
+    <string name="dj_load_to">Завантажити на деку %1$s</string>
+    <string name="dj_card_title">Режим DJ</string>
+    <string name="dj_card_sub">Міксуйте 2–3 пісні як DJ: бас, гучність, швидкість і кросфейдер</string>
+</resources>

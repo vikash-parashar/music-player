@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">โหมด DJ</string>
+    <string name="dj_deck_c">+ เด็ค C</string>
+    <string name="dj_auto">มิกซ์อัตโนมัติ</string>
+    <string name="dj_mix_secs">มิกซ์ %1$d วิ</string>
+    <string name="dj_cue">คิว</string>
+    <string name="dj_load">โหลด</string>
+    <string name="dj_tempo">จังหวะ</string>
+    <string name="dj_hi">เสียงแหลม</string>
+    <string name="dj_mid">เสียงกลาง</string>
+    <string name="dj_bass">เสียงเบส</string>
+    <string name="dj_empty_deck">เด็ค %1$s ว่างอยู่</string>
+    <string name="dj_tap_load">แตะโหลดเพื่อเลือกเพลง</string>
+    <string name="dj_lock_title">โหมด DJ เป็นฟีเจอร์ Pro</string>
+    <string name="dj_lock_body">มิกซ์ 2–3 เพลงพร้อมกันด้วยจ็อกวีล EQ ครอสเฟดเดอร์ และฮอตคิว จ่ายครั้งเดียว ใช้ได้ตลอดไป</string>
+    <string name="dj_try">ลองฟรี %1$d นาทีวันนี้</string>
+    <string name="dj_pick">โหลดเพลง</string>
+    <string name="dj_all">เพลงทั้งหมด</string>
+    <string name="dj_playlists">เพลย์ลิสต์</string>
+    <string name="dj_favorites">รายการโปรด</string>
+    <string name="dj_search">ค้นหาเพลง</string>
+    <string name="dj_no_songs">ไม่มีเพลงที่นี่</string>
+    <string name="dj_load_to">โหลดลงเด็ค %1$s</string>
+    <string name="dj_card_title">โหมด DJ</string>
+    <string name="dj_card_sub">มิกซ์ 2–3 เพลงแบบ DJ: เบส ระดับเสียง ความเร็ว และครอสเฟดเดอร์</string>
+</resources>

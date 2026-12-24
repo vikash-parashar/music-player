@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">ਆਵਾਜ਼ ਦੀ ਗੁਣਵੱਤਾ</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">ਤਾਰ ਵਾਲੇ ਹੈੱਡਫ਼ੋਨ</string>
+    <string name="out_speaker">ਫ਼ੋਨ ਸਪੀਕਰ</string>
+    <string name="lossless_badge_switch">ਲੌਸਲੈੱਸ ਬੈਜ</string>
+    <string name="lossless_badge_desc">FLAC, WAV ਅਤੇ ALAC ਗੀਤਾਂ \'ਤੇ ਨਿਸ਼ਾਨ। ਲੌਸਲੈੱਸ ਫ਼ਾਈਲਾਂ ਹਮੇਸ਼ਾ ਪੂਰੀ ਗੁਣਵੱਤਾ ਵਿੱਚ, ਮੁਫ਼ਤ ਚੱਲਦੀਆਂ ਹਨ।</string>
+    <string name="lossless_bt_note">Bluetooth ਈਅਰਫ਼ੋਨ ਤੱਕ ਪਹੁੰਚਦੇ ਹੋਏ ਆਵਾਜ਼ ਨੂੰ ਸੰਕੁਚਿਤ ਕਰਦਾ ਹੈ, ਲੌਸਲੈੱਸ ਫ਼ਾਈਲਾਂ ਨੂੰ ਵੀ। ਪੂਰੀ ਗੁਣਵੱਤਾ ਲਈ ਤਾਰ ਵਾਲੇ ਹੈੱਡਫ਼ੋਨ ਜਾਂ USB DAC ਵਰਤੋ।</string>
+    <string name="lossless_bt_short">Bluetooth ਇਸ ਆਵਾਜ਼ ਨੂੰ ਸੰਕੁਚਿਤ ਕਰਦਾ ਹੈ। ਪੂਰੀ ਗੁਣਵੱਤਾ ਲਈ ਤਾਰ ਜਾਂ USB ਵਰਤੋ।</string>
+    <string name="badge_lossless">ਲੌਸਲੈੱਸ</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">ਲੌਸਲੈੱਸ</string>
+    <string name="library_lossless_empty">ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਹਾਲੇ ਕੋਈ FLAC, WAV ਜਾਂ AIFF ਗੀਤ ਨਹੀਂ।</string>
+</resources>
