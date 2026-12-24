@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -134,6 +135,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Playlist import: the wishlist of songs not on the phone yet, and "seen the Home card". */
+    val importStore = com.vikash.mp3player.data.ImportStore(app)
+
+    /** Makes one imported playlist and returns its id (the wishlist points at it). */
+    fun createImportedPlaylist(name: String, songIds: List<String>): String = musicApp.playlists.create(name, songIds)
+
     fun renamePlaylist(id: String, name: String) = musicApp.playlists.rename(id, name)
 
     fun deletePlaylist(id: String) {
@@ -150,6 +157,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var searchJob: Job? = null
 
     val stats = musicApp.playStats.data
+
+    init {
+        // Wishlist songs from an imported playlist join it as soon as they show up on the phone.
+        viewModelScope.launch {
+            library.map { it.songs }.distinctUntilChanged().collect { songs ->
+                if (songs.isEmpty()) return@collect
+                val added = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    runCatching { importStore.resolve(songs, musicApp.playlists) }.getOrDefault(0)
+                }
+                if (added > 0) _messages.tryEmit(str(R.string.import_wish_added, added))
+            }
+        }
+    }
 
     init {
         // Keep the music going: song radio from the last song when a queue runs out.
