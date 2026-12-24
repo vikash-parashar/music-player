@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ మోడ్</string>
+    <string name="dj_deck_c">+ డెక్ C</string>
+    <string name="dj_auto">ఆటో మిక్స్</string>
+    <string name="dj_mix_secs">మిక్స్ %1$d సె.</string>
+    <string name="dj_cue">క్యూ</string>
+    <string name="dj_load">పాట</string>
+    <string name="dj_tempo">వేగం</string>
+    <string name="dj_hi">హై</string>
+    <string name="dj_mid">మిడ్</string>
+    <string name="dj_bass">బేస్</string>
+    <string name="dj_empty_deck">డెక్ %1$s ఖాళీగా ఉంది</string>
+    <string name="dj_tap_load">పాటను ఎంచుకోవడానికి \"పాట\" నొక్కండి</string>
+    <string name="dj_lock_title">DJ మోడ్ ఒక Pro ఫీచర్</string>
+    <string name="dj_lock_body">జాగ్ వీల్, EQ, క్రాస్‌ఫేడర్, హాట్ క్యూలతో ఒకేసారి 2–3 పాటలను కలపండి. ఒక్కసారి కొనండి, ఎప్పటికీ మీదే.</string>
+    <string name="dj_try">ఈరోజు %1$d నిమిషాలు ఉచితంగా ప్రయత్నించండి</string>
+    <string name="dj_pick">పాటను ఎంచుకోండి</string>
+    <string name="dj_all">అన్ని పాటలు</string>
+    <string name="dj_playlists">ప్లేలిస్ట్‌లు</string>
+    <string name="dj_favorites">ఇష్టమైనవి</string>
+    <string name="dj_search">పాటలను వెతకండి</string>
+    <string name="dj_no_songs">ఇక్కడ పాటలు లేవు</string>
+    <string name="dj_load_to">డెక్ %1$s‌లో ఉంచండి</string>
+    <string name="dj_card_title">DJ మోడ్</string>
+    <string name="dj_card_sub">DJ లాగా 2–3 పాటలను కలపండి: బేస్, వాల్యూమ్, వేగం, క్రాస్‌ఫేడర్</string>
+</resources>

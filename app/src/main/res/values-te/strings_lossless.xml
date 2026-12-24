@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">ధ్వని నాణ్యత</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">బ్లూటూత్: %1$s</string>
+    <string name="out_wired">వైర్డ్ హెడ్‌ఫోన్లు</string>
+    <string name="out_speaker">ఫోన్ స్పీకర్</string>
+    <string name="lossless_badge_switch">లాస్‌లెస్ గుర్తు</string>
+    <string name="lossless_badge_desc">FLAC, WAV, ALAC పాటలపై గుర్తు చూపుతుంది. లాస్‌లెస్ ఫైళ్లు ఎప్పుడూ పూర్తి నాణ్యతలో, ఉచితంగా ప్లే అవుతాయి.</string>
+    <string name="lossless_bt_note">లాస్‌లెస్ ఫైల్ అయినా బ్లూటూత్ ఇయర్‌బడ్స్‌కి ధ్వనిని కుదించి పంపుతుంది. పూర్తి నాణ్యత కోసం వైర్డ్ హెడ్‌ఫోన్లు లేదా USB DAC వాడండి.</string>
+    <string name="lossless_bt_short">బ్లూటూత్ ఈ ధ్వనిని కుదిస్తుంది. పూర్తి నాణ్యత కోసం వైర్ లేదా USB వాడండి.</string>
+    <string name="badge_lossless">లాస్‌లెస్</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · బిట్-పర్ఫెక్ట్</string>
+    <string name="library_lossless">లాస్‌లెస్</string>
+    <string name="library_lossless_empty">ఈ ఫోన్‌లో ఇంకా FLAC, WAV లేదా AIFF పాట లేదు.</string>
+</resources>

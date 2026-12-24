@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">आवाजाची गुणवत्ता</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">ब्लूटूथ: %1$s</string>
+    <string name="out_wired">वायर्ड हेडफोन</string>
+    <string name="out_speaker">फोनचा स्पीकर</string>
+    <string name="lossless_badge_switch">लॉसलेस खूण</string>
+    <string name="lossless_badge_desc">FLAC, WAV आणि ALAC गाण्यांवर खूण दाखवा. लॉसलेस फाइल्स नेहमी पूर्ण गुणवत्तेत, मोफत वाजतात.</string>
+    <string name="lossless_bt_note">लॉसलेस फाइल असली तरी ब्लूटूथ इयरबड्सपर्यंत आवाज कॉम्प्रेस करून पाठवतो. पूर्ण गुणवत्तेसाठी वायर्ड हेडफोन किंवा USB DAC वापरा.</string>
+    <string name="lossless_bt_short">ब्लूटूथ हा आवाज कॉम्प्रेस करतो. पूर्ण गुणवत्तेसाठी वायर किंवा USB वापरा.</string>
+    <string name="badge_lossless">लॉसलेस</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · बिट-परफेक्ट</string>
+    <string name="library_lossless">लॉसलेस</string>
+    <string name="library_lossless_empty">या फोनमध्ये अजून FLAC, WAV किंवा AIFF गाणे नाही.</string>
+</resources>

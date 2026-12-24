@@ -173,6 +173,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     var showStatus by remember { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) }
     var showTransfer by rememberSaveable { mutableStateOf(false) }
+    var showImport by rememberSaveable { mutableStateOf(false) }
+    var importApp by remember { mutableStateOf<com.vikash.mp3player.data.StreamingApp?>(null) }
     var showNetwork by rememberSaveable { mutableStateOf(false) }
     var showCarMode by rememberSaveable { mutableStateOf(false) }
     var showParty by rememberSaveable { mutableStateOf(false) }
@@ -259,6 +261,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     }
     androidx.activity.compose.BackHandler(enabled = showThanks) { ProThanksState.markShown(context); showThanks = false }
     val openPro: () -> Unit = { showPro = true }
+    // "Get Pro" on the DJ Mode lock card closes DJ Mode and lands here.
+    val djWantsPro by com.vikash.mp3player.dj.DjLaunch.wantPro.collectAsStateWithLifecycle()
+    LaunchedEffect(djWantsPro) { if (djWantsPro) { com.vikash.mp3player.dj.DjLaunch.done(); showPro = true } }
     LaunchedEffect(paymentPending) {
         if (paymentPending) Toast.makeText(context, context.getString(R.string.billing_pending), Toast.LENGTH_LONG).show()
     }
@@ -415,6 +420,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             loading = library.loading,
                             hasPermission = hasPermission,
                             onRequestPermission = { permissionLauncher.launch(launchPermissions) },
+                            importStore = vm.importStore,
+                            onOpenImport = { importApp = it; showImport = true },
                         )
                         1 -> LibraryScreen(
                             playlistsOnly = true,
@@ -477,6 +484,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             themeMode = themeMode, onThemeMode = vm.prefs::setThemeMode,
                             onBackup = vm::exportBackup, onRestore = vm::restoreBackup,
                             onOpenTransfer = { showTransfer = true },
+                            onOpenImport = { importApp = null; showImport = true },
                             onOpenNetwork = { showNetwork = true },
                             onOpenCarMode = { showCarMode = true },
                             onOpenParty = { showParty = true },
@@ -561,6 +569,23 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
         ) {
             // New songs show up in the Library as soon as the screen closes.
             WifiTransferScreen(onClose = { showTransfer = false; vm.loadLibrary() })
+        }
+
+        AnimatedVisibility(
+            visible = showImport,
+            enter = screenEnter(),
+            exit = screenExit(),
+        ) {
+            ImportScreen(
+                library = library.songs,
+                store = vm.importStore,
+                startApp = importApp,
+                openWishlist = false,
+                onCreatePlaylist = vm::createImportedPlaylist,
+                onPlay = playWithDisc,
+                onRescan = { vm.loadLibrary(); vm.notify(context.getString(R.string.import_rescanning)) },
+                onClose = { showImport = false },
+            )
         }
 
         AnimatedVisibility(

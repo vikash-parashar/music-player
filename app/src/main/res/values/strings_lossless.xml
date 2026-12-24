@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">Sound quality</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Wired headphones</string>
+    <string name="out_speaker">Phone speaker</string>
+    <string name="lossless_badge_switch">Lossless badge</string>
+    <string name="lossless_badge_desc">Marks FLAC, WAV and ALAC songs. Lossless files always play at full quality, free.</string>
+    <string name="lossless_bt_note">Bluetooth compresses sound on the way to your earbuds, even for lossless files. For full quality use wired headphones or a USB DAC.</string>
+    <string name="lossless_bt_short">Bluetooth compresses this sound. Use wired or USB for full quality.</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">No FLAC, WAV or AIFF songs on this phone yet.</string>
+</resources>

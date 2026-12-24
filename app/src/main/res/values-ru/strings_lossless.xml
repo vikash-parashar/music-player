@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">Качество звука</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Проводные наушники</string>
+    <string name="out_speaker">Динамик телефона</string>
+    <string name="lossless_badge_switch">Значок «без потерь»</string>
+    <string name="lossless_badge_desc">Отмечает песни FLAC, WAV и ALAC. Файлы без потерь всегда играют в полном качестве, бесплатно.</string>
+    <string name="lossless_bt_note">Bluetooth сжимает звук по пути к наушникам, даже для файлов без потерь. Для полного качества используйте проводные наушники или USB-ЦАП.</string>
+    <string name="lossless_bt_short">Bluetooth сжимает этот звук. Для полного качества используйте провод или USB.</string>
+    <string name="badge_lossless">БЕЗ ПОТЕРЬ</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Без потерь</string>
+    <string name="library_lossless_empty">На этом телефоне пока нет песен FLAC, WAV или AIFF.</string>
+</resources>

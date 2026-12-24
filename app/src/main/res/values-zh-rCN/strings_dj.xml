@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ 模式</string>
+    <string name="dj_deck_c">+ 碟机 C</string>
+    <string name="dj_auto">自动混音</string>
+    <string name="dj_mix_secs">混音 %1$d 秒</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">载入</string>
+    <string name="dj_tempo">速度</string>
+    <string name="dj_hi">高音</string>
+    <string name="dj_mid">中音</string>
+    <string name="dj_bass">低音</string>
+    <string name="dj_empty_deck">碟机 %1$s 为空</string>
+    <string name="dj_tap_load">点按“载入”选择歌曲</string>
+    <string name="dj_lock_title">DJ 模式是 Pro 功能</string>
+    <string name="dj_lock_body">用转盘、均衡器、交叉推子和热点同时混合 2–3 首歌。一次付费，永久拥有。</string>
+    <string name="dj_try">今天免费试用 %1$d 分钟</string>
+    <string name="dj_pick">载入歌曲</string>
+    <string name="dj_all">全部歌曲</string>
+    <string name="dj_playlists">播放列表</string>
+    <string name="dj_favorites">收藏</string>
+    <string name="dj_search">搜索歌曲</string>
+    <string name="dj_no_songs">这里没有歌曲</string>
+    <string name="dj_load_to">载入到碟机 %1$s</string>
+    <string name="dj_card_title">DJ 模式</string>
+    <string name="dj_card_sub">像 DJ 一样混合 2–3 首歌：低音、音量、速度和交叉推子</string>
+</resources>

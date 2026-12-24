@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ பயன்முறை</string>
+    <string name="dj_deck_c">+ டெக் C</string>
+    <string name="dj_auto">தானியங்கி மிக்ஸ்</string>
+    <string name="dj_mix_secs">மிக்ஸ் %1$d வி.</string>
+    <string name="dj_cue">கியூ</string>
+    <string name="dj_load">பாடல்</string>
+    <string name="dj_tempo">வேகம்</string>
+    <string name="dj_hi">ஹை</string>
+    <string name="dj_mid">மிட்</string>
+    <string name="dj_bass">பேஸ்</string>
+    <string name="dj_empty_deck">டெக் %1$s காலியாக உள்ளது</string>
+    <string name="dj_tap_load">பாடலைத் தேர்ந்தெடுக்க \"பாடல்\" அழுத்தவும்</string>
+    <string name="dj_lock_title">DJ பயன்முறை ஒரு Pro அம்சம்</string>
+    <string name="dj_lock_body">ஜாக் வீல், EQ, கிராஸ்ஃபேடர், ஹாட் கியூ மூலம் ஒரே நேரத்தில் 2–3 பாடல்களைக் கலக்குங்கள். ஒருமுறை வாங்குங்கள், என்றும் உங்களுடையது.</string>
+    <string name="dj_try">இன்று %1$d நிமிடம் இலவசமாக முயலுங்கள்</string>
+    <string name="dj_pick">பாடலைத் தேர்ந்தெடு</string>
+    <string name="dj_all">எல்லா பாடல்கள்</string>
+    <string name="dj_playlists">பிளேலிஸ்ட்கள்</string>
+    <string name="dj_favorites">பிடித்தவை</string>
+    <string name="dj_search">பாடல்களைத் தேடு</string>
+    <string name="dj_no_songs">இங்கு பாடல்கள் இல்லை</string>
+    <string name="dj_load_to">டெக் %1$s-இல் ஏற்று</string>
+    <string name="dj_card_title">DJ பயன்முறை</string>
+    <string name="dj_card_sub">DJ போல 2–3 பாடல்களைக் கலக்குங்கள்: பேஸ், ஒலி, வேகம், கிராஸ்ஃபேடர்</string>
+</resources>
