@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">আপগ্রেড</string>
+    <string name="cataclysm_upgrade_desc">আপনার কাছে আগে থেকেই Pro আছে, তাই শুধু বাকি টাকা দিতে হবে।</string>
+    <string name="cataclysm_upgrade_button">%1$s দিয়ে আপগ্রেড করুন</string>
+    <string name="cataclysm_unlocked">প্ল্যান আনলক হয়েছে</string>
+    <string name="cataclysm_changed">যা বদলেছে</string>
+    <string name="cataclysm_item_screens">প্রতিটি স্ক্রিন বদলেছে</string>
+    <string name="cataclysm_item_screens_desc">হোম, প্লেলিস্ট, অডিও, ভিডিও ও সেটিংস এখন সংঘর্ষ মোড লুকে</string>
+    <string name="cataclysm_item_story">পৃথিবীর লাইভ গল্প</string>
+    <string name="cataclysm_item_story_desc">প্রতিটি গানের সাথে এখন চলছে-এ দুই পৃথিবী মুখোমুখি ধাক্কা খায়</string>
+    <string name="cataclysm_item_battery">ব্যাটারিতে হালকা</string>
+    <string name="cataclysm_item_battery_desc">ব্যাটারি সেভারে ইফেক্ট থেমে যায়</string>
+    <string name="cataclysm_enter">শুরু করুন</string>
+    <string name="cataclysm_skip">এড়িয়ে যান</string>
+    <string name="tier_cataclysm_desc">সম্পূর্ণ Pro, সাথে প্রতিটি স্ক্রিনে সংঘর্ষ মোড লুক ও এখন চলছে-এ পৃথিবীর লাইভ গল্প</string>
+</resources>

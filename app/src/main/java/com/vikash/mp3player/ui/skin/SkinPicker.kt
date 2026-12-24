@@ -149,6 +149,9 @@ fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin, Boolean) -> Un
     val nowDark = isDarkTheme()
     var night by rememberSaveable { mutableStateOf(nowDark) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val app = LocalContext.current.applicationContext as MusicApp
+        val cataclysm by app.billing.cataclysm.collectAsState()
+        val offered = UiSkin.offered(cataclysm)
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             listOf(false, true).forEachIndexed { i, n ->
                 SegmentedButton(
@@ -159,7 +162,7 @@ fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin, Boolean) -> Un
                 ) { Text(stringResource(if (n) R.string.settings_theme_night else R.string.settings_theme_day)) }
             }
         }
-        val looks = if (night) UiSkin.offered else UiSkin.offered.filter { it.hasDay }
+        val looks = if (night) offered else offered.filter { it.hasDay }
         looks.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth()) {
                 row.forEach { k ->

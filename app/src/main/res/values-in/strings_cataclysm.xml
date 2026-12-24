@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Upgrade</string>
+    <string name="cataclysm_upgrade_desc">Kamu sudah punya Pro, jadi cukup bayar selisihnya.</string>
+    <string name="cataclysm_upgrade_button">Upgrade seharga %1$s</string>
+    <string name="cataclysm_unlocked">PAKET TERBUKA</string>
+    <string name="cataclysm_changed">Ini yang berubah</string>
+    <string name="cataclysm_item_screens">Setiap layar berubah</string>
+    <string name="cataclysm_item_screens_desc">Beranda, playlist, audio, video, dan setelan kini bergaya Mode Tabrakan</string>
+    <string name="cataclysm_item_story">Kisah Bumi langsung</string>
+    <string name="cataclysm_item_story_desc">Dua dunia bertabrakan di Sedang diputar pada setiap lagu</string>
+    <string name="cataclysm_item_battery">Hemat baterai</string>
+    <string name="cataclysm_item_battery_desc">Efek berhenti saat Penghemat Baterai aktif</string>
+    <string name="cataclysm_enter">Masuk</string>
+    <string name="cataclysm_skip">Lewati</string>
+    <string name="tier_cataclysm_desc">Semua fitur Pro, plus gaya Mode Tabrakan di setiap layar dan kisah Bumi langsung di Sedang diputar</string>
+</resources>

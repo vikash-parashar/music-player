@@ -4,6 +4,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -96,6 +97,9 @@ fun ProScreen(
     looksPack: Boolean = false,
     supporterPrice: String? = null,
     packPrice: String? = null,
+    cataclysm: Boolean = false,
+    cataclysmPrice: String? = null,
+    upgradePrice: String? = null,
 ) {
     androidx.compose.runtime.LaunchedEffect(Unit) { com.vikash.mp3player.data.OwnerHooks.event("pro_feature_opened") }
     BackHandler(onBack = onClose)
@@ -103,7 +107,8 @@ fun ProScreen(
     val tiers = listOf(
         Tier(BillingManager.LOOKS_PACK_ID, R.string.tier_pack_name, R.string.tier_pack_desc, packPrice ?: stringResource(R.string.tier_pack_price), owned = looksPack),
         Tier(BuildConfig.REMOVE_ADS_PRODUCT_ID, R.string.tier_pro_name, R.string.tier_pro_desc, price, best = true),
-        Tier(BillingManager.SUPPORTER_ID, R.string.tier_supporter_name, R.string.tier_supporter_desc, supporterPrice ?: stringResource(R.string.tier_supporter_price)),
+        // The Cataclysm Plan took the place of "Pro + Supporter" (same price; supporters own it too).
+        Tier(BillingManager.CATACLYSM_ID, R.string.tier_cataclysm_name, R.string.tier_cataclysm_desc, cataclysmPrice ?: stringResource(R.string.tier_cataclysm_price)),
     )
     var picked by rememberSaveable { mutableStateOf(BuildConfig.REMOVE_ADS_PRODUCT_ID) }
     val choice = tiers.firstOrNull { it.id == picked && !it.owned } ?: tiers[1]
@@ -131,6 +136,10 @@ fun ProScreen(
 
             if (isPro) {
                 ProStudioCard(supporter)
+                // Pro owners can step up to the Cataclysm Plan by paying only the difference.
+                if (!cataclysm) CataclysmUpgradeCard(upgradePrice ?: stringResource(R.string.cataclysm_upgrade_price)) {
+                    onBuy(BillingManager.CATACLYSM_UPGRADE_ID)
+                }
             } else {
                 TrialBanner(trialUntil)
                 WhyProPriceCard(price)
@@ -290,6 +299,40 @@ private fun TrialBanner(trialUntil: Long) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+@Composable
+private fun CataclysmUpgradeCard(price: String, onUpgrade: () -> Unit) {
+    val gold = Color(0xFFF5C451)
+    val green = Color(0xFF3BE08A)
+    Surface(
+        Modifier.fillMaxWidth().padding(16.dp),
+        shape = RoundedCornerShape(20.dp),
+        color = Color(0xFF16141C),
+    ) {
+        Column(
+            Modifier
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF2A200A), Color(0xFF16141C), Color(0xFF0B2A1D))))
+                .padding(18.dp),
+        ) {
+            Text(stringResource(R.string.cataclysm_upgrade_title), color = gold, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.tier_cataclysm_name), color = Color(0xFFF1EEE6), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.tier_cataclysm_desc), color = Color(0xFFC9C3D2), style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.cataclysm_upgrade_desc), color = Color(0xFFC9C3D2), style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(14.dp))
+            Box(
+                Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(16.dp))
+                    .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(gold, green)))
+                    .clickable(onClick = onUpgrade),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(R.string.cataclysm_upgrade_button, price), color = Color(0xFF0B0A10), fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

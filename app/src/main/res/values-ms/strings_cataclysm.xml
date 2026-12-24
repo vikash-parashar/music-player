@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Naik taraf</string>
+    <string name="cataclysm_upgrade_desc">Anda sudah ada Pro, jadi bayar bezanya sahaja.</string>
+    <string name="cataclysm_upgrade_button">Naik taraf dengan %1$s</string>
+    <string name="cataclysm_unlocked">PELAN DIBUKA</string>
+    <string name="cataclysm_changed">Ini yang berubah</string>
+    <string name="cataclysm_item_screens">Setiap skrin berubah</string>
+    <string name="cataclysm_item_screens_desc">Utama, senarai main, audio, video dan tetapan kini bergaya Mod Pelanggaran</string>
+    <string name="cataclysm_item_story">Kisah Bumi secara langsung</string>
+    <string name="cataclysm_item_story_desc">Dua dunia berlanggar dalam Sedang dimainkan pada setiap lagu</string>
+    <string name="cataclysm_item_battery">Ringan pada bateri</string>
+    <string name="cataclysm_item_battery_desc">Kesan berhenti dalam Penjimat Bateri</string>
+    <string name="cataclysm_enter">Masuk</string>
+    <string name="cataclysm_skip">Langkau</string>
+    <string name="tier_cataclysm_desc">Semua Pro, serta gaya Mod Pelanggaran pada setiap skrin dan kisah Bumi secara langsung dalam Sedang dimainkan</string>
+</resources>

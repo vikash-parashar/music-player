@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">อัปเกรด</string>
+    <string name="cataclysm_upgrade_desc">คุณมี Pro อยู่แล้ว จึงจ่ายเฉพาะส่วนต่าง</string>
+    <string name="cataclysm_upgrade_button">อัปเกรดในราคา %1$s</string>
+    <string name="cataclysm_unlocked">ปลดล็อกแผนแล้ว</string>
+    <string name="cataclysm_changed">สิ่งที่เปลี่ยนไป</string>
+    <string name="cataclysm_item_screens">ทุกหน้าจอเปลี่ยนไป</string>
+    <string name="cataclysm_item_screens_desc">หน้าแรก เพลย์ลิสต์ เสียง วิดีโอ และการตั้งค่าเป็นสไตล์ โหมดปะทะ แล้ว</string>
+    <string name="cataclysm_item_story">เรื่องราวโลกแบบสด</string>
+    <string name="cataclysm_item_story_desc">สองโลกปะทะกันใน กำลังเล่น ทุกครั้งที่เล่นเพลง</string>
+    <string name="cataclysm_item_battery">ประหยัดแบตเตอรี่</string>
+    <string name="cataclysm_item_battery_desc">เอฟเฟกต์หยุดเมื่อเปิดโหมดประหยัดแบตเตอรี่</string>
+    <string name="cataclysm_enter">เข้าสู่</string>
+    <string name="cataclysm_skip">ข้าม</string>
+    <string name="tier_cataclysm_desc">ทุกอย่างใน Pro พร้อมสไตล์ โหมดปะทะ ทุกหน้าจอ และเรื่องราวโลกแบบสดใน กำลังเล่น</string>
+</resources>

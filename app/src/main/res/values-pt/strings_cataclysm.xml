@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Fazer upgrade</string>
+    <string name="cataclysm_upgrade_desc">Você já tem o Pro, então paga só a diferença.</string>
+    <string name="cataclysm_upgrade_button">Upgrade por %1$s</string>
+    <string name="cataclysm_unlocked">PLANO DESBLOQUEADO</string>
+    <string name="cataclysm_changed">Veja o que mudou</string>
+    <string name="cataclysm_item_screens">Todas as telas mudaram</string>
+    <string name="cataclysm_item_screens_desc">Início, playlists, áudio, vídeo e configurações agora no visual Modo colisão</string>
+    <string name="cataclysm_item_story">História da Terra ao vivo</string>
+    <string name="cataclysm_item_story_desc">Dois mundos colidem no Tocando agora a cada música</string>
+    <string name="cataclysm_item_battery">Leve para a bateria</string>
+    <string name="cataclysm_item_battery_desc">Os efeitos param na Economia de bateria</string>
+    <string name="cataclysm_enter">Entrar</string>
+    <string name="cataclysm_skip">Pular</string>
+    <string name="tier_cataclysm_desc">Todo o Pro, mais o visual Modo colisão em todas as telas e a história da Terra ao vivo no Tocando agora</string>
+</resources>

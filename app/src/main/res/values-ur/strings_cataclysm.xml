@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">اپ گریڈ</string>
+    <string name="cataclysm_upgrade_desc">آپ کے پاس Pro پہلے سے ہے، اس لیے صرف باقی رقم دینی ہے۔</string>
+    <string name="cataclysm_upgrade_button">%1$s میں اپ گریڈ کریں</string>
+    <string name="cataclysm_unlocked">پلان اَن لاک ہو گیا</string>
+    <string name="cataclysm_changed">یہ بدلا ہے</string>
+    <string name="cataclysm_item_screens">ہر اسکرین بدل گئی</string>
+    <string name="cataclysm_item_screens_desc">ہوم، پلے لسٹ، آڈیو، ویڈیو اور سیٹنگز اب ٹکراؤ موڈ لُک میں</string>
+    <string name="cataclysm_item_story">زمین کی لائیو کہانی</string>
+    <string name="cataclysm_item_story_desc">ہر گانے کے ساتھ ابھی چل رہا ہے میں دو دنیائیں ٹکراتی ہیں</string>
+    <string name="cataclysm_item_battery">بیٹری پر ہلکا</string>
+    <string name="cataclysm_item_battery_desc">بیٹری سیور میں ایفیکٹ رک جاتے ہیں</string>
+    <string name="cataclysm_enter">شروع کریں</string>
+    <string name="cataclysm_skip">چھوڑیں</string>
+    <string name="tier_cataclysm_desc">پورا Pro، ساتھ ہر اسکرین پر ٹکراؤ موڈ لُک اور ابھی چل رہا ہے میں زمین کی لائیو کہانی</string>
+</resources>

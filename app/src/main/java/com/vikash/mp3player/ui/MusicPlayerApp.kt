@@ -104,6 +104,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     val looksPack by vm.billing.looksPack.collectAsStateWithLifecycle()
     val supporterPrice by vm.billing.supporterPrice.collectAsStateWithLifecycle()
     val packPrice by vm.billing.packPrice.collectAsStateWithLifecycle()
+    val cataclysm by vm.billing.cataclysm.collectAsStateWithLifecycle()
+    val cataclysmPrice by vm.billing.cataclysmPrice.collectAsStateWithLifecycle()
+    val upgradePrice by vm.billing.upgradePrice.collectAsStateWithLifecycle()
     val trialUntil by com.vikash.mp3player.monetization.ProTrial.until.collectAsStateWithLifecycle()
     val tipPrices by vm.billing.tipPrices.collectAsStateWithLifecycle()
     val tipsReceived by vm.billing.tipsReceived.collectAsStateWithLifecycle()
@@ -671,6 +674,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 looksPack = looksPack,
                 supporterPrice = supporterPrice,
                 packPrice = packPrice,
+                cataclysm = cataclysm,
+                cataclysmPrice = cataclysmPrice,
+                upgradePrice = upgradePrice,
                 onRestore = {
                     vm.billing.restore()
                     Toast.makeText(context, context.getString(R.string.pro_restoring), Toast.LENGTH_SHORT).show()
@@ -696,6 +702,16 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 tipPrices = tipPrices,
                 onTip = onTip,
             )
+        }
+
+        // The Cataclysm Plan was just bought here: play the unlock once, then the new look stays.
+        val cataclysmWelcome by vm.billing.cataclysmJustUnlocked.collectAsStateWithLifecycle()
+        if (cataclysmWelcome) {
+            com.vikash.mp3player.ui.skin.CataclysmUnlock(onStart = {
+                showPro = false
+                com.vikash.mp3player.ui.skin.SkinTrial.stop()
+                app.prefs.pickLook(com.vikash.mp3player.data.UiSkin.Collision, night = true)
+            }, onDone = { vm.billing.cataclysmWelcomeShown() })
         }
 
         AnimatedVisibility(visible = showThanks, enter = screenFadeIn(), exit = screenFadeOut()) {
