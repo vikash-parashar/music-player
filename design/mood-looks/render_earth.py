@@ -20,6 +20,22 @@ def frame(i,kind):
     u=((lon/(2*np.pi)+0.5)%1)*1023; v=(0.5-lat/np.pi)*511
     ui=u.astype(int); vi=np.clip(v.astype(int),0,511)
     d=day[vi,ui]; n=night[vi,ui]
+    if kind=='merged':
+        LL=np.array([-0.75,0.35,0.55]);LL/=np.linalg.norm(LL);LR=np.array([0.75,0.30,0.55]);LR/=np.linalg.norm(LR)
+        lamL=np.clip(xs*LL[0]+ys*LL[1]+zs*LL[2],0,1)[...,None];lamR=np.clip(xs*LR[0]+ys*LR[1]+zs*LR[2],0,1)[...,None]
+        lit=np.clip(lamL+lamR,0,1)
+        col=d*(0.12+0.95*lamL*np.array([1.06,1.0,0.88])+0.95*lamR*np.array([0.85,1.0,0.92]))+n*(1-np.clip(lit*3,0,1))*np.array([0.8,0.9,0.5])
+        side=np.clip((xs+1)/2,0,1)[...,None]
+        atm=np.array([1.0,0.78,0.32])*(1-side)+np.array([0.23,0.88,0.54])*side
+        rim=(1-zs)**3
+        col=np.clip(col+atm*rim[...,None]*0.9,0,1)
+        a=np.clip((rad-np.sqrt(r2))*R/2+0.5,0,1)
+        g=np.clip(1-(np.sqrt(r2)-rad)/0.08,0,1)**2*(np.sqrt(r2)>rad)*0.55
+        sideo=np.clip((x+1)/2,0,1)[...,None]
+        atmo=np.array([1.0,0.78,0.32])*(1-sideo)+np.array([0.23,0.88,0.54])*sideo
+        rgb=np.where(inside[...,None],col,atmo)
+        img=np.dstack([rgb,np.maximum(a,g)])
+        return Image.fromarray((img*255).astype(np.uint8),'RGBA').resize((S,S),Image.LANCZOS)
     if kind=='gold': L=np.array([-0.75,0.35,0.55])
     else: L=np.array([0.75,0.30,0.55])
     L/=np.linalg.norm(L)
@@ -42,7 +58,7 @@ def frame(i,kind):
     img=np.dstack([rgb,alpha])
     im=Image.fromarray((img*255).astype(np.uint8),'RGBA').resize((S,S),Image.LANCZOS)
     return im
-for kind in ['gold','green']:
+for kind in ['gold','green','merged']:
     sheet=Image.new('RGBA',(S*N,S))
     for i in range(N):
         sheet.paste(frame(i,kind),(i*S,0))

@@ -432,9 +432,10 @@ fun Modifier.skinBackdrop(): Modifier {
     val bg = MaterialTheme.colorScheme.background
     val mood = if (s.skin in UiSkin.animated) rememberMoodClock() else null
     val earths = if (s.skin == UiSkin.Collision) rememberMoodEarths() else null
+    val song = LocalSongProgress.current
     return drawBehind {
         if (s.backdrop != null) drawRect(s.backdrop) else drawRect(bg)
-        if (mood != null) drawMoodEffect(s.skin, mood.value, earths)
+        if (mood != null) drawMoodEffect(s.skin, mood.value, earths, if (earths != null) song.value else SongProgress())
         // Glossy Jelly: soft candy bubbles floating behind everything.
         if (s.look == TactileLook.Jelly) {
             val a = if (s.dark) 0.16f else 0.55f
