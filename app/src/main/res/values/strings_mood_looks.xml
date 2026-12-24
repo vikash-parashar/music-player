@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Desert Dusk</string>
+    <string name="skin_emerald">Iron Emerald</string>
+    <string name="skin_collision">Collision Mode</string>
+</resources>

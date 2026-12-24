@@ -133,6 +133,25 @@ fun skinSpec(skin: UiSkin, dark: Boolean, hapticsOn: Boolean = true): SkinSpec =
         tactile = Color(0xFFEAE0EA), tactileInk = Color(0xFF5E5470), tactileAccent = Color(0xFF6D28D9),
         accentHue = 270f, haptic = TICK, hapticsOn = hapticsOn, pressHaptics = true, look = TactileLook.Paper,
     )
+    // Mood looks (2026-12-24): always dark, flat tiles with a hairline edge, one bold accent.
+    UiSkin.Dusk -> SkinSpec(
+        skin, true, SurfaceStyle.Tile, Brush.verticalGradient(0f to Color(0xFF3A1E10), 0.4f to Color(0xFF1B110C), 1f to Color(0xFF1B110C)),
+        card = Color(0xFF2A1B13), edge = Color(0xFF4A3324), corner = 18.dp, shadowDark = Color(0x66000000),
+        tactile = Color(0xFF362418), tactileInk = Color(0xFFF4E6D0), tactileAccent = Color(0xFFE8792B), onTactileAccent = Color(0xFF1B110C),
+        accentHue = 25f, haptic = TICK, hapticsOn = hapticsOn, flat = true,
+    )
+    UiSkin.Emerald -> SkinSpec(
+        skin, true, SurfaceStyle.Tile, Brush.verticalGradient(0f to Color(0xFF13221D), 0.4f to Color(0xFF0E1213), 1f to Color(0xFF0E1213)),
+        card = Color(0xFF172022), edge = Color(0xFF2C383B), corner = 14.dp, shadowDark = Color(0x66000000),
+        tactile = Color(0xFF1F2A2C), tactileInk = Color(0xFFE4EBEA), tactileAccent = Color(0xFF22B573), onTactileAccent = Color(0xFF0E1213),
+        accentHue = 150f, haptic = KEY, hapticsOn = hapticsOn, flat = true,
+    )
+    UiSkin.Collision -> SkinSpec(
+        skin, true, SurfaceStyle.Tile, Brush.horizontalGradient(0f to Color(0xFF241B08), 0.5f to Color(0xFF0B0A10), 1f to Color(0xFF07201A)),
+        card = Color(0xFF16141C), edge = Color(0xFF2A2633), corner = 16.dp, shadowDark = Color(0x66000000),
+        tactile = Color(0xFF221F2A), tactileInk = Color(0xFFF1EEE6), tactileAccent = Color(0xFFF5C451), onTactileAccent = Color(0xFF0B0A10),
+        accentHue = 45f, haptic = KEY, hapticsOn = hapticsOn, flat = true,
+    )
     // Night look: always dark, the ring around each key glows like an LED.
     UiSkin.Midnight -> SkinSpec(
         skin, true, SurfaceStyle.Raised, Brush.verticalGradient(listOf(Color(0xFF16171C), Color(0xFF16171C))),
@@ -311,6 +330,9 @@ fun skinColorScheme(skin: UiSkin, dark: Boolean): ColorScheme? = when (skin) {
         else scheme(false, Color(0xFFFF5A1F), Color.White, Color(0xFFF4F4F1), Color.White, Color.White, Color(0xFF111111), Color(0xFF62625E), Color(0xFFE4E4DF))
     UiSkin.Paper -> if (dark) scheme(true, Color(0xFFA78BFA), Color(0xFF1E1530), Color(0xFF1E1A22), Color(0xFF2A2530), Color(0xFF2E2934), Color(0xFFEEE8F4), Color(0xFFA69DB2), Color(0xFF3E3746))
         else scheme(false, Color(0xFF6D28D9), Color.White, Color(0xFFF6ECF4), Color(0xFFF1E9F1), Color(0xFFF8F2F7), Color(0xFF1E1530), Color(0xFF6E6480), Color(0xFFD9C6D6))
+    UiSkin.Dusk -> scheme(true, Color(0xFFE8792B), Color(0xFF1B110C), Color(0xFF1B110C), Color(0xFF2A1B13), Color(0xFF2E1E15), Color(0xFFF4E6D0), Color(0xFFBFA588), Color(0xFF4A3324))
+    UiSkin.Emerald -> scheme(true, Color(0xFF22B573), Color(0xFF0E1213), Color(0xFF0E1213), Color(0xFF172022), Color(0xFF1A2426), Color(0xFFE4EBEA), Color(0xFF98A8A8), Color(0xFF2C383B))
+    UiSkin.Collision -> scheme(true, Color(0xFFF5C451), Color(0xFF0B0A10), Color(0xFF0B0A10), Color(0xFF16141C), Color(0xFF1A1820), Color(0xFFF1EEE6), Color(0xFFA9A3B4), Color(0xFF2A2633))
     UiSkin.Midnight -> scheme(true, Color(0xFFA78BFA), Color(0xFF16171C), Color(0xFF16171C), Color(0xFF1F2027), Color(0xFF22232B), Color(0xFFECEDF3), Color(0xFF9A9CAA), Color(0xFF2E3038))
     UiSkin.Keys -> if (dark) scheme(true, Color(0xFFFB923C), Color(0xFF24201A), Color(0xFF24201A), Color(0xFF332D24), Color(0xFF3B342A), Color(0xFFF1E7CF), Color(0xFFB3A68D), Color(0xFF4A4134))
         else scheme(false, Color(0xFFC2410C), Color.White, Color(0xFFEFE6D2), Color(0xFFFBF5E6), Color(0xFFFBF5E6), Color(0xFF2B2620), Color(0xFF6E6455), Color(0xFFD8CBAE))
@@ -343,7 +365,8 @@ fun skinShapes(skin: UiSkin): Shapes? {
         UiSkin.Minimal -> listOf(2, 4, 6, 8, 12)
         UiSkin.Studio -> listOf(6, 8, 12, 16, 22)
         UiSkin.Ampli -> listOf(8, 12, 16, 20, 24)
-        UiSkin.Glass, UiSkin.Neu, UiSkin.Paper, UiSkin.Midnight -> listOf(12, 16, 20, 24, 28)
+        UiSkin.Glass, UiSkin.Neu, UiSkin.Paper, UiSkin.Midnight, UiSkin.Dusk -> listOf(12, 16, 20, 24, 28)
+        UiSkin.Emerald, UiSkin.Collision -> listOf(8, 12, 14, 18, 22)
         UiSkin.Keys -> listOf(6, 8, 12, 14, 16)
         UiSkin.Jelly, UiSkin.Bubble -> listOf(16, 20, 24, 28, 32)
         UiSkin.Sticker, UiSkin.Arcade -> listOf(10, 14, 18, 22, 24)
@@ -384,6 +407,8 @@ fun skinTypography(skin: UiSkin, base: Typography): Typography? = when (skin) {
     UiSkin.Neu -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Paper -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp) }
     UiSkin.Midnight -> base.headings { it.copy(fontWeight = FontWeight.SemiBold) }
+    UiSkin.Dusk -> base.headings { it.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp) }
+    UiSkin.Emerald, UiSkin.Collision -> base.headings { it.copy(fontFamily = condensed, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp) }
     UiSkin.Keys -> base.map { it.copy(fontFamily = FontFamily.Monospace) }
         .headings { it.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold) }
     UiSkin.Clay -> base.headings { it.copy(fontWeight = FontWeight.ExtraBold) }
@@ -405,8 +430,10 @@ fun skinTypography(skin: UiSkin, base: Typography): Typography? = when (skin) {
 fun Modifier.skinBackdrop(): Modifier {
     val s = LocalSkin.current
     val bg = MaterialTheme.colorScheme.background
+    val mood = if (s.skin in UiSkin.animated) rememberMoodClock() else null
     return drawBehind {
         if (s.backdrop != null) drawRect(s.backdrop) else drawRect(bg)
+        if (mood != null) drawMoodEffect(s.skin, mood.value)
         // Glossy Jelly: soft candy bubbles floating behind everything.
         if (s.look == TactileLook.Jelly) {
             val a = if (s.dark) 0.16f else 0.55f

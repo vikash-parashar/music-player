@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Пустынный закат</string>
+    <string name="skin_emerald">Железный изумруд</string>
+    <string name="skin_collision">Режим столкновения</string>
+</resources>
