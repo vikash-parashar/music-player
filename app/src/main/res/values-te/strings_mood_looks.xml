@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">ఎడారి సంధ్య</string>
+    <string name="skin_emerald">ఇనుప పచ్చ</string>
+    <string name="skin_collision">ఢీ మోడ్</string>
+</resources>

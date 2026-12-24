@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">മരുഭൂമിയിലെ സന്ധ്യ</string>
+    <string name="skin_emerald">ഇരുമ്പ് മരതകം</string>
+    <string name="skin_collision">കൂട്ടിയിടി മോഡ്</string>
+</resources>
