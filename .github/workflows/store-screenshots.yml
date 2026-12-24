@@ -28,6 +28,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.apk_tag }}
         run: |
+          # A pinned build (one line, e.g. build-377) wins over "newest".
+          if [ -z "$TAG" ] && [ -f .github/store-apk-tag ]; then TAG=$(tr -d ' \n' < .github/store-apk-tag); fi
           if [ -z "$TAG" ]; then
             TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=40" \
               --jq '[.[] | select(.target_commitish=="main") | select(.assets[].name | test("^Ampli-[0-9]+\\.apk$"))][0].tag_name')

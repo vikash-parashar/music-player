@@ -65,10 +65,25 @@ def shot(name):
     path = f"{OUT}/{lang[0]}/{shot_no[0]:02d}-{name}.png"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     q.sleep(0.8)
+    dismiss_anr()
     with open(path, "wb") as f:
         f.write(q.subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30).stdout)
     log(f"[{lang[0]}] shot {path}")
     return path
+
+
+def dismiss_anr():
+    """A slow CI emulator sometimes shows "<app> isn't responding" over everything."""
+    for _ in range(3):
+        nodes = q.dump()
+        if not q.find(nodes, r"isn.t responding"):
+            return
+        n = q.find(nodes, r"^Wait$") or q.find(nodes, r"^Close app$")
+        if not n:
+            return
+        q.tap_node(n)
+        log(f"[{lang[0]}] dismissed a system 'not responding' dialog")
+        q.sleep(1.5)
 
 
 def find(pattern, attr="any"):
@@ -112,6 +127,7 @@ def close_popups():
 def tab(key):
     """Bottom tab by its label (content description)."""
     for _ in range(3):
+        dismiss_anr()
         nodes = q.dump()
         n = q.find(nodes, rx(key, True), "desc") or q.find(nodes, rx(key, True))
         if n and n.cy > q.H * 0.75:
@@ -222,6 +238,7 @@ def play(title):
 
 
 def step(name, fn):
+    dismiss_anr()
     try:
         fn()
     except Exception as e:  # keep going: one broken screen must not cost the rest
