@@ -78,6 +78,12 @@ def dismiss_anr():
     """A slow CI emulator sometimes shows "<app> isn't responding" over everything."""
     for _ in range(3):
         nodes = q.dump()
+        if q.find(nodes, r"^Viewing full screen$"):
+            g = q.find(nodes, r"^Got it$")
+            if g:
+                q.tap_node(g)
+                q.sleep(1)
+                continue
         if not q.find(nodes, r"isn.t responding"):
             return
         n = q.find(nodes, r"^Close app$") or q.find(nodes, r"^Wait$")
@@ -270,6 +276,8 @@ def step(name, fn):
 def quiet_system():
     """The stock launcher keeps freezing on the CI emulator; we never need it, so turn it off."""
     q.sh("settings put global anr_show_background 0")
+    # Full-screen screens (visualiser) show a one-time "Viewing full screen / Got it" banner.
+    q.sh("settings put secure immersive_mode_confirmations confirmed")
     for pkg in ("com.google.android.apps.nexuslauncher", "com.android.launcher3"):
         q.sh(f"pm disable-user --user 0 {pkg}")
     q.sh("cmd statusbar collapse")
@@ -573,7 +581,11 @@ def run_language(code):
         restart()
         q.sleep(3)
         if group("sg_look") and tap("^" + rx("look_more") + "$", 2.0, scroll=True):
-            if tap("^" + rx("skin_siren") + "$", 3.0, scroll=True):
+            lab = q.find_scrolling("^" + rx("skin_siren") + "$", 10)
+            if lab:
+                # The label sits under the swatch; the swatch is what takes the tap.
+                q.sh(f"input tap {lab.cx} {lab.cy - 220}")
+                q.sleep(3)
                 shot("look-siren-settings")
                 tab("nav_home")
                 dismiss_import_card()
