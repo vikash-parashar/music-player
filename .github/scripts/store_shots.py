@@ -382,7 +382,7 @@ def run_language(code):
                     lines = ["Neon Monsoon - Neon Harbor", "Glass River - The Night Quartet", "Coastal Drive - Kabir Nights",
                              "Saffron Sky - Mira Sol", "Rooftop Rain - Mira Sol", "Velvet Skyline - Lumen Coast",
                              "Morning Ferry - Kabir Nights", "Late Night Static - Lumen Coast", "Silver Kite - Velvet Echo"]
-                    hint = find(rx("import_paste_hint")[:30])
+                    hint = find(re.escape(S("import_paste_hint")[:20]))
                     if hint:
                         q.tap_node(hint)
                         q.sleep(1)
