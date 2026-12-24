@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">Modo DJ</string>
+    <string name="dj_deck_c">+ Plato C</string>
+    <string name="dj_auto">MEZCLA AUTO</string>
+    <string name="dj_mix_secs">MEZCLA %1$d s</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">CARGAR</string>
+    <string name="dj_tempo">TEMPO</string>
+    <string name="dj_hi">AGUDOS</string>
+    <string name="dj_mid">MEDIOS</string>
+    <string name="dj_bass">GRAVES</string>
+    <string name="dj_empty_deck">El plato %1$s está vacío</string>
+    <string name="dj_tap_load">Toca CARGAR para elegir una canción</string>
+    <string name="dj_lock_title">El modo DJ es una función Pro</string>
+    <string name="dj_lock_body">Mezcla 2–3 canciones a la vez con jog wheels, ecualizador, crossfader y cues. Paga una vez y quédatelo para siempre.</string>
+    <string name="dj_try">Pruébalo gratis %1$d minutos hoy</string>
+    <string name="dj_pick">Cargar una canción</string>
+    <string name="dj_all">Todas las canciones</string>
+    <string name="dj_playlists">Playlists</string>
+    <string name="dj_favorites">Favoritas</string>
+    <string name="dj_search">Buscar canciones</string>
+    <string name="dj_no_songs">No hay canciones aquí</string>
+    <string name="dj_load_to">Cargar en el plato %1$s</string>
+    <string name="dj_card_title">Modo DJ</string>
+    <string name="dj_card_sub">Mezcla 2–3 canciones como un DJ: graves, volumen, velocidad y crossfader</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Qualità audio</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Cuffie con filo</string>
+    <string name="out_speaker">Altoparlante del telefono</string>
+    <string name="lossless_badge_switch">Badge lossless</string>
+    <string name="lossless_badge_desc">Segnala i brani FLAC, WAV e ALAC. I file lossless suonano sempre alla massima qualità, gratis.</string>
+    <string name="lossless_bt_note">Il Bluetooth comprime l\'audio verso i tuoi auricolari, anche con file lossless. Per la massima qualità usa cuffie con filo o un DAC USB.</string>
+    <string name="lossless_bt_short">Il Bluetooth comprime questo audio. Usa il filo o l\'USB per la massima qualità.</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">ALTA RISOLUZIONE</string>
+    <string name="badge_hires_bit_perfect">ALTA RISOLUZIONE · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">Ancora nessun brano FLAC, WAV o AIFF su questo telefono.</string>
+</resources>

@@ -1,13 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Languages offered in Android 13+ app language settings (and Ampli's own Language picker). -->
+<!-- Languages offered in Android 13+ app language settings and in Ampli's own Language picker
+     (AppLanguage.choices). Keep the two lists the same. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="hi" />
-    <locale android:name="ta" />
-    <locale android:name="te" />
+    <locale android:name="ar" />
+    <locale android:name="ur" />
     <locale android:name="bn" />
     <locale android:name="mr" />
+    <locale android:name="ta" />
+    <locale android:name="te" />
+    <locale android:name="gu" />
+    <locale android:name="kn" />
+    <locale android:name="ml" />
+    <locale android:name="pa" />
+    <locale android:name="tr" />
+    <locale android:name="fr" />
+    <locale android:name="es" />
+    <locale android:name="pt" />
     <locale android:name="de" />
+    <locale android:name="it" />
+    <locale android:name="nl" />
+    <locale android:name="pl" />
     <locale android:name="ru" />
+    <locale android:name="uk" />
+    <locale android:name="id" />
+    <locale android:name="ms" />
+    <locale android:name="vi" />
+    <locale android:name="th" />
+    <locale android:name="ja" />
+    <locale android:name="ko" />
     <locale android:name="zh-CN" />
+    <locale android:name="zh-TW" />
 </locale-config>

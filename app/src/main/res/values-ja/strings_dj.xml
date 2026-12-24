@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">DJ モード</string>
+    <string name="dj_deck_c">+ デッキ C</string>
+    <string name="dj_auto">オートミックス</string>
+    <string name="dj_mix_secs">ミックス %1$d 秒</string>
+    <string name="dj_cue">キュー</string>
+    <string name="dj_load">ロード</string>
+    <string name="dj_tempo">テンポ</string>
+    <string name="dj_hi">高音</string>
+    <string name="dj_mid">中音</string>
+    <string name="dj_bass">低音</string>
+    <string name="dj_empty_deck">デッキ %1$s は空です</string>
+    <string name="dj_tap_load">ロードをタップして曲を選択</string>
+    <string name="dj_lock_title">DJ モードは Pro 機能です</string>
+    <string name="dj_lock_body">ジョグホイール、EQ、クロスフェーダー、ホットキューで 2〜3 曲を同時にミックス。一度の支払いでずっと使えます。</string>
+    <string name="dj_try">今日 %1$d 分間無料でお試し</string>
+    <string name="dj_pick">曲をロード</string>
+    <string name="dj_all">すべての曲</string>
+    <string name="dj_playlists">プレイリスト</string>
+    <string name="dj_favorites">お気に入り</string>
+    <string name="dj_search">曲を検索</string>
+    <string name="dj_no_songs">曲がありません</string>
+    <string name="dj_load_to">デッキ %1$s にロード</string>
+    <string name="dj_card_title">DJ モード</string>
+    <string name="dj_card_sub">DJ のように 2〜3 曲をミックス：低音、音量、速度、クロスフェーダー</string>
+</resources>

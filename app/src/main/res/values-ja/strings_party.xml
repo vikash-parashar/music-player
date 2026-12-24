@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">パーティーモード</string>
+    <string name="party_tagline">1曲を何台ものスマホで同じ瞬間に再生。まるで1台の大きなスピーカー。</string>
+    <string name="party_start">パーティーを始める</string>
+    <string name="party_start_desc">今聴いている曲を再生し、続けてキューの残りを再生します。友だちはコードで参加します。</string>
+    <string name="party_need_song">まずこのスマホに保存された曲を再生してから、パーティーを始めてください。</string>
+    <string name="party_join">パーティーに参加</string>
+    <string name="party_code_hint">4桁のパーティーコード</string>
+    <string name="party_address_hint">ホストのアドレス（ホストのスマホに表示）</string>
+    <string name="party_cant_find">パーティーが見つからない？アドレスを入力</string>
+    <string name="party_join_button">参加</string>
+    <string name="party_same_wifi">すべてのスマホが同じ Wi-Fi か、ホストのスマホのテザリングに接続している必要があります。インターネットは不要。各スマホに Ampli が必要です。</string>
+    <string name="party_bt_note">各スマホ本体のスピーカーで聴くのがベスト。Bluetooth イヤホンは少し遅れます。タイミングのスライダーで調整できます。</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">最大 10 台のパーティーにするには、ホストに Ampli Pro を入手してもらってください。</string>
+    <string name="party_opening">パーティーを開いています…</string>
+    <string name="party_searching">パーティーを探しています…</string>
+    <string name="party_cancel">キャンセル</string>
+    <string name="party_code_label">パーティーコード</string>
+    <string name="party_address">アドレス：%1$s</string>
+    <string name="party_phones">%1$d / %2$d 台</string>
+    <string name="party_pro_more">Pro で最大 10 台に</string>
+    <string name="party_downloading">ホストから曲を受信中…</string>
+    <string name="party_waiting">ホストを待っています</string>
+    <string name="party_previous">前へ</string>
+    <string name="party_play">再生</string>
+    <string name="party_pause">一時停止</string>
+    <string name="party_next">次へ</string>
+    <string name="party_volume">音量</string>
+    <string name="party_host_controls">音楽を変えられるのはホストだけです</string>
+    <string name="party_only_host">音楽は自分だけが操作</string>
+    <string name="party_sync">このスマホのタイミング</string>
+    <string name="party_sync_desc">このスマホの音が少し遅れたり早かったりしますか？合うまでスライダーを動かしてください。</string>
+    <string name="party_sync_value">%1$d ミリ秒</string>
+    <string name="party_invite">友だちを招待</string>
+    <string name="party_invite_text">Ampli の音楽パーティーに参加してね：%1$s</string>
+    <string name="party_end">パーティーを終了</string>
+    <string name="party_leave">パーティーから退出</string>
+    <string name="party_err_not_found">このコードのパーティーは見つかりませんでした。コードと、両方のスマホが同じ Wi-Fi またはテザリングにつながっているか確認してください。</string>
+    <string name="party_err_code">パーティーコードが違います。</string>
+    <string name="party_err_full_free">このパーティーは満員です。無料パーティーは最大 3 台です。</string>
+    <string name="party_err_full">このパーティーは満員です（10 台）。</string>
+    <string name="party_err_lost">パーティーとの接続が切れました。</string>
+    <string name="party_err_ended">ホストがパーティーを終了しました。</string>
+    <string name="party_err_network">パーティーを開始できませんでした。Wi-Fi かテザリングをオンにして、もう一度お試しください。</string>
+    <string name="party_err_version">このパーティーに参加するには、両方のスマホで Ampli を更新してください。</string>
+    <string name="party_settings_desc">何台ものスマホを1台のスピーカーに：同じ曲を、同じ瞬間に、すべてのスマホで。</string>
+    <string name="party_open">パーティーモードを開く</string>
+</resources>

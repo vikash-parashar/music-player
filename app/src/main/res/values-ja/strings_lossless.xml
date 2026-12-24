@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">音質</string>
+    <string name="out_usb">USB：%1$s</string>
+    <string name="out_bluetooth">Bluetooth：%1$s</string>
+    <string name="out_wired">有線ヘッドホン</string>
+    <string name="out_speaker">スマホのスピーカー</string>
+    <string name="lossless_badge_switch">ロスレスバッジ</string>
+    <string name="lossless_badge_desc">FLAC、WAV、ALAC の曲に印を付けます。ロスレスファイルはいつでも最高音質で、無料で再生されます。</string>
+    <string name="lossless_bt_note">Bluetooth はイヤホンに届くまでに音を圧縮します（ロスレスファイルでも）。最高音質には有線ヘッドホンか USB DAC を使ってください。</string>
+    <string name="lossless_bt_short">Bluetooth はこの音を圧縮します。最高音質には有線か USB を。</string>
+    <string name="badge_lossless">ロスレス</string>
+    <string name="badge_hires">ハイレゾ</string>
+    <string name="badge_hires_bit_perfect">ハイレゾ · ビットパーフェクト</string>
+    <string name="library_lossless">ロスレス</string>
+    <string name="library_lossless_empty">このスマホにはまだ FLAC、WAV、AIFF の曲がありません。</string>
+</resources>

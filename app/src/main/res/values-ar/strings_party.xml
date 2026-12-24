@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">وضع الحفلة</string>
+    <string name="party_tagline">شغّل أغنية واحدة على هواتف كثيرة في الثانية نفسها، كأنها مكبّر صوت واحد كبير.</string>
+    <string name="party_start">بدء حفلة</string>
+    <string name="party_start_desc">يشغّل الأغنية التي تستمع إليها الآن، ثم بقية قائمة الانتظار. ينضم الأصدقاء برمز.</string>
+    <string name="party_need_song">شغّل أولاً أغنية محفوظة على هذا الهاتف، ثم ابدأ الحفلة.</string>
+    <string name="party_join">الانضمام إلى حفلة</string>
+    <string name="party_code_hint">رمز الحفلة المكوّن من 4 أرقام</string>
+    <string name="party_address_hint">عنوان المضيف (يظهر على هاتف المضيف)</string>
+    <string name="party_cant_find">لا تجد الحفلة؟ اكتب العنوان</string>
+    <string name="party_join_button">انضمام</string>
+    <string name="party_same_wifi">يجب أن تكون كل الهواتف على شبكة Wi-Fi نفسها، أو متصلة بنقطة اتصال هاتف المضيف. لا حاجة للإنترنت. كل هاتف يحتاج إلى Ampli.</string>
+    <string name="party_bt_note">أفضل صوت من مكبّرات الهواتف نفسها. سماعات Bluetooth تتأخر قليلاً؛ يمكنك ضبط ذلك بشريط التوقيت.</string>
+    <string name="party_ok">حسناً</string>
+    <string name="party_full_free_ask_host">اطلب من المضيف الحصول على Ampli Pro لحفلات حتى 10 هواتف.</string>
+    <string name="party_opening">جارٍ فتح الحفلة…</string>
+    <string name="party_searching">جارٍ البحث عن الحفلة…</string>
+    <string name="party_cancel">إلغاء</string>
+    <string name="party_code_label">رمز الحفلة</string>
+    <string name="party_address">العنوان: %1$s</string>
+    <string name="party_phones">%1$d من %2$d هواتف</string>
+    <string name="party_pro_more">احصل على Pro لما يصل إلى 10 هواتف</string>
+    <string name="party_downloading">جارٍ جلب الأغنية من المضيف…</string>
+    <string name="party_waiting">بانتظار المضيف</string>
+    <string name="party_previous">السابق</string>
+    <string name="party_play">تشغيل</string>
+    <string name="party_pause">إيقاف مؤقت</string>
+    <string name="party_next">التالي</string>
+    <string name="party_volume">مستوى الصوت</string>
+    <string name="party_host_controls">المضيف وحده يمكنه تغيير الموسيقى</string>
+    <string name="party_only_host">أنا فقط أتحكم بالموسيقى</string>
+    <string name="party_sync">التوقيت على هذا الهاتف</string>
+    <string name="party_sync_desc">الصوت متأخر أو متقدم قليلاً على هذا الهاتف؟ حرّك الشريط حتى يتطابق.</string>
+    <string name="party_sync_value">%1$d م.ث</string>
+    <string name="party_invite">دعوة الأصدقاء</string>
+    <string name="party_invite_text">انضم إلى حفلتي الموسيقية على Ampli: %1$s</string>
+    <string name="party_end">إنهاء الحفلة</string>
+    <string name="party_leave">مغادرة الحفلة</string>
+    <string name="party_err_not_found">لم يُعثر على حفلة بهذا الرمز. تحقّق من الرمز ومن أن الهاتفين على شبكة Wi-Fi أو نقطة الاتصال نفسها.</string>
+    <string name="party_err_code">رمز الحفلة خاطئ.</string>
+    <string name="party_err_full_free">هذه الحفلة ممتلئة. الحفلات المجانية تصل إلى 3 هواتف.</string>
+    <string name="party_err_full">هذه الحفلة ممتلئة (10 هواتف).</string>
+    <string name="party_err_lost">انقطع الاتصال بالحفلة.</string>
+    <string name="party_err_ended">أنهى المضيف الحفلة.</string>
+    <string name="party_err_network">تعذّر بدء الحفلة. شغّل Wi-Fi أو نقطة الاتصال وحاول مجدداً.</string>
+    <string name="party_err_version">حدّث Ampli على الهاتفين للانضمام إلى هذه الحفلة.</string>
+    <string name="party_settings_desc">حوّل هواتف كثيرة إلى مكبّر صوت واحد: الأغنية نفسها، في الثانية نفسها، على كل هاتف.</string>
+    <string name="party_open">فتح وضع الحفلة</string>
+</resources>

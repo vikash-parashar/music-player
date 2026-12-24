@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">파티 모드</string>
+    <string name="party_tagline">한 곡을 여러 휴대폰에서 같은 순간에 재생해요. 커다란 스피커 하나처럼.</string>
+    <string name="party_start">파티 시작</string>
+    <string name="party_start_desc">지금 듣고 있는 노래를 재생한 뒤 대기열의 나머지를 이어서 재생합니다. 친구들은 코드로 참여해요.</string>
+    <string name="party_need_song">먼저 이 휴대폰에 저장된 노래를 재생한 다음 파티를 시작하세요.</string>
+    <string name="party_join">파티 참여</string>
+    <string name="party_code_hint">4자리 파티 코드</string>
+    <string name="party_address_hint">호스트 주소(호스트 휴대폰에 표시됨)</string>
+    <string name="party_cant_find">파티를 못 찾겠나요? 주소를 입력하세요</string>
+    <string name="party_join_button">참여</string>
+    <string name="party_same_wifi">모든 휴대폰이 같은 Wi-Fi에 있거나 호스트 휴대폰의 핫스팟에 연결되어 있어야 합니다. 인터넷은 필요 없어요. 모든 휴대폰에 Ampli가 있어야 합니다.</string>
+    <string name="party_bt_note">휴대폰 자체 스피커로 들을 때 가장 좋아요. 블루투스 이어폰은 조금 늦게 들리니 타이밍 슬라이더로 맞출 수 있어요.</string>
+    <string name="party_ok">확인</string>
+    <string name="party_full_free_ask_host">최대 10대 파티를 하려면 호스트에게 Ampli Pro를 받아 달라고 하세요.</string>
+    <string name="party_opening">파티를 여는 중…</string>
+    <string name="party_searching">파티를 찾는 중…</string>
+    <string name="party_cancel">취소</string>
+    <string name="party_code_label">파티 코드</string>
+    <string name="party_address">주소: %1$s</string>
+    <string name="party_phones">%2$d대 중 %1$d대</string>
+    <string name="party_pro_more">Pro로 최대 10대까지</string>
+    <string name="party_downloading">호스트에게서 노래를 받는 중…</string>
+    <string name="party_waiting">호스트를 기다리는 중</string>
+    <string name="party_previous">이전</string>
+    <string name="party_play">재생</string>
+    <string name="party_pause">일시정지</string>
+    <string name="party_next">다음</string>
+    <string name="party_volume">볼륨</string>
+    <string name="party_host_controls">호스트만 음악을 바꿀 수 있어요</string>
+    <string name="party_only_host">음악은 나만 조작</string>
+    <string name="party_sync">이 휴대폰의 타이밍</string>
+    <string name="party_sync_desc">이 휴대폰에서 소리가 조금 늦거나 빠른가요? 맞을 때까지 슬라이더를 움직이세요.</string>
+    <string name="party_sync_value">%1$dms</string>
+    <string name="party_invite">친구 초대</string>
+    <string name="party_invite_text">Ampli에서 열리는 내 음악 파티에 참여해: %1$s</string>
+    <string name="party_end">파티 종료</string>
+    <string name="party_leave">파티 나가기</string>
+    <string name="party_err_not_found">이 코드의 파티를 찾지 못했어요. 코드를 확인하고 두 휴대폰이 같은 Wi-Fi나 핫스팟에 있는지 확인하세요.</string>
+    <string name="party_err_code">파티 코드가 틀렸어요.</string>
+    <string name="party_err_full_free">이 파티는 꽉 찼어요. 무료 파티는 최대 3대입니다.</string>
+    <string name="party_err_full">이 파티는 꽉 찼어요(10대).</string>
+    <string name="party_err_lost">파티 연결이 끊어졌어요.</string>
+    <string name="party_err_ended">호스트가 파티를 종료했어요.</string>
+    <string name="party_err_network">파티를 시작할 수 없어요. Wi-Fi나 핫스팟을 켜고 다시 시도하세요.</string>
+    <string name="party_err_version">이 파티에 참여하려면 두 휴대폰 모두 Ampli를 업데이트하세요.</string>
+    <string name="party_settings_desc">여러 휴대폰을 스피커 하나로: 같은 노래를, 같은 순간에, 모든 휴대폰에서.</string>
+    <string name="party_open">파티 모드 열기</string>
+</resources>

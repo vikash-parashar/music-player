@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">คุณภาพเสียง</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">หูฟังแบบมีสาย</string>
+    <string name="out_speaker">ลำโพงโทรศัพท์</string>
+    <string name="lossless_badge_switch">ป้าย Lossless</string>
+    <string name="lossless_badge_desc">ทำเครื่องหมายเพลง FLAC, WAV และ ALAC ไฟล์ Lossless เล่นที่คุณภาพเต็มเสมอ ฟรี</string>
+    <string name="lossless_bt_note">Bluetooth บีบอัดเสียงระหว่างทางไปหูฟัง แม้เป็นไฟล์ Lossless หากต้องการคุณภาพเต็ม ให้ใช้หูฟังแบบมีสายหรือ USB DAC</string>
+    <string name="lossless_bt_short">Bluetooth บีบอัดเสียงนี้ ใช้สายหรือ USB เพื่อคุณภาพเต็ม</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">ยังไม่มีเพลง FLAC, WAV หรือ AIFF ในโทรศัพท์เครื่องนี้</string>
+</resources>

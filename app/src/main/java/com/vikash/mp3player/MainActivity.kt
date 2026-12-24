@@ -24,6 +24,11 @@ import com.vikash.mp3player.ui.theme.Mp3PlayerTheme
 
 class MainActivity : ComponentActivity() {
 
+    // Android 12 and older: show this screen in the language picked in Ampli's Settings.
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.vikash.mp3player.AppLanguage.wrap(newBase))
+    }
+
     private val vm: MainViewModel by viewModels()
 
     // Flexible update flow: Play shows its own sheet; the download runs in the background.
