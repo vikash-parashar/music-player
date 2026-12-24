@@ -35,6 +35,10 @@ jobs:
               --jq '[.[] | select(.target_commitish=="main") | select(.assets[].name | test("^Ampli-[0-9]+\\.apk$"))][0].tag_name')
           fi
           echo "Using $TAG"
+          for i in $(seq 1 60); do
+            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" --jq '.assets[].name' 2>/dev/null | grep -q "^Ampli-${TAG#build-}\.apk$" && break
+            echo "waiting for $TAG ($i)"; sleep 60
+          done
           N=${TAG#build-}
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "Ampli-${N}.apk"
           mv "Ampli-${N}.apk" ampli-qa.apk

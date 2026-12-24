@@ -197,24 +197,30 @@ def open_now_playing():
     return bool(find(rx("player_close"), "desc"))
 
 
-def chip(key, wait=3.0):
-    """Now Playing tool chips sit in a sideways-scrolling row near the bottom."""
-    pat = rx(key)
-    for i in range(8):
+def chip(key, wait=3.0, alt=()):
+    """Now Playing tools: five pinned in the Tool Dock, the rest in the More sheet."""
+    keys = (key,) + tuple(alt)
+    def look():
         nodes = q.dump()
-        n = q.find(nodes, pat)
-        if n:
-            q.tap_node(n)
-            q.sleep(wait)
-            return n
-        anchor = q.find(nodes, rx("settings_equalizer", True)) or q.find(nodes, rx("player_ab_repeat"))
-        y = anchor.cy if anchor else int(q.H * 0.93)
-        if i < 5:
-            q.sh(f"input swipe {int(q.W * 0.85)} {y} {int(q.W * 0.2)} {y} 300")
-        else:
-            q.sh(f"input swipe {int(q.W * 0.2)} {y} {int(q.W * 0.85)} {y} 300")
-        q.sleep(0.8)
-    log(f"[{lang[0]}] chip not found {key}")
+        for k in keys:
+            n = q.find(nodes, "^" + rx(k) + "$") or q.find(nodes, rx(k))
+            if n:
+                return n
+        return None
+    n = look()
+    if not n:
+        more = q.find(q.dump(), "^" + rx("np_more") + "$")
+        if more:
+            q.tap_node(more)
+            q.sleep(1.5)
+            n = look()
+    if n:
+        q.tap_node(n)
+        q.sleep(wait)
+        return n
+    log(f"[{lang[0]}] tool not found {key}")
+    log_screen("tool missing")
+    q.back()
     return None
 
 
@@ -328,7 +334,7 @@ def run_language(code):
             q.sh("input keyevent 85")
 
     def s_player_style():
-        if open_now_playing() and chip("pstyle_chip"):
+        if open_now_playing() and chip("np_style_current", alt=("pstyle_chip",)):
             shot("player-styles")
             q.back()
 
@@ -339,7 +345,7 @@ def run_language(code):
             q.back()
 
     def s_sound_sheet():
-        if open_now_playing() and tap("^" + rx("settings_equalizer") + "$", 2.5, scroll=True):
+        if open_now_playing() and chip("np_eq", 2.5, alt=("settings_equalizer",)):
             shot("sound-sheet")
             q.swipe_up(0.4)
             q.sleep(1)
@@ -350,7 +356,13 @@ def run_language(code):
         if open_now_playing():
             q.sh("input keyevent 126")  # play
             if chip("visualizer_title", 4):
+                q.sleep(3)
                 shot("visualizer")
+                w, h = q.W, q.H
+                for i in range(3):  # swipe to more visualizers
+                    q.sh(f"input swipe {int(w*0.85)} {h//2} {int(w*0.15)} {h//2} 250")
+                    q.sleep(3)
+                    shot(f"visualizer-{i+2}")
                 q.back()
 
     def s_status():
@@ -555,13 +567,34 @@ def run_language(code):
         q.sleep(2)
         restart()
 
+    def s_mood():
+        q.sh("cmd uimode night no")
+        q.sleep(2)
+        restart()
+        q.sleep(3)
+        if group("sg_look") and tap("^" + rx("look_more") + "$", 2.0, scroll=True):
+            if tap("^" + rx("skin_siren") + "$", 3.0, scroll=True):
+                shot("look-siren-settings")
+                tab("nav_home")
+                dismiss_import_card()
+                q.sleep(3)
+                shot("look-siren-home")
+                play("Glass River")
+                if open_now_playing():
+                    q.sleep(3)
+                    shot("look-siren-now-playing")
+                    q.back()
+                tab("nav_audio")
+                q.sleep(2)
+                shot("look-siren-library")
+
     steps = [
         ("home", s_home), ("library", s_library), ("now playing", s_now_playing), ("styles", s_player_style),
         ("lyrics", s_lyrics), ("sound sheet", s_sound_sheet), ("visualizer", s_visualizer), ("status", s_status),
 ("party", s_party), ("playlists", s_playlists), ("dj", s_dj), ("import", s_import),
         ("transfer", s_transfer), ("sound settings", s_sound_settings), ("playback settings", s_playback_settings),
         ("library settings", s_library_settings), ("look", s_look), ("car", s_car), ("video", s_video),
-        ("pro", s_pro), ("night", s_night),
+        ("pro", s_pro), ("night", s_night), ("mood", s_mood),
     ]
     only = os.environ.get("STORE_ONLY", "")
     if not only and os.path.exists(".github/store-only"):
