@@ -10,8 +10,9 @@ Each shard is one CI job so the set fits in the time limit:
   screens-hi     the main screens in Hindi
   looks-day      every app look (skin) on Home, Audio, Now Playing and Settings, by day
   looks-night    the same at night
-  styles         colour themes, button colours, bottom bars, Now Playing styles, seek bars,
-                 song menu styles, lock screen covers, visualisers
+  styles         colour themes, button colours, bottom bars, seek bars, song menu styles,
+                 lock screen covers, background
+  styles-np      Now Playing styles (day and night) and visualisers
 
 Option lists are read from the app's own Kotlin and strings.xml, so a look added later shows up
 without changing this file. Nothing here fails the job: a missing screen is only logged.
@@ -138,6 +139,50 @@ def shot_scroll(name, title=None, pages=8):
     q.scroll_top(4)
 
 
+def tree():
+    """Current screen as nodes that know their parent and children (to find the tappable box
+    next to a label: a look swatch is a clickable box with its name under it)."""
+    q.dump()
+    xml = q.last_xml[0]
+    out = []
+    try:
+        root = ET.fromstring(xml[xml.index("<hierarchy"):])
+    except Exception:
+        return out
+
+    def walk(e, parent):
+        n = q.Node(e)
+        n.parent, n.kids = parent, []
+        if parent is not None:
+            parent.kids.append(n)
+        out.append(n)
+        for c in e:
+            if c.tag == "node":
+                walk(c, n)
+    for c in root:
+        if c.tag == "node":
+            walk(c, None)
+    return out
+
+
+def tap_target(n):
+    if n.clickable:
+        return n
+    p, depth = n.parent, 0
+    while p is not None and depth < 4:
+        if p.clickable:
+            return p
+        near = [k for k in p.kids if k is not n and k.clickable]
+        if near:
+            return min(near, key=lambda k: abs(k.cy - n.cy) + abs(k.cx - n.cx))
+        p, depth = p.parent, depth + 1
+    return n
+
+
+def log_screen(tag):
+    log(f"{tag}: " + " | ".join(n.label() for n in q.dump() if n.label())[:1200])
+
+
 def dismiss_anr():
     for _ in range(3):
         nodes = q.dump()
@@ -231,9 +276,13 @@ def group(key):
 
 
 def more_looks():
-    """Settings > Look with the "More looks" fold open."""
+    """Settings > Look with the "More looks" fold open (the fold remembers its state, so only
+    tap it when the App style card is not there yet)."""
     if not group("sg_look"):
         return False
+    if q.find_scrolling(rx("skin_card_title", True), 8):
+        return True
+    q.scroll_top(4)
     n = q.find_scrolling(rx("look_more", True), 10)
     if n:
         q.tap_node(n)
@@ -250,7 +299,7 @@ def pick(label, siblings=(), attr="any", after=None):
     q.scroll_top(4)
     seen_title = after is None
     for _ in range(16):
-        nodes = q.dump()
+        nodes = tree()
         top = 0
         if after is not None:
             t = q.find(nodes, rx(after, True))
@@ -262,7 +311,7 @@ def pick(label, siblings=(), attr="any", after=None):
                 continue
         ok = [x for x in nodes if x.cy > top and x.cy < q.H * 0.88 and re.search(pat, x.text if attr == "text" else x.desc if attr == "desc" else (x.text or x.desc), re.I)]
         if ok:
-            q.tap_node(ok[0])
+            q.tap_node(tap_target(ok[0]))
             q.sleep(1.8)
             return True
         row = next((x for x in nodes for s_ in siblings if s_ != label and (x.text == s_ or x.desc == s_) and top < x.cy < q.H * 0.88), None)
@@ -270,16 +319,16 @@ def pick(label, siblings=(), attr="any", after=None):
             for _ in range(6):
                 q.sh(f"input swipe {int(q.W * 0.85)} {row.cy} {int(q.W * 0.15)} {row.cy} 400")
                 q.sleep(0.8)
-                n = find(pat, attr)
+                n = next((x for x in tree() if re.search(pat, x.label(), re.I)), None)
                 if n:
-                    q.tap_node(n)
+                    q.tap_node(tap_target(n))
                     q.sleep(1.8)
                     return True
             for _ in range(6):
                 q.sh(f"input swipe {int(q.W * 0.15)} {row.cy} {int(q.W * 0.85)} {row.cy} 200")
         q.swipe_up(0.3)
         q.sleep(0.7)
-    log(f"option not found: {label} (after {after})")
+    log_screen(f"option not found: {label} (after {after})")
     return False
 
 
@@ -589,6 +638,7 @@ def all_screens(tag=""):
         q.sleep(2.5)
         shot("notification", "Notification player" + t)
         q.sh("cmd statusbar collapse")
+        q.sh("locksettings set-disabled false")
         q.sh("input keyevent 26")
         q.sleep(1.5)
         q.sh("input keyevent 224")
@@ -597,6 +647,7 @@ def all_screens(tag=""):
         q.sh("input keyevent 82")
         q.sleep(1.5)
         q.sh("wm dismiss-keyguard")
+        q.sh("locksettings set-disabled true")
         q.sleep(1)
         home()
 
@@ -661,7 +712,7 @@ def looks(is_night):
     return steps
 
 
-def styles():
+def styles(part):
     steps = []
     skin_names = [S(k) for k in SKINS]
 
@@ -713,6 +764,7 @@ def styles():
     def shoot_lock(key):
         if open_now_playing():
             close_now_playing()
+        q.sh("locksettings set-disabled false")
         q.sh("input keyevent 26")
         q.sleep(1.5)
         q.sh("input keyevent 224")
@@ -720,6 +772,7 @@ def styles():
         shot(f"lock-{key}", S(key))
         q.sh("input keyevent 82")
         q.sh("wm dismiss-keyguard")
+        q.sh("locksettings set-disabled true")
         q.sleep(1)
         home()
 
@@ -780,10 +833,8 @@ def styles():
         if open_now_playing() and chip("pstyle_chip"):
             pick(S(pstyles[0]), names)
             q.back()
-    steps.append(("player styles", lambda: player_styles(False)))
-    steps.append(("night on 2", lambda: night(True)))
-    steps.append(("player styles night", lambda: player_styles(True)))
-    steps.append(("night off 2", lambda: night(False)))
+    np_steps = [("player styles", lambda: player_styles(False)), ("night on 2", lambda: night(True)),
+                ("player styles night", lambda: player_styles(True)), ("night off 2", lambda: night(False))]
 
     # Visualisers: every style the full-screen visualiser offers.
     vkeys = option_keys(["ui/VisualizerScreen.kt", "ui/visualizers/*.kt"], "viz_",
@@ -805,7 +856,7 @@ def styles():
                 shot(f"viz-{key}", S(key), live=True)
         q.back()
         pause()
-    steps.append(("visualisers", visualisers))
+    np_steps.append(("visualisers", visualisers))
 
     # Backdrop (rose / from the song) and AMOLED black.
     def backdrops():
@@ -815,7 +866,7 @@ def styles():
                 shoot_home_np(key)
     steps.append(("backdrops", backdrops))
     del skin_names
-    return steps
+    return np_steps if part == "np" else steps
 
 
 # ---------------------------------------------------------------- setup
@@ -835,12 +886,22 @@ def quiet_system():
     for pkg in ("com.google.android.apps.nexuslauncher", "com.android.launcher3"):
         q.sh(f"pm disable-user --user 0 {pkg}")
     q.sh("cmd statusbar collapse")
-    q.sh("locksettings set-disabled false")
+    q.sh("locksettings set-disabled true")
+    q.sh("svc power stayon true")
+    q.sh("input keyevent 224")
+    q.sh("input keyevent 82")
+    q.sh("wm dismiss-keyguard")
 
 
 def main():
     global STR
     apk = sys.argv[1]
+    wanted = os.environ.get("GALLERY_SHARDS", "").strip()
+    if not wanted and os.path.exists(".github/gallery-shards"):
+        wanted = open(".github/gallery-shards").read().strip()
+    if wanted and SHARD not in wanted.replace(",", " ").split():
+        log("shard not wanted this run")
+        return
     q.OUT = OUT
     q.W, q.H = q.screen_size()
     log(f"shard {SHARD}, screen {q.W}x{q.H}")
@@ -883,7 +944,9 @@ def main():
         night(True)
         plan = looks(True)
     elif SHARD == "styles":
-        plan = styles()
+        plan = styles("main")
+    elif SHARD == "styles-np":
+        plan = styles("np")
     else:
         raise SystemExit(f"unknown shard {SHARD}")
     only = os.environ.get("GALLERY_ONLY", "")

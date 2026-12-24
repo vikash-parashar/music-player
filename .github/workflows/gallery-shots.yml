@@ -14,7 +14,7 @@ on:
         required: false
   push:
     branches: ["claude/**"]
-    paths: [".github/scripts/gallery_shots.py", ".github/workflows/gallery-shots.yml", ".github/gallery-apk-tag"]
+    paths: [".github/scripts/gallery_shots.py", ".github/workflows/gallery-shots.yml", ".github/gallery-apk-tag", ".github/gallery-shards"]
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [screens-day, screens-night, screens-hi, looks-day, looks-night, styles]
+        shard: [screens-day, screens-night, screens-hi, looks-day, looks-night, styles, styles-np]
     steps:
       - uses: actions/checkout@v4
 
