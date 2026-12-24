@@ -1,0 +1,478 @@
+#!/usr/bin/env python3
+"""
+Play Store screenshots from the real app on a CI emulator.
+
+Installs the QA APK, loads the demo library from store_media.py, and captures each feature
+screen in every language given (default: en hi). The app's own strings.xml files are used to
+find buttons, so the same steps work in Hindi. Nothing here fails the job: a missing screen is
+only logged, so one moved button never costs the whole set.
+
+Usage: store_shots.py <apk> [lang ...]    Writes store/<lang>/NN-name.png and store/log.txt.
+"""
+import glob
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(__file__))
+import qa_driver as q  # noqa: E402  (helpers only; its main() runs only as a script)
+
+PKG, ACT = q.PKG, q.ACT
+OUT = "store"
+os.makedirs(OUT, exist_ok=True)
+LOG = open(f"{OUT}/log.txt", "a")
+RES = "app/src/main/res"
+
+
+def log(msg):
+    print(msg, flush=True)
+    LOG.write(msg + "\n")
+    LOG.flush()
+
+
+def load_strings(folder):
+    out = {}
+    for f in glob.glob(f"{RES}/{folder}/strings*.xml"):
+        try:
+            for e in ET.parse(f).getroot().iter("string"):
+                out[e.get("name")] = "".join(e.itertext()).replace("\\'", "'").replace('\\"', '"').strip()
+        except ET.ParseError:
+            pass
+    return out
+
+
+EN = load_strings("values")
+STR = dict(EN)
+
+
+def S(key):
+    return STR.get(key) or EN.get(key) or key
+
+
+def rx(key, whole=False):
+    t = re.escape(S(key)).replace(r"\%1\$s", ".*").replace(r"\%1\$d", r"\d+")
+    return f"^{t}$" if whole else t
+
+
+lang = ["en"]
+shot_no = [0]
+
+
+def shot(name):
+    shot_no[0] += 1
+    path = f"{OUT}/{lang[0]}/{shot_no[0]:02d}-{name}.png"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    q.sleep(0.8)
+    with open(path, "wb") as f:
+        f.write(q.subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=30).stdout)
+    log(f"[{lang[0]}] shot {path}")
+    return path
+
+
+def find(pattern, attr="any"):
+    return q.find(q.dump(), pattern, attr)
+
+
+def tap(pattern, wait=2.0, scroll=False, attr="any"):
+    n = q.find_scrolling(pattern, 10, attr) if scroll else find(pattern, attr)
+    if n:
+        q.tap_node(n)
+        q.sleep(wait)
+    else:
+        log(f"[{lang[0]}] not found: {pattern}")
+    return n
+
+
+def home_app():
+    q.ensure_app()
+
+
+def restart():
+    q.sh(f"am force-stop {PKG}")
+    q.sleep(1)
+    q.sh(f"am start -W -n {ACT}", timeout=60)
+    q.sleep(6)
+    close_popups()
+
+
+def close_popups():
+    words = ["Not now", "Maybe later", "Later", "Skip", "No thanks", "Got it", "OK"]
+    words += [S(k) for k in ("common_not_now", "common_later", "common_skip", "common_got_it", "party_ok") if k in STR]
+    pattern = "^(" + "|".join(re.escape(w) for w in words) + ")$"
+    for _ in range(3):
+        n = q.find(q.dump(), pattern)
+        if not n:
+            return
+        q.tap_node(n)
+        q.sleep(1.2)
+
+
+def tab(key):
+    """Bottom tab by its label (content description)."""
+    for _ in range(3):
+        nodes = q.dump()
+        n = q.find(nodes, rx(key, True), "desc") or q.find(nodes, rx(key, True))
+        if n and n.cy > q.H * 0.75:
+            q.tap_node(n)
+            q.sleep(2.2)
+            return True
+        q.back()
+        home_app()
+    log(f"[{lang[0]}] tab not found {key}")
+    return False
+
+
+def group(key):
+    tab("nav_settings")
+    q.scroll_top(6)
+    n = q.find_scrolling("^" + rx(key) + r"(,|\n|$)", 8)
+    if n:
+        q.tap_node(n)
+        q.sleep(1.8)
+        return True
+    log(f"[{lang[0]}] group not found {key}")
+    return False
+
+
+def scroll_to(key_or_rx, raw=False, attr="any"):
+    n = q.find_scrolling(key_or_rx if raw else rx(key_or_rx), 14, attr)
+    if n and n.cy > q.H * 0.55:
+        # Bring it up to the upper half so the card below it shows too.
+        q.sh(f"input swipe {q.W // 2} {n.cy} {q.W // 2} {int(q.H * 0.22)} 500")
+        q.sleep(1.2)
+        n = find(key_or_rx if raw else rx(key_or_rx), attr)
+    return n
+
+
+def open_now_playing():
+    nodes = q.dump()
+    if q.find(nodes, rx("player_close"), "desc"):
+        return True
+    tab("nav_audio")
+    song = q.find_scrolling(r"^Neon Monsoon$", 6)
+    if song:
+        q.tap_node(song)
+        q.sleep(4)
+    nodes = q.dump()
+    if q.find(nodes, rx("player_close"), "desc"):
+        return True
+    hits = [n for n in nodes if n.text in ("Neon Monsoon", "Chai at Dawn") and n.cy > q.H * 0.6]
+    if hits:
+        q.tap_node(max(hits, key=lambda n: n.cy))
+        q.sleep(3)
+    return bool(find(rx("player_close"), "desc"))
+
+
+def play(title):
+    tab("nav_audio")
+    q.scroll_top(4)
+    n = q.find_scrolling("^" + re.escape(title) + "$", 8)
+    if n:
+        q.tap_node(n)
+        q.sleep(4)
+    return n
+
+
+def step(name, fn):
+    try:
+        fn()
+    except Exception as e:  # keep going: one broken screen must not cost the rest
+        log(f"[{lang[0]}] step {name} failed: {e!r}")
+    try:
+        if not q.sh(f"pidof {PKG}").strip():
+            log(f"[{lang[0]}] app died after {name}; restarting")
+            restart()
+    except Exception:
+        pass
+
+
+# --------------------------------------------------------------------------------------------
+def demo_status_bar():
+    q.sh("settings put global sysui_demo_allowed 1")
+    b = "am broadcast -a com.android.systemui.demo -e command"
+    q.sh(f"{b} enter")
+    q.sh(f"{b} clock -e hhmm 0930")
+    q.sh(f"{b} battery -e level 100 -e plugged false")
+    q.sh(f"{b} network -e wifi show -e level 4 -e fully true")
+    q.sh(f"{b} network -e mobile show -e datatype none -e level 4")
+    q.sh(f"{b} notifications -e visible false")
+
+
+def run_language(code):
+    global STR
+    lang[0] = code
+    shot_no[0] = 0
+    STR = dict(EN)
+    if code != "en":
+        STR.update(load_strings(f"values-{code}"))
+    q.sh(f"cmd locale set-app-locales {PKG} --locales {code}")
+    q.sh("cmd uimode night no")
+    restart()
+
+    def s_home():
+        tab("nav_home")
+        q.scroll_top(4)
+        shot("home")
+
+    def s_library():
+        tab("nav_audio")
+        q.scroll_top(4)
+        shot("library-songs")
+        if tap("^" + rx("tab_albums") + "$", 2):
+            shot("library-albums")
+            q.back() if find(rx("player_close"), "desc") else None
+            tap("^" + rx("library_tab_songs") + "$|^Songs$", 1.5)
+
+    def s_playlists():
+        tab("nav_playlist")
+        q.scroll_top(4)
+        shot("playlists")
+        n = scroll_to("library_lossless")
+        if n:
+            shot("playlists-lossless-row")
+            q.tap_node(n)
+            q.sleep(2.5)
+            shot("lossless-list")
+            q.back()
+
+    def s_now_playing():
+        play("Neon Monsoon")
+        if open_now_playing():
+            q.sleep(3)
+            shot("now-playing")
+            q.sh("input keyevent 85")  # pause so the time stays put for later screens
+            q.sh("input keyevent 85")
+
+    def s_player_style():
+        if open_now_playing() and tap(rx("pstyle_chip"), 2.5, scroll=True):
+            shot("player-styles")
+            q.back()
+
+    def s_lyrics():
+        if open_now_playing() and tap("^" + rx("lyrics_title") + "$", 3, scroll=True):
+            shot("lyrics")
+            q.back()
+
+    def s_sound_sheet():
+        if open_now_playing() and tap("^" + rx("settings_equalizer") + "$", 2.5, scroll=True):
+            shot("sound-sheet")
+            q.swipe_up(0.4)
+            q.sleep(1)
+            shot("sound-sheet-2")
+            q.back()
+
+    def s_visualizer():
+        if open_now_playing():
+            q.sh("input keyevent 126")  # play
+            if tap(rx("visualizer_title"), 4, scroll=True):
+                shot("visualizer")
+                q.back()
+
+    def s_status():
+        if open_now_playing() and tap("^" + rx("status_chip") + "$", 4, scroll=True):
+            shot("status-maker")
+            q.back()
+
+    def s_party():
+        if open_now_playing():
+            if tap(rx("party_title", True), 2.5, attr="desc"):
+                shot("party-start")
+                if tap(rx("party_start", True), 6):
+                    shot("party-live")
+                    q.back()
+                q.back()
+
+    def s_queue():
+        if open_now_playing() and tap(rx("player_queue", True), 2, attr="desc"):
+            shot("queue")
+            tap(rx("player_queue", True), 1.5, attr="desc")
+
+    def s_dj():
+        tab("nav_home")
+        q.scroll_top(4)
+        n = scroll_to("dj_card_title")
+        if n:
+            shot("home-dj-card")
+            q.tap_node(n)
+            q.sleep(4)
+            shot("dj-empty")
+            # Load a song on each deck: tap the first "load/pick" area, then a song from the picker.
+            for deck in range(2):
+                nodes = q.dump()
+                picks = [x for x in nodes if re.search(r"load|pick|add|choose|song", x.label(), re.I) and x.clickable]
+                if len(picks) > deck:
+                    q.tap_node(picks[deck])
+                    q.sleep(2.5)
+                    title = ("Velvet Skyline", "Coastal Drive")[deck]
+                    s = q.find_scrolling("^" + re.escape(title) + "$", 6)
+                    if s:
+                        q.tap_node(s)
+                        q.sleep(3)
+            shot("dj-loaded")
+            q.back()
+            q.back()
+            home_app()
+
+    def s_import():
+        if group("sg_backup"):
+            shot("settings-backup")
+            if tap(rx("import_settings_button", True), 3, scroll=True) or tap(rx("import_settings_title"), 3, scroll=True):
+                shot("import")
+                q.back()
+
+    def s_transfer():
+        if group("sg_backup"):
+            n = q.find_scrolling(r"Wi-?Fi|वाई-?फ़ाई|वाईफाई", 8)
+            if n:
+                q.tap_node(n)
+                q.sleep(3)
+                shot("wifi-transfer")
+                q.back()
+
+    def s_sound_settings():
+        if group("sg_sound"):
+            shot("settings-sound")
+            if scroll_to("prosound_title"):
+                shot("settings-prosound")
+            if scroll_to("space_title"):
+                shot("settings-space")
+            if scroll_to("hires_title"):
+                shot("settings-hires")
+
+    def s_playback_settings():
+        if group("sg_playback"):
+            shot("settings-playback")
+            if scroll_to("sleep_sounds_title"):
+                shot("settings-sleep-sounds")
+            if scroll_to("alarm_title"):
+                shot("settings-alarm")
+
+    def s_library_settings():
+        if group("sg_library"):
+            shot("settings-library")
+            if scroll_to("vault_title"):
+                shot("settings-vault")
+            if scroll_to("net_title"):
+                shot("settings-network")
+
+    def s_look():
+        if group("sg_look"):
+            shot("settings-look")
+            n = q.find_scrolling(rx("settings_language"), 10)
+            if n:
+                scroll_to("settings_language")
+                shot("settings-language")
+                q.tap_node(find(rx("settings_language")) or n)
+                q.sleep(2.5)
+                shot("language-picker")
+                q.back()
+            more = q.find_scrolling(r"^More looks|" + rx("more_looks_title") if "more_looks_title" in STR else r"^More looks", 10)
+            if more:
+                q.tap_node(more)
+                q.sleep(2)
+                shot("settings-more-looks")
+                q.swipe_up(0.5)
+                q.sleep(1)
+                shot("settings-more-looks-2")
+
+    def s_car():
+        q.sh(f"am start -W -a com.vikash.ampli.action.CAR_MODE -p {PKG}", timeout=60)
+        q.sleep(6)
+        shot("car-mode")
+        q.back()
+        home_app()
+
+    def s_video():
+        if tab("nav_video"):
+            shot("videos")
+
+    def s_stories():
+        tab("nav_home")
+        n = scroll_to("home_stories_title")
+        if n:
+            shot("home-stories")
+
+    def s_stats():
+        tab("nav_playlist")
+        n = scroll_to("library_stats_subtitle")
+        if n:
+            q.tap_node(n)
+            q.sleep(3)
+            shot("stats")
+            q.back()
+
+    def s_pro():
+        tab("nav_settings")
+        q.scroll_top(6)
+        shot("settings-home")
+        n = q.find(q.dump(), rx("pro_name", True)) or q.find(q.dump(), r"Ampli Pro")
+        if n:
+            q.tap_node(n)
+            q.sleep(3)
+            shot("pro")
+            q.back()
+
+    def s_night():
+        q.sh("cmd uimode night yes")
+        q.sleep(3)
+        restart()
+        tab("nav_home")
+        shot("night-home")
+        play("Glass River")
+        if open_now_playing():
+            q.sleep(2)
+            shot("night-now-playing")
+            q.back()
+        tab("nav_audio")
+        shot("night-library")
+        q.sh("cmd uimode night no")
+        q.sleep(2)
+        restart()
+
+    steps = [
+        ("home", s_home), ("library", s_library), ("now playing", s_now_playing), ("styles", s_player_style),
+        ("lyrics", s_lyrics), ("sound sheet", s_sound_sheet), ("visualizer", s_visualizer), ("status", s_status),
+        ("queue", s_queue), ("party", s_party), ("playlists", s_playlists), ("dj", s_dj), ("import", s_import),
+        ("transfer", s_transfer), ("sound settings", s_sound_settings), ("playback settings", s_playback_settings),
+        ("library settings", s_library_settings), ("look", s_look), ("car", s_car), ("video", s_video),
+        ("stories", s_stories), ("stats", s_stats), ("pro", s_pro), ("night", s_night),
+    ]
+    only = os.environ.get("STORE_ONLY", "")
+    for name, fn in steps:
+        if only and name not in only.split(","):
+            continue
+        log(f"[{code}] == {name}")
+        step(name, fn)
+        home_app()
+
+
+def main():
+    apk = sys.argv[1]
+    langs = sys.argv[2:] or ["en", "hi"]
+    q.OUT = OUT
+    q.W, q.H = q.screen_size()
+    log(f"screen {q.W}x{q.H}")
+    log(q.adb("install", "-r", "-g", apk, timeout=240, check=True).strip()[-200:])
+    q.sh("mkdir -p /sdcard/Music/Ampli /sdcard/Movies")
+    for f in sorted(os.listdir("store_media/Music")):
+        q.adb("push", f"store_media/Music/{f}", f"/sdcard/Music/Ampli/{f}", timeout=120)
+    for f in sorted(os.listdir("store_media/Movies")):
+        q.adb("push", f"store_media/Movies/{f}", f"/sdcard/Movies/{f}", timeout=120)
+    q.sh("content call --method scan_volume --uri content://media --arg external_primary", timeout=120)
+    q.sleep(8)
+    for p in ("READ_MEDIA_AUDIO", "READ_MEDIA_VIDEO", "POST_NOTIFICATIONS", "READ_EXTERNAL_STORAGE", "RECORD_AUDIO"):
+        q.sh(f"pm grant {PKG} android.permission.{p}")
+    demo_status_bar()
+    q.sh(f"am start -W -n {ACT}", timeout=90)
+    q.sleep(8)
+    shot("first-launch")
+    close_popups()
+    for code in langs:
+        run_language(code)
+    log("done")
+
+
+if __name__ == "__main__":
+    main()

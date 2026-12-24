@@ -1,0 +1,75 @@
+name: Store screenshots
+
+# Runs the real app on an emulator with an original demo library (store_media.py) and captures
+# every feature screen in English and Hindi (store_shots.py). Raw screens go to a "store-shots-N"
+# pre-release; the Play slides are made from them. Never touches Play Console.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_tag:
+        description: "Release tag with the QA APK (empty = newest main build)"
+        required: false
+  push:
+    branches: ["claude/**"]
+    paths: [".github/scripts/store_shots.py", ".github/scripts/store_media.py", ".github/workflows/store-screenshots.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get QA APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.apk_tag }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=40" \
+              --jq '[.[] | select(.target_commitish=="main") | select(.assets[].name | test("^Ampli-[0-9]+\\.apk$"))][0].tag_name')
+          fi
+          echo "Using $TAG"
+          N=${TAG#build-}
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "Ampli-${N}.apk"
+          mv "Ampli-${N}.apk" ampli-qa.apk
+          echo "APK_TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Make demo library
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          pip install -q pillow
+          python3 .github/scripts/store_media.py
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 .github/scripts/store_shots.py ampli-qa.apk en hi
+
+      - if: always()
+        run: |
+          echo "apk: $APK_TAG" >> store/log.txt
+          cd store && zip -qr ../store-screens.zip . && cd ..
+
+      - if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: store-shots-${{ github.run_number }}
+          name: Store screenshots ${{ github.run_number }} (raw)
+          prerelease: true
+          files: store-screens.zip
