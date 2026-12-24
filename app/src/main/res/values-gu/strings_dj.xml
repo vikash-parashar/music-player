@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">રેકોર્ડિંગ સેવ થઈ શક્યું નથી.</string>
     <string name="dj_rec_saved">મિક્સ Music/Ampli DJ માં સેવ થયું</string>
     <string name="dj_share">શેર કરો</string>
+    <string name="dj_play_both">A + B ચલાવો</string>
+    <string name="dj_stop_both">A + B રોકો</string>
+    <string name="dj_load_both">પહેલાં ડેક A અને ડેક B પર ગીત લગાવો</string>
 </resources>

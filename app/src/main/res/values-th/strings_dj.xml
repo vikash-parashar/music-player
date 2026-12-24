@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">บันทึกไฟล์อัดไม่ได้</string>
     <string name="dj_rec_saved">บันทึกมิกซ์ไว้ใน Music/Ampli DJ แล้ว</string>
     <string name="dj_share">แชร์</string>
+    <string name="dj_play_both">เล่น A + B</string>
+    <string name="dj_stop_both">หยุด A + B</string>
+    <string name="dj_load_both">ใส่เพลงในเด็ค A และเด็ค B ก่อน</string>
 </resources>

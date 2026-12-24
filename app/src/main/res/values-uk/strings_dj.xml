@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Не вдалося зберегти запис.</string>
     <string name="dj_rec_saved">Мікс збережено в Music/Ampli DJ</string>
     <string name="dj_share">Поділитися</string>
+    <string name="dj_play_both">ГРАТИ A + B</string>
+    <string name="dj_stop_both">СТОП A + B</string>
+    <string name="dj_load_both">Спершу завантажте пісню на деки A і B</string>
 </resources>

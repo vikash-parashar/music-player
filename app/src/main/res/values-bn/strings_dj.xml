@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">রেকর্ডিং সেভ করা যায়নি।</string>
     <string name="dj_rec_saved">মিক্স Music/Ampli DJ-তে সেভ হয়েছে</string>
     <string name="dj_share">শেয়ার করুন</string>
+    <string name="dj_play_both">A + B চালান</string>
+    <string name="dj_stop_both">A + B থামান</string>
+    <string name="dj_load_both">আগে ডেক A আর ডেক B-তে গান লোড করুন</string>
 </resources>

@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">ਰਿਕਾਰਡਿੰਗ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
     <string name="dj_rec_saved">ਮਿਕਸ Music/Ampli DJ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ</string>
     <string name="dj_share">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="dj_play_both">A + B ਚਲਾਓ</string>
+    <string name="dj_stop_both">A + B ਰੋਕੋ</string>
+    <string name="dj_load_both">ਪਹਿਲਾਂ ਡੈੱਕ A ਅਤੇ ਡੈੱਕ B \'ਤੇ ਗੀਤ ਲਗਾਓ</string>
 </resources>

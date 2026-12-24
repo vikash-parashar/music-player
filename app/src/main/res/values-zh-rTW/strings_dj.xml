@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">無法儲存錄音。</string>
     <string name="dj_rec_saved">混音已儲存到 Music/Ampli DJ</string>
     <string name="dj_share">分享</string>
+    <string name="dj_play_both">播放 A + B</string>
+    <string name="dj_stop_both">停止 A + B</string>
+    <string name="dj_load_both">請先在 A 台和 B 台各載入一首歌</string>
 </resources>

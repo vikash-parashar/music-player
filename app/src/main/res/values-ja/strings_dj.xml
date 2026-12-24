@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">録音を保存できませんでした。</string>
     <string name="dj_rec_saved">ミックスを Music/Ampli DJ に保存しました</string>
     <string name="dj_share">共有</string>
+    <string name="dj_play_both">A + B を再生</string>
+    <string name="dj_stop_both">A + B を停止</string>
+    <string name="dj_load_both">先にデッキ A と B に曲をロードしてください</string>
 </resources>

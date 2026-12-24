@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">பதிவைச் சேமிக்க முடியவில்லை.</string>
     <string name="dj_rec_saved">மிக்ஸ் Music/Ampli DJ-இல் சேமிக்கப்பட்டது</string>
     <string name="dj_share">பகிர்</string>
+    <string name="dj_play_both">A + B இயக்கு</string>
+    <string name="dj_stop_both">A + B நிறுத்து</string>
+    <string name="dj_load_both">முதலில் டெக் A, டெக் B-யில் பாடலை ஏற்றவும்</string>
 </resources>

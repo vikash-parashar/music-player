@@ -119,7 +119,7 @@ fun DjScreen(vm: DjViewModel, isPro: Boolean, onGetPro: () -> Unit, onBack: () -
                             WaveStrip(vm.a, Modifier.fillMaxWidth().height(34.dp))
                             DeckPanel(vm, vm.a, land = true, tempoLeft = false, Modifier.weight(1f)) { pickFor = vm.a }
                         }
-                        Mixer(vm, deckC, land = true, Modifier.weight(0.8f).fillMaxHeight())
+                        Mixer(vm, deckC, land = true, Modifier.weight(0.8f).fillMaxHeight()) { pickFor = it }
                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             WaveStrip(vm.b, Modifier.fillMaxWidth().height(34.dp))
                             DeckPanel(vm, vm.b, land = true, tempoLeft = true, Modifier.weight(1f)) { pickFor = vm.b }
@@ -132,7 +132,7 @@ fun DjScreen(vm: DjViewModel, isPro: Boolean, onGetPro: () -> Unit, onBack: () -
                         DeckPanel(vm, vm.a, land = false, tempoLeft = false, Modifier.weight(1f)) { pickFor = vm.a }
                         DeckPanel(vm, vm.b, land = false, tempoLeft = false, Modifier.weight(1f)) { pickFor = vm.b }
                     }
-                    Mixer(vm, deckC, land = false, Modifier.fillMaxWidth())
+                    Mixer(vm, deckC, land = false, Modifier.fillMaxWidth()) { pickFor = it }
                 }
             }
         }
@@ -156,6 +156,7 @@ private fun Notes(vm: DjViewModel) {
             DjViewModel.Note.NoBpm -> R.string.dj_sync_no_bpm
             DjViewModel.Note.TooFar -> R.string.dj_sync_too_far
             DjViewModel.Note.RecFailed -> R.string.dj_rec_failed
+            DjViewModel.Note.LoadBoth -> R.string.dj_load_both
         }
         android.widget.Toast.makeText(context, res, android.widget.Toast.LENGTH_LONG).show()
         vm.clearNote()
@@ -540,7 +541,7 @@ private fun VFader(value: Float, k: Color, modifier: Modifier, center: Boolean =
 }
 
 @Composable
-private fun Mixer(vm: DjViewModel, deckC: Boolean, land: Boolean, modifier: Modifier) {
+private fun Mixer(vm: DjViewModel, deckC: Boolean, land: Boolean, modifier: Modifier, onPick: (DjDeck) -> Unit) {
     val xf by vm.crossfader.collectAsStateWithLifecycle()
     val secs by vm.mixSeconds.collectAsStateWithLifecycle()
     Column(
@@ -550,13 +551,20 @@ private fun Mixer(vm: DjViewModel, deckC: Boolean, land: Boolean, modifier: Modi
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(
-            Modifier.fillMaxWidth().then(if (land) Modifier.weight(1f) else Modifier.height(190.dp)),
+            Modifier.fillMaxWidth().then(if (land) Modifier.weight(1f) else Modifier.height(200.dp)),
             horizontalArrangement = Arrangement.SpaceEvenly,
         ) {
-            Channel(vm.a, land)
-            Channel(vm.b, land)
-            if (deckC) Channel(vm.c, land, showPlay = { vm.togglePlay(vm.c) })
+            // Bigger knobs so a thumb hits the right one; a little smaller when Deck C needs room too.
+            val knob = when {
+                deckC -> 36.dp
+                land -> 42.dp
+                else -> 46.dp
+            }
+            Channel(vm.a, land, knob)
+            Channel(vm.b, land, knob)
+            if (deckC) Channel(vm.c, land, knob, showPlay = { vm.togglePlay(vm.c) })
         }
+        PlayBoth(vm, onPick)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("A", color = Dj.A, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             Slider(
@@ -573,6 +581,29 @@ private fun Mixer(vm: DjViewModel, deckC: Boolean, land: Boolean, modifier: Modi
     }
 }
 
+/** PLAY A + B: starts both decks together so the mix is heard live; tap again to stop both. */
+@Composable
+private fun PlayBoth(vm: DjViewModel, onPick: (DjDeck) -> Unit) {
+    val a by vm.a.state.collectAsStateWithLifecycle()
+    val b by vm.b.state.collectAsStateWithLifecycle()
+    val on = a.playing && b.playing
+    Row(
+        Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(50))
+            .background(if (on) Brush.horizontalGradient(listOf(Dj.A, Dj.B)) else Brush.verticalGradient(listOf(Color(0xFF2E2735), Color(0xFF141118))))
+            .border(1.dp, if (on) Color.Transparent else Dj.Go, RoundedCornerShape(50))
+            .clickable { vm.playBoth()?.let(onPick) },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        Icon(if (on) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = if (on) Color.White else Dj.Go)
+        Spacer(Modifier.width(6.dp))
+        Text(
+            stringResource(if (on) R.string.dj_stop_both else R.string.dj_play_both),
+            color = if (on) Color.White else Dj.Go, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, maxLines = 1,
+        )
+    }
+}
+
 @Composable
 private fun MixButton(text: String, onClick: () -> Unit) {
     Text(
@@ -583,7 +614,7 @@ private fun MixButton(text: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Channel(deck: DjDeck, land: Boolean, showPlay: (() -> Unit)? = null) {
+private fun Channel(deck: DjDeck, land: Boolean, knob: Dp, showPlay: (() -> Unit)? = null) {
     val st by deck.state.collectAsStateWithLifecycle()
     val k = Dj.color(deck)
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.fillMaxHeight()) {
@@ -595,33 +626,52 @@ private fun Channel(deck: DjDeck, land: Boolean, showPlay: (() -> Unit)? = null)
             )
         }
         val knobs: @Composable () -> Unit = {
-            Knob(stringResource(R.string.dj_hi), st.hi, k) { deck.setEq(hi = it) }
-            Knob(stringResource(R.string.dj_mid), st.mid, k) { deck.setEq(mid = it) }
-            Knob(stringResource(R.string.dj_bass), st.low, k) { deck.setEq(low = it) }
+            Knob(stringResource(R.string.dj_hi), st.hi, k, knob) { deck.setEq(hi = it) }
+            Knob(stringResource(R.string.dj_mid), st.mid, k, knob) { deck.setEq(mid = it) }
+            Knob(stringResource(R.string.dj_bass), st.low, k, knob) { deck.setEq(low = it) }
         }
-        if (land) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) { knobs() }
-        else Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) { knobs() }
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            Vu(deck, Modifier.fillMaxHeight().width(6.dp))
-            VFader(st.volume, k, Modifier.fillMaxHeight()) { deck.setVolume(it) }
+        val fader: @Composable (Modifier) -> Unit = { m ->
+            Row(m, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Vu(deck, Modifier.fillMaxHeight().width(6.dp))
+                VFader(st.volume, k, Modifier.fillMaxHeight()) { deck.setVolume(it) }
+            }
+        }
+        if (land) {
+            // Landscape is short: knobs in a column with the fader beside them.
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(
+                    Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                ) { knobs() }
+                fader(Modifier.fillMaxHeight())
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { knobs() }
+            fader(Modifier.weight(1f))
         }
     }
 }
 
 /** EQ knob, -12..+12 dB. Drag up or down; double tap = 0. */
 @Composable
-private fun Knob(label: String, value: Float, k: Color, onChange: (Float) -> Unit) {
+private fun Knob(label: String, value: Float, k: Color, knobSize: Dp, onChange: (Float) -> Unit) {
     val cb by rememberUpdatedState(onChange)
     val v by rememberUpdatedState(value)
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Canvas(
-            Modifier.size(32.dp)
+            Modifier.size(knobSize)
                 .pointerInput(Unit) { detectVerticalDragGestures { ch, drag -> ch.consume(); cb((v - drag / 6f).coerceIn(-12f, 12f)) } }
                 .pointerInput(Unit) { detectTapGestures(onDoubleTap = { cb(0f) }) },
         ) {
             val r = size.minDimension / 2
             drawCircle(Brush.radialGradient(listOf(Color(0xFF3D3545), Color(0xFF141118)), Offset(r * 0.8f, r * 0.6f), r * 1.2f), r)
             drawCircle(Color.Black, r, style = Stroke(1.dp.toPx()))
+            // Ring that fills from the centre mark: shows at a glance how far HI/MID/BASS is turned.
+            val ring = 2.dp.toPx()
+            drawArc(
+                k.copy(alpha = 0.9f), startAngle = -90f, sweepAngle = v / 12f * 135f, useCenter = false,
+                topLeft = Offset(ring, ring), size = Size(size.width - 2 * ring, size.height - 2 * ring), style = Stroke(ring),
+            )
             val a = Math.toRadians((v / 12f * 135f - 90).toDouble())
             drawLine(
                 k, Offset(center.x + r * 0.3f * cos(a).toFloat(), center.y + r * 0.3f * sin(a).toFloat()),
@@ -629,7 +679,7 @@ private fun Knob(label: String, value: Float, k: Color, onChange: (Float) -> Uni
                 strokeWidth = 2.5.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
             )
         }
-        Text(label, color = Dj.Mut, fontSize = 8.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(label, color = Dj.Mut, fontSize = 9.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
