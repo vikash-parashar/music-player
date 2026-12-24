@@ -192,6 +192,8 @@ dependencies {
     implementation(libs.play.app.update.ktx)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
+    implementation(libs.mlkit.text.recognition)
+    implementation(libs.mlkit.text.recognition.devanagari)
 
     // JVM unit tests (./gradlew testQaUnitTest): Pro trial clock rules and purchase signatures.
     testImplementation("junit:junit:4.13.2")

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Party mode: many phones play one song in sync. -->
+<resources>
+    <string name="party_title">பார்ட்டி பயன்முறை</string>
+    <string name="party_tagline">ஒரே பாடலை பல போன்களில் ஒரே விநாடியில் இசைக்கவும், ஒரு பெரிய ஸ்பீக்கர் போல.</string>
+    <string name="party_start">பார்ட்டியைத் தொடங்கு</string>
+    <string name="party_start_desc">இப்போது கேட்கும் பாடல் இசைக்கும், பிறகு உங்கள் வரிசையில் உள்ள மற்ற பாடல்கள். நண்பர்கள் குறியீட்டால் சேர்வார்கள்.</string>
+    <string name="party_need_song">முதலில் இந்த போனில் உள்ள ஒரு பாடலை இயக்கி, பிறகு பார்ட்டியைத் தொடங்குங்கள்.</string>
+    <string name="party_join">பார்ட்டியில் சேர்</string>
+    <string name="party_code_hint">4 இலக்க பார்ட்டி குறியீடு</string>
+    <string name="party_address_hint">ஹோஸ்ட் முகவரி (ஹோஸ்ட் போனில் தெரியும்)</string>
+    <string name="party_cant_find">பார்ட்டி கிடைக்கவில்லையா? முகவரியை உள்ளிடுங்கள்</string>
+    <string name="party_join_button">சேர்</string>
+    <string name="party_same_wifi">எல்லா போன்களும் ஒரே வைஃபையில் இருக்க வேண்டும், அல்லது ஹோஸ்ட் போனின் ஹாட்ஸ்பாட்டுடன் இணைந்திருக்க வேண்டும். இணையம் தேவையில்லை. ஒவ்வொரு போனிலும் Ampli வேண்டும்.</string>
+    <string name="party_bt_note">போனின் சொந்த ஸ்பீக்கரில் சிறப்பாக ஒலிக்கும். ப்ளூடூத் இயர்போனில் ஒலி சற்று தாமதமாக வரும்; நேர ஒத்திசைவு ஸ்லைடரால் சரிசெய்யுங்கள்.</string>
+    <string name="party_ok">சரி</string>
+    <string name="party_full_free_ask_host">10 போன்கள் வரையிலான பார்ட்டிக்கு ஹோஸ்டை Ampli Pro வாங்கச் சொல்லுங்கள்.</string>
+    <string name="party_opening">பார்ட்டி திறக்கிறது…</string>
+    <string name="party_searching">பார்ட்டியைத் தேடுகிறது…</string>
+    <string name="party_cancel">ரத்துசெய்</string>
+    <string name="party_code_label">பார்ட்டி குறியீடு</string>
+    <string name="party_address">முகவரி: %1$s</string>
+    <string name="party_phones">%2$d இல் %1$d போன்கள்</string>
+    <string name="party_pro_more">10 போன்கள் வரை Pro பெறுங்கள்</string>
+    <string name="party_downloading">ஹோஸ்டிடமிருந்து பாடல் வருகிறது…</string>
+    <string name="party_waiting">ஹோஸ்டுக்காகக் காத்திருக்கிறது</string>
+    <string name="party_previous">முந்தையது</string>
+    <string name="party_play">இயக்கு</string>
+    <string name="party_pause">இடைநிறுத்து</string>
+    <string name="party_next">அடுத்தது</string>
+    <string name="party_volume">ஒலியளவு</string>
+    <string name="party_host_controls">ஹோஸ்ட் மட்டுமே பாடலை மாற்ற முடியும்</string>
+    <string name="party_only_host">நான் மட்டுமே பாடலைக் கட்டுப்படுத்துவேன்</string>
+    <string name="party_sync">இந்த போனின் நேர ஒத்திசைவு</string>
+    <string name="party_sync_desc">இந்த போனின் ஒலி சற்று முன்னோ பின்னோ உள்ளதா? பொருந்தும் வரை ஸ்லைடரை நகர்த்துங்கள்.</string>
+    <string name="party_sync_value">%1$d மில்லிவிநாடி</string>
+    <string name="party_invite">நண்பர்களை அழை</string>
+    <string name="party_invite_text">Ampli இல் என் இசை பார்ட்டியில் சேருங்கள்: %1$s</string>
+    <string name="party_end">பார்ட்டியை முடி</string>
+    <string name="party_leave">பார்ட்டியிலிருந்து வெளியேறு</string>
+    <string name="party_err_not_found">இந்தக் குறியீட்டுடன் பார்ட்டி கிடைக்கவில்லை. குறியீட்டையும், இரு போன்களும் ஒரே வைஃபை அல்லது ஹாட்ஸ்பாட்டில் உள்ளதையும் சரிபாருங்கள்.</string>
+    <string name="party_err_code">தவறான பார்ட்டி குறியீடு.</string>
+    <string name="party_err_full_free">இந்த பார்ட்டி நிரம்பிவிட்டது. இலவச பார்ட்டியில் 3 போன்கள் வரை இருக்கலாம்.</string>
+    <string name="party_err_full">இந்த பார்ட்டி நிரம்பிவிட்டது (10 போன்கள்).</string>
+    <string name="party_err_lost">பார்ட்டியுடனான இணைப்பு துண்டிக்கப்பட்டது.</string>
+    <string name="party_err_ended">ஹோஸ்ட் பார்ட்டியை முடித்துவிட்டார்.</string>
+    <string name="party_err_network">பார்ட்டியைத் தொடங்க முடியவில்லை. வைஃபை அல்லது ஹாட்ஸ்பாட்டை இயக்கி மீண்டும் முயலுங்கள்.</string>
+    <string name="party_err_version">இந்த பார்ட்டியில் சேர இரு போன்களிலும் Ampli ஐப் புதுப்பிக்கவும்.</string>
+    <string name="party_settings_desc">பல போன்களை ஒரே ஸ்பீக்கராக்குங்கள்: ஒவ்வொரு போனிலும் அதே பாடல், அதே விநாடியில்.</string>
+    <string name="party_open">பார்ட்டி பயன்முறையைத் திற</string>
+</resources>

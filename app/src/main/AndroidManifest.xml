@@ -19,6 +19,8 @@
     <!-- "Name that song" listens through the mic for a few seconds, only when the user taps it. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Party mode: lets this phone hear a party being announced on the local Wi-Fi (no location needed). -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <!-- Background playback with a media notification. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -38,6 +40,10 @@
 
     <!-- Car mode checks for a speech engine so it can hide the mic where there is none. -->
     <queries>
+        <!-- Playlist import: show "bring your playlists" only for streaming apps that are installed. -->
+        <package android:name="com.spotify.music" />
+        <package android:name="com.amazon.mp3" />
+        <package android:name="com.google.android.apps.youtube.music" />
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
@@ -117,6 +123,13 @@
                 <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- DJ Mode (Pro): turns with the phone; the decks live in a ViewModel, so rotation keeps the music going. -->
+        <activity
+            android:name=".dj.DjActivity"
+            android:exported="false"
+            android:screenOrientation="fullUser"
+            android:theme="@style/Theme.Mp3Player.Video" />
 
         <!-- Full-screen video player. Also offered in "Open with" for any video file. -->
         <activity

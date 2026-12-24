@@ -85,6 +85,9 @@ fun HomeScreen(
     onRequestPermission: () -> Unit = {},
     /** Opens Ampli Wrapped (listening stats). */
     onOpenStats: () -> Unit = {},
+    /** "Bring your playlists" card; null hides it. */
+    importStore: com.vikash.mp3player.data.ImportStore? = null,
+    onOpenImport: (com.vikash.mp3player.data.StreamingApp) -> Unit = {},
 ) {
     val context = LocalContext.current
     val allStories by com.vikash.mp3player.data.StoriesRepository.series.collectAsStateWithLifecycle()
@@ -136,6 +139,7 @@ fun HomeScreen(
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { Greeting() }
+        if (importStore != null) item(key = "import") { ImportHomeCard(importStore, onOpenImport, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "whats-new") { WhatsNewCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "trial-ending") { TrialEndingCard(onGetPro, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "wrapped") { WrappedBanner(stats, onOpenStats, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
@@ -149,6 +153,7 @@ fun HomeScreen(
                 }
             }
         }
+        item(key = "dj-mode") { com.vikash.mp3player.dj.DjModeCard(isPro, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
         if (data.daily.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.home_made_for_you)) }
             item {

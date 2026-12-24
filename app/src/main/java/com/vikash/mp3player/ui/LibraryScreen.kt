@@ -66,6 +66,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Insights
@@ -142,6 +143,7 @@ private enum class SmartList(@StringRes val titleRes: Int, val icon: ImageVector
     RecentlyPlayed(R.string.library_recently_played, Icons.Default.History, R.string.library_recently_played_empty),
     RecentlyAdded(R.string.library_recently_added, Icons.Default.NewReleases, R.string.library_recently_added_empty),
     NeverPlayed(R.string.library_never_played, Icons.Default.Explore, R.string.library_never_played_empty),
+    Lossless(R.string.library_lossless, Icons.Default.GraphicEq, R.string.library_lossless_empty),
 }
 
 private const val SMART_LIMIT = 100
@@ -159,6 +161,7 @@ private fun SmartList.songs(all: List<Song>, favorites: List<String>, stats: Sta
         SmartList.RecentlyPlayed -> all.filter { last(it) > 0 }.sortedByDescending { last(it) }.take(SMART_LIMIT)
         SmartList.RecentlyAdded -> all.sortedByDescending { it.dateAddedSec }.take(SMART_LIMIT)
         SmartList.NeverPlayed -> all.filter { plays(it) == 0 }
+        SmartList.Lossless -> all.filter { com.vikash.mp3player.data.LosslessFiles.isLossless(it) }
     }
 }
 

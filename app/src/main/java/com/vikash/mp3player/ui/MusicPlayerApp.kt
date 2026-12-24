@@ -173,8 +173,11 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     var showStatus by remember { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) }
     var showTransfer by rememberSaveable { mutableStateOf(false) }
+    var showImport by rememberSaveable { mutableStateOf(false) }
+    var importApp by remember { mutableStateOf<com.vikash.mp3player.data.StreamingApp?>(null) }
     var showNetwork by rememberSaveable { mutableStateOf(false) }
     var showCarMode by rememberSaveable { mutableStateOf(false) }
+    var showParty by rememberSaveable { mutableStateOf(false) }
     // Opened from Ampli Car Hub: go straight to Car mode and get the music going.
     val carLaunches by CarLaunch.requests.collectAsStateWithLifecycle()
     LaunchedEffect(carLaunches) { if (carLaunches > 0) showCarMode = true }
@@ -258,6 +261,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     }
     androidx.activity.compose.BackHandler(enabled = showThanks) { ProThanksState.markShown(context); showThanks = false }
     val openPro: () -> Unit = { showPro = true }
+    // "Get Pro" on the DJ Mode lock card closes DJ Mode and lands here.
+    val djWantsPro by com.vikash.mp3player.dj.DjLaunch.wantPro.collectAsStateWithLifecycle()
+    LaunchedEffect(djWantsPro) { if (djWantsPro) { com.vikash.mp3player.dj.DjLaunch.done(); showPro = true } }
     LaunchedEffect(paymentPending) {
         if (paymentPending) Toast.makeText(context, context.getString(R.string.billing_pending), Toast.LENGTH_LONG).show()
     }
@@ -414,6 +420,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             loading = library.loading,
                             hasPermission = hasPermission,
                             onRequestPermission = { permissionLauncher.launch(launchPermissions) },
+                            importStore = vm.importStore,
+                            onOpenImport = { importApp = it; showImport = true },
                         )
                         1 -> LibraryScreen(
                             playlistsOnly = true,
@@ -476,8 +484,10 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             themeMode = themeMode, onThemeMode = vm.prefs::setThemeMode,
                             onBackup = vm::exportBackup, onRestore = vm::restoreBackup,
                             onOpenTransfer = { showTransfer = true },
+                            onOpenImport = { importApp = null; showImport = true },
                             onOpenNetwork = { showNetwork = true },
                             onOpenCarMode = { showCarMode = true },
+                            onOpenParty = { showParty = true },
                             onOpenDuplicates = { showDuplicates = true },
                             folders = folders,
                             hiddenFolders = hiddenFolders,
@@ -516,6 +526,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 abLoop = abLoop,
                 onCycleAb = vm::cycleAbRepeat,
                 onCarMode = { showCarMode = true },
+                onParty = { showParty = true },
                 // The free Pro trial is full Pro, Now Playing included (sound, speed, cast, styles).
                 isPro = proUnlocked,
                 onGetPro = openPro,
@@ -561,6 +572,23 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
         }
 
         AnimatedVisibility(
+            visible = showImport,
+            enter = screenEnter(),
+            exit = screenExit(),
+        ) {
+            ImportScreen(
+                library = library.songs,
+                store = vm.importStore,
+                startApp = importApp,
+                openWishlist = false,
+                onCreatePlaylist = vm::createImportedPlaylist,
+                onPlay = playWithDisc,
+                onRescan = { vm.loadLibrary(); vm.notify(context.getString(R.string.import_rescanning)) },
+                onClose = { showImport = false },
+            )
+        }
+
+        AnimatedVisibility(
             visible = showNetwork,
             enter = screenEnter(),
             exit = screenExit(),
@@ -596,6 +624,32 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
             exit = screenExit(),
         ) {
             DuplicatesScreen(library.songs, onDelete = { if (it.isNotEmpty()) deleteSongs = it }, onClose = { showDuplicates = false })
+        }
+
+        AnimatedVisibility(
+            visible = showParty,
+            enter = screenEnter(),
+            exit = screenExit(),
+        ) {
+            PartyScreen(
+                // The party plays the queue from the current song on; only files on this phone can be shared.
+                queue = {
+                    val byId = library.songs.filter { !it.isOnline }.associateBy { it.id }
+                    val q = player.queue
+                    val from = player.currentIndex.coerceIn(0, (q.size - 1).coerceAtLeast(0))
+                    val songs = q.drop(from).mapNotNull { byId[it.mediaId] }
+                    val first = player.current?.mediaId?.let { byId[it] }
+                    when {
+                        songs.isNotEmpty() -> songs to 0
+                        first != null -> listOf(first) to 0
+                        else -> emptyList<Song>() to 0
+                    }
+                },
+                positionMs = { vm.player.positionMs() },
+                isPro = proUnlocked,
+                onGetPro = openPro,
+                onClose = { showParty = false },
+            )
         }
 
         AnimatedVisibility(visible = showCarMode, enter = screenFadeIn(), exit = screenFadeOut()) {

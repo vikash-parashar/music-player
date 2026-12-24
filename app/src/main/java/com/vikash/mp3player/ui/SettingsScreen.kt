@@ -86,6 +86,8 @@ fun SettingsScreen(
     onBackup: (Uri) -> Unit,
     onRestore: (Uri) -> Unit,
     onOpenTransfer: () -> Unit,
+    onOpenParty: () -> Unit = {},
+    onOpenImport: () -> Unit = {},
     onOpenCarMode: () -> Unit,
     onOpenDuplicates: () -> Unit,
     folders: List<Pair<String, Int>>,
@@ -177,7 +179,9 @@ fun SettingsScreen(
                     item { AudioOutputCard(isPro = proUnlocked, onGetPro = onRemoveAds) }
                 }
                 SettingsGroup.Playback -> {
+                    item { PartyCard(onOpenParty) }
                     item { SleepTimerCard() }
+                    item { com.vikash.mp3player.dj.DjModeCard(proUnlocked) }
                     item { SleepSoundsCard(proUnlocked, onRemoveAds) }
                     item { MusicAlarmCard(proUnlocked, onRemoveAds) }
                     item { KeepGoingCard() }
@@ -201,6 +205,7 @@ fun SettingsScreen(
                 }
                 SettingsGroup.Backup -> {
                     item { BackupCard(onBackup, onRestore) }
+                    item { ImportSettingsCard(onOpenImport) }
                     item { TransferCard(onOpenTransfer) }
                 }
                 SettingsGroup.More -> {
@@ -537,6 +542,38 @@ private fun TransferCard(onOpen: () -> Unit) {
             )
             Spacer(Modifier.height(10.dp))
             Button(onClick = onOpen) { Text(stringResource(R.string.settings_transfer_start)) }
+        }
+    }
+}
+
+/** Party mode: many phones play one song at the same second, like one big speaker. */
+@Composable
+private fun PartyCard(onOpen: () -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text(stringResource(R.string.party_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.party_settings_desc),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(10.dp))
+            Button(onClick = onOpen) { Text(stringResource(R.string.party_open)) }
+        }
+    }
+}
+
+/** Brings playlists over from Spotify, Amazon Music or YouTube Music (song names only). */
+@Composable
+private fun ImportSettingsCard(onOpen: () -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text(stringResource(R.string.import_settings_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.import_settings_desc),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(10.dp))
+            Button(onClick = onOpen) { Text(stringResource(R.string.import_settings_button)) }
         }
     }
 }

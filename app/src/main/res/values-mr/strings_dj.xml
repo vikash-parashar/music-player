@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ मोड</string>
+    <string name="dj_deck_c">+ डेक C</string>
+    <string name="dj_auto">ऑटो मिक्स</string>
+    <string name="dj_mix_secs">मिक्स %1$d से.</string>
+    <string name="dj_cue">क्यू</string>
+    <string name="dj_load">गाणे</string>
+    <string name="dj_tempo">वेग</string>
+    <string name="dj_hi">हाय</string>
+    <string name="dj_mid">मिड</string>
+    <string name="dj_bass">बेस</string>
+    <string name="dj_empty_deck">डेक %1$s रिकामा आहे</string>
+    <string name="dj_tap_load">गाणे निवडण्यासाठी \"गाणे\" दाबा</string>
+    <string name="dj_lock_title">DJ मोड हे Pro फीचर आहे</string>
+    <string name="dj_lock_body">जॉग व्हील, EQ, क्रॉसफेडर आणि हॉट क्यूसह एकाच वेळी 2–3 गाणी मिसळा. एकदाच खरेदी करा, कायमचे ठेवा.</string>
+    <string name="dj_try">आज %1$d मिनिटे मोफत वापरून पाहा</string>
+    <string name="dj_pick">गाणे निवडा</string>
+    <string name="dj_all">सर्व गाणी</string>
+    <string name="dj_playlists">प्लेलिस्ट</string>
+    <string name="dj_favorites">आवडती</string>
+    <string name="dj_search">गाणी शोधा</string>
+    <string name="dj_no_songs">इथे कोणतेही गाणे नाही</string>
+    <string name="dj_load_to">डेक %1$s वर लावा</string>
+    <string name="dj_card_title">DJ मोड</string>
+    <string name="dj_card_sub">DJ सारखी 2–3 गाणी मिसळा: बेस, आवाज, वेग आणि क्रॉसफेडर</string>
+</resources>

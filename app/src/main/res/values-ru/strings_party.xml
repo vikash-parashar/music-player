@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Party mode: many phones play one song in sync. -->
+<resources>
+    <string name="party_title">Режим вечеринки</string>
+    <string name="party_tagline">Одна песня на многих телефонах в одну и ту же секунду, как одна большая колонка.</string>
+    <string name="party_start">Начать вечеринку</string>
+    <string name="party_start_desc">Играет песня, которую вы слушаете сейчас, затем остальная очередь. Друзья присоединяются по коду.</string>
+    <string name="party_need_song">Сначала включите песню, сохранённую на этом телефоне, затем начните вечеринку.</string>
+    <string name="party_join">Присоединиться к вечеринке</string>
+    <string name="party_code_hint">4-значный код вечеринки</string>
+    <string name="party_address_hint">Адрес хоста (показан на телефоне хоста)</string>
+    <string name="party_cant_find">Не находит вечеринку? Введите адрес</string>
+    <string name="party_join_button">Присоединиться</string>
+    <string name="party_same_wifi">Все телефоны должны быть в одной сети Wi-Fi или подключены к точке доступа телефона хоста. Интернет не нужен. На каждом телефоне нужен Ampli.</string>
+    <string name="party_bt_note">Лучше всего звучит через динамики самих телефонов. Bluetooth-наушники играют с небольшой задержкой; её можно поправить ползунком синхронизации.</string>
+    <string name="party_ok">ОК</string>
+    <string name="party_full_free_ask_host">Попросите хоста купить Ampli Pro для вечеринок до 10 телефонов.</string>
+    <string name="party_opening">Вечеринка открывается…</string>
+    <string name="party_searching">Поиск вечеринки…</string>
+    <string name="party_cancel">Отмена</string>
+    <string name="party_code_label">Код вечеринки</string>
+    <string name="party_address">Адрес: %1$s</string>
+    <string name="party_phones">Телефонов: %1$d из %2$d</string>
+    <string name="party_pro_more">Pro для вечеринок до 10 телефонов</string>
+    <string name="party_downloading">Песня загружается с телефона хоста…</string>
+    <string name="party_waiting">Ожидание хоста</string>
+    <string name="party_previous">Назад</string>
+    <string name="party_play">Играть</string>
+    <string name="party_pause">Пауза</string>
+    <string name="party_next">Далее</string>
+    <string name="party_volume">Громкость</string>
+    <string name="party_host_controls">Музыкой управляет только хост</string>
+    <string name="party_only_host">Музыкой управляю только я</string>
+    <string name="party_sync">Синхронизация этого телефона</string>
+    <string name="party_sync_desc">Звук на этом телефоне чуть отстаёт или спешит? Двигайте ползунок, пока не совпадёт.</string>
+    <string name="party_sync_value">%1$d мс</string>
+    <string name="party_invite">Пригласить друзей</string>
+    <string name="party_invite_text">Присоединяйся к моей музыкальной вечеринке в Ampli: %1$s</string>
+    <string name="party_end">Завершить вечеринку</string>
+    <string name="party_leave">Покинуть вечеринку</string>
+    <string name="party_err_not_found">Вечеринка с этим кодом не найдена. Проверьте код и то, что оба телефона в одной сети Wi-Fi или точке доступа.</string>
+    <string name="party_err_code">Неверный код вечеринки.</string>
+    <string name="party_err_full_free">Вечеринка заполнена. В бесплатной вечеринке до 3 телефонов.</string>
+    <string name="party_err_full">Вечеринка заполнена (10 телефонов).</string>
+    <string name="party_err_lost">Связь с вечеринкой потеряна.</string>
+    <string name="party_err_ended">Хост завершил вечеринку.</string>
+    <string name="party_err_network">Не удалось начать вечеринку. Включите Wi-Fi или точку доступа и попробуйте снова.</string>
+    <string name="party_err_version">Обновите Ampli на обоих телефонах, чтобы присоединиться.</string>
+    <string name="party_settings_desc">Превратите много телефонов в одну колонку: одна песня, в одну секунду, на каждом телефоне.</string>
+    <string name="party_open">Открыть режим вечеринки</string>
+</resources>

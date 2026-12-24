@@ -1,0 +1,95 @@
+name: Release to Production
+
+# Sends an already-built bundle (Ampli-N.aab from the build-N GitHub release) to the Play
+# production track as a staged rollout. Nothing here builds code: the bundle is the exact one that
+# passed QA and the closed test.
+#
+# How to release: in one PR, write distribution/production-release.env (BUILD=<n>, ROLLOUT=0.2),
+# the notes in distribution/whatsnew-production/, and add distribution/PLAY_UPLOAD_PAUSED so later
+# merges don't upload to the closed test and cancel the production review. Merging that PR
+# releases. Full steps: docs/production-release.md.
+
+on:
+  push:
+    branches: [main]
+    paths: ["distribution/production-release.env"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read release settings
+        id: cfg
+        run: |
+          set -eu
+          f=distribution/production-release.env
+          [ -f "$f" ] || { echo "::error::$f is missing."; exit 1; }
+          BUILD=$(grep -E '^BUILD=' "$f" | cut -d= -f2 | tr -d ' \r')
+          ROLLOUT=$(grep -E '^ROLLOUT=' "$f" | cut -d= -f2 | tr -d ' \r')
+          ROLLOUT=${ROLLOUT:-0.2}
+          echo "$BUILD" | grep -Eq '^[0-9]+$' || { echo "::error::BUILD must be a build number."; exit 1; }
+          echo "$ROLLOUT" | grep -Eq '^(0\.[0-9]+|1(\.0)?)$' || { echo "::error::ROLLOUT must be between 0 and 1, e.g. 0.2"; exit 1; }
+          if [ "$ROLLOUT" = "1" ] || [ "$ROLLOUT" = "1.0" ]; then STATUS=completed; FRACTION=""; else STATUS=inProgress; FRACTION="$ROLLOUT"; fi
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          echo "fraction=$FRACTION" >> "$GITHUB_OUTPUT"
+          echo "::notice::Releasing build $BUILD to production, rollout $ROLLOUT ($STATUS)."
+
+      - name: Block tester Pro on production
+        env:
+          TESTER_PRO: ${{ vars.TESTER_PRO }}
+        run: |
+          if [ "$TESTER_PRO" = "true" ]; then
+            echo "::error::Repo variable TESTER_PRO=true gives every user Pro for free. Set it to false, rebuild, then release."
+            exit 1
+          fi
+
+      - name: Download the bundle from the build release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ steps.cfg.outputs.build }}
+        run: |
+          set -eu
+          gh release download "build-$BUILD" --repo "$GITHUB_REPOSITORY" \
+            --pattern "Ampli-$BUILD.aab" --pattern "Ampli-$BUILD-mapping.txt"
+          ls -l Ampli-"$BUILD".*
+
+      - name: Upload to Play production
+        id: up1
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.vikash.ampli
+          releaseFiles: Ampli-${{ steps.cfg.outputs.build }}.aab
+          mappingFile: Ampli-${{ steps.cfg.outputs.build }}-mapping.txt
+          track: production
+          status: ${{ steps.cfg.outputs.status }}
+          userFraction: ${{ steps.cfg.outputs.fraction }}
+          whatsNewDirectory: distribution/whatsnew-production
+
+      # Play refuses to send an edit for review by itself after a rejection or with other changes
+      # waiting in the Console. Then save it as a change; the owner presses "Send for review".
+      - name: Upload to Play production (send for review from the Console)
+        if: steps.up1.outcome == 'failure'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.vikash.ampli
+          releaseFiles: Ampli-${{ steps.cfg.outputs.build }}.aab
+          mappingFile: Ampli-${{ steps.cfg.outputs.build }}-mapping.txt
+          track: production
+          status: ${{ steps.cfg.outputs.status }}
+          userFraction: ${{ steps.cfg.outputs.fraction }}
+          whatsNewDirectory: distribution/whatsnew-production
+          changesNotSentForReview: true
