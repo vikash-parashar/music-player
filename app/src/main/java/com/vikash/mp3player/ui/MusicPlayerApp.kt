@@ -258,6 +258,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     }
     androidx.activity.compose.BackHandler(enabled = showThanks) { ProThanksState.markShown(context); showThanks = false }
     val openPro: () -> Unit = { showPro = true }
+    // "Get Pro" on the DJ Mode lock card closes DJ Mode and lands here.
+    val djWantsPro by com.vikash.mp3player.dj.DjLaunch.wantPro.collectAsStateWithLifecycle()
+    LaunchedEffect(djWantsPro) { if (djWantsPro) { com.vikash.mp3player.dj.DjLaunch.done(); showPro = true } }
     LaunchedEffect(paymentPending) {
         if (paymentPending) Toast.makeText(context, context.getString(R.string.billing_pending), Toast.LENGTH_LONG).show()
     }

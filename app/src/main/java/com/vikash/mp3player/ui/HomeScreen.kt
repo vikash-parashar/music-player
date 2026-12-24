@@ -149,6 +149,7 @@ fun HomeScreen(
                 }
             }
         }
+        item(key = "dj-mode") { com.vikash.mp3player.dj.DjModeCard(isPro, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
         if (data.daily.isNotEmpty()) {
             item { SectionTitle(stringResource(R.string.home_made_for_you)) }
             item {

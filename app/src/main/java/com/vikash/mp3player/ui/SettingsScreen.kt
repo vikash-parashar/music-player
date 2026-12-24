@@ -177,6 +177,7 @@ fun SettingsScreen(
                 }
                 SettingsGroup.Playback -> {
                     item { SleepTimerCard() }
+                    item { com.vikash.mp3player.dj.DjModeCard(proUnlocked) }
                     item { SleepSoundsCard(proUnlocked, onRemoveAds) }
                     item { MusicAlarmCard(proUnlocked, onRemoveAds) }
                     item { KeepGoingCard() }

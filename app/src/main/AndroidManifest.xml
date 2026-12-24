@@ -118,6 +118,13 @@
             </intent-filter>
         </receiver>
 
+        <!-- DJ Mode (Pro): turns with the phone; the decks live in a ViewModel, so rotation keeps the music going. -->
+        <activity
+            android:name=".dj.DjActivity"
+            android:exported="false"
+            android:screenOrientation="fullUser"
+            android:theme="@style/Theme.Mp3Player.Video" />
+
         <!-- Full-screen video player. Also offered in "Open with" for any video file. -->
         <activity
             android:name=".video.VideoPlayerActivity"

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dj_title">DJ-Modus</string>
+    <string name="dj_deck_c">+ Deck C</string>
+    <string name="dj_auto">AUTO-MIX</string>
+    <string name="dj_mix_secs">MIX %1$d s</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">LADEN</string>
+    <string name="dj_tempo">TEMPO</string>
+    <string name="dj_hi">HÖHEN</string>
+    <string name="dj_mid">MITTEN</string>
+    <string name="dj_bass">BASS</string>
+    <string name="dj_empty_deck">Deck %1$s ist leer</string>
+    <string name="dj_tap_load">Tippe auf LADEN, um einen Song zu wählen</string>
+    <string name="dj_lock_title">DJ-Modus ist eine Pro-Funktion</string>
+    <string name="dj_lock_body">Mische 2–3 Songs gleichzeitig mit Jogwheels, EQ, Crossfader und Hot Cues. Einmal zahlen, für immer behalten.</string>
+    <string name="dj_try">Heute %1$d Minuten kostenlos testen</string>
+    <string name="dj_pick">Song laden</string>
+    <string name="dj_all">Alle Songs</string>
+    <string name="dj_playlists">Playlists</string>
+    <string name="dj_favorites">Favoriten</string>
+    <string name="dj_search">Songs suchen</string>
+    <string name="dj_no_songs">Hier sind keine Songs</string>
+    <string name="dj_load_to">Auf Deck %1$s laden</string>
+    <string name="dj_card_title">DJ-Modus</string>
+    <string name="dj_card_sub">Mische 2–3 Songs wie ein DJ: Bass, Lautstärke, Tempo und Crossfader</string>
+</resources>
