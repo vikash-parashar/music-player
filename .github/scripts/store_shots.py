@@ -588,13 +588,139 @@ def run_language(code):
                 q.sleep(2)
                 shot("look-siren-library")
 
+    def record(name, secs, actions):
+        """Short screen recording (mp4, 1080x2400) while actions() runs."""
+        dev = f"/sdcard/{name}.mp4"
+        q.sh(f"rm -f {dev}")
+        rec = q.subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "12000000", "--time-limit", str(secs), dev])
+        q.sleep(1)
+        try:
+            actions()
+        finally:
+            try:
+                rec.wait(timeout=secs + 20)
+            except Exception:
+                rec.kill()
+        q.sleep(2)
+        out = f"{OUT}/clips/{lang[0]}-{name}.mp4"
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        q.subprocess.run(["adb", "pull", dev, out], capture_output=True, timeout=60)
+        log(f"[{lang[0]}] clip {out}")
+
+    def s_np_styles():
+        play("Neon Monsoon")
+        for key in ("pstyle_record", "pstyle_hifi", "pstyle_prism", "pstyle_chrome", "pstyle_aura", "pstyle_tape"):
+            if not open_now_playing():
+                return
+            if chip("np_style_current", 2.0, alt=("pstyle_chip",)):
+                n = q.find_scrolling("^" + rx(key) + "$", 6)
+                if n:
+                    q.tap_node(n)
+                    q.sleep(2)
+                    for _ in range(2):  # close the sheet if it stays open
+                        if find("^" + rx(key) + "$") and find(rx("np_style_current")) is None:
+                            q.back(); q.sleep(1)
+                    q.sleep(2)
+                    shot("np-style-" + key.split("_")[1])
+                else:
+                    log(f"[{lang[0]}] style not found {key}")
+                    q.back()
+            q.back()
+
+    def pick_viz(key):
+        w, h = q.W, q.H
+        q.sh(f"input tap {w // 2} {h // 2}")
+        q.sleep(0.8)
+        for i in range(10):
+            n = find("^" + rx(key) + "$")
+            if n:
+                q.tap_node(n)
+                return True
+            nodes = q.dump()
+            row = [x for x in nodes if x.cy > h * 0.7 and x.text]
+            y = row[0].cy if row else int(h * 0.88)
+            q.sh(f"input swipe {int(w*0.85)} {y} {int(w*0.15)} {y} 300" if i < 6 else f"input swipe {int(w*0.15)} {y} {int(w*0.85)} {y} 300")
+            q.sleep(0.8)
+        log(f"[{lang[0]}] viz not found {key}")
+        return False
+
+    def s_viz_set():
+        play("Sundown Express")
+        if open_now_playing() and chip("visualizer_title", 3):
+            for key in ("viz_neon_sun", "viz_star_warp", "viz_galaxy", "viz_mandala", "viz_planet_orbit", "viz_lava_lamp"):
+                if pick_viz(key):
+                    q.sleep(5)  # controls hide after ~3 s
+                    shot("viz-" + key[4:].replace("_", "-"))
+            if lang[0] == "en" and pick_viz("viz_star_warp"):
+                q.sleep(4)
+                record("visualizer-star-warp", 12, lambda: q.sleep(12))
+                if pick_viz("viz_galaxy"):
+                    q.sleep(4)
+                    record("visualizer-galaxy", 10, lambda: q.sleep(10))
+            q.back()
+
+    def s_dj_clip():
+        q.sh("cmd media_session dispatch pause")
+        tab("nav_home")
+        q.scroll_top(4)
+        n = scroll_to("dj_card_title")
+        if not n:
+            return
+        q.tap_node(n)
+        q.sleep(4)
+        for deck, title in (("A", "Velvet Skyline"), ("B", "Coastal Drive")):
+            loads = sorted([x for x in q.dump() if re.search(rx("dj_load", True), x.label())], key=lambda x: x.cx)
+            if loads:
+                q.tap_node(loads[0])
+                q.sleep(2.5)
+            row = q.find_scrolling("^" + re.escape(title) + "$", 8)
+            if row:
+                to = S("dj_load_to").replace("%1$s", deck)
+                btns = [x for x in q.dump() if (x.label() == deck or x.label() == to) and abs(x.cy - row.cy) < 70]
+                if btns:
+                    q.tap_node(btns[0])
+                    q.sleep(3)
+        q.sleep(2)
+
+        def act():
+            cues = sorted([x for x in q.dump() if x.label() == S("dj_cue")], key=lambda x: x.cx)
+            for c in cues[:2]:
+                q.sh(f"input tap {c.cx + 243} {c.cy}")
+                q.sleep(0.6)
+            q.sleep(2)
+            sync = [x for x in q.dump() if x.label() == S("dj_sync")]
+            if sync:
+                q.tap_node(sync[-1])
+            q.sleep(2)
+            mix = [x for x in q.dump() if "MIX" in x.label().upper() and ("→" in x.label() or "⟶" in x.label())]
+            if mix:
+                q.tap_node(mix[0])
+            q.sleep(10)
+        if lang[0] == "en":
+            record("dj-mix", 18, act)
+        else:
+            act()
+        shot("dj-playing")
+        rec = [x for x in q.dump() if x.label() == S("dj_rec")]
+        if rec:
+            q.tap_node(rec[0])
+            q.sleep(3)
+            shot("dj-recording")
+            q.tap_node(rec[0])
+            q.sleep(2)
+        q.sh("cmd media_session dispatch pause")
+        q.back()
+        q.back()
+        home_app()
+
     steps = [
         ("home", s_home), ("library", s_library), ("now playing", s_now_playing), ("styles", s_player_style),
         ("lyrics", s_lyrics), ("sound sheet", s_sound_sheet), ("visualizer", s_visualizer), ("status", s_status),
 ("party", s_party), ("playlists", s_playlists), ("dj", s_dj), ("import", s_import),
         ("transfer", s_transfer), ("sound settings", s_sound_settings), ("playback settings", s_playback_settings),
         ("library settings", s_library_settings), ("look", s_look), ("car", s_car), ("video", s_video),
-        ("pro", s_pro), ("night", s_night), ("mood", s_mood),
+        ("pro", s_pro), ("np styles", s_np_styles), ("viz set", s_viz_set), ("dj clip", s_dj_clip),
+        ("night", s_night), ("mood", s_mood),
     ]
     only = os.environ.get("STORE_ONLY", "")
     if not only and os.path.exists(".github/store-only"):
