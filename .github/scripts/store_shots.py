@@ -80,7 +80,7 @@ def dismiss_anr():
         nodes = q.dump()
         if not q.find(nodes, r"isn.t responding"):
             return
-        n = q.find(nodes, r"^Wait$") or q.find(nodes, r"^Close app$")
+        n = q.find(nodes, r"^Close app$") or q.find(nodes, r"^Wait$")
         if not n:
             return
         q.tap_node(n)
@@ -261,6 +261,14 @@ def step(name, fn):
 
 
 # --------------------------------------------------------------------------------------------
+def quiet_system():
+    """The stock launcher keeps freezing on the CI emulator; we never need it, so turn it off."""
+    q.sh("settings put global anr_show_background 0")
+    for pkg in ("com.google.android.apps.nexuslauncher", "com.android.launcher3"):
+        q.sh(f"pm disable-user --user 0 {pkg}")
+    q.sh("cmd statusbar collapse")
+
+
 def demo_status_bar():
     q.sh("settings put global sysui_demo_allowed 1")
     b = "am broadcast -a com.android.systemui.demo -e command"
@@ -583,6 +591,7 @@ def main():
     for p in ("READ_MEDIA_AUDIO", "READ_MEDIA_VIDEO", "POST_NOTIFICATIONS", "READ_EXTERNAL_STORAGE", "RECORD_AUDIO"):
         q.sh(f"pm grant {PKG} android.permission.{p}")
     demo_status_bar()
+    quiet_system()
     q.sh(f"am start -W -n {ACT}", timeout=90)
     q.sleep(8)
     shot("first-launch")
