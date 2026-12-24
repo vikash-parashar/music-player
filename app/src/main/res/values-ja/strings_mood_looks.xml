@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">砂漠の黄昏</string>
+    <string name="skin_emerald">鉄のエメラルド</string>
+    <string name="skin_collision">衝突モード</string>
+</resources>
