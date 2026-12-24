@@ -43,7 +43,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
@@ -119,8 +118,15 @@ private val Lights = listOf(
 
 private class Flake(var x: Float, var y: Float, val r: Float, val v: Float, val phase: Float)
 private class Star(val x: Float, val y: Float, val r: Float, val phase: Float)
-private class Spark(var x: Float, var y: Float, var vx: Float, var vy: Float, var life: Float, val color: Color)
-private class Rocket(val x: Float, var y: Float, val vy: Float, val targetY: Float, val color: Color)
+private class Spark(
+    var x: Float, var y: Float, var vx: Float, var vy: Float, var life: Float, val color: Color,
+    val gravity: Float = 0.06f, val drag: Float = 0.975f, val radius: Float = 2.4f,
+    val strobe: Boolean = false, val trail: Boolean = false,
+)
+
+/** Firework shapes: round, ring, two rings, golden willow, crackling strobe, thick palm arms. */
+private enum class Shell { PEONY, RING, DOUBLE, WILLOW, CRACKLE, PALM }
+private class Rocket(val x: Float, var y: Float, val vy: Float, val targetY: Float, val shell: Shell)
 private class Confetti(var x: Float, var y: Float, var vx: Float, var vy: Float, var rot: Float, val w: Float, val color: Color)
 
 /** 0..1 progress of [t] between [start] and [start] + [dur]. */
@@ -140,6 +146,7 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
 
     var time by remember { mutableFloatStateOf(0f) }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
+    var flash by remember { mutableFloatStateOf(0f) }
     val rnd = remember { Random(24122026) }
     val stars = remember { mutableListOf<Star>() }
     val flakes = remember { mutableListOf<Flake>() }
@@ -159,7 +166,10 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
         var last = start
         var lastRocket = 0f
         var lit = 0
-        var burst = false
+        var lastTick = -1
+        var lastBuzz = 0f
+        var volleyFired = 0
+        var confettiDone = false
         while (true) {
             val now = withFrameNanos { it }
             val dt = ((now - last) / 16_666_667f).coerceIn(0.2f, 3f) // in 60 fps frames
@@ -177,39 +187,40 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
                     if (f.y > h) { f.y = -5f; f.x = rnd.nextFloat() * w }
                 }
             } else {
-                val gap = if (t < 4f) 0.45f else 0.9f
-                if (t > 1.2f && t - lastRocket > gap) {
+                // Last digit rolls 0..6 (ticks), countdown 3-2-1 (ticks), then at 3 s the new year
+                // lands with a volley of six different shells and a "brr brr" buzz.
+                val tick = if (t < 1.4f) (t / 0.2f).toInt() else if (t < 3f) 10 + ((t - 1.5f) / 0.5f).toInt() else -1
+                if (tick >= 0 && tick != lastTick) { lastTick = tick; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
+                if ((t in 3f..3.6f || t in 3.8f..4.3f) && t - lastBuzz > 0.08f) { lastBuzz = t; haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                VOLLEY.forEachIndexed { k, (fx, fy, shell) ->
+                    if (k >= volleyFired && t >= 3f + k * 0.12f) { volleyFired = k + 1; flash = if (k == 0) 1f else maxOf(flash, 0.25f); burst(sparks, rnd, w * fx, h * fy, shell, px) }
+                }
+                if (t > 4.2f && t - lastRocket > 1f) {
                     lastRocket = t
-                    rockets += Rocket(w * (0.15f + rnd.nextFloat() * 0.7f), h * 0.7f, -(9f + rnd.nextFloat() * 3f) * px, h * (0.08f + rnd.nextFloat() * 0.24f), Lights[rnd.nextInt(Lights.size)])
+                    rockets += Rocket(w * (0.15f + rnd.nextFloat() * 0.7f), h * 0.7f, -(9f + rnd.nextFloat() * 3f) * px, h * (0.08f + rnd.nextFloat() * 0.22f), SHELLS[rnd.nextInt(SHELLS.size)])
                 }
                 val itR = rockets.iterator()
                 while (itR.hasNext()) {
                     val r = itR.next()
                     r.y += r.vy * dt
-                    if (r.y <= r.targetY) {
-                        itR.remove()
-                        val second = Lights[rnd.nextInt(Lights.size)]
-                        for (i in 0 until 60) {
-                            val a = 2 * PI * i / 60
-                            val s = (3f + rnd.nextFloat() * 4.5f) * px
-                            sparks += Spark(r.x, r.y, (cos(a) * s).toFloat(), (sin(a) * s).toFloat(), 90f + rnd.nextFloat() * 30f, if (i % 3 == 0) second else r.color)
-                        }
-                    }
+                    if (r.y <= r.targetY) { itR.remove(); burst(sparks, rnd, r.x, r.y, r.shell, px); flash = maxOf(flash, 0.25f) }
                 }
+                val trails = mutableListOf<Spark>()
                 val itS = sparks.iterator()
                 while (itS.hasNext()) {
                     val p = itS.next()
                     p.x += p.vx * dt; p.y += p.vy * dt
-                    p.vy += 0.06f * px * dt
-                    val drag = 0.975f.pow(dt)
+                    p.vy += p.gravity * px * dt
+                    val drag = p.drag.pow(dt)
                     p.vx *= drag; p.vy *= drag
                     p.life -= dt
+                    if (p.trail && rnd.nextFloat() < 0.5f) trails += Spark(p.x, p.y, 0f, 0f, 25f, p.color, 0.02f, 0.9f, p.radius * 0.5f)
                     if (p.life <= 0f) itS.remove()
                 }
-                // The year's last digit flips at 2.2 s, then confetti bursts out of it.
-                if (!burst && t > 2.2f) {
-                    burst = true
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                sparks += trails
+                flash = (flash - 0.04f * dt).coerceAtLeast(0f)
+                if (!confettiDone && t >= 3f) {
+                    confettiDone = true
                     repeat(90) { i ->
                         confetti += Confetti(w / 2 + (rnd.nextFloat() - 0.5f) * 80 * px, h * 0.84f, (rnd.nextFloat() - 0.5f) * 8 * px, -(4f + rnd.nextFloat() * 6f) * px, rnd.nextFloat() * 6f, (3f + rnd.nextFloat() * 3f) * px, Lights[i % Lights.size])
                     }
@@ -254,25 +265,32 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
             } else {
                 for (r in rockets) {
                     drawRect(Color(0x80FFDC96), Offset(r.x - px, r.y), Size(2 * px, 24 * px))
-                    drawCircle(r.color, 3 * px, Offset(r.x, r.y))
+                    drawCircle(Gold, 3 * px, Offset(r.x, r.y))
                 }
-                for (p in sparks) drawCircle(p.color.copy(alpha = (p.life / 60f).coerceIn(0f, 1f)), 2.4f * px, Offset(p.x, p.y), blendMode = BlendMode.Plus)
-                yearFlip(season.year, prog(t, 1.6f, 0.6f), px)
+                for (p in sparks) {
+                    var a = (p.life / 60f).coerceIn(0f, 1f)
+                    if (p.strobe && Random.nextFloat() > 0.45f) a *= 0.1f
+                    drawCircle(p.color.copy(alpha = a), p.radius * px, Offset(p.x, p.y), blendMode = BlendMode.Plus)
+                }
+                yearCounter(season.year, t, px)
+                if (flash > 0f) drawRect(Color(0xFFFFF0D2).copy(alpha = flash * 0.35f))
                 for (c in confetti) translate(c.x, c.y) {
                     rotate(c.rot * 57.2958f, pivot = Offset.Zero) { drawRect(c.color, Offset(-c.w / 2, -c.w / 4), Size(c.w, c.w / 2)) }
                 }
             }
         }
 
-        val titleIn = prog(t, 2.2f, 0.7f)
+        // On New Year the words wait for the countdown to finish.
+        val d = if (xmas) 0f else 1.1f
+        val titleIn = prog(t, 2.2f + d, 0.7f)
         val pop = if (titleIn < 1f) 0.7f + 0.3f * (1f - (1f - titleIn).pow(3)) * (1f + 0.15f * sin(titleIn * PI.toFloat())) else 1f
-        val shine = ((t - 3.3f) / 3f).let { it - floor(it) }
+        val shine = ((t - 3.3f - d) / 3f).let { it - floor(it) }
         Column(
             Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(48.dp))
-            Text("AMPLI", color = Peach.copy(alpha = prog(t, 3.6f, 1f)), fontSize = 11.sp, letterSpacing = 5.sp, fontWeight = FontWeight.SemiBold)
+            Text("AMPLI", color = Peach.copy(alpha = prog(t, 3.6f + d, 1f)), fontSize = 11.sp, letterSpacing = 5.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
             Text(
                 title,
@@ -288,13 +306,13 @@ fun FestiveGreetingScreen(season: FestivalGreeting.Season, onDone: () -> Unit) {
                 modifier = Modifier.graphicsLayer { alpha = titleIn; scaleX = pop; scaleY = pop },
             )
             Spacer(Modifier.height(12.dp))
-            FadeUp(prog(t, 2.9f, 1f)) {
+            FadeUp(prog(t, 2.9f + d, 1f)) {
                 Text(message, color = Cream, fontSize = 15.sp, lineHeight = 24.sp, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 300.dp))
             }
             Spacer(Modifier.height(8.dp))
-            FadeUp(prog(t, 3.3f, 1f)) { Text(stringResource(R.string.festive_sig), color = Color(0xFFE0B98A), fontSize = 13.sp, textAlign = TextAlign.Center) }
+            FadeUp(prog(t, 3.3f + d, 1f)) { Text(stringResource(R.string.festive_sig), color = Color(0xFFE0B98A), fontSize = 13.sp, textAlign = TextAlign.Center) }
             Spacer(Modifier.height(20.dp))
-            val btnIn = prog(t, 4f, 0.8f)
+            val btnIn = prog(t, 4f + d, 0.8f)
             val pulse = if (xmas && t > 4.8f) ((t - 4.8f) / 2f).let { it - floor(it) } else 0f
             val cta = stringResource(R.string.festive_cta)
             FadeUp(btnIn) {
@@ -391,8 +409,35 @@ private fun DrawScope.tree(t: Float, px: Float) {
     }
 }
 
-/** "2026" rolling over to "2027": the last digit slides up and the new one glows in. */
-private fun DrawScope.yearFlip(year: Int, f: Float, px: Float) {
+private val SHELLS = Shell.values()
+
+/** The opening volley at 3 s: (x, y) as fractions of the screen, and the shell. */
+private val VOLLEY = listOf(
+    Triple(0.2f, 0.18f, Shell.PEONY), Triple(0.8f, 0.16f, Shell.RING), Triple(0.5f, 0.1f, Shell.CRACKLE),
+    Triple(0.33f, 0.3f, Shell.WILLOW), Triple(0.68f, 0.3f, Shell.DOUBLE), Triple(0.5f, 0.24f, Shell.PALM),
+)
+
+private fun burst(out: MutableList<Spark>, rnd: Random, x: Float, y: Float, shell: Shell, px: Float) {
+    val c1 = Lights[rnd.nextInt(Lights.size)]
+    val c2 = Lights[rnd.nextInt(Lights.size)]
+    fun add(n: Int, make: (Int, Double) -> Spark) { for (i in 0 until n) out += make(i, 2 * PI * i / n) }
+    fun s(a: Double, speed: Float, color: Color, life: Float = 90f + rnd.nextFloat() * 30f, g: Float = 0.06f, drag: Float = 0.975f, r: Float = 2.4f, strobe: Boolean = false, trail: Boolean = false) =
+        Spark(x, y, (cos(a) * speed * px).toFloat(), (sin(a) * speed * px).toFloat(), life, color, g, drag, r, strobe, trail)
+    when (shell) {
+        Shell.PEONY -> add(70) { i, a -> s(a, 3f + rnd.nextFloat() * 4.5f, if (i % 3 == 0) c2 else c1) }
+        Shell.RING -> add(48) { _, a -> s(a, 6.2f, c1, r = 2.8f) }
+        Shell.DOUBLE -> { add(40) { _, a -> s(a, 7f, c1) }; add(30) { _, a -> s(a + 0.1, 3.5f, c2) } }
+        Shell.WILLOW -> add(90) { _, a -> s(a, 1.5f + rnd.nextFloat() * 3.5f, Color(0xFFFFD27A), 150f + rnd.nextFloat() * 40f, 0.035f, 0.985f, 1.8f, trail = true) }
+        Shell.CRACKLE -> add(130) { _, _ -> s(rnd.nextDouble() * 2 * PI, 1f + rnd.nextFloat() * 5.5f, if (rnd.nextBoolean()) Color.White else Color(0xFFFFE7A3), 50f + rnd.nextFloat() * 30f, r = 1.6f, strobe = true) }
+        Shell.PALM -> add(12) { _, a -> s(a, 7f + rnd.nextFloat() * 1.5f, Gold, 100f, 0.09f, r = 4f, trail = true) }
+    }
+}
+
+/**
+ * The year near the bottom: its last digit rolls 0..6, a big 3-2-1 counts down in the middle,
+ * and at 3 s the new year's digit slams in, glowing gold.
+ */
+private fun DrawScope.yearCounter(year: Int, t: Float, px: Float) {
     val cx = size.width / 2
     val y = size.height * 0.84f
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -401,27 +446,46 @@ private fun DrawScope.yearFlip(year: Int, f: Float, px: Float) {
         textAlign = Paint.Align.CENTER
     }
     val head = (year / 10).toString()
-    val oldDigit = ((year - 1) % 10).toString()
-    val newDigit = (year % 10).toString()
+    val last = year % 10
+    val prev = (last + 9) % 10
+    val digit = when {
+        t < 1.4f -> minOf(prev, (t / 0.2f).toInt())
+        t < 3f -> prev
+        else -> last
+    }
+    val landed = t >= 3f
+    val scale = if (landed) 1f + 0.6f * (1f - (t - 3f) / 0.35f).coerceIn(0f, 1f) else 1f
     val headW = paint.measureText(head)
-    val digitW = paint.measureText(newDigit)
+    val digitW = paint.measureText("0")
     val left = cx - (headW + digitW) / 2
     val base = y - (paint.ascent() + paint.descent()) / 2
     drawIntoCanvas { canvas ->
         val nc = canvas.nativeCanvas
         paint.color = Color.White.copy(alpha = 0.9f).toArgb()
         nc.drawText(head, left + headW / 2, base, paint)
-    }
-    // When the year changes decade (e.g. 2029 -> 2030), the whole number simply shows the new year.
-    val dx = left + headW + digitW / 2
-    clipRect(dx - digitW, y - 44 * px, dx + digitW, y + 44 * px) {
-        drawIntoCanvas { canvas ->
-            val nc = canvas.nativeCanvas
-            paint.color = Color(0xFFFF7A9C).toArgb()
-            nc.drawText(oldDigit, dx, base - f * 84 * px, paint)
-            paint.color = Gold.toArgb()
-            paint.setShadowLayer(20 * f * px, 0f, 0f, Gold.toArgb())
-            nc.drawText(newDigit, dx, base + (1 - f) * 84 * px, paint)
+        nc.save()
+        nc.translate(left + headW + digitW / 2, y)
+        nc.scale(scale, scale)
+        paint.color = (if (landed) Gold else Color(0xFFFF7A9C)).toArgb()
+        if (landed) paint.setShadowLayer(24 * px, 0f, 0f, Gold.toArgb())
+        nc.drawText(digit.toString(), 0f, base - y, paint)
+        nc.restore()
+        paint.clearShadowLayer()
+        if (t >= 1.5f && t < 3f) {
+            val k = ((t - 1.5f) / 0.5f).toInt()
+            val f = ((t - 1.5f) % 0.5f) / 0.5f
+            val sc = 1.4f - 0.4f * minOf(1f, f * 3f)
+            val big = Paint(paint).apply {
+                textSize = 130 * px
+                color = Color(0xFFFFE7A3).copy(alpha = if (f < 0.8f) 1f else (1f - f) * 5f).toArgb()
+                setShadowLayer(30 * px, 0f, 0f, Color(0xFFFF7A9C).toArgb())
+            }
+            val cy = size.height * 0.42f
+            nc.save()
+            nc.translate(cx, cy)
+            nc.scale(sc, sc)
+            nc.drawText((3 - k).toString(), 0f, -(big.ascent() + big.descent()) / 2, big)
+            nc.restore()
         }
     }
 }
