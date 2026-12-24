@@ -9,3 +9,6 @@ NASA imagery is not protected by copyright in the United States; NASA's media gu
 it is not used to imply NASA endorsement. Credit: NASA.
 
 Run: `python3 render_earth.py <folder with earth-blue-marble.jpg and earth-night.jpg> <out folder>`
+
+`mood_earth_gold_piece.webp` / `mood_earth_green_piece.webp`: one front-lit Earth each (160 px), cut into the
+50 pieces per planet that Collision Mode shatters and re-assembles. Rendered by `render_pieces.py <src> <out> 160`.

@@ -63,14 +63,15 @@ private fun motionOff(ctx: Context): Boolean {
 }
 
 /** Two rotating Earth strips (36 frames of 160 px, from NASA Blue/Black Marble) for Collision Mode. */
-class MoodEarths(val gold: ImageBitmap, val green: ImageBitmap, val merged: ImageBitmap)
+class MoodEarths(val gold: ImageBitmap, val green: ImageBitmap, val goldPiece: ImageBitmap, val greenPiece: ImageBitmap)
 
 @Composable
 fun rememberMoodEarths(): MoodEarths {
     val gold = ImageBitmap.imageResource(R.drawable.mood_earth_gold)
     val green = ImageBitmap.imageResource(R.drawable.mood_earth_green)
-    val merged = ImageBitmap.imageResource(R.drawable.mood_earth_merged)
-    return remember(gold, green, merged) { MoodEarths(gold, green, merged) }
+    val goldPiece = ImageBitmap.imageResource(R.drawable.mood_earth_gold_piece)
+    val greenPiece = ImageBitmap.imageResource(R.drawable.mood_earth_green_piece)
+    return remember(gold, green, goldPiece, greenPiece) { MoodEarths(gold, green, goldPiece, greenPiece) }
 }
 
 private const val EARTH_FRAMES = 36
@@ -163,44 +164,100 @@ private fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: 
     )
 }
 
-/** Wedges a planet breaks into (unit square, centre at 0.5/0.5) and where each one flies. */
-private val SHARDS = listOf(
-    floatArrayOf(.5f, .5f, 0f, 0f, .6f, 0f) to Offset(-.6f, -1f),
-    floatArrayOf(.5f, .5f, .6f, 0f, 1f, .2f, 1f, .55f) to Offset(1f, -.7f),
-    floatArrayOf(.5f, .5f, 1f, .55f, .85f, 1f, .45f, 1f) to Offset(.8f, 1f),
-    floatArrayOf(.5f, .5f, .45f, 1f, 0f, 1f, 0f, .6f) to Offset(-.4f, 1f),
-    floatArrayOf(.5f, .5f, 0f, .6f, 0f, 0f) to Offset(-1f, .1f),
-)
+/**
+ * The 50 pieces each planet breaks into (owner, 2026-12-24): 5 rings cut into 4, 8, 12, 12 and 14
+ * curved tiles, in a unit square with the planet's centre at 0.5/0.5. Because every piece keeps its
+ * place in the disc, pieces from both planets put back in their slots make a whole new planet.
+ */
+private class Piece(val outline: FloatArray, val cx: Float, val cy: Float)
+
+private val PIECES: List<Piece> = run {
+    val rings = floatArrayOf(0f, .1f, .2f, .3f, .39f, .47f)
+    val counts = intArrayOf(4, 8, 12, 12, 14)
+    val out = ArrayList<Piece>(50)
+    for (k in counts.indices) {
+        val r0 = rings[k]; val r1 = rings[k + 1]
+        val off = (k * 0.37f) % 1f
+        for (j in 0 until counts[k]) {
+            val a0 = (2 * PI * (j + off) / counts[k]).toFloat()
+            val a1 = (2 * PI * (j + 1 + off) / counts[k]).toFloat()
+            val pts = ArrayList<Float>()
+            for (m in 0..3) { val a = a0 + (a1 - a0) * m / 3f; pts += .5f + r1 * kotlin.math.cos(a); pts += .5f + r1 * sin(a) }
+            if (r0 == 0f) { pts += .5f; pts += .5f } else {
+                for (m in 3 downTo 0) { val a = a0 + (a1 - a0) * m / 3f; pts += .5f + r0 * kotlin.math.cos(a); pts += .5f + r0 * sin(a) }
+            }
+            var cx = 0f; var cy = 0f
+            for (i in pts.indices step 2) { cx += pts[i]; cy += pts[i + 1] }
+            val n = pts.size / 2
+            out += Piece(pts.toFloatArray(), cx / n, cy / n)
+        }
+    }
+    out
+}
 
 private fun ease(x: Float) = (x * x * (3 - 2 * x)).coerceIn(0f, 1f)
 private fun span(p: Float, a: Float, b: Float) = if (b <= a) (if (p >= b) 1f else 0f) else ((p - a) / (b - a)).coerceIn(0f, 1f)
 
-private fun DrawScope.drawShards(img: ImageBitmap, t: Float, from: Offset, diam: Float, out: Float, gather: Float, mirror: Boolean, centre: Offset) {
-    val fw = img.width / EARTH_FRAMES
-    val f = ((t * 3 * EARTH_FRAMES).toInt()) % EARTH_FRAMES
-    SHARDS.forEachIndexed { i, (poly, dir0) ->
-        val dir = if (mirror) Offset(-dir0.x, dir0.y) else dir0
-        val dist = diam * (0.55f + 0.12f * (i % 3))
-        val scattered = from + Offset(dir.x * dist * ease(out), dir.y * dist * 0.8f * ease(out))
-        val pos = scattered + (centre - scattered) * ease(gather)
-        val rot = (40f + i * 25f) * (if (i % 2 == 0) -1f else 1f) * ease(out) * (1f - ease(gather))
-        val scale = 1f - 0.65f * ease(gather)
-        val alpha = 1f - ease(span(gather, 0.6f, 1f))
-        if (alpha <= 0f) return@forEachIndexed
-        val path = Path().apply {
-            moveTo(poly[0] * diam, poly[1] * diam)
-            var k = 2
-            while (k < poly.size) { lineTo(poly[k] * diam, poly[k + 1] * diam); k += 2 }
-            close()
+private var pathsFor = -1f
+private var pathsCache: List<Path> = emptyList()
+
+/** Piece outlines at this size, built once and reused every frame. */
+private fun piecePaths(diam: Float): List<Path> {
+    if (diam != pathsFor) {
+        pathsCache = PIECES.map { pc ->
+            Path().apply {
+                val o = pc.outline
+                moveTo(o[0] * diam, o[1] * diam)
+                var k = 2
+                while (k < o.size) { lineTo(o[k] * diam, o[k + 1] * diam); k += 2 }
+                close()
+            }
         }
+        pathsFor = diam
+    }
+    return pathsCache
+}
+
+/** A small fixed random number per song and piece, so each song builds its own planet. */
+private fun rnd(seed: Int, i: Int, salt: Int): Float {
+    var x = seed * 374761393 + i * 668265263 + salt * 2147483647
+    x = (x xor (x ushr 13)) * 1274126177
+    return ((x xor (x ushr 16)) and 0xFFFF) / 65535f
+}
+
+/**
+ * One planet's 50 pieces: out = how far they have flown apart (0..1), gather = how far the chosen
+ * ones have come back to the middle. Pieces not chosen for the new planet drift away and fade.
+ */
+private fun DrawScope.drawPieces(img: ImageBitmap, from: Offset, diam: Float, out: Float, drift: Float, gather: Float, isGold: Boolean, centre: Offset, seed: Int) {
+    val d = diam.toInt()
+    PIECES.forEachIndexed { i, pc ->
+        val chosen = (rnd(seed, i, 1) < 0.5f) == isGold
+        val dx = pc.cx - .5f; val dy = pc.cy - .5f
+        val ang = kotlin.math.atan2(dy, dx) + (rnd(seed, i, if (isGold) 2 else 3) - .5f)
+        val dist = diam * (0.45f + 0.5f * rnd(seed, i, if (isGold) 4 else 5)) * (1f + 0.2f * drift)
+        val side = if (isGold) -diam * 0.18f else diam * 0.18f
+        val scattered = from + Offset((kotlin.math.cos(ang) * dist + side) * ease(out), sin(ang) * dist * 0.75f * ease(out))
+        val spin = (rnd(seed, i, if (isGold) 6 else 7) - .5f) * 320f
+        val alpha: Float
+        val pos: Offset
+        val rot: Float
+        if (chosen) {
+            pos = scattered + (centre - scattered) * ease(gather)
+            rot = spin * ease(out) * (1f + 0.3f * drift) * (1f - ease(gather))
+            alpha = 1f
+        } else {
+            pos = scattered + (scattered - centre) * ease(gather) * 0.8f
+            rot = spin * (ease(out) + drift * 0.3f + gather)
+            alpha = 1f - ease(gather)
+        }
+        if (alpha <= 0.01f) return@forEachIndexed
+        val path = piecePaths(diam)[i]
         withTransform({
             translate(pos.x - diam / 2f, pos.y - diam / 2f)
-            rotate(rot, Offset(diam / 2f, diam / 2f))
-            scale(scale, scale, Offset(diam / 2f, diam / 2f))
+            rotate(rot, Offset(pc.cx * diam, pc.cy * diam))
         }) {
-            clipPath(path) {
-                drawImage(img, srcOffset = IntOffset(f * fw, 0), srcSize = IntSize(fw, img.height), dstSize = IntSize(diam.toInt(), diam.toInt()), alpha = alpha)
-            }
+            clipPath(path) { drawImage(img, dstSize = IntSize(d, d), alpha = alpha) }
         }
     }
 }
@@ -262,20 +319,17 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
         }
     } else if (earths != null) {
         val out = span(p, hitP, scatterEnd)
+        val drift = span(p, scatterEnd, gatherStart)
         val gather = span(p, gatherStart, mergeP)
-        if (gather < 1f) {
-            drawShards(earths.gold, t, Offset(centre.x - near, centre.y), diam, out, gather, mirror = false, centre = centre)
-            drawShards(earths.green, t, Offset(centre.x + near, centre.y), diam, out, gather, mirror = true, centre = centre)
-        }
-        val merged = ease(span(p, gatherStart + (mergeP - gatherStart) * 0.5f, mergeP))
-        if (merged > 0f) {
-            val d = diam * (0.6f + 0.5f * merged)
-            val fw = earths.merged.width / EARTH_FRAMES
-            val f = ((t * 3 * EARTH_FRAMES).toInt()) % EARTH_FRAMES
-            drawImage(
-                earths.merged, srcOffset = IntOffset(f * fw, 0), srcSize = IntSize(fw, earths.merged.height),
-                dstOffset = IntOffset((centre.x - d / 2f).toInt(), (centre.y - d / 2f).toInt()), dstSize = IntSize(d.toInt(), d.toInt()), alpha = merged,
-            )
+        val seed = (song.songId ?: "").hashCode()
+        drawPieces(earths.goldPiece, Offset(centre.x - near, centre.y), diam, out, drift, gather, isGold = true, centre = centre, seed = seed)
+        drawPieces(earths.greenPiece, Offset(centre.x + near, centre.y), diam, out, drift, gather, isGold = false, centre = centre, seed = seed)
+        // the new world glows gold on one side and green on the other once it is whole
+        val whole = ease(span(p, mergeP - (mergeP - gatherStart) * 0.15f, mergeP))
+        if (whole > 0f) {
+            val rr = diam * 0.47f
+            drawCircle(gold.copy(alpha = 0.55f * whole), rr, centre + Offset(-3f, 0f), style = Stroke(6f))
+            drawCircle(green.copy(alpha = 0.55f * whole), rr, centre + Offset(3f, 0f), style = Stroke(6f))
         }
     }
     // the flash of impact, a soft glow only around the meeting point
