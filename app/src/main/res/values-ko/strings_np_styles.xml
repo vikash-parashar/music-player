@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">오라</string>
+    <string name="pstyle_polaroid">폴라로이드</string>
+    <string name="pstyle_sleeve">LP 슬리브</string>
+    <string name="pstyle_chrome">리퀴드 크롬</string>
+    <string name="pstyle_orbit">궤도</string>
+    <string name="pstyle_hifi">하이파이</string>
+    <string name="pstyle_water">잔잔한 물</string>
+    <string name="pstyle_prism">유리 프리즘</string>
+    <string name="np_more">더보기</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">취침</string>
+    <string name="np_tools_title">도구</string>
+    <string name="np_tools_hint">도구를 길게 눌러 바에 고정하세요.</string>
+    <string name="np_more_options">더보기 옵션</string>
+    <string name="np_style_current">스타일: %1$s</string>
+</resources>

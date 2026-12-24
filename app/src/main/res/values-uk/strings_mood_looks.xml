@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Пустельні сутінки</string>
+    <string name="skin_emerald">Залізний смарагд</string>
+    <string name="skin_collision">Режим зіткнення</string>
+    <string name="skin_romance">Вінтажний роман</string>
+    <string name="skin_siren">Ніч сирен</string>
+    <string name="skin_quest">Давня мандрівка</string>
+</resources>

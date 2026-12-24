@@ -29,10 +29,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AssistChip
 import com.vikash.mp3player.ui.skin.SkinButton as Button
 import com.vikash.mp3player.ui.skin.SkinCard as Card
 import androidx.compose.material3.FilterChip
@@ -155,7 +155,7 @@ fun SettingsScreen(
                     // matter come first (background, day/night, language); the rest fold away.
                     item { AmpliLookCard() }
                     item { AppearanceCard(themeMode, onThemeMode) }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item { LanguageCard() }
+                    item { LanguageCard() }
                     item { MoreLooksRow(open = moreLooks) { moreLooks = !moreLooks } }
                     if (moreLooks) {
                         item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
@@ -429,8 +429,13 @@ internal fun SleepTimerCard() {
                     onClick = { SleepTimer.setStopAfterSong(!afterSong) },
                     label = { Text(stringResource(R.string.settings_sleep_end_of_song)) },
                 )
+                val pickedMinutes by SleepTimer.minutes.collectAsState()
                 listOf(15, 30, 45, 60, 90).forEach { m ->
-                    AssistChip(onClick = { SleepTimer.start(m) }, label = { Text(stringResource(R.string.settings_minutes, m)) })
+                    FilterChip(
+                        selected = endsAt != null && pickedMinutes == m,
+                        onClick = { SleepTimer.start(m) },
+                        label = { Text(stringResource(R.string.settings_minutes, m)) },
+                    )
                 }
                 if (endsAt != null || afterSong) OutlinedButton(onClick = SleepTimer::cancel) { Text(stringResource(R.string.common_cancel)) }
             }
@@ -460,6 +465,11 @@ internal fun EqualizerCard() {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.settings_equalizer), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                if (eq.available && eq.enabled) {
+                    // Same "On: <mode>" badge as Ampli Boost, so the chosen sound is clear at a glance.
+                    ModeBadge(eq.presets.getOrNull(eq.currentPreset) ?: stringResource(R.string.prosound_custom))
+                    Spacer(Modifier.width(8.dp))
+                }
                 if (eq.available) Switch(checked = eq.enabled, onCheckedChange = { EqualizerController.setEnabled(context, it) })
             }
             if (!eq.available) {
@@ -477,10 +487,11 @@ internal fun EqualizerCard() {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 eq.presets.forEachIndexed { i, name ->
-                    AssistChip(
-                        onClick = { EqualizerController.usePreset(context, i.toShort()) },
-                        label = { Text(name) },
+                    SelectChip(
+                        label = name,
+                        selected = eq.enabled && i == eq.currentPreset,
                         enabled = eq.enabled,
+                        onClick = { EqualizerController.usePreset(context, i.toShort()) },
                     )
                 }
             }
@@ -780,55 +791,72 @@ private fun CarModeCard(onOpen: () -> Unit) {
 }
 
 /**
- * App language (Android 13+). Older phones simply follow the phone's language. Android restarts
- * the screen in the new language by itself.
+ * App language. Owner, 2026-12-24: Ampli is global, so it offers as many languages as we can.
+ * The card shows the current one; tapping it opens the full list, each name in its own language.
+ * Works on every Android version (see [com.vikash.mp3player.AppLanguage]).
  */
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LanguageCard() {
     val context = LocalContext.current
-    val localeManager = remember(context) { context.getSystemService(LocaleManager::class.java) }
-    var current by remember {
-        mutableStateOf(localeManager?.applicationLocales?.let { if (it.isEmpty()) "" else it.get(0).language }.orEmpty())
-    }
-    fun pick(tag: String) {
-        current = tag
-        localeManager?.applicationLocales =
-            if (tag.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
-    }
-    val choices = listOf(
-        "" to stringResource(R.string.settings_language_system),
-        "en" to stringResource(R.string.settings_language_english),
-        "hi" to stringResource(R.string.settings_language_hindi),
-        "ta" to stringResource(R.string.settings_language_tamil),
-        "te" to stringResource(R.string.settings_language_telugu),
-        "bn" to stringResource(R.string.settings_language_bengali),
-        "mr" to stringResource(R.string.settings_language_marathi),
-        "de" to stringResource(R.string.settings_language_german),
-        "ru" to stringResource(R.string.settings_language_russian),
-        "zh-CN" to stringResource(R.string.settings_language_chinese),
-    )
+    val activity = context.findActivity()
+    var current by remember { mutableStateOf(com.vikash.mp3player.AppLanguage.current(context)) }
+    var open by remember { mutableStateOf(false) }
+    val phoneDefault = stringResource(R.string.settings_language_system)
+    val choices = com.vikash.mp3player.AppLanguage.choices
+    val currentName = choices.firstOrNull { it.tag == current }?.name ?: phoneDefault
     Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(vertical = 16.dp)) {
-            Text(
-                stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-            Text(
-                stringResource(R.string.settings_language_desc),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-            Spacer(Modifier.height(6.dp))
-            choices.forEach { (tag, label) ->
-                Row(
-                    Modifier.fillMaxWidth().clickable { pick(tag) }.padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = current == tag.substringBefore('-'), onClick = { pick(tag) })
-                    Text(label, style = MaterialTheme.typography.bodyLarge)
-                }
+        Row(
+            Modifier.fillMaxWidth().clickable { open = true }.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.settings_language_desc),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
+            Spacer(Modifier.width(12.dp))
+            Text(
+                currentName, style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.primary, maxLines = 1,
+            )
         }
     }
+    if (open) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(stringResource(R.string.settings_language)) },
+            text = {
+                androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    val rows = listOf(com.vikash.mp3player.AppLanguage.Choice("", phoneDefault)) + choices
+                    items(rows.size) { i ->
+                        val choice = rows[i]
+                        fun pick() {
+                            open = false
+                            if (choice.tag == current) return
+                            current = choice.tag
+                            activity?.let { com.vikash.mp3player.AppLanguage.set(it, choice.tag) }
+                        }
+                        Row(
+                            Modifier.fillMaxWidth().clickable { pick() }.padding(vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = current == choice.tag, onClick = { pick() })
+                            Text(choice.name, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { open = false }) { Text(stringResource(R.string.common_close)) }
+            },
+        )
+    }
+}
+
+private tailrec fun android.content.Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

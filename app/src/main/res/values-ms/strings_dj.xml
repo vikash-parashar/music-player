@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">Mod DJ</string>
+    <string name="dj_deck_c">+ Dek C</string>
+    <string name="dj_auto">ADUN AUTO</string>
+    <string name="dj_mix_secs">ADUN %1$d s</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">MUAT</string>
+    <string name="dj_tempo">TEMPO</string>
+    <string name="dj_hi">TINGGI</string>
+    <string name="dj_mid">TENGAH</string>
+    <string name="dj_bass">BES</string>
+    <string name="dj_empty_deck">Dek %1$s kosong</string>
+    <string name="dj_tap_load">Ketik MUAT untuk memilih lagu</string>
+    <string name="dj_lock_title">Mod DJ ialah ciri Pro</string>
+    <string name="dj_lock_body">Adun 2–3 lagu serentak dengan roda jog, EQ, crossfader dan hot cue. Bayar sekali, milik anda selamanya.</string>
+    <string name="dj_try">Cuba percuma selama %1$d minit hari ini</string>
+    <string name="dj_pick">Muatkan lagu</string>
+    <string name="dj_all">Semua lagu</string>
+    <string name="dj_playlists">Senarai main</string>
+    <string name="dj_favorites">Kegemaran</string>
+    <string name="dj_search">Cari lagu</string>
+    <string name="dj_no_songs">Tiada lagu di sini</string>
+    <string name="dj_load_to">Muatkan ke dek %1$s</string>
+    <string name="dj_card_title">Mod DJ</string>
+    <string name="dj_card_sub">Adun 2–3 lagu seperti DJ: bes, kelantangan, kelajuan dan crossfader</string>
+    <string name="dj_rec">RAKAM</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Rentak satu lagu masih dibaca. Cuba lagi sebentar nanti.</string>
+    <string name="dj_sync_too_far">Kelajuan kedua-dua lagu ini terlalu berbeza untuk dipadankan.</string>
+    <string name="dj_rec_failed">Rakaman tidak dapat disimpan.</string>
+    <string name="dj_rec_saved">Mix disimpan dalam Music/Ampli DJ</string>
+    <string name="dj_share">Kongsi</string>
+</resources>

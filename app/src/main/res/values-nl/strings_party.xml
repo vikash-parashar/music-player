@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Feestmodus</string>
+    <string name="party_tagline">Speel één nummer op veel telefoons op dezelfde seconde, als één grote speaker.</string>
+    <string name="party_start">Feest starten</string>
+    <string name="party_start_desc">Speelt het nummer waar je nu naar luistert, daarna de rest van je wachtrij. Vrienden doen mee met een code.</string>
+    <string name="party_need_song">Speel eerst een nummer dat op deze telefoon staat en start dan het feest.</string>
+    <string name="party_join">Meedoen met een feest</string>
+    <string name="party_code_hint">Feestcode van 4 cijfers</string>
+    <string name="party_address_hint">Adres van de host (staat op de telefoon van de host)</string>
+    <string name="party_cant_find">Feest niet gevonden? Typ het adres</string>
+    <string name="party_join_button">Meedoen</string>
+    <string name="party_same_wifi">Alle telefoons moeten op hetzelfde wifi zitten of verbonden zijn met de hotspot van de host. Geen internet nodig. Elke telefoon heeft Ampli nodig.</string>
+    <string name="party_bt_note">Klinkt het best op de luidsprekers van de telefoons zelf. Bluetooth-oordopjes spelen iets later; je kunt dat bijstellen met de timingschuif.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Vraag de host om Ampli Pro voor feesten met maximaal 10 telefoons.</string>
+    <string name="party_opening">Feest openen…</string>
+    <string name="party_searching">Feest zoeken…</string>
+    <string name="party_cancel">Annuleren</string>
+    <string name="party_code_label">Feestcode</string>
+    <string name="party_address">Adres: %1$s</string>
+    <string name="party_phones">%1$d van %2$d telefoons</string>
+    <string name="party_pro_more">Neem Pro voor maximaal 10 telefoons</string>
+    <string name="party_downloading">Nummer ophalen bij de host…</string>
+    <string name="party_waiting">Wachten op de host</string>
+    <string name="party_previous">Vorige</string>
+    <string name="party_play">Afspelen</string>
+    <string name="party_pause">Pauzeren</string>
+    <string name="party_next">Volgende</string>
+    <string name="party_volume">Volume</string>
+    <string name="party_host_controls">Alleen de host kan de muziek wijzigen</string>
+    <string name="party_only_host">Alleen ik bedien de muziek</string>
+    <string name="party_sync">Timing op deze telefoon</string>
+    <string name="party_sync_desc">Loopt het geluid op deze telefoon iets achter of voor? Verschuif de schuif tot het klopt.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Vrienden uitnodigen</string>
+    <string name="party_invite_text">Doe mee met mijn muziekfeest in Ampli: %1$s</string>
+    <string name="party_end">Feest beëindigen</string>
+    <string name="party_leave">Feest verlaten</string>
+    <string name="party_err_not_found">Geen feest met deze code gevonden. Controleer de code en of beide telefoons op hetzelfde wifi of dezelfde hotspot zitten.</string>
+    <string name="party_err_code">Verkeerde feestcode.</string>
+    <string name="party_err_full_free">Dit feest is vol. Gratis feesten hebben maximaal 3 telefoons.</string>
+    <string name="party_err_full">Dit feest is vol (10 telefoons).</string>
+    <string name="party_err_lost">Verbinding met het feest verbroken.</string>
+    <string name="party_err_ended">De host heeft het feest beëindigd.</string>
+    <string name="party_err_network">Kan het feest niet starten. Zet wifi of je hotspot aan en probeer het opnieuw.</string>
+    <string name="party_err_version">Werk Ampli bij op beide telefoons om mee te doen aan dit feest.</string>
+    <string name="party_settings_desc">Maak van veel telefoons één speaker: hetzelfde nummer, op dezelfde seconde, op elke telefoon.</string>
+    <string name="party_open">Feestmodus openen</string>
+</resources>

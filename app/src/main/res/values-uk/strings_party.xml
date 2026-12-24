@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Режим вечірки</string>
+    <string name="party_tagline">Відтворюйте одну пісню на багатьох телефонах в ту саму секунду, як один великий динамік.</string>
+    <string name="party_start">Почати вечірку</string>
+    <string name="party_start_desc">Відтворює пісню, яку ви зараз слухаєте, а потім решту черги. Друзі приєднуються за кодом.</string>
+    <string name="party_need_song">Спершу ввімкніть пісню, збережену на цьому телефоні, а потім почніть вечірку.</string>
+    <string name="party_join">Приєднатися до вечірки</string>
+    <string name="party_code_hint">4-значний код вечірки</string>
+    <string name="party_address_hint">Адреса хоста (показана на телефоні хоста)</string>
+    <string name="party_cant_find">Не знаходите вечірку? Введіть адресу</string>
+    <string name="party_join_button">Приєднатися</string>
+    <string name="party_same_wifi">Усі телефони мають бути в одній мережі Wi-Fi або під\'єднані до точки доступу телефона хоста. Інтернет не потрібен. На кожному телефоні має бути Ampli.</string>
+    <string name="party_bt_note">Найкраще звучить через динаміки самих телефонів. Навушники Bluetooth грають трохи із запізненням; це можна виправити повзунком синхронізації.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Попросіть хоста придбати Ampli Pro для вечірок до 10 телефонів.</string>
+    <string name="party_opening">Відкриття вечірки…</string>
+    <string name="party_searching">Пошук вечірки…</string>
+    <string name="party_cancel">Скасувати</string>
+    <string name="party_code_label">Код вечірки</string>
+    <string name="party_address">Адреса: %1$s</string>
+    <string name="party_phones">Телефонів: %1$d з %2$d</string>
+    <string name="party_pro_more">Отримайте Pro для до 10 телефонів</string>
+    <string name="party_downloading">Отримання пісні від хоста…</string>
+    <string name="party_waiting">Очікування хоста</string>
+    <string name="party_previous">Попередня</string>
+    <string name="party_play">Відтворити</string>
+    <string name="party_pause">Пауза</string>
+    <string name="party_next">Наступна</string>
+    <string name="party_volume">Гучність</string>
+    <string name="party_host_controls">Лише хост може змінювати музику</string>
+    <string name="party_only_host">Лише я керую музикою</string>
+    <string name="party_sync">Синхронізація на цьому телефоні</string>
+    <string name="party_sync_desc">Звук на цьому телефоні трохи відстає чи випереджає? Посувайте повзунок, доки не збіжиться.</string>
+    <string name="party_sync_value">%1$d мс</string>
+    <string name="party_invite">Запросити друзів</string>
+    <string name="party_invite_text">Приєднуйся до моєї музичної вечірки в Ampli: %1$s</string>
+    <string name="party_end">Завершити вечірку</string>
+    <string name="party_leave">Залишити вечірку</string>
+    <string name="party_err_not_found">Вечірку з цим кодом не знайдено. Перевірте код і чи обидва телефони в одній мережі Wi-Fi або на одній точці доступу.</string>
+    <string name="party_err_code">Неправильний код вечірки.</string>
+    <string name="party_err_full_free">Ця вечірка заповнена. Безкоштовні вечірки — до 3 телефонів.</string>
+    <string name="party_err_full">Ця вечірка заповнена (10 телефонів).</string>
+    <string name="party_err_lost">Втрачено з\'єднання з вечіркою.</string>
+    <string name="party_err_ended">Хост завершив вечірку.</string>
+    <string name="party_err_network">Не вдалося почати вечірку. Увімкніть Wi-Fi або точку доступу і спробуйте ще раз.</string>
+    <string name="party_err_version">Оновіть Ampli на обох телефонах, щоб приєднатися до цієї вечірки.</string>
+    <string name="party_settings_desc">Перетворіть багато телефонів на один динамік: та сама пісня, в ту саму секунду, на кожному телефоні.</string>
+    <string name="party_open">Відкрити режим вечірки</string>
+</resources>

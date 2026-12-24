@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">অরা</string>
+    <string name="pstyle_polaroid">পোলারয়েড</string>
+    <string name="pstyle_sleeve">ভিনাইল স্লিভ</string>
+    <string name="pstyle_chrome">লিকুইড ক্রোম</string>
+    <string name="pstyle_orbit">অরবিট</string>
+    <string name="pstyle_hifi">হাই-ফাই</string>
+    <string name="pstyle_water">শান্ত জল</string>
+    <string name="pstyle_prism">কাচের প্রিজম</string>
+    <string name="np_more">আরও</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">ঘুম</string>
+    <string name="np_tools_title">টুলস</string>
+    <string name="np_tools_hint">বারে পিন করতে কোনো টুল চেপে ধরুন।</string>
+    <string name="np_more_options">আরও বিকল্প</string>
+    <string name="np_style_current">স্টাইল: %1$s</string>
+</resources>

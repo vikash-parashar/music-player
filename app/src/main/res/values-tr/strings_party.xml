@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Parti modu</string>
+    <string name="party_tagline">Bir şarkıyı birçok telefonda aynı saniyede çal, tek bir büyük hoparlör gibi.</string>
+    <string name="party_start">Parti başlat</string>
+    <string name="party_start_desc">Şu an dinlediğin şarkıyı, ardından sıranın kalanını çalar. Arkadaşlar bir kodla katılır.</string>
+    <string name="party_need_song">Önce bu telefonda kayıtlı bir şarkı çal, sonra partiyi başlat.</string>
+    <string name="party_join">Partiye katıl</string>
+    <string name="party_code_hint">4 haneli parti kodu</string>
+    <string name="party_address_hint">Ev sahibi adresi (ev sahibinin telefonunda gösterilir)</string>
+    <string name="party_cant_find">Partiyi bulamıyor musun? Adresi yaz</string>
+    <string name="party_join_button">Katıl</string>
+    <string name="party_same_wifi">Tüm telefonlar aynı Wi-Fi\'da olmalı ya da ev sahibinin telefonunun hotspot\'una bağlı olmalı. İnternet gerekmez. Her telefonda Ampli olmalı.</string>
+    <string name="party_bt_note">En iyi ses telefonların kendi hoparlörlerinden gelir. Bluetooth kulaklıklar biraz geç çalar; bunu zamanlama kaydırıcısıyla düzeltebilirsin.</string>
+    <string name="party_ok">Tamam</string>
+    <string name="party_full_free_ask_host">10 telefona kadar partiler için ev sahibinden Ampli Pro almasını iste.</string>
+    <string name="party_opening">Parti açılıyor…</string>
+    <string name="party_searching">Parti aranıyor…</string>
+    <string name="party_cancel">İptal</string>
+    <string name="party_code_label">Parti kodu</string>
+    <string name="party_address">Adres: %1$s</string>
+    <string name="party_phones">%1$d / %2$d telefon</string>
+    <string name="party_pro_more">10 telefona kadar için Pro al</string>
+    <string name="party_downloading">Şarkı ev sahibinden alınıyor…</string>
+    <string name="party_waiting">Ev sahibi bekleniyor</string>
+    <string name="party_previous">Önceki</string>
+    <string name="party_play">Çal</string>
+    <string name="party_pause">Duraklat</string>
+    <string name="party_next">Sonraki</string>
+    <string name="party_volume">Ses</string>
+    <string name="party_host_controls">Müziği yalnızca ev sahibi değiştirebilir</string>
+    <string name="party_only_host">Müziği yalnızca ben kontrol ederim</string>
+    <string name="party_sync">Bu telefondaki zamanlama</string>
+    <string name="party_sync_desc">Ses bu telefonda biraz geride veya önde mi? Eşleşene kadar kaydırıcıyı kaydır.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Arkadaşlarını davet et</string>
+    <string name="party_invite_text">Ampli\'deki müzik partime katıl: %1$s</string>
+    <string name="party_end">Partiyi bitir</string>
+    <string name="party_leave">Partiden ayrıl</string>
+    <string name="party_err_not_found">Bu kodla parti bulunamadı. Kodu ve iki telefonun aynı Wi-Fi\'da veya hotspot\'ta olduğunu kontrol et.</string>
+    <string name="party_err_code">Yanlış parti kodu.</string>
+    <string name="party_err_full_free">Bu parti dolu. Ücretsiz partiler en fazla 3 telefonludur.</string>
+    <string name="party_err_full">Bu parti dolu (10 telefon).</string>
+    <string name="party_err_lost">Parti bağlantısı koptu.</string>
+    <string name="party_err_ended">Ev sahibi partiyi bitirdi.</string>
+    <string name="party_err_network">Parti başlatılamadı. Wi-Fi\'ı veya hotspot\'u aç ve yeniden dene.</string>
+    <string name="party_err_version">Bu partiye katılmak için iki telefonda da Ampli\'yi güncelle.</string>
+    <string name="party_settings_desc">Birçok telefonu tek hoparlöre dönüştür: aynı şarkı, aynı saniyede, her telefonda.</string>
+    <string name="party_open">Parti modunu aç</string>
+</resources>

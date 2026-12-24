@@ -445,12 +445,12 @@ def main():
     record("Now Playing", "Now Playing screen opens", "PASS" if in_np else "FAIL")
 
     tools = [
-        ("Equalizer / sound", r"^Equalizer$|Sound"),
+        ("Equalizer / sound", r"^Equalizer$|^EQ$|Sound"),
         ("Speed and pitch", r"Speed and pitch|^Speed|^1(\.0)?x$"),
         ("Lyrics", r"^Lyrics$"),
         ("Queue", r"^Queue$"),
         ("Visualiser", r"Visuali[sz]er"),
-        ("Player style", r"^Style$"),
+        ("Player style", r"^Style"),
         ("Ringtone maker", r"Set as ringtone"),
         ("Cast", r"Play on TV or speaker"),
         ("Status maker", r"^Status$"),
@@ -473,6 +473,19 @@ def main():
             sleep(1)
             nodes = dump()
             n = find(nodes, rx)
+        if not n:
+            # Tools outside the dock sit in the More sheet; Cast and Ringtone in the ⋮ menu.
+            for opener in (r"^More$", r"More options"):
+                m = find(dump(), opener)
+                if m:
+                    tap_node(m)
+                    sleep(1.5)
+                    nodes = dump()
+                    n = find(nodes, rx)
+                    if n:
+                        break
+                    back()
+                    sleep(1)
         if not n:
             record("Now Playing", f"{label} button", "WARN", "button not found on screen")
             continue

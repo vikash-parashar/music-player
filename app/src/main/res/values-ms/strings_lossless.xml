@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Kualiti bunyi</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Fon kepala berwayar</string>
+    <string name="out_speaker">Pembesar suara telefon</string>
+    <string name="lossless_badge_switch">Lencana lossless</string>
+    <string name="lossless_badge_desc">Menandakan lagu FLAC, WAV dan ALAC. Fail lossless sentiasa dimainkan pada kualiti penuh, percuma.</string>
+    <string name="lossless_bt_note">Bluetooth memampatkan bunyi dalam perjalanan ke fon telinga anda, walaupun untuk fail lossless. Untuk kualiti penuh gunakan fon kepala berwayar atau USB DAC.</string>
+    <string name="lossless_bt_short">Bluetooth memampatkan bunyi ini. Gunakan wayar atau USB untuk kualiti penuh.</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">Belum ada lagu FLAC, WAV atau AIFF dalam telefon ini.</string>
+</resources>

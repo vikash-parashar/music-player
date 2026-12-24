@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Hào quang</string>
+    <string name="pstyle_polaroid">Polaroid</string>
+    <string name="pstyle_sleeve">Bìa đĩa than</string>
+    <string name="pstyle_chrome">Chrome lỏng</string>
+    <string name="pstyle_orbit">Quỹ đạo</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Mặt nước tĩnh</string>
+    <string name="pstyle_prism">Lăng kính thủy tinh</string>
+    <string name="np_more">Thêm</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Ngủ</string>
+    <string name="np_tools_title">Công cụ</string>
+    <string name="np_tools_hint">Nhấn giữ một công cụ để ghim vào thanh.</string>
+    <string name="np_more_options">Tùy chọn khác</string>
+    <string name="np_style_current">Kiểu: %1$s</string>
+</resources>

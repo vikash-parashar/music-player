@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">DJ મોડ</string>
+    <string name="dj_deck_c">+ ડેક C</string>
+    <string name="dj_auto">ઑટો મિક્સ</string>
+    <string name="dj_mix_secs">મિક્સ %1$d સે</string>
+    <string name="dj_cue">ક્યૂ</string>
+    <string name="dj_load">લોડ</string>
+    <string name="dj_tempo">ટેમ્પો</string>
+    <string name="dj_hi">ઊંચો</string>
+    <string name="dj_mid">મધ્યમ</string>
+    <string name="dj_bass">બાસ</string>
+    <string name="dj_empty_deck">ડેક %1$s ખાલી છે</string>
+    <string name="dj_tap_load">ગીત પસંદ કરવા લોડ દબાવો</string>
+    <string name="dj_lock_title">DJ મોડ Pro સુવિધા છે</string>
+    <string name="dj_lock_body">જૉગ વ્હીલ, EQ, ક્રૉસફેડર અને હૉટ ક્યૂ સાથે 2–3 ગીતો એકસાથે મિક્સ કરો. એક વાર ચૂકવો, હંમેશાં વાપરો.</string>
+    <string name="dj_try">આજે %1$d મિનિટ મફત અજમાવો</string>
+    <string name="dj_pick">ગીત લોડ કરો</string>
+    <string name="dj_all">બધાં ગીતો</string>
+    <string name="dj_playlists">પ્લેલિસ્ટ</string>
+    <string name="dj_favorites">મનપસંદ</string>
+    <string name="dj_search">ગીતો શોધો</string>
+    <string name="dj_no_songs">અહીં કોઈ ગીત નથી</string>
+    <string name="dj_load_to">ડેક %1$s માં લોડ કરો</string>
+    <string name="dj_card_title">DJ મોડ</string>
+    <string name="dj_card_sub">DJ ની જેમ 2–3 ગીતો મિક્સ કરો: બાસ, અવાજ, ઝડપ અને ક્રૉસફેડર</string>
+    <string name="dj_rec">રેકોર્ડ</string>
+    <string name="dj_sync">સિંક</string>
+    <string name="dj_sync_no_bpm">એક ગીતનો બીટ હજુ વંચાઈ રહ્યો છે. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="dj_sync_too_far">આ બે ગીતોની ઝડપમાં ઘણો ફરક છે, મેળવી શકાય તેમ નથી.</string>
+    <string name="dj_rec_failed">રેકોર્ડિંગ સેવ થઈ શક્યું નથી.</string>
+    <string name="dj_rec_saved">મિક્સ Music/Ampli DJ માં સેવ થયું</string>
+    <string name="dj_share">શેર કરો</string>
+</resources>

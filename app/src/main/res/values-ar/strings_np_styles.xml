@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">هالة</string>
+    <string name="pstyle_polaroid">بولارويد</string>
+    <string name="pstyle_sleeve">غلاف أسطوانة</string>
+    <string name="pstyle_chrome">كروم سائل</string>
+    <string name="pstyle_orbit">مدار</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">ماء ساكن</string>
+    <string name="pstyle_prism">منشور زجاجي</string>
+    <string name="np_more">المزيد</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">النوم</string>
+    <string name="np_tools_title">الأدوات</string>
+    <string name="np_tools_hint">اضغط مطولًا على أداة لتثبيتها في الشريط.</string>
+    <string name="np_more_options">خيارات أخرى</string>
+    <string name="np_style_current">النمط: %1$s</string>
+</resources>

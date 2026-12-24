@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">ਪਾਰਟੀ ਮੋਡ</string>
+    <string name="party_tagline">ਇੱਕ ਗੀਤ ਕਈ ਫ਼ੋਨਾਂ \'ਤੇ ਇੱਕੋ ਸਕਿੰਟ ਵਿੱਚ ਚਲਾਓ, ਜਿਵੇਂ ਇੱਕ ਵੱਡਾ ਸਪੀਕਰ।</string>
+    <string name="party_start">ਪਾਰਟੀ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="party_start_desc">ਜੋ ਗੀਤ ਤੁਸੀਂ ਸੁਣ ਰਹੇ ਹੋ ਉਹ ਚੱਲਦਾ ਹੈ, ਫਿਰ ਬਾਕੀ ਕਤਾਰ। ਦੋਸਤ ਕੋਡ ਨਾਲ ਜੁੜਦੇ ਹਨ।</string>
+    <string name="party_need_song">ਪਹਿਲਾਂ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਕੀਤਾ ਗੀਤ ਚਲਾਓ, ਫਿਰ ਪਾਰਟੀ ਸ਼ੁਰੂ ਕਰੋ।</string>
+    <string name="party_join">ਪਾਰਟੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ</string>
+    <string name="party_code_hint">4 ਅੰਕਾਂ ਦਾ ਪਾਰਟੀ ਕੋਡ</string>
+    <string name="party_address_hint">ਹੋਸਟ ਦਾ ਪਤਾ (ਹੋਸਟ ਦੇ ਫ਼ੋਨ \'ਤੇ ਦਿਖਦਾ ਹੈ)</string>
+    <string name="party_cant_find">ਪਾਰਟੀ ਨਹੀਂ ਲੱਭ ਰਹੀ? ਪਤਾ ਲਿਖੋ</string>
+    <string name="party_join_button">ਸ਼ਾਮਲ ਹੋਵੋ</string>
+    <string name="party_same_wifi">ਸਾਰੇ ਫ਼ੋਨ ਇੱਕੋ Wi-Fi \'ਤੇ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ, ਜਾਂ ਹੋਸਟ ਫ਼ੋਨ ਦੇ ਹੌਟਸਪੌਟ ਨਾਲ ਜੁੜੇ। ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਨਹੀਂ। ਹਰ ਫ਼ੋਨ ਵਿੱਚ Ampli ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</string>
+    <string name="party_bt_note">ਫ਼ੋਨਾਂ ਦੇ ਆਪਣੇ ਸਪੀਕਰਾਂ \'ਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਸੁਣਦਾ ਹੈ। Bluetooth ਈਅਰਫ਼ੋਨ ਥੋੜ੍ਹਾ ਦੇਰ ਨਾਲ ਚੱਲਦੇ ਹਨ; ਟਾਈਮਿੰਗ ਸਲਾਈਡਰ ਨਾਲ ਠੀਕ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="party_ok">ਠੀਕ ਹੈ</string>
+    <string name="party_full_free_ask_host">10 ਫ਼ੋਨਾਂ ਤੱਕ ਦੀ ਪਾਰਟੀ ਲਈ ਹੋਸਟ ਨੂੰ Ampli Pro ਲੈਣ ਲਈ ਕਹੋ।</string>
+    <string name="party_opening">ਪਾਰਟੀ ਖੋਲ੍ਹ ਰਿਹਾ ਹੈ…</string>
+    <string name="party_searching">ਪਾਰਟੀ ਲੱਭ ਰਿਹਾ ਹੈ…</string>
+    <string name="party_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="party_code_label">ਪਾਰਟੀ ਕੋਡ</string>
+    <string name="party_address">ਪਤਾ: %1$s</string>
+    <string name="party_phones">%2$d ਵਿੱਚੋਂ %1$d ਫ਼ੋਨ</string>
+    <string name="party_pro_more">10 ਫ਼ੋਨਾਂ ਤੱਕ ਲਈ Pro ਲਓ</string>
+    <string name="party_downloading">ਹੋਸਟ ਤੋਂ ਗੀਤ ਪ੍ਰਾਪਤ ਕਰ ਰਿਹਾ ਹੈ…</string>
+    <string name="party_waiting">ਹੋਸਟ ਦੀ ਉਡੀਕ ਹੋ ਰਹੀ ਹੈ</string>
+    <string name="party_previous">ਪਿਛਲਾ</string>
+    <string name="party_play">ਚਲਾਓ</string>
+    <string name="party_pause">ਰੋਕੋ</string>
+    <string name="party_next">ਅਗਲਾ</string>
+    <string name="party_volume">ਆਵਾਜ਼</string>
+    <string name="party_host_controls">ਸਿਰਫ਼ ਹੋਸਟ ਸੰਗੀਤ ਬਦਲ ਸਕਦਾ ਹੈ</string>
+    <string name="party_only_host">ਸੰਗੀਤ ਸਿਰਫ਼ ਮੈਂ ਕੰਟਰੋਲ ਕਰਾਂ</string>
+    <string name="party_sync">ਇਸ ਫ਼ੋਨ \'ਤੇ ਟਾਈਮਿੰਗ</string>
+    <string name="party_sync_desc">ਇਸ ਫ਼ੋਨ \'ਤੇ ਆਵਾਜ਼ ਥੋੜ੍ਹੀ ਦੇਰ ਨਾਲ ਜਾਂ ਪਹਿਲਾਂ ਹੈ? ਮੇਲ ਹੋਣ ਤੱਕ ਸਲਾਈਡਰ ਖਿਸਕਾਓ।</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">ਦੋਸਤਾਂ ਨੂੰ ਸੱਦਾ ਦਿਓ</string>
+    <string name="party_invite_text">Ampli \'ਤੇ ਮੇਰੀ ਮਿਊਜ਼ਿਕ ਪਾਰਟੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ: %1$s</string>
+    <string name="party_end">ਪਾਰਟੀ ਖ਼ਤਮ ਕਰੋ</string>
+    <string name="party_leave">ਪਾਰਟੀ ਛੱਡੋ</string>
+    <string name="party_err_not_found">ਇਸ ਕੋਡ ਵਾਲੀ ਪਾਰਟੀ ਨਹੀਂ ਮਿਲੀ। ਕੋਡ ਜਾਂਚੋ ਅਤੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਦੋਵੇਂ ਫ਼ੋਨ ਇੱਕੋ Wi-Fi ਜਾਂ ਹੌਟਸਪੌਟ \'ਤੇ ਹਨ।</string>
+    <string name="party_err_code">ਗ਼ਲਤ ਪਾਰਟੀ ਕੋਡ।</string>
+    <string name="party_err_full_free">ਇਹ ਪਾਰਟੀ ਭਰ ਗਈ ਹੈ। ਮੁਫ਼ਤ ਪਾਰਟੀ ਵਿੱਚ 3 ਫ਼ੋਨਾਂ ਤੱਕ।</string>
+    <string name="party_err_full">ਇਹ ਪਾਰਟੀ ਭਰ ਗਈ ਹੈ (10 ਫ਼ੋਨ)।</string>
+    <string name="party_err_lost">ਪਾਰਟੀ ਨਾਲ ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ।</string>
+    <string name="party_err_ended">ਹੋਸਟ ਨੇ ਪਾਰਟੀ ਖ਼ਤਮ ਕਰ ਦਿੱਤੀ।</string>
+    <string name="party_err_network">ਪਾਰਟੀ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕੀ। Wi-Fi ਜਾਂ ਹੌਟਸਪੌਟ ਚਾਲੂ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="party_err_version">ਇਸ ਪਾਰਟੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਦੋਵਾਂ ਫ਼ੋਨਾਂ ਵਿੱਚ Ampli ਅੱਪਡੇਟ ਕਰੋ।</string>
+    <string name="party_settings_desc">ਕਈ ਫ਼ੋਨਾਂ ਨੂੰ ਇੱਕ ਸਪੀਕਰ ਬਣਾਓ: ਉਹੀ ਗੀਤ, ਉਹੀ ਸਕਿੰਟ, ਹਰ ਫ਼ੋਨ \'ਤੇ।</string>
+    <string name="party_open">ਪਾਰਟੀ ਮੋਡ ਖੋਲ੍ਹੋ</string>
+</resources>

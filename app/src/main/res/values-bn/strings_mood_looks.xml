@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">মরু গোধূলি</string>
+    <string name="skin_emerald">লৌহ পান্না</string>
+    <string name="skin_collision">সংঘর্ষ মোড</string>
+    <string name="skin_romance">পুরোনো রোমান্স</string>
+    <string name="skin_siren">সাইরেন রাত</string>
+    <string name="skin_quest">প্রাচীন অভিযান</string>
+</resources>

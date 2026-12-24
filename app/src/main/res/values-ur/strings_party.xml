@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">پارٹی موڈ</string>
+    <string name="party_tagline">ایک ہی گانا بہت سے فونز پر ایک ہی سیکنڈ میں چلائیں، جیسے ایک بڑا اسپیکر۔</string>
+    <string name="party_start">پارٹی شروع کریں</string>
+    <string name="party_start_desc">وہ گانا چلاتا ہے جو آپ ابھی سن رہے ہیں، پھر باقی قطار۔ دوست کوڈ سے شامل ہوتے ہیں۔</string>
+    <string name="party_need_song">پہلے اس فون میں محفوظ کوئی گانا چلائیں، پھر پارٹی شروع کریں۔</string>
+    <string name="party_join">پارٹی میں شامل ہوں</string>
+    <string name="party_code_hint">4 ہندسوں کا پارٹی کوڈ</string>
+    <string name="party_address_hint">میزبان کا پتہ (میزبان کے فون پر دکھایا جاتا ہے)</string>
+    <string name="party_cant_find">پارٹی نہیں مل رہی؟ پتہ ٹائپ کریں</string>
+    <string name="party_join_button">شامل ہوں</string>
+    <string name="party_same_wifi">تمام فون ایک ہی Wi-Fi پر ہوں، یا میزبان فون کے ہاٹ اسپاٹ سے جڑے ہوں۔ انٹرنیٹ کی ضرورت نہیں۔ ہر فون میں Ampli ہونا چاہیے۔</string>
+    <string name="party_bt_note">فونز کے اپنے اسپیکر پر سب سے اچھا لگتا ہے۔ Bluetooth ایئرفون تھوڑا دیر سے بجتے ہیں؛ ٹائمنگ سلائیڈر سے اسے ٹھیک کر سکتے ہیں۔</string>
+    <string name="party_ok">ٹھیک ہے</string>
+    <string name="party_full_free_ask_host">10 فونز تک کی پارٹی کے لیے میزبان سے Ampli Pro لینے کو کہیں۔</string>
+    <string name="party_opening">پارٹی کھولی جا رہی ہے…</string>
+    <string name="party_searching">پارٹی تلاش کی جا رہی ہے…</string>
+    <string name="party_cancel">منسوخ کریں</string>
+    <string name="party_code_label">پارٹی کوڈ</string>
+    <string name="party_address">پتہ: %1$s</string>
+    <string name="party_phones">%2$d میں سے %1$d فون</string>
+    <string name="party_pro_more">10 فونز تک کے لیے Pro لیں</string>
+    <string name="party_downloading">میزبان سے گانا لیا جا رہا ہے…</string>
+    <string name="party_waiting">میزبان کا انتظار</string>
+    <string name="party_previous">پچھلا</string>
+    <string name="party_play">چلائیں</string>
+    <string name="party_pause">روکیں</string>
+    <string name="party_next">اگلا</string>
+    <string name="party_volume">آواز</string>
+    <string name="party_host_controls">صرف میزبان موسیقی بدل سکتا ہے</string>
+    <string name="party_only_host">موسیقی صرف میرے کنٹرول میں</string>
+    <string name="party_sync">اس فون پر ٹائمنگ</string>
+    <string name="party_sync_desc">اس فون پر آواز تھوڑی پیچھے یا آگے ہے؟ سلائیڈر ہلائیں جب تک میل نہ کھائے۔</string>
+    <string name="party_sync_value">%1$d ملی سیکنڈ</string>
+    <string name="party_invite">دوستوں کو بلائیں</string>
+    <string name="party_invite_text">Ampli پر میری میوزک پارٹی میں شامل ہوں: %1$s</string>
+    <string name="party_end">پارٹی ختم کریں</string>
+    <string name="party_leave">پارٹی چھوڑیں</string>
+    <string name="party_err_not_found">اس کوڈ والی کوئی پارٹی نہیں ملی۔ کوڈ چیک کریں اور یہ کہ دونوں فون ایک ہی Wi-Fi یا ہاٹ اسپاٹ پر ہیں۔</string>
+    <string name="party_err_code">غلط پارٹی کوڈ۔</string>
+    <string name="party_err_full_free">یہ پارٹی بھر گئی ہے۔ مفت پارٹیوں میں زیادہ سے زیادہ 3 فون۔</string>
+    <string name="party_err_full">یہ پارٹی بھر گئی ہے (10 فون)۔</string>
+    <string name="party_err_lost">پارٹی سے رابطہ ٹوٹ گیا۔</string>
+    <string name="party_err_ended">میزبان نے پارٹی ختم کر دی۔</string>
+    <string name="party_err_network">پارٹی شروع نہیں ہو سکی۔ Wi-Fi یا ہاٹ اسپاٹ آن کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="party_err_version">اس پارٹی میں شامل ہونے کے لیے دونوں فونز پر Ampli اپ ڈیٹ کریں۔</string>
+    <string name="party_settings_desc">بہت سے فونز کو ایک اسپیکر بنائیں: ایک ہی گانا، ایک ہی سیکنڈ، ہر فون پر۔</string>
+    <string name="party_open">پارٹی موڈ کھولیں</string>
+</resources>

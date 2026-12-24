@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Wüstendämmerung</string>
+    <string name="skin_emerald">Eisensmaragd</string>
+    <string name="skin_collision">Kollisionsmodus</string>
+    <string name="skin_romance">Vintage-Romantik</string>
+    <string name="skin_siren">Sirenennacht</string>
+    <string name="skin_quest">Uralte Reise</string>
+</resources>

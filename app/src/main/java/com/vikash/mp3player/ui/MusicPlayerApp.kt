@@ -336,7 +336,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
 
     // Lite mode: the CDs stand still, so no frame loop runs while music plays.
     val discAngle: State<Float> = if (liteMode) remember { mutableFloatStateOf(0f) } else rememberDiscSpin(vm.player)
-    CompositionLocalProvider(com.vikash.mp3player.monetization.LocalListAds provides false, LocalMenuStyle provides menuStyle, LocalIsPlaying provides player.isPlaying, LocalDiscAngle provides discAngle, LocalStartRadio provides { s: Song -> vm.startRadio(s); vm.notify(context.getString(R.string.radio_started, s.title)) }) {
+    val songProgress = com.vikash.mp3player.ui.skin.rememberSongProgress(vm.player, com.vikash.mp3player.ui.skin.LocalSkin.current.skin == com.vikash.mp3player.data.UiSkin.Collision)
+    CompositionLocalProvider(com.vikash.mp3player.ui.skin.LocalSongProgress provides songProgress, com.vikash.mp3player.monetization.LocalListAds provides false, LocalMenuStyle provides menuStyle, LocalIsPlaying provides player.isPlaying, LocalDiscAngle provides discAngle, LocalStartRadio provides { s: Song -> vm.startRadio(s); vm.notify(context.getString(R.string.radio_started, s.title)) }) {
     Box(Modifier.fillMaxSize().skinBackdrop()) {
         Scaffold(
             containerColor = skinScreenColor(),
@@ -531,7 +532,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 isPro = proUnlocked,
                 onGetPro = openPro,
                 onClose = { showPlayer = false },
-                onVisualizer = { if (proUnlocked) showVisualizer = true else openPro() },
+                // Neon Sun is free; Pro visualisers can be tried for 30 s inside the screen.
+                onVisualizer = { showVisualizer = true },
                 onMakeStatus = {
                     val song = library.songs.firstOrNull { it.id == player.current?.mediaId }
                     if (song != null) { statusSong = song; showStatus = true }
@@ -758,7 +760,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 title = player.current?.title.orEmpty(),
                 artist = player.current?.artist.orEmpty(),
                 isPlaying = player.isPlaying,
+                isPro = proUnlocked,
                 onTogglePlay = vm.player::togglePlay,
+                onGetPro = openPro,
                 onClose = { showVisualizer = false },
             )
         }

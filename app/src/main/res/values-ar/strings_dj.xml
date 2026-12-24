@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">وضع DJ</string>
+    <string name="dj_deck_c">+ المشغّل C</string>
+    <string name="dj_auto">مزج تلقائي</string>
+    <string name="dj_mix_secs">مزج %1$d ث</string>
+    <string name="dj_cue">إشارة</string>
+    <string name="dj_load">تحميل</string>
+    <string name="dj_tempo">الإيقاع</string>
+    <string name="dj_hi">عالٍ</string>
+    <string name="dj_mid">متوسط</string>
+    <string name="dj_bass">جهير</string>
+    <string name="dj_empty_deck">المشغّل %1$s فارغ</string>
+    <string name="dj_tap_load">اضغط تحميل لاختيار أغنية</string>
+    <string name="dj_lock_title">وضع DJ ميزة Pro</string>
+    <string name="dj_lock_body">امزج 2–3 أغانٍ معاً باستخدام عجلات التحكم والمعادل ومفتاح المزج والإشارات السريعة. ادفع مرة واحدة واحتفظ به للأبد.</string>
+    <string name="dj_try">جرّبه مجاناً لمدة %1$d دقيقة اليوم</string>
+    <string name="dj_pick">تحميل أغنية</string>
+    <string name="dj_all">كل الأغاني</string>
+    <string name="dj_playlists">قوائم التشغيل</string>
+    <string name="dj_favorites">المفضلة</string>
+    <string name="dj_search">البحث في الأغاني</string>
+    <string name="dj_no_songs">لا توجد أغانٍ هنا</string>
+    <string name="dj_load_to">تحميل إلى المشغّل %1$s</string>
+    <string name="dj_card_title">وضع DJ</string>
+    <string name="dj_card_sub">امزج 2–3 أغانٍ مثل DJ: الجهير والصوت والسرعة ومفتاح المزج</string>
+    <string name="dj_rec">تسجيل</string>
+    <string name="dj_sync">مزامنة</string>
+    <string name="dj_sync_no_bpm">ما زلنا نقرأ إيقاع إحدى الأغنيتين. حاول مرة أخرى بعد قليل.</string>
+    <string name="dj_sync_too_far">الفرق في السرعة بين هاتين الأغنيتين كبير جدًا ولا يمكن مطابقتهما.</string>
+    <string name="dj_rec_failed">تعذّر حفظ التسجيل.</string>
+    <string name="dj_rec_saved">تم حفظ المزج في Music/Ampli DJ</string>
+    <string name="dj_share">مشاركة</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">DJ ਮੋਡ</string>
+    <string name="dj_deck_c">+ ਡੈੱਕ C</string>
+    <string name="dj_auto">ਆਟੋ ਮਿਕਸ</string>
+    <string name="dj_mix_secs">ਮਿਕਸ %1$d ਸਕਿੰਟ</string>
+    <string name="dj_cue">ਕਿਊ</string>
+    <string name="dj_load">ਲੋਡ</string>
+    <string name="dj_tempo">ਟੈਂਪੋ</string>
+    <string name="dj_hi">ਉੱਚਾ</string>
+    <string name="dj_mid">ਵਿਚਕਾਰਲਾ</string>
+    <string name="dj_bass">ਬਾਸ</string>
+    <string name="dj_empty_deck">ਡੈੱਕ %1$s ਖ਼ਾਲੀ ਹੈ</string>
+    <string name="dj_tap_load">ਗੀਤ ਚੁਣਨ ਲਈ ਲੋਡ ਦਬਾਓ</string>
+    <string name="dj_lock_title">DJ ਮੋਡ ਇੱਕ Pro ਵਿਸ਼ੇਸ਼ਤਾ ਹੈ</string>
+    <string name="dj_lock_body">ਜੌਗ ਵ੍ਹੀਲ, EQ, ਕ੍ਰੌਸਫ਼ੇਡਰ ਅਤੇ ਹੌਟ ਕਿਊ ਨਾਲ 2–3 ਗੀਤ ਇਕੱਠੇ ਮਿਕਸ ਕਰੋ। ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਕਰੋ, ਹਮੇਸ਼ਾ ਵਰਤੋ।</string>
+    <string name="dj_try">ਅੱਜ %1$d ਮਿੰਟ ਮੁਫ਼ਤ ਅਜ਼ਮਾਓ</string>
+    <string name="dj_pick">ਗੀਤ ਲੋਡ ਕਰੋ</string>
+    <string name="dj_all">ਸਾਰੇ ਗੀਤ</string>
+    <string name="dj_playlists">ਪਲੇਲਿਸਟਾਂ</string>
+    <string name="dj_favorites">ਮਨਪਸੰਦ</string>
+    <string name="dj_search">ਗੀਤ ਖੋਜੋ</string>
+    <string name="dj_no_songs">ਇੱਥੇ ਕੋਈ ਗੀਤ ਨਹੀਂ</string>
+    <string name="dj_load_to">ਡੈੱਕ %1$s ਵਿੱਚ ਲੋਡ ਕਰੋ</string>
+    <string name="dj_card_title">DJ ਮੋਡ</string>
+    <string name="dj_card_sub">DJ ਵਾਂਗ 2–3 ਗੀਤ ਮਿਕਸ ਕਰੋ: ਬਾਸ, ਆਵਾਜ਼, ਰਫ਼ਤਾਰ ਅਤੇ ਕ੍ਰੌਸਫ਼ੇਡਰ</string>
+    <string name="dj_rec">ਰਿਕਾਰਡ</string>
+    <string name="dj_sync">ਸਿੰਕ</string>
+    <string name="dj_sync_no_bpm">ਇੱਕ ਗੀਤ ਦੀ ਬੀਟ ਅਜੇ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="dj_sync_too_far">ਇਨ੍ਹਾਂ ਦੋ ਗੀਤਾਂ ਦੀ ਰਫ਼ਤਾਰ ਵਿੱਚ ਬਹੁਤ ਫ਼ਰਕ ਹੈ, ਮਿਲਾਏ ਨਹੀਂ ਜਾ ਸਕਦੇ।</string>
+    <string name="dj_rec_failed">ਰਿਕਾਰਡਿੰਗ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
+    <string name="dj_rec_saved">ਮਿਕਸ Music/Ampli DJ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ</string>
+    <string name="dj_share">ਸਾਂਝਾ ਕਰੋ</string>
+</resources>

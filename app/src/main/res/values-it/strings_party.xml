@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Modalità festa</string>
+    <string name="party_tagline">Riproduci un brano su tanti telefoni nello stesso secondo, come un unico grande altoparlante.</string>
+    <string name="party_start">Avvia una festa</string>
+    <string name="party_start_desc">Riproduce il brano che stai ascoltando ora, poi il resto della coda. Gli amici entrano con un codice.</string>
+    <string name="party_need_song">Prima riproduci un brano salvato su questo telefono, poi avvia la festa.</string>
+    <string name="party_join">Unisciti a una festa</string>
+    <string name="party_code_hint">Codice festa di 4 cifre</string>
+    <string name="party_address_hint">Indirizzo dell\'host (mostrato sul telefono dell\'host)</string>
+    <string name="party_cant_find">Non trovi la festa? Digita l\'indirizzo</string>
+    <string name="party_join_button">Unisciti</string>
+    <string name="party_same_wifi">Tutti i telefoni devono essere sulla stessa Wi-Fi o collegati all\'hotspot del telefono dell\'host. Non serve internet. Ogni telefono deve avere Ampli.</string>
+    <string name="party_bt_note">Suona meglio dagli altoparlanti dei telefoni. Gli auricolari Bluetooth suonano un po\' in ritardo; puoi correggere con il cursore di sincronizzazione.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Chiedi all\'host di prendere Ampli Pro per feste fino a 10 telefoni.</string>
+    <string name="party_opening">Apertura della festa…</string>
+    <string name="party_searching">Ricerca della festa…</string>
+    <string name="party_cancel">Annulla</string>
+    <string name="party_code_label">Codice festa</string>
+    <string name="party_address">Indirizzo: %1$s</string>
+    <string name="party_phones">%1$d di %2$d telefoni</string>
+    <string name="party_pro_more">Prendi Pro per fino a 10 telefoni</string>
+    <string name="party_downloading">Ricezione del brano dall\'host…</string>
+    <string name="party_waiting">In attesa dell\'host</string>
+    <string name="party_previous">Precedente</string>
+    <string name="party_play">Riproduci</string>
+    <string name="party_pause">Pausa</string>
+    <string name="party_next">Successivo</string>
+    <string name="party_volume">Volume</string>
+    <string name="party_host_controls">Solo l\'host può cambiare la musica</string>
+    <string name="party_only_host">Solo io controllo la musica</string>
+    <string name="party_sync">Sincronizzazione su questo telefono</string>
+    <string name="party_sync_desc">L\'audio è un po\' indietro o avanti su questo telefono? Sposta il cursore finché coincide.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Invita amici</string>
+    <string name="party_invite_text">Unisciti alla mia festa musicale su Ampli: %1$s</string>
+    <string name="party_end">Termina la festa</string>
+    <string name="party_leave">Lascia la festa</string>
+    <string name="party_err_not_found">Nessuna festa trovata con questo codice. Controlla il codice e che entrambi i telefoni siano sulla stessa Wi-Fi o hotspot.</string>
+    <string name="party_err_code">Codice festa errato.</string>
+    <string name="party_err_full_free">Questa festa è piena. Le feste gratuite arrivano a 3 telefoni.</string>
+    <string name="party_err_full">Questa festa è piena (10 telefoni).</string>
+    <string name="party_err_lost">Connessione alla festa persa.</string>
+    <string name="party_err_ended">L\'host ha terminato la festa.</string>
+    <string name="party_err_network">Impossibile avviare la festa. Attiva la Wi-Fi o l\'hotspot e riprova.</string>
+    <string name="party_err_version">Aggiorna Ampli su entrambi i telefoni per unirti a questa festa.</string>
+    <string name="party_settings_desc">Trasforma tanti telefoni in un unico altoparlante: lo stesso brano, nello stesso secondo, su ogni telefono.</string>
+    <string name="party_open">Apri la modalità festa</string>
+</resources>

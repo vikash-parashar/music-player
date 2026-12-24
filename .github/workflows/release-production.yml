@@ -78,10 +78,25 @@ jobs:
           userFraction: ${{ steps.cfg.outputs.fraction }}
           whatsNewDirectory: distribution/whatsnew-production
 
+      # If Play rejects the notes (e.g. a language missing from the listing), try again without them.
+      - name: Upload to Play production (without release notes)
+        id: up2
+        if: steps.up1.outcome == 'failure'
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.vikash.ampli
+          releaseFiles: Ampli-${{ steps.cfg.outputs.build }}.aab
+          mappingFile: Ampli-${{ steps.cfg.outputs.build }}-mapping.txt
+          track: production
+          status: ${{ steps.cfg.outputs.status }}
+          userFraction: ${{ steps.cfg.outputs.fraction }}
+
       # Play refuses to send an edit for review by itself after a rejection or with other changes
       # waiting in the Console. Then save it as a change; the owner presses "Send for review".
       - name: Upload to Play production (send for review from the Console)
-        if: steps.up1.outcome == 'failure'
+        if: steps.up1.outcome == 'failure' && steps.up2.outcome == 'failure'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}

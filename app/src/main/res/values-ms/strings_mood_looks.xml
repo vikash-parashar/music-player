@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Senja Gurun</string>
+    <string name="skin_emerald">Zamrud Besi</string>
+    <string name="skin_collision">Mod Pelanggaran</string>
+    <string name="skin_romance">Romantik Klasik</string>
+    <string name="skin_siren">Malam Siren</string>
+    <string name="skin_quest">Pengembaraan Purba</string>
+</resources>

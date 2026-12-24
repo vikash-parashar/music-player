@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">Mode DJ</string>
+    <string name="dj_deck_c">+ Deck C</string>
+    <string name="dj_auto">MIX OTOMATIS</string>
+    <string name="dj_mix_secs">MIX %1$d dtk</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">MUAT</string>
+    <string name="dj_tempo">TEMPO</string>
+    <string name="dj_hi">TINGGI</string>
+    <string name="dj_mid">TENGAH</string>
+    <string name="dj_bass">BAS</string>
+    <string name="dj_empty_deck">Deck %1$s kosong</string>
+    <string name="dj_tap_load">Ketuk MUAT untuk memilih lagu</string>
+    <string name="dj_lock_title">Mode DJ adalah fitur Pro</string>
+    <string name="dj_lock_body">Campur 2–3 lagu sekaligus dengan jog wheel, EQ, crossfader, dan hot cue. Bayar sekali, milikmu selamanya.</string>
+    <string name="dj_try">Coba gratis %1$d menit hari ini</string>
+    <string name="dj_pick">Muat lagu</string>
+    <string name="dj_all">Semua lagu</string>
+    <string name="dj_playlists">Playlist</string>
+    <string name="dj_favorites">Favorit</string>
+    <string name="dj_search">Cari lagu</string>
+    <string name="dj_no_songs">Tidak ada lagu di sini</string>
+    <string name="dj_load_to">Muat ke deck %1$s</string>
+    <string name="dj_card_title">Mode DJ</string>
+    <string name="dj_card_sub">Campur 2–3 lagu seperti DJ: bas, volume, kecepatan, dan crossfader</string>
+    <string name="dj_rec">REKAM</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Ketukan salah satu lagu masih dibaca. Coba lagi sebentar lagi.</string>
+    <string name="dj_sync_too_far">Kecepatan kedua lagu ini terlalu jauh untuk disamakan.</string>
+    <string name="dj_rec_failed">Rekaman tidak bisa disimpan.</string>
+    <string name="dj_rec_saved">Mix disimpan di Music/Ampli DJ</string>
+    <string name="dj_share">Bagikan</string>
+</resources>

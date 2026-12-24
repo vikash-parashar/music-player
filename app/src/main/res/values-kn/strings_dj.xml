@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">DJ ಮೋಡ್</string>
+    <string name="dj_deck_c">+ ಡೆಕ್ C</string>
+    <string name="dj_auto">ಸ್ವಯಂ ಮಿಕ್ಸ್</string>
+    <string name="dj_mix_secs">ಮಿಕ್ಸ್ %1$d ಸೆ</string>
+    <string name="dj_cue">ಕ್ಯೂ</string>
+    <string name="dj_load">ಲೋಡ್</string>
+    <string name="dj_tempo">ಟೆಂಪೋ</string>
+    <string name="dj_hi">ಎತ್ತರ</string>
+    <string name="dj_mid">ಮಧ್ಯ</string>
+    <string name="dj_bass">ಬಾಸ್</string>
+    <string name="dj_empty_deck">ಡೆಕ್ %1$s ಖಾಲಿ ಇದೆ</string>
+    <string name="dj_tap_load">ಹಾಡು ಆಯ್ಕೆಮಾಡಲು ಲೋಡ್ ಒತ್ತಿ</string>
+    <string name="dj_lock_title">DJ ಮೋಡ್ Pro ವೈಶಿಷ್ಟ್ಯ</string>
+    <string name="dj_lock_body">ಜಾಗ್ ವೀಲ್, EQ, ಕ್ರಾಸ್‌ಫೇಡರ್ ಮತ್ತು ಹಾಟ್ ಕ್ಯೂಗಳೊಂದಿಗೆ 2–3 ಹಾಡುಗಳನ್ನು ಒಟ್ಟಿಗೆ ಮಿಕ್ಸ್ ಮಾಡಿ. ಒಮ್ಮೆ ಪಾವತಿಸಿ, ಶಾಶ್ವತವಾಗಿ ಬಳಸಿ.</string>
+    <string name="dj_try">ಇಂದು %1$d ನಿಮಿಷ ಉಚಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="dj_pick">ಹಾಡು ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="dj_all">ಎಲ್ಲಾ ಹಾಡುಗಳು</string>
+    <string name="dj_playlists">ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು</string>
+    <string name="dj_favorites">ಮೆಚ್ಚಿನವು</string>
+    <string name="dj_search">ಹಾಡುಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="dj_no_songs">ಇಲ್ಲಿ ಹಾಡುಗಳಿಲ್ಲ</string>
+    <string name="dj_load_to">ಡೆಕ್ %1$s ಗೆ ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="dj_card_title">DJ ಮೋಡ್</string>
+    <string name="dj_card_sub">DJ ಯಂತೆ 2–3 ಹಾಡುಗಳನ್ನು ಮಿಕ್ಸ್ ಮಾಡಿ: ಬಾಸ್, ವಾಲ್ಯೂಮ್, ವೇಗ ಮತ್ತು ಕ್ರಾಸ್‌ಫೇಡರ್</string>
+    <string name="dj_rec">ರೆಕಾರ್ಡ್</string>
+    <string name="dj_sync">ಸಿಂಕ್</string>
+    <string name="dj_sync_no_bpm">ಒಂದು ಹಾಡಿನ ಬೀಟ್ ಇನ್ನೂ ಓದಲಾಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="dj_sync_too_far">ಈ ಎರಡು ಹಾಡುಗಳ ವೇಗದಲ್ಲಿ ತುಂಬಾ ವ್ಯತ್ಯಾಸವಿದೆ, ಹೊಂದಿಸಲು ಆಗದು.</string>
+    <string name="dj_rec_failed">ರೆಕಾರ್ಡಿಂಗ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="dj_rec_saved">ಮಿಕ್ಸ್ Music/Ampli DJ ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="dj_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+</resources>

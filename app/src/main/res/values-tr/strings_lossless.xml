@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Ses kalitesi</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Kablolu kulaklık</string>
+    <string name="out_speaker">Telefon hoparlörü</string>
+    <string name="lossless_badge_switch">Kayıpsız rozeti</string>
+    <string name="lossless_badge_desc">FLAC, WAV ve ALAC şarkıları işaretler. Kayıpsız dosyalar her zaman tam kalitede, ücretsiz çalar.</string>
+    <string name="lossless_bt_note">Bluetooth, kayıpsız dosyalarda bile sesi kulaklığına giderken sıkıştırır. Tam kalite için kablolu kulaklık veya USB DAC kullan.</string>
+    <string name="lossless_bt_short">Bluetooth bu sesi sıkıştırıyor. Tam kalite için kablo veya USB kullan.</string>
+    <string name="badge_lossless">KAYIPSIZ</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BİT-MÜKEMMEL</string>
+    <string name="library_lossless">Kayıpsız</string>
+    <string name="library_lossless_empty">Bu telefonda henüz FLAC, WAV veya AIFF şarkı yok.</string>
+</resources>

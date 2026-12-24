@@ -22,6 +22,8 @@ data class EqState(
     val maxLevelMb: Short = 1500,
     val bands: List<EqBand> = emptyList(),
     val presets: List<String> = emptyList(),
+    /** Index into [presets] the user last picked, or -1 once a band was moved by hand (Custom). */
+    val currentPreset: Int = -1,
     /** Where the sound is going right now, e.g. "Phone speaker" or the car's Bluetooth name. */
     val outputLabel: String = "Phone speaker",
 )
@@ -75,7 +77,8 @@ object EqualizerController {
 
     fun setBandLevel(context: Context, band: Short, levelMb: Short) {
         equalizer?.setBandLevel(band, levelMb) ?: return
-        prefs(context).edit().putInt(key("band_$band"), levelMb.toInt()).apply()
+        // A hand-moved band means the sound is no longer the picked preset.
+        prefs(context).edit().putInt(key("band_$band"), levelMb.toInt()).putInt(key("preset"), -1).apply()
         publish()
     }
 
@@ -84,6 +87,7 @@ object EqualizerController {
         eq.usePreset(preset)
         val edit = prefs(context).edit()
         for (i in 0 until eq.numberOfBands) edit.putInt(key("band_$i"), eq.getBandLevel(i.toShort()).toInt())
+        edit.putInt(key("preset"), preset.toInt())
         edit.apply()
         publish()
     }
@@ -181,6 +185,7 @@ object EqualizerController {
                 EqBand(b, eq.getCenterFreq(b) / 1000, eq.getBandLevel(b))
             },
             presets = (0 until eq.numberOfPresets).map { eq.getPresetName(it.toShort()) },
+            currentPreset = appContext?.let { prefs(it).getInt(key("preset"), -1) } ?: -1,
             outputLabel = profile.label,
         )
     }

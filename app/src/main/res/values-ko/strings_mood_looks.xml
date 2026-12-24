@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">사막의 황혼</string>
+    <string name="skin_emerald">강철 에메랄드</string>
+    <string name="skin_collision">충돌 모드</string>
+    <string name="skin_romance">빈티지 로맨스</string>
+    <string name="skin_siren">사이렌의 밤</string>
+    <string name="skin_quest">고대의 모험</string>
+</resources>

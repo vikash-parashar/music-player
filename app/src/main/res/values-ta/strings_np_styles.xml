@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">ஆரா</string>
+    <string name="pstyle_polaroid">போலராய்டு</string>
+    <string name="pstyle_sleeve">வினைல் உறை</string>
+    <string name="pstyle_chrome">திரவ குரோம்</string>
+    <string name="pstyle_orbit">சுற்றுப்பாதை</string>
+    <string name="pstyle_hifi">ஹை-ஃபை</string>
+    <string name="pstyle_water">அமைதியான நீர்</string>
+    <string name="pstyle_prism">கண்ணாடி பட்டகம்</string>
+    <string name="np_more">மேலும்</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">உறக்கம்</string>
+    <string name="np_tools_title">கருவிகள்</string>
+    <string name="np_tools_hint">பட்டியில் பொருத்த ஒரு கருவியை நீண்ட நேரம் அழுத்தவும்.</string>
+    <string name="np_more_options">மேலும் விருப்பங்கள்</string>
+    <string name="np_style_current">ஸ்டைல்: %1$s</string>
+</resources>

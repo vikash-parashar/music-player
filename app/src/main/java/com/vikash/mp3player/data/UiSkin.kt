@@ -30,7 +30,21 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
     Arcade("arcade", R.string.skin_arcade),
     Minimal("minimal", R.string.skin_minimal),
     Brutal("brutal", R.string.skin_brutal),
-    Bento("bento", R.string.skin_bento);
+    Bento("bento", R.string.skin_bento),
+    // Mood looks (owner, 2026-12-24, Pro): original film-mood themes, no film names or art.
+    // Desert Dusk: deep dusk brown, sand ink, spice orange; dunes and a low sun drawn behind.
+    Dusk("dusk", R.string.skin_dusk),
+    // Iron Emerald: steel plates with an emerald energy seam and a slow "time ring".
+    Emerald("emerald", R.string.skin_emerald),
+    // Collision Mode: two worlds meeting, soft gold lightning on the left, retro green signal on the right.
+    Collision("collision", R.string.skin_collision),
+    // Film-mood looks, round 2 (owner OK 2026-12-24), timed to big releases but with original art only.
+    // Vintage Romance: sepia brown, dusty rose and old gold; film-reel edges and drifting petals.
+    Romance("romance", R.string.skin_romance),
+    // Siren Night: midnight navy with red and blue light taking turns, light rain over a skyline.
+    Siren("siren", R.string.skin_siren),
+    // Ancient Quest: carved stone brown, gold and teal; a carved border, map paths and rising dust.
+    Quest("quest", R.string.skin_quest);
 
     /** Looks everyone can use without Pro. */
     val free: Boolean get() = this == Classic || this == Ampli || this == Neu || this == Studio
@@ -39,6 +53,18 @@ enum class UiSkin(val id: String, @StringRes val labelRes: Int) {
         /** What the app opens in until the user picks something else. */
         val Default = Ampli
 
-        fun from(id: String?): UiSkin = entries.firstOrNull { it.id == id } ?: Classic
+        /** Looks that draw moving effects behind the screens (off in Battery Saver / no animations). */
+        val animated = setOf(Dusk, Emerald, Collision, Romance, Siren, Quest)
+
+        /**
+         * Built but not offered yet. Collision Mode will be sold in the Cataclysm Plan, so it stays
+         * out of the pickers until that plan ships (Pro buyers should not get it and then lose it).
+         */
+        val hidden = setOf(Collision)
+
+        /** Looks shown in the pickers. */
+        val offered: List<UiSkin> get() = entries.filter { it !in hidden }
+
+        fun from(id: String?): UiSkin = entries.firstOrNull { it.id == id && it !in hidden } ?: Classic
     }
 }

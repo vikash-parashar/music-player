@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Hoàng hôn sa mạc</string>
+    <string name="skin_emerald">Ngọc lục bảo thép</string>
+    <string name="skin_collision">Chế độ va chạm</string>
+    <string name="skin_romance">Lãng mạn cổ điển</string>
+    <string name="skin_siren">Đêm còi hú</string>
+    <string name="skin_quest">Hành trình cổ xưa</string>
+</resources>

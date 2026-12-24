@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">DJ 모드</string>
+    <string name="dj_deck_c">+ 덱 C</string>
+    <string name="dj_auto">자동 믹스</string>
+    <string name="dj_mix_secs">믹스 %1$d초</string>
+    <string name="dj_cue">큐</string>
+    <string name="dj_load">불러오기</string>
+    <string name="dj_tempo">템포</string>
+    <string name="dj_hi">고음</string>
+    <string name="dj_mid">중음</string>
+    <string name="dj_bass">저음</string>
+    <string name="dj_empty_deck">덱 %1$s이(가) 비어 있어요</string>
+    <string name="dj_tap_load">불러오기를 눌러 노래를 고르세요</string>
+    <string name="dj_lock_title">DJ 모드는 Pro 기능입니다</string>
+    <string name="dj_lock_body">조그 휠, EQ, 크로스페이더, 핫 큐로 2~3곡을 동시에 믹스하세요. 한 번 결제로 평생 사용.</string>
+    <string name="dj_try">오늘 %1$d분 무료 체험</string>
+    <string name="dj_pick">노래 불러오기</string>
+    <string name="dj_all">모든 노래</string>
+    <string name="dj_playlists">플레이리스트</string>
+    <string name="dj_favorites">즐겨찾기</string>
+    <string name="dj_search">노래 검색</string>
+    <string name="dj_no_songs">노래가 없어요</string>
+    <string name="dj_load_to">덱 %1$s에 불러오기</string>
+    <string name="dj_card_title">DJ 모드</string>
+    <string name="dj_card_sub">DJ처럼 2~3곡 믹스: 저음, 볼륨, 속도, 크로스페이더</string>
+    <string name="dj_rec">녹음</string>
+    <string name="dj_sync">싱크</string>
+    <string name="dj_sync_no_bpm">한 곡의 비트를 아직 분석 중입니다. 잠시 후 다시 시도하세요.</string>
+    <string name="dj_sync_too_far">두 곡의 템포 차이가 너무 커서 맞출 수 없습니다.</string>
+    <string name="dj_rec_failed">녹음을 저장하지 못했습니다.</string>
+    <string name="dj_rec_saved">믹스를 Music/Ampli DJ에 저장했습니다</string>
+    <string name="dj_share">공유</string>
+</resources>

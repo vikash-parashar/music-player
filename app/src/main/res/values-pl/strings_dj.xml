@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">Tryb DJ</string>
+    <string name="dj_deck_c">+ Deck C</string>
+    <string name="dj_auto">AUTOMIKS</string>
+    <string name="dj_mix_secs">MIKS %1$d s</string>
+    <string name="dj_cue">CUE</string>
+    <string name="dj_load">WCZYTAJ</string>
+    <string name="dj_tempo">TEMPO</string>
+    <string name="dj_hi">WYSOKIE</string>
+    <string name="dj_mid">ŚREDNIE</string>
+    <string name="dj_bass">BAS</string>
+    <string name="dj_empty_deck">Deck %1$s jest pusty</string>
+    <string name="dj_tap_load">Dotknij WCZYTAJ, aby wybrać utwór</string>
+    <string name="dj_lock_title">Tryb DJ to funkcja Pro</string>
+    <string name="dj_lock_body">Miksuj 2–3 utwory naraz z jog wheelami, korektorem, crossfaderem i hot cue. Zapłać raz, miej na zawsze.</string>
+    <string name="dj_try">Wypróbuj za darmo przez %1$d min dzisiaj</string>
+    <string name="dj_pick">Wczytaj utwór</string>
+    <string name="dj_all">Wszystkie utwory</string>
+    <string name="dj_playlists">Playlisty</string>
+    <string name="dj_favorites">Ulubione</string>
+    <string name="dj_search">Szukaj utworów</string>
+    <string name="dj_no_songs">Brak utworów</string>
+    <string name="dj_load_to">Wczytaj na deck %1$s</string>
+    <string name="dj_card_title">Tryb DJ</string>
+    <string name="dj_card_sub">Miksuj 2–3 utwory jak DJ: bas, głośność, tempo i crossfader</string>
+    <string name="dj_rec">NAGRAJ</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Rytm jednego utworu jest jeszcze analizowany. Spróbuj za chwilę.</string>
+    <string name="dj_sync_too_far">Te dwa utwory różnią się zbyt mocno tempem, by je dopasować.</string>
+    <string name="dj_rec_failed">Nie udało się zapisać nagrania.</string>
+    <string name="dj_rec_saved">Miks zapisany w Music/Ampli DJ</string>
+    <string name="dj_share">Udostępnij</string>
+</resources>

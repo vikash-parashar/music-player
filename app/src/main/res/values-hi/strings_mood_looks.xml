@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">रेगिस्तानी शाम</string>
+    <string name="skin_emerald">लौह पन्ना</string>
+    <string name="skin_collision">टकराव मोड</string>
+    <string name="skin_romance">पुराना रोमांस</string>
+    <string name="skin_siren">सायरन रात</string>
+    <string name="skin_quest">प्राचीन खोज</string>
+</resources>

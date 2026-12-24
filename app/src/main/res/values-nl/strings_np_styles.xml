@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pstyle_aura">Aura</string>
+    <string name="pstyle_polaroid">Polaroid</string>
+    <string name="pstyle_sleeve">Platenhoes</string>
+    <string name="pstyle_chrome">Vloeibaar chroom</string>
+    <string name="pstyle_orbit">Baan</string>
+    <string name="pstyle_hifi">Hi-Fi</string>
+    <string name="pstyle_water">Stil water</string>
+    <string name="pstyle_prism">Glazen prisma</string>
+    <string name="np_more">Meer</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_sleep">Slaap</string>
+    <string name="np_tools_title">Tools</string>
+    <string name="np_tools_hint">Houd een tool ingedrukt om hem aan de balk vast te zetten.</string>
+    <string name="np_more_options">Meer opties</string>
+    <string name="np_style_current">Stijl: %1$s</string>
+</resources>

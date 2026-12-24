@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">โหมดปาร์ตี้</string>
+    <string name="party_tagline">เล่นเพลงเดียวบนหลายโทรศัพท์ในวินาทีเดียวกัน เหมือนลำโพงใหญ่ตัวเดียว</string>
+    <string name="party_start">เริ่มปาร์ตี้</string>
+    <string name="party_start_desc">เล่นเพลงที่คุณกำลังฟังอยู่ แล้วต่อด้วยคิวที่เหลือ เพื่อนเข้าร่วมด้วยรหัส</string>
+    <string name="party_need_song">เล่นเพลงที่บันทึกในโทรศัพท์เครื่องนี้ก่อน แล้วค่อยเริ่มปาร์ตี้</string>
+    <string name="party_join">เข้าร่วมปาร์ตี้</string>
+    <string name="party_code_hint">รหัสปาร์ตี้ 4 หลัก</string>
+    <string name="party_address_hint">ที่อยู่ของโฮสต์ (แสดงบนโทรศัพท์ของโฮสต์)</string>
+    <string name="party_cant_find">หาปาร์ตี้ไม่เจอ? พิมพ์ที่อยู่</string>
+    <string name="party_join_button">เข้าร่วม</string>
+    <string name="party_same_wifi">ทุกโทรศัพท์ต้องอยู่ใน Wi-Fi เดียวกัน หรือเชื่อมต่อฮอตสปอตของโทรศัพท์โฮสต์ ไม่ต้องใช้อินเทอร์เน็ต ทุกเครื่องต้องมี Ampli</string>
+    <string name="party_bt_note">เสียงดีที่สุดผ่านลำโพงของโทรศัพท์เอง หูฟัง Bluetooth จะช้ากว่าเล็กน้อย ปรับได้ด้วยแถบเลื่อนจังหวะเวลา</string>
+    <string name="party_ok">ตกลง</string>
+    <string name="party_full_free_ask_host">ขอให้โฮสต์ซื้อ Ampli Pro เพื่อจัดปาร์ตี้ได้ถึง 10 เครื่อง</string>
+    <string name="party_opening">กำลังเปิดปาร์ตี้…</string>
+    <string name="party_searching">กำลังค้นหาปาร์ตี้…</string>
+    <string name="party_cancel">ยกเลิก</string>
+    <string name="party_code_label">รหัสปาร์ตี้</string>
+    <string name="party_address">ที่อยู่: %1$s</string>
+    <string name="party_phones">%1$d จาก %2$d เครื่อง</string>
+    <string name="party_pro_more">ซื้อ Pro เพื่อรองรับถึง 10 เครื่อง</string>
+    <string name="party_downloading">กำลังรับเพลงจากโฮสต์…</string>
+    <string name="party_waiting">กำลังรอโฮสต์</string>
+    <string name="party_previous">ก่อนหน้า</string>
+    <string name="party_play">เล่น</string>
+    <string name="party_pause">หยุดชั่วคราว</string>
+    <string name="party_next">ถัดไป</string>
+    <string name="party_volume">ระดับเสียง</string>
+    <string name="party_host_controls">โฮสต์เท่านั้นที่เปลี่ยนเพลงได้</string>
+    <string name="party_only_host">ฉันควบคุมเพลงคนเดียว</string>
+    <string name="party_sync">จังหวะเวลาบนโทรศัพท์เครื่องนี้</string>
+    <string name="party_sync_desc">เสียงบนเครื่องนี้ช้าหรือเร็วไปนิด? เลื่อนแถบจนกว่าจะตรงกัน</string>
+    <string name="party_sync_value">%1$d มิลลิวินาที</string>
+    <string name="party_invite">ชวนเพื่อน</string>
+    <string name="party_invite_text">มาร่วมปาร์ตี้เพลงของฉันบน Ampli: %1$s</string>
+    <string name="party_end">จบปาร์ตี้</string>
+    <string name="party_leave">ออกจากปาร์ตี้</string>
+    <string name="party_err_not_found">ไม่พบปาร์ตี้ที่ใช้รหัสนี้ ตรวจรหัสและดูว่าโทรศัพท์ทั้งสองเครื่องอยู่ใน Wi-Fi หรือฮอตสปอตเดียวกัน</string>
+    <string name="party_err_code">รหัสปาร์ตี้ไม่ถูกต้อง</string>
+    <string name="party_err_full_free">ปาร์ตี้นี้เต็มแล้ว ปาร์ตี้ฟรีรองรับได้ถึง 3 เครื่อง</string>
+    <string name="party_err_full">ปาร์ตี้นี้เต็มแล้ว (10 เครื่อง)</string>
+    <string name="party_err_lost">การเชื่อมต่อกับปาร์ตี้ขาดหาย</string>
+    <string name="party_err_ended">โฮสต์จบปาร์ตี้แล้ว</string>
+    <string name="party_err_network">เริ่มปาร์ตี้ไม่ได้ เปิด Wi-Fi หรือฮอตสปอตแล้วลองอีกครั้ง</string>
+    <string name="party_err_version">อัปเดต Ampli ในโทรศัพท์ทั้งสองเครื่องเพื่อเข้าร่วมปาร์ตี้นี้</string>
+    <string name="party_settings_desc">เปลี่ยนหลายโทรศัพท์ให้เป็นลำโพงเดียว: เพลงเดียวกัน วินาทีเดียวกัน ทุกเครื่อง</string>
+    <string name="party_open">เปิดโหมดปาร์ตี้</string>
+</resources>

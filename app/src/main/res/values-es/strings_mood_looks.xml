@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Atardecer del desierto</string>
+    <string name="skin_emerald">Esmeralda de hierro</string>
+    <string name="skin_collision">Modo colisión</string>
+    <string name="skin_romance">Romance vintage</string>
+    <string name="skin_siren">Noche de sirenas</string>
+    <string name="skin_quest">Búsqueda antigua</string>
+</resources>

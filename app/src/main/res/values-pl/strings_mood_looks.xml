@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Pustynny zmierzch</string>
+    <string name="skin_emerald">Żelazny szmaragd</string>
+    <string name="skin_collision">Tryb zderzenia</string>
+    <string name="skin_romance">Retro romans</string>
+    <string name="skin_siren">Noc syren</string>
+    <string name="skin_quest">Pradawna wyprawa</string>
+</resources>

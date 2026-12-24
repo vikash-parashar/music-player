@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">ಮರುಭೂಮಿ ಸಂಜೆ</string>
+    <string name="skin_emerald">ಕಬ್ಬಿಣದ ಪಚ್ಚೆ</string>
+    <string name="skin_collision">ಡಿಕ್ಕಿ ಮೋಡ್</string>
+    <string name="skin_romance">ಹಳೆಯ ಪ್ರಣಯ</string>
+    <string name="skin_siren">ಸೈರನ್ ರಾತ್ರಿ</string>
+    <string name="skin_quest">ಪ್ರಾಚೀನ ಯಾನ</string>
+</resources>

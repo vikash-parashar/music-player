@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sound_quality_title">音質</string>
+    <string name="out_usb">USB：%1$s</string>
+    <string name="out_bluetooth">藍芽：%1$s</string>
+    <string name="out_wired">有線耳機</string>
+    <string name="out_speaker">手機揚聲器</string>
+    <string name="lossless_badge_switch">無損標誌</string>
+    <string name="lossless_badge_desc">在 FLAC、WAV 和 ALAC 歌曲上顯示標誌。無損檔案始終以完整音質免費播放。</string>
+    <string name="lossless_bt_note">即使是無損檔案，藍芽傳到耳機時也會壓縮聲音。想要完整音質，請使用有線耳機或 USB DAC。</string>
+    <string name="lossless_bt_short">藍芽會壓縮此聲音。要完整音質請用有線或 USB。</string>
+    <string name="badge_lossless">無損</string>
+    <string name="badge_hires">高解析</string>
+    <string name="badge_hires_bit_perfect">高解析 · 位元完美</string>
+    <string name="library_lossless">無損</string>
+    <string name="library_lossless_empty">這臺手機上還沒有 FLAC、WAV 或 AIFF 歌曲。</string>
+</resources>
