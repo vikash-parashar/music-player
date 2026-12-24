@@ -135,7 +135,9 @@ private fun SkinSwatch(skin: UiSkin, selected: Boolean, locked: Boolean, modifie
 @Composable
 fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        UiSkin.offered.chunked(4).forEach { row ->
+        val app = LocalContext.current.applicationContext as MusicApp
+        val cataclysm by app.billing.cataclysm.collectAsState()
+        UiSkin.offered(cataclysm).chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth()) {
                 row.forEach { k -> SkinSwatch(k, k == current, locked = !unlocked && !k.free, Modifier.weight(1f)) { onPick(k) } }
             }

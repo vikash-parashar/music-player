@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">ಅಪ್‌ಗ್ರೇಡ್</string>
+    <string name="cataclysm_upgrade_desc">ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ Pro ಇದೆ, ಆದ್ದರಿಂದ ಉಳಿದ ಮೊತ್ತ ಮಾತ್ರ ಪಾವತಿಸಿ.</string>
+    <string name="cataclysm_upgrade_button">%1$sಗೆ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ</string>
+    <string name="cataclysm_unlocked">ಪ್ಲಾನ್ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ</string>
+    <string name="cataclysm_changed">ಏನು ಬದಲಾಗಿದೆ</string>
+    <string name="cataclysm_item_screens">ಪ್ರತಿಯೊಂದು ಪರದೆ ಬದಲಾಗಿದೆ</string>
+    <string name="cataclysm_item_screens_desc">ಹೋಮ್, ಪ್ಲೇಲಿಸ್ಟ್, ಆಡಿಯೋ, ವಿಡಿಯೋ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್ ಈಗ ಡಿಕ್ಕಿ ಮೋಡ್ ಲುಕ್‌ನಲ್ಲಿ</string>
+    <string name="cataclysm_item_story">ಭೂಮಿಯ ಲೈವ್ ಕಥೆ</string>
+    <string name="cataclysm_item_story_desc">ಪ್ರತಿ ಹಾಡಿನೊಂದಿಗೆ ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ ನಲ್ಲಿ ಎರಡು ಲೋಕಗಳು ಡಿಕ್ಕಿ ಹೊಡೆಯುತ್ತವೆ</string>
+    <string name="cataclysm_item_battery">ಬ್ಯಾಟರಿಗೆ ಹಗುರ</string>
+    <string name="cataclysm_item_battery_desc">ಬ್ಯಾಟರಿ ಸೇವರ್‌ನಲ್ಲಿ ಎಫೆಕ್ಟ್‌ಗಳು ನಿಲ್ಲುತ್ತವೆ</string>
+    <string name="cataclysm_enter">ಒಳಗೆ ಹೋಗಿ</string>
+    <string name="cataclysm_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="tier_cataclysm_desc">ಸಂಪೂರ್ಣ Pro, ಜೊತೆಗೆ ಪ್ರತಿ ಪರದೆಯಲ್ಲಿ ಡಿಕ್ಕಿ ಮೋಡ್ ಲುಕ್ ಮತ್ತು ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ ನಲ್ಲಿ ಭೂಮಿಯ ಲೈವ್ ಕಥೆ</string>
+</resources>

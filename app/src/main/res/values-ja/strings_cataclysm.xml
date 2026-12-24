@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">アップグレード</string>
+    <string name="cataclysm_upgrade_desc">すでに Pro をお持ちなので、差額だけのお支払いです。</string>
+    <string name="cataclysm_upgrade_button">%1$s でアップグレード</string>
+    <string name="cataclysm_unlocked">プランを解放しました</string>
+    <string name="cataclysm_changed">変わったところ</string>
+    <string name="cataclysm_item_screens">すべての画面が変わりました</string>
+    <string name="cataclysm_item_screens_desc">ホーム、プレイリスト、オーディオ、ビデオ、設定が 衝突モード のデザインに</string>
+    <string name="cataclysm_item_story">地球のライブストーリー</string>
+    <string name="cataclysm_item_story_desc">曲ごとに 再生中 で二つの世界が衝突します</string>
+    <string name="cataclysm_item_battery">バッテリーにやさしい</string>
+    <string name="cataclysm_item_battery_desc">バッテリーセーバー中はエフェクトが止まります</string>
+    <string name="cataclysm_enter">はじめる</string>
+    <string name="cataclysm_skip">スキップ</string>
+    <string name="tier_cataclysm_desc">Pro のすべてに加え、全画面の 衝突モード デザインと 再生中 の地球のライブストーリー</string>
+</resources>

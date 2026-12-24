@@ -77,11 +77,17 @@ class MainActivity : ComponentActivity() {
             val skinTrial by com.vikash.mp3player.ui.skin.SkinTrial.active.collectAsState()
             val haptics by app.prefs.skinHaptics.collectAsState()
             val keyColor by app.prefs.keyColor.collectAsState()
+            val cataclysm by app.billing.cataclysm.collectAsState()
             // Pro looks fall back to the brand theme if Pro (or the trial) ends.
             Mp3PlayerTheme(
                 themeMode, amoledBlack = pro && amoled, wallpaperColors = pro && wallpaper,
                 profile = if (pro) profile else ColorProfile.Ampli,
-                skin = skinTrial ?: if (pro || chosenSkin.free) chosenSkin else com.vikash.mp3player.data.UiSkin.Default,
+                skin = skinTrial ?: when {
+                    // The Cataclysm looks follow the plan; a refund falls back to the brand look.
+                    chosenSkin in com.vikash.mp3player.data.UiSkin.cataclysmOnly -> if (cataclysm) chosenSkin else com.vikash.mp3player.data.UiSkin.Default
+                    pro || chosenSkin.free -> chosenSkin
+                    else -> com.vikash.mp3player.data.UiSkin.Default
+                },
                 skinHaptics = haptics,
                 keyColor = if (pro) keyColor else com.vikash.mp3player.data.KeyColor.Theme,
             ) {
@@ -90,6 +96,7 @@ class MainActivity : ComponentActivity() {
                     val result = when (product) {
                         BillingManager.SUPPORTER_ID -> billing.purchaseSupporter(this)
                         BillingManager.LOOKS_PACK_ID -> billing.purchaseLooksPack(this)
+                        BillingManager.CATACLYSM_ID, BillingManager.CATACLYSM_UPGRADE_ID -> billing.purchaseCataclysm(this)
                         else -> billing.purchaseRemoveAds(this)
                     }
                     when (result) {

@@ -54,7 +54,7 @@ fun rememberMoodClock(): State<Float> {
     return t.animateFloat(0f, 1f, infiniteRepeatable(tween(12_000, easing = LinearEasing), RepeatMode.Restart), label = "moodClock")
 }
 
-private fun motionOff(ctx: Context): Boolean {
+internal fun motionOff(ctx: Context): Boolean {
     val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
     if (pm?.isPowerSaveMode == true) return true
     return runCatching {
@@ -78,16 +78,51 @@ fun rememberMoodEarths(): MoodEarths {
 
 private const val EARTH_FRAMES = 36
 
-fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null, song: SongProgress = SongProgress()) {
+fun DrawScope.drawMoodEffect(skin: UiSkin, t: Float, earths: MoodEarths? = null, song: SongProgress = SongProgress(), story: Boolean = true) {
     when (skin) {
         UiSkin.Dusk -> drawDusk(t)
         UiSkin.Emerald -> drawTimeRing(t)
-        UiSkin.Collision -> drawCollision(t, earths, song)
+        UiSkin.Collision -> if (story) drawCollision(t, earths, song) else drawCollisionCalm(t)
         else -> Unit
     }
 }
 
 private fun wave(t: Float, cycles: Int = 1) = sin(2 * PI * t * cycles).toFloat()
+
+/**
+ * The Collision look behind the lists (Home, playlists, audio, video, settings): gold light from
+ * the top-left, green from the top-right, faint green scan lines, two edge lines and a few embers
+ * drifting up. Quiet enough that every row stays easy to read; the Earth story is for Now Playing.
+ */
+private fun DrawScope.drawCollisionCalm(t: Float) {
+    val w = size.width
+    val h = size.height
+    val gold = Color(0xFFF5C451)
+    val green = Color(0xFF3BE08A)
+    drawRect(Brush.radialGradient(listOf(gold.copy(alpha = 0.20f), Color.Transparent), Offset(0f, 0f), w * 0.9f))
+    drawRect(Brush.radialGradient(listOf(green.copy(alpha = 0.18f), Color.Transparent), Offset(w, 0f), w * 0.9f))
+    // scan lines on the green half, drifting down slowly and fading out
+    val step = 6f * density
+    val shift = (t * 10f % 1f) * step
+    var y = shift
+    val band = h * 0.28f
+    while (y < band) {
+        val a = 0.06f * (1f - y / band)
+        drawRect(green.copy(alpha = a), Offset(w * 0.5f, y), androidx.compose.ui.geometry.Size(w * 0.5f, 2f * density))
+        y += step
+    }
+    // edge lines
+    val edge = 3f * density
+    drawRect(Brush.verticalGradient(listOf(gold.copy(alpha = 0.7f), Color.Transparent), 0f, h * 0.7f), Offset(0f, 0f), androidx.compose.ui.geometry.Size(edge, h))
+    drawRect(Brush.verticalGradient(listOf(green.copy(alpha = 0.7f), Color.Transparent), 0f, h * 0.7f), Offset(w - edge, 0f), androidx.compose.ui.geometry.Size(edge, h))
+    // embers
+    val embers = listOf(0.10f to 0f, 0.21f to 0.36f, 0.31f to 0.69f, 0.74f to 0.17f, 0.85f to 0.51f, 0.64f to 0.83f)
+    embers.forEachIndexed { i, (x, phase) ->
+        val k = ((t * 1.7f) + phase) % 1f
+        val a = if (k < 0.15f) k / 0.15f * 0.8f else 0.8f * (1f - (k - 0.15f) / 0.85f)
+        drawCircle(if (i < 3) gold.copy(alpha = a) else green.copy(alpha = a), 1.6f * density, Offset(w * x, h * 0.36f - k * h * 0.2f))
+    }
+}
 
 /** A low sun with a breathing halo over two dune lines, in the top third. */
 private fun DrawScope.drawDusk(t: Float) {
@@ -156,7 +191,7 @@ fun rememberSongProgress(player: com.vikash.mp3player.playback.PlayerConnection,
     return st
 }
 
-private fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float, alpha: Float = 1f) {
+internal fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float, alpha: Float = 1f) {
     val fw = img.width / EARTH_FRAMES
     val f = ((t * turns * EARTH_FRAMES).toInt()) % EARTH_FRAMES
     val d = diam.toInt()
@@ -203,7 +238,7 @@ private fun ease(x: Float) = (x * x * (3 - 2 * x)).coerceIn(0f, 1f)
  * the back half before the planet and the front half after it, so the planet sits inside the ring.
  * With [split] the band is gold on the left and that colour on the right.
  */
-private fun DrawScope.drawOrbitRing(center: Offset, diam: Float, color: Color, tiltDeg: Float, front: Boolean, alpha: Float, split: Color? = null) {
+internal fun DrawScope.drawOrbitRing(center: Offset, diam: Float, color: Color, tiltDeg: Float, front: Boolean, alpha: Float, split: Color? = null) {
     if (alpha <= 0f) return
     val rw = diam * 1.62f
     val rh = diam * 0.37f

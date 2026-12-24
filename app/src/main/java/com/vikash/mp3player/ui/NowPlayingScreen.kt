@@ -210,7 +210,7 @@ fun NowPlayingScreen(
                 clip = k > 0f
             }
             .dragDownToClose(enabled = !showQueue, onClose = onClose)
-            .skinBackdrop(),
+            .skinBackdrop(story = true),
         color = skinScreenColor(),
         contentColor = MaterialTheme.colorScheme.onBackground,
     ) {

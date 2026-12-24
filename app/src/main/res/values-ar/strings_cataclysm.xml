@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">ترقية</string>
+    <string name="cataclysm_upgrade_desc">لديك Pro بالفعل، لذا تدفع الفرق فقط.</string>
+    <string name="cataclysm_upgrade_button">الترقية مقابل %1$s</string>
+    <string name="cataclysm_unlocked">تم فتح الخطة</string>
+    <string name="cataclysm_changed">إليك ما تغيّر</string>
+    <string name="cataclysm_item_screens">تغيّرت كل الشاشات</string>
+    <string name="cataclysm_item_screens_desc">الرئيسية وقوائم التشغيل والصوت والفيديو والإعدادات بمظهر وضع التصادم الآن</string>
+    <string name="cataclysm_item_story">قصة الأرض الحيّة</string>
+    <string name="cataclysm_item_story_desc">عالمان يتصادمان في قيد التشغيل مع كل أغنية</string>
+    <string name="cataclysm_item_battery">خفيف على البطارية</string>
+    <string name="cataclysm_item_battery_desc">تتوقف المؤثرات في وضع توفير البطارية</string>
+    <string name="cataclysm_enter">دخول</string>
+    <string name="cataclysm_skip">تخطٍّ</string>
+    <string name="tier_cataclysm_desc">كل مزايا Pro، مع مظهر وضع التصادم في كل شاشة وقصة الأرض الحيّة في قيد التشغيل</string>
+</resources>

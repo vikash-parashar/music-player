@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">అప్‌గ్రేడ్</string>
+    <string name="cataclysm_upgrade_desc">మీ దగ్గర ఇప్పటికే Pro ఉంది, కాబట్టి మిగిలిన మొత్తం మాత్రమే చెల్లించాలి.</string>
+    <string name="cataclysm_upgrade_button">%1$sకు అప్‌గ్రేడ్ చేయండి</string>
+    <string name="cataclysm_unlocked">ప్లాన్ అన్‌లాక్ అయింది</string>
+    <string name="cataclysm_changed">ఏం మారిందో ఇదిగో</string>
+    <string name="cataclysm_item_screens">ప్రతి స్క్రీన్ మారింది</string>
+    <string name="cataclysm_item_screens_desc">హోమ్, ప్లేలిస్ట్‌లు, ఆడియో, వీడియో, సెట్టింగ్‌లు ఇప్పుడు ఢీ మోడ్ లుక్‌లో</string>
+    <string name="cataclysm_item_story">భూమి లైవ్ కథ</string>
+    <string name="cataclysm_item_story_desc">ప్రతి పాటతో ఇప్పుడు ప్లే అవుతోందిలో రెండు ప్రపంచాలు ఢీకొంటాయి</string>
+    <string name="cataclysm_item_battery">బ్యాటరీపై తేలిక</string>
+    <string name="cataclysm_item_battery_desc">బ్యాటరీ సేవర్‌లో ఎఫెక్ట్‌లు ఆగుతాయి</string>
+    <string name="cataclysm_enter">లోపలికి</string>
+    <string name="cataclysm_skip">దాటవేయి</string>
+    <string name="tier_cataclysm_desc">పూర్తి Pro, దానితో పాటు ప్రతి స్క్రీన్‌పై ఢీ మోడ్ లుక్, ఇప్పుడు ప్లే అవుతోందిలో భూమి లైవ్ కథ</string>
+</resources>

@@ -427,15 +427,15 @@ fun skinTypography(skin: UiSkin, base: Typography): Typography? = when (skin) {
 
 /** Paints the look's screen background (gradient, dotted paper, or the plain theme colour). */
 @Composable
-fun Modifier.skinBackdrop(): Modifier {
+fun Modifier.skinBackdrop(story: Boolean = false): Modifier {
     val s = LocalSkin.current
     val bg = MaterialTheme.colorScheme.background
     val mood = if (s.skin in UiSkin.animated) rememberMoodClock() else null
-    val earths = if (s.skin == UiSkin.Collision) rememberMoodEarths() else null
+    val earths = if (s.skin == UiSkin.Collision && story) rememberMoodEarths() else null
     val song = LocalSongProgress.current
     return drawBehind {
         if (s.backdrop != null) drawRect(s.backdrop) else drawRect(bg)
-        if (mood != null) drawMoodEffect(s.skin, mood.value, earths, if (earths != null) song.value else SongProgress())
+        if (mood != null) drawMoodEffect(s.skin, mood.value, earths, if (earths != null) song.value else SongProgress(), story = story)
         // Glossy Jelly: soft candy bubbles floating behind everything.
         if (s.look == TactileLook.Jelly) {
             val a = if (s.dark) 0.16f else 0.55f

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Upgrade</string>
+    <string name="cataclysm_upgrade_desc">Du hast Pro schon, also zahlst du nur die Differenz.</string>
+    <string name="cataclysm_upgrade_button">Upgrade für %1$s</string>
+    <string name="cataclysm_unlocked">PLAN FREIGESCHALTET</string>
+    <string name="cataclysm_changed">Das ist neu</string>
+    <string name="cataclysm_item_screens">Jeder Bildschirm ist neu</string>
+    <string name="cataclysm_item_screens_desc">Start, Playlists, Audio, Video und Einstellungen im Kollisionsmodus-Look</string>
+    <string name="cataclysm_item_story">Live-Geschichte der Erde</string>
+    <string name="cataclysm_item_story_desc">Bei jedem Song prallen in Läuft gerade zwei Welten aufeinander</string>
+    <string name="cataclysm_item_battery">Schont den Akku</string>
+    <string name="cataclysm_item_battery_desc">Im Energiesparmodus pausieren die Effekte</string>
+    <string name="cataclysm_enter">Los geht’s</string>
+    <string name="cataclysm_skip">Überspringen</string>
+    <string name="tier_cataclysm_desc">Alles aus Pro, dazu der Kollisionsmodus-Look auf jedem Bildschirm und eine Live-Erdgeschichte in Läuft gerade</string>
+</resources>

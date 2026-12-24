@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">അപ്‌ഗ്രേഡ്</string>
+    <string name="cataclysm_upgrade_desc">നിങ്ങൾക്ക് ഇതിനകം Pro ഉണ്ട്, അതിനാൽ ബാക്കി തുക മാത്രം നൽകിയാൽ മതി.</string>
+    <string name="cataclysm_upgrade_button">%1$s-ന് അപ്‌ഗ്രേഡ് ചെയ്യുക</string>
+    <string name="cataclysm_unlocked">പ്ലാൻ അൺലോക്ക് ചെയ്തു</string>
+    <string name="cataclysm_changed">മാറിയത് ഇതാണ്</string>
+    <string name="cataclysm_item_screens">എല്ലാ സ്ക്രീനും മാറി</string>
+    <string name="cataclysm_item_screens_desc">ഹോം, പ്ലേലിസ്റ്റ്, ഓഡിയോ, വീഡിയോ, ക്രമീകരണങ്ങൾ ഇപ്പോൾ കൂട്ടിയിടി മോഡ് ലുക്കിൽ</string>
+    <string name="cataclysm_item_story">ഭൂമിയുടെ ലൈവ് കഥ</string>
+    <string name="cataclysm_item_story_desc">ഓരോ പാട്ടിലും ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു-ൽ രണ്ട് ലോകങ്ങൾ കൂട്ടിമുട്ടുന്നു</string>
+    <string name="cataclysm_item_battery">ബാറ്ററിക്ക് ഭാരമില്ല</string>
+    <string name="cataclysm_item_battery_desc">ബാറ്ററി സേവറിൽ ഇഫക്റ്റുകൾ നിൽക്കും</string>
+    <string name="cataclysm_enter">പ്രവേശിക്കുക</string>
+    <string name="cataclysm_skip">ഒഴിവാക്കുക</string>
+    <string name="tier_cataclysm_desc">മുഴുവൻ Pro, ഒപ്പം എല്ലാ സ്ക്രീനിലും കൂട്ടിയിടി മോഡ് ലുക്ക്, ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു-ൽ ഭൂമിയുടെ ലൈവ് കഥ</string>
+</resources>

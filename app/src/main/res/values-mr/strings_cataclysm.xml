@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">अपग्रेड</string>
+    <string name="cataclysm_upgrade_desc">तुमच्याकडे Pro आधीच आहे, त्यामुळे फक्त उरलेली रक्कम द्यायची आहे.</string>
+    <string name="cataclysm_upgrade_button">%1$s मध्ये अपग्रेड करा</string>
+    <string name="cataclysm_unlocked">प्लॅन अनलॉक झाला</string>
+    <string name="cataclysm_changed">हे बदलले आहे</string>
+    <string name="cataclysm_item_screens">प्रत्येक स्क्रीन बदलली</string>
+    <string name="cataclysm_item_screens_desc">होम, प्लेलिस्ट, ऑडिओ, व्हिडिओ आणि सेटिंग्ज आता टक्कर मोड लुकमध्ये</string>
+    <string name="cataclysm_item_story">पृथ्वीची लाइव्ह कथा</string>
+    <string name="cataclysm_item_story_desc">प्रत्येक गाण्यासोबत आता वाजत आहे मध्ये दोन जग टक्कर घेतात</string>
+    <string name="cataclysm_item_battery">बॅटरीवर हलके</string>
+    <string name="cataclysm_item_battery_desc">बॅटरी सेव्हरमध्ये इफेक्ट थांबतात</string>
+    <string name="cataclysm_enter">सुरू करा</string>
+    <string name="cataclysm_skip">वगळा</string>
+    <string name="tier_cataclysm_desc">संपूर्ण Pro, सोबत प्रत्येक स्क्रीनवर टक्कर मोड लुक आणि आता वाजत आहे मध्ये पृथ्वीची लाइव्ह कथा</string>
+</resources>
