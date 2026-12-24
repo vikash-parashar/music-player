@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">صحرائی شام</string>
+    <string name="skin_emerald">آہنی زمرد</string>
+    <string name="skin_collision">ٹکراؤ موڈ</string>
+</resources>

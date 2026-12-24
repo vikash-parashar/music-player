@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pro mood looks (2026-12-24): original names, no film titles or characters. -->
+<resources>
+    <string name="skin_dusk">Crepuscolo del deserto</string>
+    <string name="skin_emerald">Smeraldo di ferro</string>
+    <string name="skin_collision">Modalità collisione</string>
+</resources>

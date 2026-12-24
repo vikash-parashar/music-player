@@ -336,7 +336,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
 
     // Lite mode: the CDs stand still, so no frame loop runs while music plays.
     val discAngle: State<Float> = if (liteMode) remember { mutableFloatStateOf(0f) } else rememberDiscSpin(vm.player)
-    CompositionLocalProvider(com.vikash.mp3player.monetization.LocalListAds provides false, LocalMenuStyle provides menuStyle, LocalIsPlaying provides player.isPlaying, LocalDiscAngle provides discAngle, LocalStartRadio provides { s: Song -> vm.startRadio(s); vm.notify(context.getString(R.string.radio_started, s.title)) }) {
+    val songProgress = com.vikash.mp3player.ui.skin.rememberSongProgress(vm.player, com.vikash.mp3player.ui.skin.LocalSkin.current.skin == com.vikash.mp3player.data.UiSkin.Collision)
+    CompositionLocalProvider(com.vikash.mp3player.ui.skin.LocalSongProgress provides songProgress, com.vikash.mp3player.monetization.LocalListAds provides false, LocalMenuStyle provides menuStyle, LocalIsPlaying provides player.isPlaying, LocalDiscAngle provides discAngle, LocalStartRadio provides { s: Song -> vm.startRadio(s); vm.notify(context.getString(R.string.radio_started, s.title)) }) {
     Box(Modifier.fillMaxSize().skinBackdrop()) {
         Scaffold(
             containerColor = skinScreenColor(),
