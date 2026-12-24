@@ -318,6 +318,17 @@ def main():
             ("Video", r"^Video$"), ("Settings", r"^Settings$")]
     tab_pos = {}
     nodes = dump("main")
+    if not (find(nodes, r"^Home$", "desc") or find(nodes, r"^Home$")):
+        # 24 Dec - 6 Jan: the one-time Christmas / New Year greeting covers the app on first open.
+        # Close it the way a person would (Back), and check the app is underneath.
+        sleep(2)
+        screenshot("festival-greeting")
+        sh("input keyevent 4")
+        sleep(2)
+        nodes = dump("main")
+        ok = bool(find(nodes, r"^Home$", "desc") or find(nodes, r"^Home$"))
+        record("Launch", "Festival greeting closes with Back", "PASS" if ok else "FAIL",
+               "greeting was on screen" if ok else "app not visible after Back")
     for name, rx in tabs:
         n = find(nodes, rx, "desc") or find(nodes, rx)
         if n:
