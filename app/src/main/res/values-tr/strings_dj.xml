@@ -25,4 +25,11 @@
     <string name="dj_load_to">%1$s kaydına yükle</string>
     <string name="dj_card_title">DJ Modu</string>
     <string name="dj_card_sub">2–3 şarkıyı bir DJ gibi miksle: bas, ses, hız ve crossfader</string>
+    <string name="dj_rec">KAYIT</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Bir şarkının ritmi hâlâ okunuyor. Birazdan tekrar dene.</string>
+    <string name="dj_sync_too_far">Bu iki şarkının hızı eşleştirilemeyecek kadar farklı.</string>
+    <string name="dj_rec_failed">Kayıt kaydedilemedi.</string>
+    <string name="dj_rec_saved">Miks Music/Ampli DJ klasörüne kaydedildi</string>
+    <string name="dj_share">Paylaş</string>
 </resources>

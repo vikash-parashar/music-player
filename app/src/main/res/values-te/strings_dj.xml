@@ -24,4 +24,11 @@
     <string name="dj_load_to">డెక్ %1$s‌లో ఉంచండి</string>
     <string name="dj_card_title">DJ మోడ్</string>
     <string name="dj_card_sub">DJ లాగా 2–3 పాటలను కలపండి: బేస్, వాల్యూమ్, వేగం, క్రాస్‌ఫేడర్</string>
+    <string name="dj_rec">రికార్డ్</string>
+    <string name="dj_sync">సింక్</string>
+    <string name="dj_sync_no_bpm">ఒక పాట బీట్ ఇంకా చదువుతోంది. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి.</string>
+    <string name="dj_sync_too_far">ఈ రెండు పాటల వేగంలో చాలా తేడా ఉంది, సరిపోల్చలేము.</string>
+    <string name="dj_rec_failed">రికార్డింగ్‌ను సేవ్ చేయలేకపోయాం.</string>
+    <string name="dj_rec_saved">మిక్స్ Music/Ampli DJలో సేవ్ అయింది</string>
+    <string name="dj_share">షేర్ చేయండి</string>
 </resources>

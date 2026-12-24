@@ -8,11 +8,15 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
+import androidx.media3.common.audio.AudioProcessor
+import androidx.media3.common.audio.AudioProcessorChain
+import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor
 import androidx.media3.exoplayer.audio.TeeAudioProcessor
 import com.vikash.mp3player.data.Song
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +42,8 @@ data class DeckState(
     /** Hot cue points in ms (index 0..3), null = not set. */
     val cues: List<Long?> = listOf(null, null, null, null),
     val bpm: Float = 0f,
+    /** SYNC on: tempo and beats follow the other deck. */
+    val sync: Boolean = false,
 )
 
 /**
@@ -50,10 +56,17 @@ class DjDeck(context: Context, val id: Char) {
 
     private val meter = LevelSink()
 
+    /** Gain the speakers get right now (fader² × crossfader); read by the recorder off the main thread. */
+    @Volatile private var gainNow = 0f
+    @Volatile private var eqNow = Triple(0f, 0f, 0f)
+
+    /** Feeds the mix recorder with this deck's audio after the tempo change. */
+    val tap = MixRecorder.Tap(gain = { gainNow }, eqDb = { eqNow })
+
     val player: ExoPlayer = ExoPlayer.Builder(context, object : DefaultRenderersFactory(context) {
         override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
             DefaultAudioSink.Builder(context)
-                .setAudioProcessors(arrayOf(TeeAudioProcessor(meter)))
+                .setAudioProcessorChain(DeckChain(TeeAudioProcessor(meter), TeeAudioProcessor(tap)))
                 .build()
     })
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), false)
@@ -79,7 +92,11 @@ class DjDeck(context: Context, val id: Char) {
     init {
         player.addListener(object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                tap.playing = isPlaying
                 _state.value = _state.value.copy(playing = isPlaying)
+            }
+            override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
+                if (reason == Player.DISCONTINUITY_REASON_SEEK) tap.clear()
             }
             override fun onAudioSessionIdChanged(audioSessionId: Int) = attachEq(audioSessionId)
         })
@@ -98,8 +115,9 @@ class DjDeck(context: Context, val id: Char) {
     }
 
     private fun applyEq() {
-        val e = eq ?: return
         val s = _state.value
+        eqNow = Triple(s.hi, s.mid, s.low)
+        val e = eq ?: return
         val range = runCatching { e.bandLevelRange }.getOrNull() ?: return
         bandCentres.forEachIndexed { i, hz ->
             val db = when {
@@ -116,9 +134,11 @@ class DjDeck(context: Context, val id: Char) {
         val v = _state.value.volume
         // Squared fader feels natural to the ear; the crossfader gain is equal-power already.
         player.volume = (v * v * xfGain).coerceIn(0f, 1f)
+        gainNow = player.volume
     }
 
     fun load(song: Song, wave: Waveform?) {
+        tap.clear()
         player.setMediaItem(MediaItem.fromUri(song.uri))
         player.prepare()
         waveform = wave
@@ -141,11 +161,43 @@ class DjDeck(context: Context, val id: Char) {
 
     fun cue() { player.seekTo(0) }
 
+    /** Fader move by hand: SYNC lets go, like on a real deck. */
     fun setTempo(percent: Float) {
-        val p = percent.coerceIn(-10f, 10f)
-        player.playbackParameters = PlaybackParameters(1f + p / 100f)
-        _state.value = _state.value.copy(tempo = p)
+        _state.value = _state.value.copy(sync = false)
+        bend = 0f
+        applyTempo(percent)
     }
+
+    /** Tempo set by SYNC (keeps SYNC on). */
+    internal fun applyTempo(percent: Float) {
+        val p = percent.coerceIn(-MAX_TEMPO, MAX_TEMPO)
+        _state.value = _state.value.copy(tempo = p)
+        pushSpeed()
+    }
+
+    /** Small extra speed (percent) that SYNC uses to slide the beats into line; not shown on the fader. */
+    internal var bend = 0f
+        set(value) {
+            if (abs(value - field) < 0.05f) return
+            field = value
+            pushSpeed()
+        }
+
+    private var lastSpeed = 1f
+    private fun pushSpeed() {
+        val speed = 1f + (_state.value.tempo + bend) / 100f
+        if (abs(speed - lastSpeed) < 0.0004f) return
+        lastSpeed = speed
+        player.playbackParameters = PlaybackParameters(speed)
+    }
+
+    internal fun setSync(on: Boolean) {
+        _state.value = _state.value.copy(sync = on)
+        if (!on) bend = 0f
+    }
+
+    /** Playing speed right now, 1 = normal. */
+    val speed: Float get() = lastSpeed
 
     fun setVolume(v: Float) {
         _state.value = _state.value.copy(volume = v.coerceIn(0f, 1f))
@@ -187,6 +239,31 @@ class DjDeck(context: Context, val id: Char) {
         runCatching { eq?.release() }
         player.release()
     }
+
+    /**
+     * The usual chain (silence skip, then speed change) with our meter before it and the record
+     * tap after it, so the recording has the tempo the listener hears.
+     */
+    private class DeckChain(pre: AudioProcessor, post: AudioProcessor) : AudioProcessorChain {
+        private val silence = SilenceSkippingAudioProcessor()
+        private val sonic = SonicAudioProcessor()
+        private val all = arrayOf<AudioProcessor>(pre, silence, sonic, post)
+        override fun getAudioProcessors(): Array<AudioProcessor> = all
+        override fun applyPlaybackParameters(playbackParameters: PlaybackParameters): PlaybackParameters {
+            sonic.setSpeed(playbackParameters.speed)
+            sonic.setPitch(playbackParameters.pitch)
+            return playbackParameters
+        }
+        override fun applySkipSilenceEnabled(skipSilenceEnabled: Boolean): Boolean {
+            silence.setEnabled(skipSilenceEnabled)
+            return skipSilenceEnabled
+        }
+        override fun getMediaDuration(playoutDuration: Long): Long =
+            if (sonic.isActive) sonic.getMediaDuration(playoutDuration) else playoutDuration
+        override fun getSkippedOutputFrameCount(): Long = silence.skippedFrames
+    }
+
+    companion object { const val MAX_TEMPO = 10f }
 
     /** RMS of the decoded audio, smoothed, for the LED meter. */
     private class LevelSink : TeeAudioProcessor.AudioBufferSink {

@@ -25,4 +25,11 @@
     <string name="dj_load_to">ಡೆಕ್ %1$s ಗೆ ಲೋಡ್ ಮಾಡಿ</string>
     <string name="dj_card_title">DJ ಮೋಡ್</string>
     <string name="dj_card_sub">DJ ಯಂತೆ 2–3 ಹಾಡುಗಳನ್ನು ಮಿಕ್ಸ್ ಮಾಡಿ: ಬಾಸ್, ವಾಲ್ಯೂಮ್, ವೇಗ ಮತ್ತು ಕ್ರಾಸ್‌ಫೇಡರ್</string>
+    <string name="dj_rec">ರೆಕಾರ್ಡ್</string>
+    <string name="dj_sync">ಸಿಂಕ್</string>
+    <string name="dj_sync_no_bpm">ಒಂದು ಹಾಡಿನ ಬೀಟ್ ಇನ್ನೂ ಓದಲಾಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="dj_sync_too_far">ಈ ಎರಡು ಹಾಡುಗಳ ವೇಗದಲ್ಲಿ ತುಂಬಾ ವ್ಯತ್ಯಾಸವಿದೆ, ಹೊಂದಿಸಲು ಆಗದು.</string>
+    <string name="dj_rec_failed">ರೆಕಾರ್ಡಿಂಗ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="dj_rec_saved">ಮಿಕ್ಸ್ Music/Ampli DJ ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="dj_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
 </resources>

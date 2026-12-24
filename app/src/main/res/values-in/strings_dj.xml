@@ -25,4 +25,11 @@
     <string name="dj_load_to">Muat ke deck %1$s</string>
     <string name="dj_card_title">Mode DJ</string>
     <string name="dj_card_sub">Campur 2–3 lagu seperti DJ: bas, volume, kecepatan, dan crossfader</string>
+    <string name="dj_rec">REKAM</string>
+    <string name="dj_sync">SYNC</string>
+    <string name="dj_sync_no_bpm">Ketukan salah satu lagu masih dibaca. Coba lagi sebentar lagi.</string>
+    <string name="dj_sync_too_far">Kecepatan kedua lagu ini terlalu jauh untuk disamakan.</string>
+    <string name="dj_rec_failed">Rekaman tidak bisa disimpan.</string>
+    <string name="dj_rec_saved">Mix disimpan di Music/Ampli DJ</string>
+    <string name="dj_share">Bagikan</string>
 </resources>

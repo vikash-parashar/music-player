@@ -25,4 +25,11 @@
     <string name="dj_load_to">ડેક %1$s માં લોડ કરો</string>
     <string name="dj_card_title">DJ મોડ</string>
     <string name="dj_card_sub">DJ ની જેમ 2–3 ગીતો મિક્સ કરો: બાસ, અવાજ, ઝડપ અને ક્રૉસફેડર</string>
+    <string name="dj_rec">રેકોર્ડ</string>
+    <string name="dj_sync">સિંક</string>
+    <string name="dj_sync_no_bpm">એક ગીતનો બીટ હજુ વંચાઈ રહ્યો છે. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="dj_sync_too_far">આ બે ગીતોની ઝડપમાં ઘણો ફરક છે, મેળવી શકાય તેમ નથી.</string>
+    <string name="dj_rec_failed">રેકોર્ડિંગ સેવ થઈ શક્યું નથી.</string>
+    <string name="dj_rec_saved">મિક્સ Music/Ampli DJ માં સેવ થયું</string>
+    <string name="dj_share">શેર કરો</string>
 </resources>

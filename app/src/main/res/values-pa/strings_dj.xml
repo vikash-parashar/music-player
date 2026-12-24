@@ -25,4 +25,11 @@
     <string name="dj_load_to">ਡੈੱਕ %1$s ਵਿੱਚ ਲੋਡ ਕਰੋ</string>
     <string name="dj_card_title">DJ ਮੋਡ</string>
     <string name="dj_card_sub">DJ ਵਾਂਗ 2–3 ਗੀਤ ਮਿਕਸ ਕਰੋ: ਬਾਸ, ਆਵਾਜ਼, ਰਫ਼ਤਾਰ ਅਤੇ ਕ੍ਰੌਸਫ਼ੇਡਰ</string>
+    <string name="dj_rec">ਰਿਕਾਰਡ</string>
+    <string name="dj_sync">ਸਿੰਕ</string>
+    <string name="dj_sync_no_bpm">ਇੱਕ ਗੀਤ ਦੀ ਬੀਟ ਅਜੇ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="dj_sync_too_far">ਇਨ੍ਹਾਂ ਦੋ ਗੀਤਾਂ ਦੀ ਰਫ਼ਤਾਰ ਵਿੱਚ ਬਹੁਤ ਫ਼ਰਕ ਹੈ, ਮਿਲਾਏ ਨਹੀਂ ਜਾ ਸਕਦੇ।</string>
+    <string name="dj_rec_failed">ਰਿਕਾਰਡਿੰਗ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
+    <string name="dj_rec_saved">ਮਿਕਸ Music/Ampli DJ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ</string>
+    <string name="dj_share">ਸਾਂਝਾ ਕਰੋ</string>
 </resources>

@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,6 +29,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
@@ -87,6 +90,7 @@ internal object Dj {
     val Gold = Color(0xFFC9A96E)
     val Go = Color(0xFF7EF0B5)
     val Cue = Color(0xFFFFB85C)
+    val Rec = Color(0xFFFF3B47)
     fun color(d: DjDeck) = when (d.id) { 'A' -> A; 'B' -> B; else -> C }
 }
 
@@ -135,7 +139,64 @@ fun DjScreen(vm: DjViewModel, isPro: Boolean, onGetPro: () -> Unit, onBack: () -
         pickFor?.let { target ->
             SongPicker(vm, target, onPick = { deck, song -> vm.load(deck, song); pickFor = null }, onDismiss = { pickFor = null })
         }
+        SavedBanner(vm, Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(12.dp))
+        Notes(vm)
         if (!isPro) ProLock(onGetPro)
+    }
+}
+
+/** Short messages from SYNC / REC as toasts. */
+@Composable
+private fun Notes(vm: DjViewModel) {
+    val note by vm.note.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    LaunchedEffect(note) {
+        val n = note ?: return@LaunchedEffect
+        val res = when (n) {
+            DjViewModel.Note.NoBpm -> R.string.dj_sync_no_bpm
+            DjViewModel.Note.TooFar -> R.string.dj_sync_too_far
+            DjViewModel.Note.RecFailed -> R.string.dj_rec_failed
+        }
+        android.widget.Toast.makeText(context, res, android.widget.Toast.LENGTH_LONG).show()
+        vm.clearNote()
+    }
+}
+
+/** After REC stops: where the mix went, with Share. */
+@Composable
+private fun SavedBanner(vm: DjViewModel, modifier: Modifier) {
+    val saved by vm.saved.collectAsStateWithLifecycle()
+    val s = saved ?: return
+    val context = LocalContext.current
+    val shareTitle = stringResource(R.string.dj_share)
+    Row(
+        modifier.widthIn(max = 520.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
+            .background(Color(0xFF1A1520)).border(1.dp, Dj.Rec, RoundedCornerShape(16.dp))
+            .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(Modifier.size(10.dp).clip(CircleShape).background(Dj.Rec))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.dj_rec_saved), color = Dj.Ink, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(s.name, color = Dj.Mut, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (s.uri.scheme == "content") {
+            Text(
+                shareTitle, color = Dj.Ink, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(Dj.Rec.copy(alpha = 0.25f))
+                    .clickable {
+                        val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "audio/mp4"
+                            putExtra(android.content.Intent.EXTRA_STREAM, s.uri)
+                            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        runCatching { context.startActivity(android.content.Intent.createChooser(send, shareTitle)) }
+                    }
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+        }
+        IconButton(onClick = vm::closeSaved) { Icon(Icons.Filled.Close, null, tint = Dj.Mut) }
     }
 }
 
@@ -144,6 +205,7 @@ private fun TopBar(vm: DjViewModel, onBack: () -> Unit, onAddC: () -> Unit) {
     val auto by vm.autoMix.collectAsStateWithLifecycle()
     val deckC by vm.deckCOn.collectAsStateWithLifecycle()
     val secs by vm.mixSeconds.collectAsStateWithLifecycle()
+    val rec by vm.recSeconds.collectAsStateWithLifecycle()
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Dj.Ink) }
         Text(stringResource(R.string.dj_title), color = Dj.Ink, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1)
@@ -151,10 +213,49 @@ private fun TopBar(vm: DjViewModel, onBack: () -> Unit, onAddC: () -> Unit) {
             "PRO", color = Color(0xFF1A140C), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp,
             modifier = Modifier.background(Dj.Gold, RoundedCornerShape(5.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
         )
-        Spacer(Modifier.weight(1f))
+        // Chips scroll sideways when a narrow phone can't fit them all.
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) { TopChips(vm, rec, deckC, secs, auto, onAddC) }
+        }
+    }
+}
+
+@Composable
+private fun TopChips(vm: DjViewModel, rec: Int?, deckC: Boolean, secs: Int, auto: Boolean, onAddC: () -> Unit) {
+    RecChip(rec) { vm.toggleRec() }
+    run {
         Chip(stringResource(R.string.dj_deck_c), deckC, Dj.C, onAddC)
         Chip(stringResource(R.string.dj_mix_secs, secs), false, Dj.Ink) { vm.setMixSeconds(if (secs >= 16) 4 else secs + 4) }
         Chip(stringResource(R.string.dj_auto), auto, Dj.A) { vm.setAutoMix(!auto) }
+    }
+}
+
+/** REC: a red dot that blinks while recording, with the running time. */
+@Composable
+private fun RecChip(seconds: Int?, onClick: () -> Unit) {
+    val on = seconds != null
+    val t = if (on) frameClock() else 0L
+    val dot = if (on && (t / 500) % 2 == 0L) Dj.Rec else if (on) Dj.Rec.copy(alpha = 0.35f) else Dj.Rec.copy(alpha = 0.7f)
+    Row(
+        Modifier.clip(RoundedCornerShape(50))
+            .background(if (on) Dj.Rec.copy(alpha = 0.22f) else Color(0xFF0D0B10))
+            .border(1.dp, if (on) Dj.Rec else Dj.Edge, RoundedCornerShape(50))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
+        val label = stringResource(R.string.dj_rec)
+        Text(
+            if (seconds == null) label else "$label %d:%02d".format(seconds / 60, seconds % 60),
+            maxLines = 1, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = if (on) FontFamily.Monospace else null,
+            color = if (on) Color.White else Dj.Mut,
+        )
     }
 }
 
@@ -241,6 +342,7 @@ private fun DeckPanel(vm: DjViewModel, deck: DjDeck, land: Boolean, tempoLeft: B
                 Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { JogWheel(deck, st, k) }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     RoundKey(stringResource(R.string.dj_cue), Dj.Cue, false, Modifier.weight(1f)) { deck.cue() }
+                    SyncKey(st.sync, k, Modifier.weight(1f)) { vm.toggleSync(deck) }
                     PlayKey(st.playing, Modifier.weight(1f)) { vm.togglePlay(deck) }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -362,6 +464,18 @@ private fun RoundKey(text: String, color: Color, on: Boolean, modifier: Modifier
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = color, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, maxLines = 1) }
+}
+
+/** SYNC: lit in the deck colour while this deck follows the other one. */
+@Composable
+private fun SyncKey(on: Boolean, k: Color, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.height(40.dp).clip(RoundedCornerShape(50))
+            .background(if (on) Brush.verticalGradient(listOf(k, k.copy(alpha = 0.55f))) else Brush.verticalGradient(listOf(Color(0xFF2E2735), Color(0xFF141118))))
+            .border(1.dp, if (on) k else Color.Black, RoundedCornerShape(50))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(stringResource(R.string.dj_sync), color = if (on) Color(0xFF0B0A0D) else k, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, maxLines = 1) }
 }
 
 @Composable
