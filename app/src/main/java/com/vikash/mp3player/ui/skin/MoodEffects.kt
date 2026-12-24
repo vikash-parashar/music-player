@@ -427,7 +427,7 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
 private fun DrawScope.drawRomance(t: Float) {
     val w = size.width
     val h = size.height
-    val strip = w * 0.05f
+    val strip = w * 0.035f // narrow, so text inset 24dp keeps clear air from the film edge
     val hole = Color(0xFF4E382D).copy(alpha = 0.55f)
     drawRect(Color(0xFF1A110E).copy(alpha = 0.6f), Offset.Zero, androidx.compose.ui.geometry.Size(strip, h))
     drawRect(Color(0xFF1A110E).copy(alpha = 0.6f), Offset(w - strip, 0f), androidx.compose.ui.geometry.Size(strip, h))

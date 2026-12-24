@@ -1354,5 +1354,5 @@
         <item quantity="many">Бесплатный Pro закончится через %1$d дней</item>
         <item quantity="other">Бесплатный Pro закончится через %1$d дня</item>
     </plurals>
-    <string name="more_apps_joining">Госвакансии под вашу квалификацию и все даты. Скоро</string>
+    <string name="more_apps_joining">Госвакансии под вашу квалификацию и все даты.</string>
 </resources>

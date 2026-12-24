@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">Vuur</string>
     <string name="sleep_timer_min">%1$d min</string>
     <string name="sleep_no_timer">Geen timer</string>
-    <string name="more_apps_joining">Overheidsbanen waarvoor je in aanmerking komt, met elke datum bijgehouden. Binnenkort</string>
+    <string name="more_apps_joining">Overheidsbanen waarvoor je in aanmerking komt, met elke datum bijgehouden.</string>
     <string name="settings_title_big">Instellingen</string>
     <string name="settings_search_hint">Instellingen zoeken</string>
     <string name="settings_search_clear">Zoekopdracht wissen</string>

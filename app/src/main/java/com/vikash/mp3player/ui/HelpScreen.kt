@@ -187,6 +187,7 @@ private fun ReportForm(feedback: Feedback, kind: FeedbackKind, isPro: Boolean, o
         }
     }
     if (sending) LinearProgressIndicator(Modifier.fillMaxWidth())
+    Spacer(Modifier.height(8.dp))
     Button(
         enabled = !sending && title.trim().length >= 3 && body.isNotBlank(),
         onClick = {

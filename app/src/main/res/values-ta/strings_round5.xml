@@ -584,5 +584,5 @@
         <item quantity="one">இலவச Pro %1$d நாளில் முடியும்</item>
         <item quantity="other">இலவச Pro %1$d நாட்களில் முடியும்</item>
     </plurals>
-    <string name="more_apps_joining">உங்கள் தகுதிக்கேற்ற அரசு வேலைகள், ஒவ்வொரு தேதியும் கண்காணிப்பு. விரைவில்</string>
+    <string name="more_apps_joining">உங்கள் தகுதிக்கேற்ற அரசு வேலைகள், ஒவ்வொரு தேதியும் கண்காணிப்பு.</string>
 </resources>

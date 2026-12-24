@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">Api</string>
     <string name="sleep_timer_min">%1$d mnt</string>
     <string name="sleep_no_timer">Tanpa timer</string>
-    <string name="more_apps_joining">Lowongan pemerintah yang sesuai untuk Anda, dengan setiap tanggal terpantau. Segera hadir</string>
+    <string name="more_apps_joining">Lowongan pemerintah yang sesuai untuk Anda, dengan setiap tanggal terpantau.</string>
     <string name="settings_title_big">Setelan</string>
     <string name="settings_search_hint">Cari setelan</string>
     <string name="settings_search_clear">Hapus pencarian</string>

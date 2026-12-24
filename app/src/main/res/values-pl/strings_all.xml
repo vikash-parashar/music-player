@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">Ogień</string>
     <string name="sleep_timer_min">%1$d min</string>
     <string name="sleep_no_timer">Bez timera</string>
-    <string name="more_apps_joining">Praca w administracji, do której się kwalifikujesz, ze wszystkimi terminami. Wkrótce</string>
+    <string name="more_apps_joining">Praca w administracji, do której się kwalifikujesz, ze wszystkimi terminami.</string>
     <string name="settings_title_big">Ustawienia</string>
     <string name="settings_search_hint">Szukaj w ustawieniach</string>
     <string name="settings_search_clear">Wyczyść wyszukiwanie</string>

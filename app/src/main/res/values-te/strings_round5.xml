@@ -584,5 +584,5 @@
         <item quantity="one">ఉచిత Pro %1$d రోజులో ముగుస్తుంది</item>
         <item quantity="other">ఉచిత Pro %1$d రోజుల్లో ముగుస్తుంది</item>
     </plurals>
-    <string name="more_apps_joining">మీ అర్హతకు తగ్గ ప్రభుత్వ ఉద్యోగాలు, ప్రతి తేదీ ట్రాక్. త్వరలో</string>
+    <string name="more_apps_joining">మీ అర్హతకు తగ్గ ప్రభుత్వ ఉద్యోగాలు, ప్రతి తేదీ ట్రాక్.</string>
 </resources>

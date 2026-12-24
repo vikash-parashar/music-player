@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">Fuoco</string>
     <string name="sleep_timer_min">%1$d min</string>
     <string name="sleep_no_timer">Nessun timer</string>
-    <string name="more_apps_joining">I concorsi pubblici per cui hai i requisiti, con ogni data monitorata. In arrivo</string>
+    <string name="more_apps_joining">I concorsi pubblici per cui hai i requisiti, con ogni data monitorata.</string>
     <string name="settings_title_big">Impostazioni</string>
     <string name="settings_search_hint">Cerca nelle impostazioni</string>
     <string name="settings_search_clear">Cancella ricerca</string>

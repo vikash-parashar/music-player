@@ -584,5 +584,5 @@
         <item quantity="one">मोफत Pro %1$d दिवसात संपेल</item>
         <item quantity="other">मोफत Pro %1$d दिवसांत संपेल</item>
     </plurals>
-    <string name="more_apps_joining">तुमच्या पात्रतेच्या सरकारी नोकऱ्या, प्रत्येक तारीख ट्रॅक. लवकरच येत आहे</string>
+    <string name="more_apps_joining">तुमच्या पात्रतेच्या सरकारी नोकऱ्या, प्रत्येक तारीख ट्रॅक.</string>
 </resources>
