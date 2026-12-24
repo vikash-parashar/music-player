@@ -63,7 +63,7 @@ private fun motionOff(ctx: Context): Boolean {
 }
 
 /** Two rotating Earth strips (36 frames of 160 px, from NASA Blue/Black Marble) for Collision Mode. */
-class MoodEarths(val gold: ImageBitmap, val green: ImageBitmap, val goldPiece: ImageBitmap, val greenPiece: ImageBitmap)
+class MoodEarths(val gold: ImageBitmap, val green: ImageBitmap, val goldPiece: ImageBitmap, val greenPiece: ImageBitmap, val goldSmoke: ImageBitmap, val greenSmoke: ImageBitmap)
 
 @Composable
 fun rememberMoodEarths(): MoodEarths {
@@ -71,7 +71,9 @@ fun rememberMoodEarths(): MoodEarths {
     val green = ImageBitmap.imageResource(R.drawable.mood_earth_green)
     val goldPiece = ImageBitmap.imageResource(R.drawable.mood_earth_gold_piece)
     val greenPiece = ImageBitmap.imageResource(R.drawable.mood_earth_green_piece)
-    return remember(gold, green, goldPiece, greenPiece) { MoodEarths(gold, green, goldPiece, greenPiece) }
+    val goldSmoke = ImageBitmap.imageResource(R.drawable.mood_smoke_gold)
+    val greenSmoke = ImageBitmap.imageResource(R.drawable.mood_smoke_green)
+    return remember(gold, green, goldPiece, greenPiece, goldSmoke, greenSmoke) { MoodEarths(gold, green, goldPiece, greenPiece, goldSmoke, greenSmoke) }
 }
 
 private const val EARTH_FRAMES = 36
@@ -154,13 +156,13 @@ fun rememberSongProgress(player: com.vikash.mp3player.playback.PlayerConnection,
     return st
 }
 
-private fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float) {
+private fun DrawScope.drawEarth(img: ImageBitmap, t: Float, turns: Int, center: Offset, diam: Float, alpha: Float = 1f) {
     val fw = img.width / EARTH_FRAMES
     val f = ((t * turns * EARTH_FRAMES).toInt()) % EARTH_FRAMES
     val d = diam.toInt()
     drawImage(
         img, srcOffset = IntOffset(f * fw, 0), srcSize = IntSize(fw, img.height),
-        dstOffset = IntOffset((center.x - d / 2f).toInt(), (center.y - d / 2f).toInt()), dstSize = IntSize(d, d),
+        dstOffset = IntOffset((center.x - d / 2f).toInt(), (center.y - d / 2f).toInt()), dstSize = IntSize(d, d), alpha = alpha,
     )
 }
 
@@ -288,7 +290,22 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
     var y = (t * 12 % 1f) * step
     while (y < h) { drawLine(green.copy(alpha = 0.07f), Offset(w * 0.5f, y), Offset(w, y), strokeWidth = 2f); y += step }
 
-    val approach = ease(span(p, 0f, hitP))
+    // Opening: gold smoke from the left and green from the right push against each other, like two
+    // powers fighting; the Earths rise out of it. The smoke stays as a faint haze and flares at impact.
+    val smokeEnd = if (dur > 0) minOf(0.14f, hitP * 0.3f) else 0f
+    if (earths != null) {
+        val clash = if (dur > 0) 1f - ease(span(p, smokeEnd * 0.8f, smokeEnd * 1.3f)) else 0f
+        val flare = if (dur > 0) (1f - kotlin.math.abs(p - hitP) / 0.05f).coerceIn(0f, 1f) else 0f
+        val strength = 0.3f + 0.7f * maxOf(clash, flare)
+        val enter = if (dur > 0) ease(span(p, 0f, smokeEnd * 0.3f)) else 1f
+        val fight = w * 0.08f * wave(t, 5) * clash
+        val reach = w * (0.15f + 0.2f * maxOf(clash, flare))
+        val sw = (w * 1.1f).toInt(); val sh = (h * 1.25f).toInt()
+        drawImage(earths.goldSmoke, dstOffset = IntOffset((-w * 0.55f + reach * enter + fight).toInt(), (-h * 0.1f).toInt()), dstSize = IntSize(sw, sh), alpha = strength * enter)
+        drawImage(earths.greenSmoke, dstOffset = IntOffset((w * 0.45f - reach * enter + fight).toInt(), (-h * 0.1f).toInt()), dstSize = IntSize(sw, sh), alpha = strength * enter)
+    }
+    val rise = if (dur > 0) ease(span(p, smokeEnd * 0.6f, smokeEnd)) else 1f
+    val approach = ease(span(p, smokeEnd, hitP))
     val apart = w * 0.36f
     val near = diam * 0.33f
     val gap = apart + (near - apart) * approach
@@ -296,9 +313,9 @@ private fun DrawScope.drawCollision(t: Float, earths: MoodEarths?, song: SongPro
     val right = Offset(centre.x + gap, centre.y)
 
     if (p < hitP || dur <= 0) {
-        if (earths != null) {
-            drawEarth(earths.gold, t, 4, left, diam)
-            drawEarth(earths.green, t, 3, right, diam)
+        if (earths != null && rise > 0f) {
+            drawEarth(earths.gold, t, 4, left, diam * (0.6f + 0.4f * rise), rise)
+            drawEarth(earths.green, t, 3, right, diam * (0.6f + 0.4f * rise), rise)
         } else {
             drawCircle(gold.copy(alpha = 0.35f), diam / 2.4f, left, style = Stroke(2f))
             drawCircle(green.copy(alpha = 0.40f), diam / 2.4f, right, style = Stroke(2f))

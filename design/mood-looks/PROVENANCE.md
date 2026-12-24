@@ -12,3 +12,5 @@ Run: `python3 render_earth.py <folder with earth-blue-marble.jpg and earth-night
 
 `mood_earth_gold_piece.webp` / `mood_earth_green_piece.webp`: one front-lit Earth each (160 px), cut into the
 50 pieces per planet that Collision Mode shatters and re-assembles. Rendered by `render_pieces.py <src> <out> 160`.
+
+`mood_smoke_gold.webp` / `mood_smoke_green.webp`: procedural smoke (fractal noise, no outside images), made by `render_smoke.py <out> 480 280`.
