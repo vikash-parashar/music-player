@@ -384,7 +384,7 @@ def chip(key, wait=3.0):
         a, b = (0.85, 0.2) if i < 5 else (0.2, 0.85)
         q.sh(f"input swipe {int(q.W * a)} {y} {int(q.W * b)} {y} 300")
         q.sleep(0.8)
-    log(f"chip not found {key}")
+    log_screen(f"chip not found {key}")
     return None
 
 
@@ -842,9 +842,10 @@ def styles(part):
     steps.append(("key colours", key_colours))
 
     # Now Playing pictures, picked from the Style sheet on Now Playing.
-    pstyles = option_keys(["ui/PlayerStylePicker.kt", "ui/PlayerStyles.kt", "data/PlayerStyle.kt"], "pstyle_",
+    pstyles = option_keys(["ui/PlayerStylePicker.kt"], "pstyle_",
                           exclude=("pstyle_title", "pstyle_desc", "pstyle_free", "pstyle_try", "pstyle_pro", "pstyle_chip",
-                                   "pstyle_more", "pstyle_locked", "pstyle_new"))
+                                   "pstyle_more", "pstyle_locked", "pstyle_new", "pstyle_preview_badge", "pstyle_locked_title",
+                                   "pstyle_locked_body", "pstyle_unlock", "pstyle_back_record"))
 
     def player_styles(is_night):
         tag = " (night)" if is_night else ""
@@ -871,8 +872,7 @@ def styles(part):
                 ("player styles night", lambda: player_styles(True)), ("night off 2", lambda: night(False))]
 
     # Visualisers: every style the full-screen visualiser offers.
-    vkeys = option_keys(["ui/VisualizerScreen.kt", "ui/visualizers/*.kt"], "viz_",
-                        exclude=("viz_title", "viz_desc", "viz_free", "viz_pro", "viz_try", "viz_lite"))
+    vkeys = option_keys(["ui/visualizers/VizCatalog.kt"], "viz_")
 
     def visualisers():
         section[0] = "Visualisers"
