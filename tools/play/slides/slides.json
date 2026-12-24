@@ -3,17 +3,22 @@
   "id": "hero",
   "shots": [
    "now-playing",
-   "player-styles",
-   "night-now-playing"
+   "np-style-record",
+   "np-style-chrome"
   ],
   "en": {
    "title": "Your music.<br><em>No internet needed.</em>",
-   "sub": "Cassette, record and car player styles. No account needed."
+   "sub": "Ampli Tape, Record, Aura and 10 more player styles. No account."
   },
   "hi": {
    "title": "आपका संगीत,<br><em>बिना इंटरनेट</em>",
-   "sub": "कैसेट, रिकॉर्ड और कार प्लेयर शैलियाँ। कोई खाता नहीं।"
-  }
+   "sub": "Ampli Tape, Record, Aura और 10 और प्लेयर शैलियाँ। कोई खाता नहीं।"
+  },
+  "shots_hi": [
+   "now-playing",
+   "player-styles",
+   "look-siren-now-playing"
+  ]
  },
  {
   "id": "library",
@@ -55,16 +60,16 @@
  {
   "id": "dj",
   "shots": [
-   "dj-loaded"
+   "dj-recording"
   ],
   "pro": true,
   "en": {
    "title": "<em>DJ Mode</em>",
-   "sub": "Mix 2 or 3 songs with a crossfader"
+   "sub": "Crossfader, beat SYNC, record your mix"
   },
   "hi": {
    "title": "<em>DJ मोड</em>",
-   "sub": "2 या 3 गाने क्रॉसफ़ेडर से मिलाएँ"
+   "sub": "क्रॉसफ़ेडर, बीट SYNC, अपना मिक्स रिकॉर्ड करें"
   }
  },
  {
@@ -101,36 +106,36 @@
   "shots": [
    "car-mode",
    "lyrics",
-   "visualizer"
+   "viz-neon-sun"
   ],
   "en": {
    "title": "Drive, sing, <em>watch it move</em>",
-   "sub": "Car mode, synced lyrics, visualizer, Android Auto"
+   "sub": "Car mode, synced lyrics, 30 visualizers, Android Auto"
   },
   "hi": {
    "title": "चलाएँ, गाएँ, <em>झूमें</em>",
-   "sub": "कार मोड, साथ चलते बोल, विज़ुअलाइज़र, Android Auto"
+   "sub": "कार मोड, साथ चलते बोल, 30 विज़ुअलाइज़र, Android Auto"
   },
   "shots_hi": [
    "car-mode",
    "lyrics",
-   "settings-playback"
+   "viz-neon-sun"
   ]
  },
  {
   "id": "more",
   "shots": [
-   "language-picker",
-   "videos",
-   "settings-sleep-sounds"
+   "look-siren-now-playing",
+   "look-siren-home",
+   "language-picker"
   ],
   "en": {
-   "title": "30 languages <em>and much more</em>",
-   "sub": "Video player, sleep sounds, vault, Wi-Fi transfer"
+   "title": "New looks, <em>30 languages</em>",
+   "sub": "Siren Night and 4 more animated Pro looks"
   },
   "hi": {
-   "title": "30 भाषाएँ <em>और बहुत कुछ</em>",
-   "sub": "वीडियो प्लेयर, नींद की ध्वनियाँ, तिजोरी, वाई-फ़ाई ट्रांसफ़र"
+   "title": "नए रूप, <em>30 भाषाएँ</em>",
+   "sub": "Siren Night और 4 और चलते-फिरते Pro रूप"
   }
  }
 ]
