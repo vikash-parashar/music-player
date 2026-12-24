@@ -8,8 +8,9 @@ Each shard is one CI job so the set fits in the time limit:
   screens-day    every screen, sheet, dialog and settings page (English, day)
   screens-night  the same at night
   screens-hi     the main screens in Hindi
-  looks-day      every app look (skin) on Home, Audio, Now Playing and Settings, by day
-  looks-night    the same at night
+  looks-day-1..4   every app look (skin, a quarter each) on its main screens, by day
+  looks-night-1..4 the same at night
+  styles-colours   colour themes by day and night
   styles         colour themes, button colours, bottom bars, seek bars, song menu styles,
                  lock screen covers, background
   styles-np      Now Playing styles (day and night) and visualisers
@@ -683,26 +684,56 @@ def set_skin(key):
 
 
 def look_shots(key, tag):
+    """The screens where a look shows most: Home, Audio, song menu, Now Playing (+ lyrics),
+    Settings home, Look page, Sound page and Help page (forms)."""
     name = S(key)
     tab("nav_home")
-    q.scroll_top(4)
     shot(f"{key}-home", f"{name}: Home{tag}", live=True)
     tab("nav_audio")
     q.scroll_top(4)
     shot(f"{key}-audio", f"{name}: Audio{tag}")
+    n = find("^Chai at Dawn$")
+    if n:
+        more = [x for x in q.dump() if x.desc and abs(x.cy - n.cy) < 60 and x.cx > q.W * 0.8]
+        if more:
+            q.tap_node(more[0])
+            q.sleep(2)
+            shot(f"{key}-menu", f"{name}: song menu{tag}")
+            q.back()
     if open_now_playing():
         q.sleep(2)
         shot(f"{key}-np", f"{name}: Now Playing{tag}", live=True)
+        if chip("lyrics_title"):
+            shot(f"{key}-lyrics", f"{name}: Lyrics{tag}")
+            q.back()
+        if chip("settings_equalizer"):
+            shot(f"{key}-eq", f"{name}: Equalizer{tag}")
+            q.back()
         pause()
-        close_now_playing()
+        if find(rx("player_close"), "desc"):
+            close_now_playing()
     settings_hub()
     shot(f"{key}-settings", f"{name}: Settings{tag}")
+    q.swipe_up(0.45)
+    q.sleep(1)
+    shot(f"{key}-settings-2", f"{name}: Settings, lower{tag}", skip_same=True)
+    if more_looks():
+        shot(f"{key}-look", f"{name}: Look & feel{tag}")
+        q.find_scrolling(rx("skin_card_title", True), 8)
+        shot(f"{key}-look-2", f"{name}: App style picker{tag}")
+    if group("sg_sound"):
+        shot(f"{key}-sound", f"{name}: Sound settings{tag}")
+    if group("sg_more"):
+        q.swipe_up(0.4)
+        q.sleep(1)
+        shot(f"{key}-more", f"{name}: More from Ampli{tag}")
 
 
-def looks(is_night):
+def looks(is_night, part, parts=4):
     tag = " (night)" if is_night else " (day)"
+    mine = SKINS[part - 1::parts]
     steps = []
-    for key in SKINS:
+    for key in mine:
         def fn(key=key):
             section[0] = f"Look: {S(key)}"
             if set_skin(key):
@@ -733,7 +764,6 @@ def styles(part):
 
     def shoot_home(key):
         tab("nav_home")
-        q.scroll_top(4)
         shot(f"home-{key}", S(key), live=True)
 
     def shoot_home_np(key):
@@ -777,10 +807,14 @@ def styles(part):
         home()
 
     colours = option_keys(["ui/SettingsProCards.kt"], "color_profile_")
+    main_steps = steps
+    steps = []
     dimension("Colour themes (day)", colours, shoot_home_np, "prolook_colors", reset="color_profile_ampli")
     steps.append(("night on", lambda: night(True)))
     dimension("Colour themes (night)", colours, shoot_home, "prolook_colors", reset="color_profile_ampli")
     steps.append(("night off", lambda: night(False)))
+    colour_steps = steps
+    steps = main_steps
 
     bars = option_keys(["data/NavStyle.kt"], "navstyle_", exclude=("navstyle_title", "navstyle_desc"))
     dimension("Bottom bar styles", bars, shoot_home, "navstyle_title", reset=bars[0] if bars else None)
@@ -866,7 +900,7 @@ def styles(part):
                 shoot_home_np(key)
     steps.append(("backdrops", backdrops))
     del skin_names
-    return np_steps if part == "np" else steps
+    return {"np": np_steps, "colours": colour_steps}.get(part, steps)
 
 
 # ---------------------------------------------------------------- setup
@@ -938,15 +972,18 @@ def main():
         plan = all_screens("(night)")
     elif SHARD == "screens-hi":
         plan = main_screens("(हिंदी)")
-    elif SHARD == "looks-day":
-        plan = looks(False)
-    elif SHARD == "looks-night":
-        night(True)
-        plan = looks(True)
+    elif SHARD.startswith("looks-"):
+        # looks-day-1..4, looks-night-1..4: a quarter of the looks each.
+        is_night = "night" in SHARD
+        if is_night:
+            night(True)
+        plan = looks(is_night, int(SHARD.rsplit("-", 1)[1]))
     elif SHARD == "styles":
         plan = styles("main")
     elif SHARD == "styles-np":
         plan = styles("np")
+    elif SHARD == "styles-colours":
+        plan = styles("colours")
     else:
         raise SystemExit(f"unknown shard {SHARD}")
     only = os.environ.get("GALLERY_ONLY", "")

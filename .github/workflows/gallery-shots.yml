@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [screens-day, screens-night, screens-hi, looks-day, looks-night, styles, styles-np]
+        shard: [screens-day, screens-night, screens-hi, looks-day-1, looks-day-2, looks-day-3, looks-day-4, looks-night-1, looks-night-2, looks-night-3, looks-night-4, styles, styles-colours, styles-np]
     steps:
       - uses: actions/checkout@v4
 
