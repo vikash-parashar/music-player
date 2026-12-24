@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">Geluidskwaliteit</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">Bedrade koptelefoon</string>
+    <string name="out_speaker">Telefoonluidspreker</string>
+    <string name="lossless_badge_switch">Lossless-badge</string>
+    <string name="lossless_badge_desc">Markeert FLAC-, WAV- en ALAC-nummers. Lossless bestanden spelen altijd op volle kwaliteit, gratis.</string>
+    <string name="lossless_bt_note">Bluetooth comprimeert het geluid op weg naar je oordopjes, ook bij lossless bestanden. Gebruik voor volle kwaliteit een bedrade koptelefoon of een USB-DAC.</string>
+    <string name="lossless_bt_short">Bluetooth comprimeert dit geluid. Gebruik bedraad of USB voor volle kwaliteit.</string>
+    <string name="badge_lossless">LOSSLESS</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">Lossless</string>
+    <string name="library_lossless_empty">Nog geen FLAC-, WAV- of AIFF-nummers op deze telefoon.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">جودة الصوت</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">سماعات سلكية</string>
+    <string name="out_speaker">مكبّر صوت الهاتف</string>
+    <string name="lossless_badge_switch">شارة بلا فقدان</string>
+    <string name="lossless_badge_desc">تميّز أغاني FLAC وWAV وALAC. الملفات بلا فقدان تُشغَّل دائماً بجودة كاملة، مجاناً.</string>
+    <string name="lossless_bt_note">يضغط Bluetooth الصوت في طريقه إلى سماعاتك، حتى للملفات بلا فقدان. للجودة الكاملة استخدم سماعات سلكية أو USB DAC.</string>
+    <string name="lossless_bt_short">يضغط Bluetooth هذا الصوت. استخدم السلكي أو USB للجودة الكاملة.</string>
+    <string name="badge_lossless">بلا فقدان</string>
+    <string name="badge_hires">دقة عالية</string>
+    <string name="badge_hires_bit_perfect">دقة عالية · مطابقة للبت</string>
+    <string name="library_lossless">بلا فقدان</string>
+    <string name="library_lossless_empty">لا توجد أغاني FLAC أو WAV أو AIFF على هذا الهاتف بعد.</string>
+</resources>
