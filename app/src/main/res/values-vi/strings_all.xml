@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">Lửa</string>
     <string name="sleep_timer_min">%1$d phút</string>
     <string name="sleep_no_timer">Không hẹn giờ</string>
-    <string name="more_apps_joining">Việc làm nhà nước phù hợp với bạn, theo dõi mọi mốc ngày. Sắp ra mắt</string>
+    <string name="more_apps_joining">Việc làm nhà nước phù hợp với bạn, theo dõi mọi mốc ngày.</string>
     <string name="settings_title_big">Cài đặt</string>
     <string name="settings_search_hint">Tìm cài đặt</string>
     <string name="settings_search_clear">Xóa tìm kiếm</string>

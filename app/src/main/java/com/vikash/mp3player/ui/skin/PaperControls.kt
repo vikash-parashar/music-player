@@ -85,7 +85,9 @@ internal fun Modifier.emboss(shape: Shape, face: Brush, down: Float, glow: Color
     // Each look tints the ring its own way: an LED glow at night, a coloured bezel on metal,
     // a frosted halo on glass, soft clay, or a print-like ring on the retro keys.
     val (red, green0) = ringColors(s.look)
-    val ringFill = lerp(red, green0, green)
+    // The accent key (play/pause) wears a ring of its own colour; red/green round an orange or
+    // yellow key clashed (owner, 2026-12-24 screenshots).
+    val ringFill = if (glow.alpha > 0f) glow.copy(alpha = 0.6f) else lerp(red, green0, green)
     val glowRing = s.look == TactileLook.Led
     val keysEdge = s.look == TactileLook.Keys
     // Press motion per look: jelly squish, bubble squash, arcade drop, sticker slide onto its shadow.

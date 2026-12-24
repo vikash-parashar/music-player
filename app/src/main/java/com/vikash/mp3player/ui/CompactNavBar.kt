@@ -35,7 +35,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -146,13 +145,15 @@ fun CompactNavBar(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit) {
                 val r = size.minDimension / 2
                 drawCircle(Brush.sweepGradient(listOf(Rose, Orange, Rose)))
                 drawCircle(Gold, r - 0.75.dp.toPx(), style = Stroke(1.5.dp.toPx()))
-                // Hub spokes, like a cassette reel.
-                val hub = 9.dp.toPx()
-                for (k in 0 until 6) drawArc(
-                    Tape, startAngle = k * 60f, sweepAngle = 20f, useCenter = true,
-                    topLeft = Offset(center.x - hub, center.y - hub),
-                    size = androidx.compose.ui.geometry.Size(hub * 2, hub * 2),
-                )
+                // A clean dark hub for the tab icon, with six small teeth on the ring so the spin
+                // still shows. (Spokes used to run under the icon and broke it up, 2026-12-24.)
+                val hub = r - 6.dp.toPx()
+                drawCircle(Tape, hub)
+                for (k in 0 until 6) {
+                    val a = Math.toRadians(k * 60.0)
+                    val mid = (hub + r) / 2
+                    drawCircle(Tape.copy(alpha = 0.55f), 1.6.dp.toPx(), center + Offset((mid * kotlin.math.cos(a)).toFloat(), (mid * kotlin.math.sin(a)).toFloat()))
+                }
             }
 
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
@@ -167,7 +168,7 @@ fun CompactNavBar(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit) {
                     ) {
                         Icon(
                             if (on) tab.selectedIcon else tab.icon, null, tint = tint,
-                            modifier = Modifier.size(22.dp).scale(if (on) 0.72f else 1f),
+                            modifier = Modifier.size(if (on) 20.dp else 22.dp),
                         )
                     }
                 }

@@ -584,5 +584,5 @@
         <item quantity="one">ফ্রি Pro %1$d দিনে শেষ হবে</item>
         <item quantity="other">ফ্রি Pro %1$d দিনে শেষ হবে</item>
     </plurals>
-    <string name="more_apps_joining">আপনার যোগ্যতার সরকারি চাকরি, প্রতিটি তারিখ ট্র্যাক। শীঘ্রই আসছে</string>
+    <string name="more_apps_joining">আপনার যোগ্যতার সরকারি চাকরি, প্রতিটি তারিখ ট্র্যাক।</string>
 </resources>

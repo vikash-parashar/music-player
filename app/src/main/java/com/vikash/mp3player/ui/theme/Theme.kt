@@ -23,6 +23,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 
 /** Ampli brand colors, taken from the logo gradient. */
@@ -208,7 +209,7 @@ private fun palette(profile: ColorProfile): Palette? = when (profile) {
 
 /** The swatch shown in Settings: the profile's accent and day background. */
 fun profileSwatch(profile: ColorProfile): Pair<Color, Color> =
-    palette(profile)?.let { it.dayAccent to it.dayBg } ?: (Lux.Ink to Color(0xFFF7F4F0))
+    palette(profile)?.let { it.dayAccent to it.dayBg } ?: (Ampli.Rose to Color(0xFFF7F4F0)) // "Ampli rose" shows rose, not black
 
 private val AmpliTypography = Typography().run {
     copy(
@@ -265,11 +266,31 @@ fun Mp3PlayerTheme(
         spec = spec.copy(tactileAccent = if (keyColor == KeyColor.Black && spec.dark) c else key, onTactileAccent = Color.White)
     }
     val shapes = skinShapes(skin)
+    // Status/nav bar icons follow the look, not the phone's day/night setting: a light look on a
+    // phone in dark mode drew white clock/battery icons on a light background (owner, 2026-12-24).
+    val lightBars = scheme.background.luminance() > 0.5f
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) {
+        // Keyed on the colour, so screens that set their own bar colour (Import) aren't undone.
+        androidx.compose.runtime.LaunchedEffect(lightBars) {
+            val window = (view.context as? android.app.Activity)?.window ?: return@LaunchedEffect
+            val ctl = androidx.core.view.WindowCompat.getInsetsController(window, view)
+            ctl.isAppearanceLightStatusBars = lightBars
+            ctl.isAppearanceLightNavigationBars = lightBars
+        }
+    }
     MaterialTheme(
         colorScheme = scheme,
         typography = skinTypography(skin, AmpliTypography) ?: AmpliTypography,
         shapes = shapes ?: MaterialTheme.shapes,
     ) {
-        CompositionLocalProvider(LocalSkin provides spec, content = content)
+        // Pro looks paint their own backdrop, so screens sit on a transparent Scaffold/Surface, and
+        // Compose then takes text colour from LocalContentColor, which defaults to black. Give it the
+        // look's own ink so titles stay readable on dark looks (owner, 2026-12-24: black "Look & feel").
+        CompositionLocalProvider(
+            LocalSkin provides spec,
+            androidx.compose.material3.LocalContentColor provides scheme.onBackground,
+            content = content,
+        )
     }
 }

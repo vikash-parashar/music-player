@@ -341,6 +341,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     Box(Modifier.fillMaxSize().skinBackdrop()) {
         Scaffold(
             containerColor = skinScreenColor(),
+            // Transparent container: name the text colour, or it falls back to black on dark looks.
+            contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
             topBar = { BrandHeader(showAdFreePill = !adFree, onAdFreeClick = openPro, onRecognize = { showRecognize = true }, onHelp = { showHelp = true }) },
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
@@ -372,7 +374,6 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                     }
                     when (navStyle) {
                         com.vikash.mp3player.data.NavStyle.Dock -> PlayerDock(navTabs, tab, pickTab, hasPlayer = player.current != null) { mini(true) }
-                        com.vikash.mp3player.data.NavStyle.Cassette -> { mini(false); CompactNavBar(tabs = navTabs, selected = tab, onSelect = pickTab) }
                         com.vikash.mp3player.data.NavStyle.Tiles -> { mini(false); TilesNavBar(navTabs, tab, pickTab) }
                         com.vikash.mp3player.data.NavStyle.Center -> { mini(false); CenterNavBar(navTabs, tab, pickTab) }
                     }

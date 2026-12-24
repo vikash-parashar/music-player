@@ -1291,5 +1291,5 @@
     <plurals name="trial_ending_title">
         <item quantity="other">免費 Pro 將在 %1$d 天后結束</item>
     </plurals>
-    <string name="more_apps_joining">符合你條件的政府職位，所有日期一目瞭然。即將推出</string>
+    <string name="more_apps_joining">符合你條件的政府職位，所有日期一目瞭然。</string>
 </resources>

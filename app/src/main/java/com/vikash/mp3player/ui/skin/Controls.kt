@@ -103,16 +103,22 @@ fun SkinCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
 // ---------- push buttons ----------
 
 /**
- * Studio key: a flat face sitting on a thin darker ledge. Pressing pushes the face 3dp down onto
- * the ledge (the ledge disappears), so the press reads like a real button without any 3D shading.
+ * Studio key: a flat face with a thin, even rim of the darker ledge colour on every side. Pressing
+ * shrinks it a touch and the rim fades. (Until 2026-12-24 the ledge sat only under the bottom edge;
+ * the owner found that heavy, one-sided lip "uneven".)
  */
 private fun Modifier.studioKey(face: Color, ledge: Color, radius: androidx.compose.ui.unit.Dp, down: Float): Modifier =
-    graphicsLayer { translationY = 3.dp.toPx() * down }
+    graphicsLayer { val k = 1f - 0.04f * down; scaleX = k; scaleY = k }
         .drawBehind {
-            val r = CornerRadius(radius.toPx())
-            val lift = 3.5.dp.toPx() * (1f - down)
-            if (lift > 0.1f) drawRoundRect(ledge, topLeft = Offset(0f, lift), size = size, cornerRadius = r)
-            drawRoundRect(face, cornerRadius = r)
+            val up = 1f - down
+            val rim = 1.5.dp.toPx()
+            if (up > 0.01f) drawRoundRect(
+                ledge.copy(alpha = ledge.alpha * up),
+                topLeft = Offset(-rim, -rim),
+                size = androidx.compose.ui.geometry.Size(size.width + rim * 2, size.height + rim * 2),
+                cornerRadius = CornerRadius(radius.toPx() + rim),
+            )
+            drawRoundRect(face, cornerRadius = CornerRadius(radius.toPx()))
         }
 
 private val pill = RoundedCornerShape(percent = 50)
@@ -135,15 +141,22 @@ private fun TactileButton(
     val down by animateFloatAsState(if (pressed) 1f else 0f, tween(260, easing = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)), label = "key")
     // Rises out of the paper like the Now Playing keys; round-ended pill (owner picked circles).
     val shape = if (s.corner < 8.dp) RoundedCornerShape(6.dp) else pill
-    val ink = if (accent) s.onTactileAccent else s.tactileInk
+    // A disabled accent key turns neutral with muted text, instead of a see-through accent with
+    // dark text on it that nobody could read (owner, 2026-12-24: "Send" on Report a bug).
+    val lit = accent && enabled
+    val ink = when {
+        lit -> s.onTactileAccent
+        enabled -> s.tactileInk
+        else -> s.tactileInk.copy(alpha = 0.55f)
+    }
     Box(
         modifier
             .defaultMinSize(minHeight = 46.dp)
-            .alpha(if (enabled) 1f else 0.45f)
+            .alpha(if (enabled || s.flat) 1f else 0.45f)
             .then(
                 if (s.flat) Modifier.studioKey(
-                    face = if (accent) s.tactileAccent else s.tactile,
-                    ledge = if (accent) lerp(s.tactileAccent, Color.Black, 0.28f) else s.edge,
+                    face = if (lit) s.tactileAccent else s.tactile,
+                    ledge = if (lit) lerp(s.tactileAccent, Color.Black, 0.28f) else s.edge,
                     radius = if (s.corner < 12.dp) 6.dp else 14.dp,
                     down = down,
                 )
@@ -225,7 +238,8 @@ fun TactileIconButton(
     val down by animateFloatAsState(if (pressed) 1f else 0f, tween(260, easing = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)), label = "key")
     // A key moulded out of the paper, same as the Now Playing keys.
     val shape = if (s.corner < 8.dp) RoundedCornerShape(6.dp) else CircleShape
-    val accentColor = MaterialTheme.colorScheme.primary
+    // The glow is the key's own colour: primary could differ (blue accents round a yellow key).
+    val accentColor = s.tactileAccent
     Box(
         Modifier
             .size(size)
@@ -264,7 +278,8 @@ fun SkinSwitch(
     enabled: Boolean = true,
 ) {
     // Owner, 2026-12-20: one tap ON | OFF pill everywhere (no drag knob).
-    PillSwitch(checked, onCheckedChange, modifier, enabled)
+    // A little room on its left, so a long description beside it never runs into the pill.
+    PillSwitch(checked, onCheckedChange, modifier.padding(start = 12.dp), enabled)
 }
 
 /** Segmented ON | OFF pill: tap anywhere to flip. Accent ON, grey OFF, both words always visible. */

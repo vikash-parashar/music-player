@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">ไฟ</string>
     <string name="sleep_timer_min">%1$d นาที</string>
     <string name="sleep_no_timer">ไม่ตั้งเวลา</string>
-    <string name="more_apps_joining">งานราชการที่คุณมีคุณสมบัติ พร้อมติดตามทุกวันสำคัญ เร็วๆ นี้</string>
+    <string name="more_apps_joining">งานราชการที่คุณมีคุณสมบัติ พร้อมติดตามทุกวันสำคัญ</string>
     <string name="settings_title_big">การตั้งค่า</string>
     <string name="settings_search_hint">ค้นหาการตั้งค่า</string>
     <string name="settings_search_clear">ล้างการค้นหา</string>

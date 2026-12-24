@@ -259,9 +259,12 @@ fun ProCard(isPro: Boolean, price: String?, onGetPro: () -> Unit, modifier: Modi
                     color = Color.White.copy(alpha = 0.9f),
                 )
                 Spacer(Modifier.height(10.dp))
+                // Tick in its own column, so a wrapped second line lines up under the text, not the tick.
                 proFeatures().forEach {
-                    Text("✓  $it", color = Color.White, style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(vertical = 2.dp))
+                    Row(Modifier.padding(vertical = 2.dp)) {
+                        Text("✓", color = Color.White, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(20.dp))
+                        Text(it, color = Color.White, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
                 if (!isPro) {
                     Spacer(Modifier.height(14.dp))
@@ -313,30 +316,29 @@ private fun SeekStyleCard(current: SeekStyle, isPro: Boolean, onPick: (SeekStyle
             Spacer(Modifier.height(6.dp))
             SeekStyle.entries.forEachIndexed { i, style ->
                 val locked = style.pro && !isPro
-                Row(
+                // Radio and name share one line, the sample bar sits under the name: the radio used
+                // to float between the two and looked out of line (owner, 2026-12-24).
+                Column(
                     Modifier.fillMaxWidth()
                         .clickable { if (locked) onGetPro() else onPick(style) }
                         .padding(horizontal = 8.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    RadioButton(selected = style == current, onClick = { if (locked) onGetPro() else onPick(style) }, enabled = !locked)
-                    Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(style.labelRes), style = MaterialTheme.typography.bodyLarge)
-                            if (locked) {
-                                Spacer(Modifier.width(8.dp))
-                                Icon(Icons.Default.Lock, stringResource(R.string.pro_name), Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
-                            }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected = style == current, onClick = { if (locked) onGetPro() else onPick(style) }, enabled = !locked)
+                        Text(stringResource(style.labelRes), style = MaterialTheme.typography.bodyLarge)
+                        if (locked) {
+                            Spacer(Modifier.width(8.dp))
+                            Icon(Icons.Default.Lock, stringResource(R.string.pro_name), Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
                         }
-                        AnimatedSeekBar(
-                            progress = 0.25f + 0.07f * i,
-                            // Only the chosen style moves, so ten previews don't redraw every frame.
-                            playing = style == current && !com.vikash.mp3player.ui.LocalLiteMode.current,
-                            style = style,
-                            height = 40.dp,
-                            modifier = Modifier.alpha(if (locked) 0.55f else 1f),
-                        )
                     }
+                    AnimatedSeekBar(
+                        progress = 0.25f + 0.07f * i,
+                        // Only the chosen style moves, so ten previews don't redraw every frame.
+                        playing = style == current && !com.vikash.mp3player.ui.LocalLiteMode.current,
+                        style = style,
+                        height = 40.dp,
+                        modifier = Modifier.padding(start = 48.dp, end = 8.dp).alpha(if (locked) 0.55f else 1f),
+                    )
                 }
             }
         }

@@ -91,7 +91,20 @@ fun AnimatedSeekBar(
                 ) { change, _ -> seek?.invoke(seekAt(change.position.x, size.width)) }
             }
     }
-    Canvas(m) { drawSeek(style, progress.coerceIn(0f, 1f), time, track) }
+    // Colours follow the look (a rose bar on Desert Dusk or a gold one on Vintage Romance clashed,
+    // owner 2026-12-24); the free Classic look keeps the brand rose and luxury gold.
+    val skin = com.vikash.mp3player.ui.skin.LocalSkin.current
+    val accent = MaterialTheme.colorScheme.primary
+    val ink = if (skin.isClassic) SeekInk(Rose, Blush, Slate, Lux.Gold, Lux.GoldDeep, Lux.Glow)
+        else SeekInk(
+            rose = accent,
+            blush = androidx.compose.ui.graphics.lerp(accent, Color.White, 0.45f),
+            slate = androidx.compose.ui.graphics.lerp(accent, Color.Black, 0.55f),
+            gold = androidx.compose.ui.graphics.lerp(accent, Color.White, 0.15f),
+            goldDeep = accent,
+            glow = accent,
+        )
+    Canvas(m) { drawSeek(style, progress.coerceIn(0f, 1f), time, track, ink) }
 }
 
 /** Touch x to progress, matching the 10dp inset the bar is drawn with, so the knob stays under the finger. */
@@ -110,7 +123,13 @@ private fun hash(n: Int): Float {
     return x - floor(x)
 }
 
-private fun DrawScope.drawSeek(style: SeekStyle, p: Float, t: Float, track: Color) {
+/** The colours one seek bar is drawn with. */
+private class SeekInk(val rose: Color, val blush: Color, val slate: Color, val gold: Color, val goldDeep: Color, val glow: Color)
+
+private fun DrawScope.drawSeek(style: SeekStyle, p: Float, t: Float, track: Color, ink: SeekInk) {
+    val Rose = ink.rose
+    val Blush = ink.blush
+    val Slate = ink.slate
     val pad = 10.dp.toPx()
     val w = size.width - 2 * pad
     val x = pad + w * p
@@ -125,9 +144,9 @@ private fun DrawScope.drawSeek(style: SeekStyle, p: Float, t: Float, track: Colo
     when (style) {
         SeekStyle.Classic -> {
             // Luxury look: a thin gold line and a gold knob with a soft warm glow.
-            baseLine(3.dp.toPx(), Brush.horizontalGradient(listOf(Lux.Gold, Lux.GoldDeep), startX = pad, endX = x.coerceAtLeast(pad + 1)))
-            drawCircle(Lux.Glow.copy(alpha = 0.22f), 13.dp.toPx(), Offset(x, y))
-            drawCircle(Lux.GoldDeep, 7.dp.toPx(), Offset(x, y))
+            baseLine(3.dp.toPx(), Brush.horizontalGradient(listOf(ink.gold, ink.goldDeep), startX = pad, endX = x.coerceAtLeast(pad + 1)))
+            drawCircle(ink.glow.copy(alpha = 0.22f), 13.dp.toPx(), Offset(x, y))
+            drawCircle(ink.goldDeep, 7.dp.toPx(), Offset(x, y))
             drawCircle(Color.White, 2.5.dp.toPx(), Offset(x, y))
         }
 
