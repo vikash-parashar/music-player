@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">ಧ್ವನಿ ಗುಣಮಟ್ಟ</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">ವೈರ್ ಹೆಡ್‌ಫೋನ್</string>
+    <string name="out_speaker">ಫೋನ್ ಸ್ಪೀಕರ್</string>
+    <string name="lossless_badge_switch">ಲಾಸ್‌ಲೆಸ್ ಬ್ಯಾಡ್ಜ್</string>
+    <string name="lossless_badge_desc">FLAC, WAV ಮತ್ತು ALAC ಹಾಡುಗಳಿಗೆ ಗುರುತು. ಲಾಸ್‌ಲೆಸ್ ಫೈಲ್‌ಗಳು ಯಾವಾಗಲೂ ಪೂರ್ಣ ಗುಣಮಟ್ಟದಲ್ಲಿ, ಉಚಿತವಾಗಿ ಪ್ಲೇ ಆಗುತ್ತವೆ.</string>
+    <string name="lossless_bt_note">Bluetooth ಇಯರ್‌ಫೋನ್ ತಲುಪುವ ದಾರಿಯಲ್ಲಿ ಧ್ವನಿಯನ್ನು ಸಂಕುಚಿಸುತ್ತದೆ, ಲಾಸ್‌ಲೆಸ್ ಫೈಲ್‌ಗಳನ್ನೂ. ಪೂರ್ಣ ಗುಣಮಟ್ಟಕ್ಕಾಗಿ ವೈರ್ ಹೆಡ್‌ಫೋನ್ ಅಥವಾ USB DAC ಬಳಸಿ.</string>
+    <string name="lossless_bt_short">Bluetooth ಈ ಧ್ವನಿಯನ್ನು ಸಂಕುಚಿಸುತ್ತದೆ. ಪೂರ್ಣ ಗುಣಮಟ್ಟಕ್ಕೆ ವೈರ್ ಅಥವಾ USB ಬಳಸಿ.</string>
+    <string name="badge_lossless">ಲಾಸ್‌ಲೆಸ್</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">ಲಾಸ್‌ಲೆಸ್</string>
+    <string name="library_lossless_empty">ಈ ಫೋನಿನಲ್ಲಿ ಇನ್ನೂ FLAC, WAV ಅಥವಾ AIFF ಹಾಡುಗಳಿಲ್ಲ.</string>
+</resources>

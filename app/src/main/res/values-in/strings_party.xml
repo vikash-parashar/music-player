@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Mode pesta</string>
+    <string name="party_tagline">Putar satu lagu di banyak ponsel pada detik yang sama, seperti satu speaker besar.</string>
+    <string name="party_start">Mulai pesta</string>
+    <string name="party_start_desc">Memutar lagu yang sedang kamu dengarkan, lalu sisa antrean. Teman bergabung dengan kode.</string>
+    <string name="party_need_song">Putar dulu lagu yang tersimpan di ponsel ini, lalu mulai pestanya.</string>
+    <string name="party_join">Gabung pesta</string>
+    <string name="party_code_hint">Kode pesta 4 digit</string>
+    <string name="party_address_hint">Alamat host (tampil di ponsel host)</string>
+    <string name="party_cant_find">Tidak menemukan pestanya? Ketik alamatnya</string>
+    <string name="party_join_button">Gabung</string>
+    <string name="party_same_wifi">Semua ponsel harus di Wi-Fi yang sama, atau terhubung ke hotspot ponsel host. Tidak perlu internet. Setiap ponsel perlu Ampli.</string>
+    <string name="party_bt_note">Paling bagus di speaker ponsel itu sendiri. Earphone Bluetooth berbunyi sedikit terlambat; kamu bisa memperbaikinya dengan penggeser waktu.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Minta host mendapatkan Ampli Pro untuk pesta hingga 10 ponsel.</string>
+    <string name="party_opening">Membuka pesta…</string>
+    <string name="party_searching">Mencari pesta…</string>
+    <string name="party_cancel">Batal</string>
+    <string name="party_code_label">Kode pesta</string>
+    <string name="party_address">Alamat: %1$s</string>
+    <string name="party_phones">%1$d dari %2$d ponsel</string>
+    <string name="party_pro_more">Dapatkan Pro untuk hingga 10 ponsel</string>
+    <string name="party_downloading">Mengambil lagu dari host…</string>
+    <string name="party_waiting">Menunggu host</string>
+    <string name="party_previous">Sebelumnya</string>
+    <string name="party_play">Putar</string>
+    <string name="party_pause">Jeda</string>
+    <string name="party_next">Berikutnya</string>
+    <string name="party_volume">Volume</string>
+    <string name="party_host_controls">Hanya host yang bisa mengganti musik</string>
+    <string name="party_only_host">Hanya saya yang mengendalikan musik</string>
+    <string name="party_sync">Waktu di ponsel ini</string>
+    <string name="party_sync_desc">Suara sedikit tertinggal atau mendahului di ponsel ini? Geser penggeser sampai pas.</string>
+    <string name="party_sync_value">%1$d md</string>
+    <string name="party_invite">Undang teman</string>
+    <string name="party_invite_text">Gabung pesta musikku di Ampli: %1$s</string>
+    <string name="party_end">Akhiri pesta</string>
+    <string name="party_leave">Keluar dari pesta</string>
+    <string name="party_err_not_found">Tidak ada pesta dengan kode ini. Periksa kodenya dan pastikan kedua ponsel di Wi-Fi atau hotspot yang sama.</string>
+    <string name="party_err_code">Kode pesta salah.</string>
+    <string name="party_err_full_free">Pesta ini penuh. Pesta gratis maksimal 3 ponsel.</string>
+    <string name="party_err_full">Pesta ini penuh (10 ponsel).</string>
+    <string name="party_err_lost">Koneksi ke pesta terputus.</string>
+    <string name="party_err_ended">Host mengakhiri pesta.</string>
+    <string name="party_err_network">Tidak bisa memulai pesta. Nyalakan Wi-Fi atau hotspot lalu coba lagi.</string>
+    <string name="party_err_version">Perbarui Ampli di kedua ponsel untuk bergabung ke pesta ini.</string>
+    <string name="party_settings_desc">Ubah banyak ponsel menjadi satu speaker: lagu yang sama, di detik yang sama, di setiap ponsel.</string>
+    <string name="party_open">Buka mode pesta</string>
+</resources>

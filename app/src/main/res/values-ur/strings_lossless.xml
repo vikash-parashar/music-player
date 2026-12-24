@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">آواز کا معیار</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">تار والے ہیڈ فون</string>
+    <string name="out_speaker">فون اسپیکر</string>
+    <string name="lossless_badge_switch">لاس لیس بیج</string>
+    <string name="lossless_badge_desc">FLAC، WAV اور ALAC گانوں کو نشان زد کرتا ہے۔ لاس لیس فائلیں ہمیشہ پورے معیار پر، مفت چلتی ہیں۔</string>
+    <string name="lossless_bt_note">Bluetooth آپ کے ایئربڈز تک جاتے ہوئے آواز کو کمپریس کرتا ہے، لاس لیس فائلوں کے لیے بھی۔ پورے معیار کے لیے تار والے ہیڈ فون یا USB DAC استعمال کریں۔</string>
+    <string name="lossless_bt_short">Bluetooth اس آواز کو کمپریس کرتا ہے۔ پورے معیار کے لیے تار یا USB استعمال کریں۔</string>
+    <string name="badge_lossless">لاس لیس</string>
+    <string name="badge_hires">ہائی ریز</string>
+    <string name="badge_hires_bit_perfect">ہائی ریز · بِٹ پرفیکٹ</string>
+    <string name="library_lossless">لاس لیس</string>
+    <string name="library_lossless_empty">اس فون پر ابھی کوئی FLAC، WAV یا AIFF گانا نہیں۔</string>
+</resources>

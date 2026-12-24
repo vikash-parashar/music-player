@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Mod parti</string>
+    <string name="party_tagline">Mainkan satu lagu pada banyak telefon pada saat yang sama, seperti satu pembesar suara besar.</string>
+    <string name="party_start">Mulakan parti</string>
+    <string name="party_start_desc">Memainkan lagu yang anda dengar sekarang, kemudian baki baris gilir anda. Rakan menyertai dengan kod.</string>
+    <string name="party_need_song">Mainkan dahulu lagu yang disimpan dalam telefon ini, kemudian mulakan parti.</string>
+    <string name="party_join">Sertai parti</string>
+    <string name="party_code_hint">Kod parti 4 digit</string>
+    <string name="party_address_hint">Alamat hos (ditunjukkan pada telefon hos)</string>
+    <string name="party_cant_find">Tidak jumpa parti? Taip alamat</string>
+    <string name="party_join_button">Sertai</string>
+    <string name="party_same_wifi">Semua telefon mesti pada Wi-Fi yang sama, atau disambungkan ke tempat liputan telefon hos. Internet tidak diperlukan. Setiap telefon perlukan Ampli.</string>
+    <string name="party_bt_note">Paling baik pada pembesar suara telefon itu sendiri. Fon telinga Bluetooth berbunyi sedikit lewat; anda boleh membetulkannya dengan peluncur masa.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Minta hos mendapatkan Ampli Pro untuk parti sehingga 10 telefon.</string>
+    <string name="party_opening">Membuka parti…</string>
+    <string name="party_searching">Mencari parti…</string>
+    <string name="party_cancel">Batal</string>
+    <string name="party_code_label">Kod parti</string>
+    <string name="party_address">Alamat: %1$s</string>
+    <string name="party_phones">%1$d daripada %2$d telefon</string>
+    <string name="party_pro_more">Dapatkan Pro untuk sehingga 10 telefon</string>
+    <string name="party_downloading">Mendapatkan lagu daripada hos…</string>
+    <string name="party_waiting">Menunggu hos</string>
+    <string name="party_previous">Sebelumnya</string>
+    <string name="party_play">Main</string>
+    <string name="party_pause">Jeda</string>
+    <string name="party_next">Seterusnya</string>
+    <string name="party_volume">Kelantangan</string>
+    <string name="party_host_controls">Hanya hos boleh menukar muzik</string>
+    <string name="party_only_host">Hanya saya mengawal muzik</string>
+    <string name="party_sync">Masa pada telefon ini</string>
+    <string name="party_sync_desc">Bunyi sedikit lewat atau awal pada telefon ini? Gerakkan peluncur sehingga sepadan.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Jemput rakan</string>
+    <string name="party_invite_text">Sertai parti muzik saya di Ampli: %1$s</string>
+    <string name="party_end">Tamatkan parti</string>
+    <string name="party_leave">Tinggalkan parti</string>
+    <string name="party_err_not_found">Tiada parti dengan kod ini ditemui. Semak kod dan pastikan kedua-dua telefon pada Wi-Fi atau tempat liputan yang sama.</string>
+    <string name="party_err_code">Kod parti salah.</string>
+    <string name="party_err_full_free">Parti ini penuh. Parti percuma boleh ada sehingga 3 telefon.</string>
+    <string name="party_err_full">Parti ini penuh (10 telefon).</string>
+    <string name="party_err_lost">Sambungan ke parti terputus.</string>
+    <string name="party_err_ended">Hos telah menamatkan parti.</string>
+    <string name="party_err_network">Tidak dapat memulakan parti. Hidupkan Wi-Fi atau tempat liputan dan cuba lagi.</string>
+    <string name="party_err_version">Kemas kini Ampli pada kedua-dua telefon untuk menyertai parti ini.</string>
+    <string name="party_settings_desc">Jadikan banyak telefon sebagai satu pembesar suara: lagu yang sama, pada saat yang sama, pada setiap telefon.</string>
+    <string name="party_open">Buka mod parti</string>
+</resources>

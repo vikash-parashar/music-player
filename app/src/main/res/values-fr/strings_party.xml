@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Mode soirée</string>
+    <string name="party_tagline">Jouez un titre sur plusieurs téléphones à la même seconde, comme une seule grande enceinte.</string>
+    <string name="party_start">Lancer une soirée</string>
+    <string name="party_start_desc">Joue le titre que vous écoutez, puis le reste de votre file d\'attente. Vos amis rejoignent avec un code.</string>
+    <string name="party_need_song">Lancez d\'abord un titre enregistré sur ce téléphone, puis démarrez la soirée.</string>
+    <string name="party_join">Rejoindre une soirée</string>
+    <string name="party_code_hint">Code de soirée à 4 chiffres</string>
+    <string name="party_address_hint">Adresse de l\'hôte (affichée sur le téléphone de l\'hôte)</string>
+    <string name="party_cant_find">Soirée introuvable ? Saisissez l\'adresse</string>
+    <string name="party_join_button">Rejoindre</string>
+    <string name="party_same_wifi">Tous les téléphones doivent être sur le même Wi-Fi, ou connectés au partage de connexion de l\'hôte. Pas besoin d\'internet. Chaque téléphone doit avoir Ampli.</string>
+    <string name="party_bt_note">Le son est meilleur sur les haut-parleurs des téléphones. Les écouteurs Bluetooth jouent un peu en retard ; corrigez-le avec le curseur de synchro.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Demandez à l\'hôte de prendre Ampli Pro pour des soirées jusqu\'à 10 téléphones.</string>
+    <string name="party_opening">Ouverture de la soirée…</string>
+    <string name="party_searching">Recherche de la soirée…</string>
+    <string name="party_cancel">Annuler</string>
+    <string name="party_code_label">Code de soirée</string>
+    <string name="party_address">Adresse : %1$s</string>
+    <string name="party_phones">%1$d téléphones sur %2$d</string>
+    <string name="party_pro_more">Passez à Pro pour jusqu\'à 10 téléphones</string>
+    <string name="party_downloading">Récupération du titre auprès de l\'hôte…</string>
+    <string name="party_waiting">En attente de l\'hôte</string>
+    <string name="party_previous">Précédent</string>
+    <string name="party_play">Lire</string>
+    <string name="party_pause">Pause</string>
+    <string name="party_next">Suivant</string>
+    <string name="party_volume">Volume</string>
+    <string name="party_host_controls">Seul l\'hôte peut changer la musique</string>
+    <string name="party_only_host">Je suis le seul à contrôler la musique</string>
+    <string name="party_sync">Synchro sur ce téléphone</string>
+    <string name="party_sync_desc">Le son est un peu en retard ou en avance sur ce téléphone ? Déplacez le curseur jusqu\'à ce que ça colle.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Inviter des amis</string>
+    <string name="party_invite_text">Rejoins ma soirée musicale sur Ampli : %1$s</string>
+    <string name="party_end">Terminer la soirée</string>
+    <string name="party_leave">Quitter la soirée</string>
+    <string name="party_err_not_found">Aucune soirée trouvée avec ce code. Vérifiez le code et que les deux téléphones sont sur le même Wi-Fi ou partage de connexion.</string>
+    <string name="party_err_code">Code de soirée incorrect.</string>
+    <string name="party_err_full_free">Cette soirée est complète. Les soirées gratuites acceptent jusqu\'à 3 téléphones.</string>
+    <string name="party_err_full">Cette soirée est complète (10 téléphones).</string>
+    <string name="party_err_lost">Connexion à la soirée perdue.</string>
+    <string name="party_err_ended">L\'hôte a terminé la soirée.</string>
+    <string name="party_err_network">Impossible de lancer la soirée. Activez le Wi-Fi ou le partage de connexion, puis réessayez.</string>
+    <string name="party_err_version">Mettez à jour Ampli sur les deux téléphones pour rejoindre cette soirée.</string>
+    <string name="party_settings_desc">Transformez plusieurs téléphones en une seule enceinte : le même titre, à la même seconde, sur chaque téléphone.</string>
+    <string name="party_open">Ouvrir le mode soirée</string>
+</resources>

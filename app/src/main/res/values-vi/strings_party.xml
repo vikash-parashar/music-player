@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Chế độ tiệc</string>
+    <string name="party_tagline">Phát một bài trên nhiều điện thoại cùng một giây, như một chiếc loa lớn.</string>
+    <string name="party_start">Bắt đầu tiệc</string>
+    <string name="party_start_desc">Phát bài bạn đang nghe, rồi đến phần còn lại của hàng chờ. Bạn bè tham gia bằng mã.</string>
+    <string name="party_need_song">Hãy phát một bài đã lưu trên điện thoại này trước, rồi bắt đầu tiệc.</string>
+    <string name="party_join">Tham gia tiệc</string>
+    <string name="party_code_hint">Mã tiệc 4 chữ số</string>
+    <string name="party_address_hint">Địa chỉ chủ tiệc (hiện trên điện thoại chủ tiệc)</string>
+    <string name="party_cant_find">Không tìm thấy tiệc? Nhập địa chỉ</string>
+    <string name="party_join_button">Tham gia</string>
+    <string name="party_same_wifi">Mọi điện thoại phải cùng Wi-Fi, hoặc kết nối với điểm phát sóng của điện thoại chủ tiệc. Không cần internet. Mỗi điện thoại cần có Ampli.</string>
+    <string name="party_bt_note">Nghe hay nhất trên loa của chính các điện thoại. Tai nghe Bluetooth phát hơi trễ; bạn có thể chỉnh bằng thanh căn thời gian.</string>
+    <string name="party_ok">OK</string>
+    <string name="party_full_free_ask_host">Hãy nhờ chủ tiệc mua Ampli Pro để tiệc có tới 10 điện thoại.</string>
+    <string name="party_opening">Đang mở tiệc…</string>
+    <string name="party_searching">Đang tìm tiệc…</string>
+    <string name="party_cancel">Hủy</string>
+    <string name="party_code_label">Mã tiệc</string>
+    <string name="party_address">Địa chỉ: %1$s</string>
+    <string name="party_phones">%1$d / %2$d điện thoại</string>
+    <string name="party_pro_more">Mua Pro để có tới 10 điện thoại</string>
+    <string name="party_downloading">Đang nhận bài hát từ chủ tiệc…</string>
+    <string name="party_waiting">Đang chờ chủ tiệc</string>
+    <string name="party_previous">Trước</string>
+    <string name="party_play">Phát</string>
+    <string name="party_pause">Tạm dừng</string>
+    <string name="party_next">Tiếp</string>
+    <string name="party_volume">Âm lượng</string>
+    <string name="party_host_controls">Chỉ chủ tiệc mới đổi được nhạc</string>
+    <string name="party_only_host">Chỉ tôi điều khiển nhạc</string>
+    <string name="party_sync">Căn thời gian trên điện thoại này</string>
+    <string name="party_sync_desc">Âm thanh hơi chậm hoặc nhanh trên điện thoại này? Kéo thanh trượt cho đến khi khớp.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Mời bạn bè</string>
+    <string name="party_invite_text">Tham gia bữa tiệc âm nhạc của mình trên Ampli: %1$s</string>
+    <string name="party_end">Kết thúc tiệc</string>
+    <string name="party_leave">Rời tiệc</string>
+    <string name="party_err_not_found">Không tìm thấy tiệc với mã này. Kiểm tra mã và đảm bảo hai điện thoại cùng Wi-Fi hoặc điểm phát sóng.</string>
+    <string name="party_err_code">Sai mã tiệc.</string>
+    <string name="party_err_full_free">Tiệc này đã đầy. Tiệc miễn phí tối đa 3 điện thoại.</string>
+    <string name="party_err_full">Tiệc này đã đầy (10 điện thoại).</string>
+    <string name="party_err_lost">Mất kết nối với tiệc.</string>
+    <string name="party_err_ended">Chủ tiệc đã kết thúc tiệc.</string>
+    <string name="party_err_network">Không thể bắt đầu tiệc. Bật Wi-Fi hoặc điểm phát sóng rồi thử lại.</string>
+    <string name="party_err_version">Cập nhật Ampli trên cả hai điện thoại để tham gia tiệc này.</string>
+    <string name="party_settings_desc">Biến nhiều điện thoại thành một chiếc loa: cùng bài hát, cùng một giây, trên mọi điện thoại.</string>
+    <string name="party_open">Mở chế độ tiệc</string>
+</resources>

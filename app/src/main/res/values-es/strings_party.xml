@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="party_title">Modo fiesta</string>
+    <string name="party_tagline">Reproduce una canción en muchos teléfonos en el mismo segundo, como un gran altavoz.</string>
+    <string name="party_start">Empezar una fiesta</string>
+    <string name="party_start_desc">Reproduce la canción que estás escuchando y luego el resto de tu cola. Tus amigos se unen con un código.</string>
+    <string name="party_need_song">Primero reproduce una canción guardada en este teléfono y luego empieza la fiesta.</string>
+    <string name="party_join">Unirse a una fiesta</string>
+    <string name="party_code_hint">Código de fiesta de 4 dígitos</string>
+    <string name="party_address_hint">Dirección del anfitrión (se muestra en su teléfono)</string>
+    <string name="party_cant_find">¿No encuentras la fiesta? Escribe la dirección</string>
+    <string name="party_join_button">Unirse</string>
+    <string name="party_same_wifi">Todos los teléfonos deben estar en la misma Wi-Fi o conectados al punto de acceso del anfitrión. No hace falta internet. Cada teléfono necesita Ampli.</string>
+    <string name="party_bt_note">Suena mejor en los altavoces de los propios teléfonos. Los auriculares Bluetooth suenan un poco tarde; puedes ajustarlo con el control de sincronía.</string>
+    <string name="party_ok">Aceptar</string>
+    <string name="party_full_free_ask_host">Pide al anfitrión que consiga Ampli Pro para fiestas de hasta 10 teléfonos.</string>
+    <string name="party_opening">Abriendo la fiesta…</string>
+    <string name="party_searching">Buscando la fiesta…</string>
+    <string name="party_cancel">Cancelar</string>
+    <string name="party_code_label">Código de fiesta</string>
+    <string name="party_address">Dirección: %1$s</string>
+    <string name="party_phones">%1$d de %2$d teléfonos</string>
+    <string name="party_pro_more">Consigue Pro para hasta 10 teléfonos</string>
+    <string name="party_downloading">Recibiendo la canción del anfitrión…</string>
+    <string name="party_waiting">Esperando al anfitrión</string>
+    <string name="party_previous">Anterior</string>
+    <string name="party_play">Reproducir</string>
+    <string name="party_pause">Pausa</string>
+    <string name="party_next">Siguiente</string>
+    <string name="party_volume">Volumen</string>
+    <string name="party_host_controls">Solo el anfitrión puede cambiar la música</string>
+    <string name="party_only_host">Solo yo controlo la música</string>
+    <string name="party_sync">Sincronía en este teléfono</string>
+    <string name="party_sync_desc">¿El sonido va un poco atrasado o adelantado en este teléfono? Mueve el control hasta que coincida.</string>
+    <string name="party_sync_value">%1$d ms</string>
+    <string name="party_invite">Invitar amigos</string>
+    <string name="party_invite_text">Únete a mi fiesta musical en Ampli: %1$s</string>
+    <string name="party_end">Terminar la fiesta</string>
+    <string name="party_leave">Salir de la fiesta</string>
+    <string name="party_err_not_found">No se encontró ninguna fiesta con este código. Revisa el código y que ambos teléfonos estén en la misma Wi-Fi o punto de acceso.</string>
+    <string name="party_err_code">Código de fiesta incorrecto.</string>
+    <string name="party_err_full_free">Esta fiesta está llena. Las fiestas gratis admiten hasta 3 teléfonos.</string>
+    <string name="party_err_full">Esta fiesta está llena (10 teléfonos).</string>
+    <string name="party_err_lost">Se perdió la conexión con la fiesta.</string>
+    <string name="party_err_ended">El anfitrión terminó la fiesta.</string>
+    <string name="party_err_network">No se pudo empezar la fiesta. Activa la Wi-Fi o el punto de acceso e inténtalo de nuevo.</string>
+    <string name="party_err_version">Actualiza Ampli en ambos teléfonos para unirte a esta fiesta.</string>
+    <string name="party_settings_desc">Convierte muchos teléfonos en un solo altavoz: la misma canción, en el mismo segundo, en cada teléfono.</string>
+    <string name="party_open">Abrir modo fiesta</string>
+</resources>

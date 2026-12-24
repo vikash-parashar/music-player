@@ -59,6 +59,11 @@ import kotlinx.coroutines.launch
  */
 class CassetteStyleActivity : ComponentActivity() {
 
+    // Android 12 and older: show this screen in the language picked in Ampli's Settings.
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.vikash.mp3player.AppLanguage.wrap(newBase))
+    }
+
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
     override fun onCreate(savedInstanceState: Bundle?) {

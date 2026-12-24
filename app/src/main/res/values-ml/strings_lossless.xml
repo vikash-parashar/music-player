@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="sound_quality_title">ശബ്ദ നിലവാരം</string>
+    <string name="out_usb">USB: %1$s</string>
+    <string name="out_bluetooth">Bluetooth: %1$s</string>
+    <string name="out_wired">വയർഡ് ഹെഡ്‌ഫോൺ</string>
+    <string name="out_speaker">ഫോൺ സ്പീക്കർ</string>
+    <string name="lossless_badge_switch">ലോസ്‌ലെസ് ബാഡ്ജ്</string>
+    <string name="lossless_badge_desc">FLAC, WAV, ALAC പാട്ടുകൾ അടയാളപ്പെടുത്തുന്നു. ലോസ്‌ലെസ് ഫയലുകൾ എപ്പോഴും പൂർണ്ണ നിലവാരത്തിൽ, സൗജന്യമായി പ്ലേ ചെയ്യുന്നു.</string>
+    <string name="lossless_bt_note">ഇയർഫോണിലേക്കുള്ള വഴിയിൽ Bluetooth ശബ്ദം കംപ്രസ് ചെയ്യുന്നു, ലോസ്‌ലെസ് ഫയലുകൾ പോലും. പൂർണ്ണ നിലവാരത്തിന് വയർഡ് ഹെഡ്‌ഫോണോ USB DAC-ഓ ഉപയോഗിക്കുക.</string>
+    <string name="lossless_bt_short">Bluetooth ഈ ശബ്ദം കംപ്രസ് ചെയ്യുന്നു. പൂർണ്ണ നിലവാരത്തിന് വയറോ USB-യോ ഉപയോഗിക്കുക.</string>
+    <string name="badge_lossless">ലോസ്‌ലെസ്</string>
+    <string name="badge_hires">HI-RES</string>
+    <string name="badge_hires_bit_perfect">HI-RES · BIT-PERFECT</string>
+    <string name="library_lossless">ലോസ്‌ലെസ്</string>
+    <string name="library_lossless_empty">ഈ ഫോണിൽ ഇതുവരെ FLAC, WAV അല്ലെങ്കിൽ AIFF പാട്ടുകളില്ല.</string>
+</resources>

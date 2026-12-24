@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation (Dec 2026). Please have a native speaker review. -->
+<resources>
+    <string name="dj_title">DJ Modu</string>
+    <string name="dj_deck_c">+ C Kaydı</string>
+    <string name="dj_auto">OTOMATİK MİKS</string>
+    <string name="dj_mix_secs">MİKS %1$d sn</string>
+    <string name="dj_cue">İŞARET</string>
+    <string name="dj_load">YÜKLE</string>
+    <string name="dj_tempo">TEMPO</string>
+    <string name="dj_hi">TİZ</string>
+    <string name="dj_mid">ORTA</string>
+    <string name="dj_bass">BAS</string>
+    <string name="dj_empty_deck">%1$s kaydı boş</string>
+    <string name="dj_tap_load">Şarkı seçmek için YÜKLE\'ye dokun</string>
+    <string name="dj_lock_title">DJ Modu bir Pro özelliğidir</string>
+    <string name="dj_lock_body">Jog tekerlekleri, EQ, crossfader ve hızlı işaretlerle 2–3 şarkıyı aynı anda miksle. Bir kez öde, sonsuza dek kullan.</string>
+    <string name="dj_try">Bugün %1$d dakika ücretsiz dene</string>
+    <string name="dj_pick">Şarkı yükle</string>
+    <string name="dj_all">Tüm şarkılar</string>
+    <string name="dj_playlists">Çalma listeleri</string>
+    <string name="dj_favorites">Favoriler</string>
+    <string name="dj_search">Şarkı ara</string>
+    <string name="dj_no_songs">Burada şarkı yok</string>
+    <string name="dj_load_to">%1$s kaydına yükle</string>
+    <string name="dj_card_title">DJ Modu</string>
+    <string name="dj_card_sub">2–3 şarkıyı bir DJ gibi miksle: bas, ses, hız ve crossfader</string>
+</resources>
