@@ -1,0 +1,103 @@
+name: Screen gallery
+
+# Every screen, look, style and setting of the real app, shot on CI emulators (one job per shard)
+# with the original demo library from store_media.py. All shards land in one "gallery-N"
+# pre-release (gallery.zip). Review only: never touches Play Console.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_tag:
+        description: "Release tag with the QA APK (empty = .github/gallery-apk-tag or newest main build)"
+        required: false
+      only:
+        description: "Comma list of step names to run (empty = all)"
+        required: false
+  push:
+    branches: ["claude/**"]
+    paths: [".github/scripts/gallery_shots.py", ".github/workflows/gallery-shots.yml", ".github/gallery-apk-tag"]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [screens-day, screens-night, screens-hi, looks-day, looks-night, styles]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get QA APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.apk_tag }}
+        run: |
+          if [ -z "$TAG" ] && [ -f .github/gallery-apk-tag ]; then TAG=$(tr -d ' \n' < .github/gallery-apk-tag); fi
+          if [ -z "$TAG" ]; then
+            TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=40" \
+              --jq '[.[] | select(.target_commitish=="main") | select(.assets[].name | test("^Ampli-[0-9]+\\.apk$"))][0].tag_name')
+          fi
+          echo "Using $TAG"
+          N=${TAG#build-}
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "Ampli-${N}.apk"
+          mv "Ampli-${N}.apk" ampli-qa.apk
+          echo "APK_TAG=$TAG" >> "$GITHUB_ENV"
+          # Option lists come from the app's source: read them at the APK's own commit.
+          SHA=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq .object.sha 2>/dev/null || true)
+          if [ -n "$SHA" ]; then git fetch -q --depth=1 origin "$SHA" && git checkout -q "$SHA" -- app/src/main || true; fi
+
+      - name: Make demo library
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          pip install -q pillow
+          python3 .github/scripts/store_media.py
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          GALLERY_ONLY: ${{ inputs.only }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 .github/scripts/gallery_shots.py ampli-qa.apk ${{ matrix.shard }}
+
+      - if: always()
+        run: echo "apk: $APK_TAG" >> gallery/${{ matrix.shard }}/log.txt
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery-${{ matrix.shard }}
+          path: gallery/${{ matrix.shard }}
+
+  publish:
+    needs: shots
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gallery-*
+          path: gallery
+      - run: |
+          cd gallery && for d in gallery-*; do mv "$d" "${d#gallery-}"; done && zip -qr ../gallery.zip . && cd ..
+          ls -la gallery.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: gallery-${{ github.run_number }}
+          name: Screen gallery ${{ github.run_number }} (review only)
+          prerelease: true
+          files: gallery.zip
