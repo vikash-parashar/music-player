@@ -52,7 +52,9 @@ def S(key):
 
 
 def rx(key, whole=False):
-    t = re.escape(S(key)).replace(r"\%1\$s", ".*").replace(r"\%1\$d", r"\d+")
+    t = re.escape(S(key))
+    for ph in ("%1$s", "%1$d", "%2$s", "%2$d"):
+        t = t.replace(re.escape(ph), ".*")
     return f"^{t}$" if whole else t
 
 
@@ -151,12 +153,14 @@ def group(key):
             break
         q.back()
     q.scroll_top(6)
-    n = q.find_scrolling("^" + rx(key) + r"(,|\n|$)", 8)
-    if n:
-        q.tap_node(n)
-        q.sleep(1.8)
-        return True
-    log(f"[{lang[0]}] group not found {key}")
+    for pattern in ("^" + rx(key) + r"(,|\n|$)", rx(key)):
+        n = q.find_scrolling(pattern, 10)
+        if n:
+            q.tap_node(n)
+            q.sleep(1.8)
+            return True
+        q.scroll_top(6)
+    log_screen(f"group not found {key}")
     return False
 
 
@@ -316,6 +320,7 @@ def run_language(code):
             q.back()
 
     def s_lyrics():
+        play("Neon Monsoon")
         if open_now_playing() and chip("lyrics_title"):
             shot("lyrics")
             q.back()
@@ -347,9 +352,11 @@ def run_language(code):
             q.sleep(1)
             if tap(rx("party_title", True), 2.5, attr="desc"):
                 shot("party-start")
-                if tap(rx("party_start", True), 8):
+                starts = [n for n in q.dump() if re.search(rx("party_start", True), n.label())]
+                if starts:
+                    q.tap_node(max(starts, key=lambda n: n.cy))
+                    q.sleep(8)
                     log_screen("party after start")
-                    close_popups()
                     shot("party-live")
                     q.back()
                 q.back()
@@ -544,6 +551,8 @@ def run_language(code):
         ("pro", s_pro), ("night", s_night),
     ]
     only = os.environ.get("STORE_ONLY", "")
+    if not only and os.path.exists(".github/store-only"):
+        only = open(".github/store-only").read().strip()
     for name, fn in steps:
         if only and name not in only.split(","):
             continue
