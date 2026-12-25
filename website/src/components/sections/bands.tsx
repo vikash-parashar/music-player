@@ -7,8 +7,8 @@ export function Bands() {
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 40, stiffness: 300 });
   const skewY = useTransform(velocity, [-2500, 0, 2500], reduce ? [0, 0, 0] : [-7, 0, 7]);
-  const a = "Ampli MP3 · Car Hub · Kavach · Naukri · Pay once · ";
-  const b = "No subscriptions · Hindi first · Made in India · Offline first · ";
+  const a = "Ampli MP3 · Do Not Die · Joining · Mehfil · Construction Calc · ";
+  const b = "No monthly fees · Pay once · Made in India · On Google Play · ";
   return (
     <m.div className="bands" style={{ skewY }} aria-hidden>
       <div className="band">

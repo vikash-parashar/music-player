@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { showcase, type Showcase } from "@/lib/showcase";
 import { Reveal } from "@/components/ui/reveal";
+import { PlayButton } from "@/components/ui/play-button";
 
 function Carousel({ app }: { app: Showcase }) {
   const [i, setI] = useState(0);
@@ -16,7 +17,7 @@ function Carousel({ app }: { app: Showcase }) {
   return (
     <Reveal className="show">
       <div
-        className={app.landscape ? "dev land" : "dev"}
+        className={app.shape ? `dev ${app.shape}` : "dev"}
         onPointerEnter={() => (paused.current = true)}
         onPointerLeave={() => (paused.current = false)}
         onPointerDown={(e) => (startX.current = e.clientX)}
@@ -37,6 +38,7 @@ function Carousel({ app }: { app: Showcase }) {
           <button key={s.src} type="button" aria-label={`Show screen ${k + 1}: ${s.caption}`} aria-current={k === i} onClick={() => setI(k)} />
         ))}
       </div>
+      <p className="src">Real screens from the Google Play listing</p>
     </Reveal>
   );
 }
@@ -50,9 +52,12 @@ export function AppShowcase() {
             <Carousel app={app} />
             <div className="info">
               <Reveal className="head">
-                <p className="eyebrow">
-                  {String(ai + 1).padStart(2, "0")} · {app.name}
-                </p>
+                <div className="head-top">
+                  <img className="app-icon" src={app.icon} alt="" width={64} height={64} />
+                  <p className="eyebrow">
+                    {String(ai + 1).padStart(2, "0")} · {app.name}
+                  </p>
+                </div>
                 <h2 id={`${app.id}-title`} className="disp">
                   {app.short}
                 </h2>
@@ -60,6 +65,9 @@ export function AppShowcase() {
                 <div className="meta">
                   <span className={`badge st-${app.status.tone}`}>{app.status.label}</span>
                   <span className="price">{app.price}</span>
+                </div>
+                <div className="head-cta">
+                  <PlayButton pkg={app.pkg} name={app.name} live={app.status.tone === "live"} />
                 </div>
               </Reveal>
               {app.features.map((f, i) => (

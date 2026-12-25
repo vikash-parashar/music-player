@@ -7,7 +7,7 @@ import { BorderBeam } from "@/components/ui/border-beam";
 import { feedbackHref, shareText, site } from "@/lib/site";
 
 const steps: { icon: LucideIcon; title: string; body: string; cta?: { label: string; href: string } }[] = [
-  { icon: Download, title: "Download", body: "Install our apps from Google Play when they launch. Every download tells Google that people want desi apps." },
+  { icon: Download, title: "Download", body: "Install Ampli MP3 Player and Do Not Die from Google Play. Every download tells Google that people want desi apps.", cta: { label: "Open Google Play", href: "https://play.google.com/store/apps/details?id=com.vikash.ampli" } },
   { icon: Star, title: "Rate honestly", body: "Use the app for a few days, then rate it and write what you really think. Honest reviews help other people find us." },
   {
     icon: MessageSquareHeart,
