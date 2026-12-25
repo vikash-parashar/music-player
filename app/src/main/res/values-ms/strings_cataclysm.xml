@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Masuk</string>
     <string name="cataclysm_skip">Langkau</string>
     <string name="tier_cataclysm_desc">Semua Pro, serta gaya Mod Pelanggaran pada setiap skrin dan kisah Bumi secara langsung dalam Sedang dimainkan</string>
+    <string name="cataclysm_get_button">Dapatkan pelan untuk %1$s</string>
+    <string name="look_new">BAHARU</string>
+    <string name="cataclysm_one_time">Sekali bayar</string>
 </resources>

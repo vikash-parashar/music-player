@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">はじめる</string>
     <string name="cataclysm_skip">スキップ</string>
     <string name="tier_cataclysm_desc">Pro のすべてに加え、全画面の 衝突モード デザインと 再生中 の地球のライブストーリー</string>
+    <string name="cataclysm_get_button">%1$sでプランを入手</string>
+    <string name="look_new">新着</string>
+    <string name="cataclysm_one_time">買い切り</string>
 </resources>

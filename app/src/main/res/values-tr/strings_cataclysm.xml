@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Gir</string>
     <string name="cataclysm_skip">Atla</string>
     <string name="tier_cataclysm_desc">Pro\'nun tamamı, ayrıca her ekranda Çarpışma Modu görünümü ve Şimdi çalıyor\'de canlı Dünya hikâyesi</string>
+    <string name="cataclysm_get_button">Planı %1$s karşılığında al</string>
+    <string name="look_new">YENİ</string>
+    <string name="cataclysm_one_time">Tek seferlik</string>
 </resources>

@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="cataclysm_skip">ਛੱਡੋ</string>
     <string name="tier_cataclysm_desc">ਪੂਰਾ Pro, ਨਾਲ ਹਰ ਸਕ੍ਰੀਨ ਤੇ ਟੱਕਰ ਮੋਡ ਲੁੱਕ ਅਤੇ ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ ਵਿੱਚ ਧਰਤੀ ਦੀ ਲਾਈਵ ਕਹਾਣੀ</string>
+    <string name="cataclysm_get_button">%1$s ਵਿੱਚ ਪਲਾਨ ਲਓ</string>
+    <string name="look_new">ਨਵਾਂ</string>
+    <string name="cataclysm_one_time">ਇੱਕ ਵਾਰ</string>
 </resources>

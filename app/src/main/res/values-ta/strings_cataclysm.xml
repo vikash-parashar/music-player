@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">உள்ளே செல்</string>
     <string name="cataclysm_skip">தவிர்</string>
     <string name="tier_cataclysm_desc">முழு Pro, கூடவே ஒவ்வொரு திரையிலும் மோதல் பயன்முறை தோற்றம், இப்போது இயங்குவது-இல் பூமியின் நேரடிக் கதை</string>
+    <string name="cataclysm_get_button">%1$s-க்கு திட்டத்தைப் பெறுக</string>
+    <string name="look_new">புதியது</string>
+    <string name="cataclysm_one_time">ஒருமுறை</string>
 </resources>

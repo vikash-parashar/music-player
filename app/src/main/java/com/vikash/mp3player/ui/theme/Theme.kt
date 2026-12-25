@@ -98,6 +98,9 @@ private val LightColors = lightColorScheme(
     outlineVariant = Color(0xFFE9E3DD),
 )
 
+/** The plain brand colours, light or dark: what Classic shows in the App style picker. */
+fun baseColorScheme(dark: Boolean): ColorScheme = if (dark) DarkColors else LightColors
+
 /**
  * One Pro colour theme: an accent and a tinted background for day, and the same for night.
  * Everything else in the Material scheme is worked out from those, so every screen follows it.

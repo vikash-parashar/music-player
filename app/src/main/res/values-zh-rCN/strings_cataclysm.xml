@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">进入</string>
     <string name="cataclysm_skip">跳过</string>
     <string name="tier_cataclysm_desc">Pro 的全部功能，加上每个页面的 碰撞模式 风格和 正在播放 中的地球实时故事</string>
+    <string name="cataclysm_get_button">以 %1$s 获取此方案</string>
+    <string name="look_new">新</string>
+    <string name="cataclysm_one_time">一次性买断</string>
 </resources>

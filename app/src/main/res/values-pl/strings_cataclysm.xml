@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Wejdź</string>
     <string name="cataclysm_skip">Pomiń</string>
     <string name="tier_cataclysm_desc">Całe Pro oraz styl Tryb zderzenia na każdym ekranie i żywa historia Ziemi w Teraz odtwarzane</string>
+    <string name="cataclysm_get_button">Kup plan za %1$s</string>
+    <string name="look_new">NOWOŚĆ</string>
+    <string name="cataclysm_one_time">Jednorazowo</string>
 </resources>

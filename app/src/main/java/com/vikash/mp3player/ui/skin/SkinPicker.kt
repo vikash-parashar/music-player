@@ -100,7 +100,7 @@ object SkinTrial {
 
 /** A small live sample of a look: its background with one card on it, drawn in that look. */
 @Composable
-private fun SkinSwatch(skin: UiSkin, dark: Boolean, selected: Boolean, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun SkinSwatch(skin: UiSkin, dark: Boolean, selected: Boolean, locked: Boolean, modifier: Modifier, isNew: Boolean = false, onClick: () -> Unit) {
     val spec = skinSpec(skin, dark)
     val shape = RoundedCornerShape(14.dp)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.padding(horizontal = 4.dp)) {
@@ -112,7 +112,9 @@ private fun SkinSwatch(skin: UiSkin, dark: Boolean, selected: Boolean, locked: B
                 .border(if (selected) 2.5.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), shape)
                 .clickable(onClick = onClick),
         ) {
-            MaterialTheme(colorScheme = skinColorScheme(skin, dark) ?: MaterialTheme.colorScheme) {
+            // Classic has no scheme of its own: show it in the brand colours of the list's Day/Night form,
+            // not in whatever mode the app is in right now.
+            MaterialTheme(colorScheme = skinColorScheme(skin, dark) ?: com.vikash.mp3player.ui.theme.baseColorScheme(dark)) {
                 CompositionLocalProvider(LocalSkin provides spec) {
                     Box(Modifier.fillMaxSize().skinBackdrop().padding(10.dp), contentAlignment = Alignment.Center) {
                         Box(
@@ -127,12 +129,22 @@ private fun SkinSwatch(skin: UiSkin, dark: Boolean, selected: Boolean, locked: B
             if (locked) Icon(
                 Icons.Default.Lock, null,
                 Modifier.align(Alignment.TopEnd).padding(4.dp).size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurface,
+                tint = if (isNew) androidx.compose.ui.graphics.Color(0xFFF5C451) else MaterialTheme.colorScheme.onSurface,
+            )
+            if (isNew) Text(
+                stringResource(R.string.look_new),
+                Modifier.align(Alignment.TopStart).padding(4.dp)
+                    .background(androidx.compose.ui.graphics.Color(0xFFF5C451), RoundedCornerShape(5.dp))
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                color = androidx.compose.ui.graphics.Color(0xFF0B0A10), fontSize = 8.sp, fontWeight = FontWeight.Bold,
             )
         }
         Spacer(Modifier.height(4.dp))
+        val label = stringResource(skin.labelRes)
         Text(
-            stringResource(skin.labelRes), style = MaterialTheme.typography.labelSmall, maxLines = 1,
+            label, style = MaterialTheme.typography.labelSmall, maxLines = 1,
+            // Long names ("Vintage Romance") step down a size instead of being cut.
+            fontSize = if (label.length > 13) 9.sp else MaterialTheme.typography.labelSmall.fontSize,
             overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -145,13 +157,13 @@ private fun SkinSwatch(skin: UiSkin, dark: Boolean, selected: Boolean, locked: B
  * whether it was picked from the Night list, so the app's Day/Night mode can follow it.
  */
 @Composable
-fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin, Boolean) -> Unit) {
+fun SkinGrid(current: UiSkin, unlocked: Boolean, cataclysm: Boolean = true, onPick: (UiSkin, Boolean) -> Unit) {
     val nowDark = isDarkTheme()
     var night by rememberSaveable { mutableStateOf(nowDark) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        val app = LocalContext.current.applicationContext as MusicApp
-        val cataclysm by app.billing.cataclysm.collectAsState()
-        val offered = UiSkin.offered(cataclysm)
+        // Every look is listed, the Cataclysm ones too, locked until the plan is owned, so people
+        // can find them and try them.
+        val offered = UiSkin.entries
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             listOf(false, true).forEachIndexed { i, n ->
                 SegmentedButton(
@@ -168,7 +180,9 @@ fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin, Boolean) -> Un
                 row.forEach { k ->
                     SkinSwatch(
                         k, dark = night, selected = k == current && night == nowDark,
-                        locked = !unlocked && !k.free, modifier = Modifier.weight(1f),
+                        locked = if (k in UiSkin.cataclysmOnly) !cataclysm else !unlocked && !k.free,
+                        modifier = Modifier.weight(1f),
+                        isNew = k in UiSkin.cataclysmOnly && !cataclysm,
                     ) { onPick(k, night) }
                 }
                 // Keep the last row's swatches the same size as the others.
@@ -180,13 +194,19 @@ fun SkinGrid(current: UiSkin, unlocked: Boolean, onPick: (UiSkin, Boolean) -> Un
 
 /** Settings card: pick the app style (Pro), try one for 30 seconds, turn haptics on or off. */
 @Composable
-fun SkinPickerCard(unlocked: Boolean, onGetPro: () -> Unit) {
-    val prefs = (LocalContext.current.applicationContext as MusicApp).prefs
+fun SkinPickerCard(unlocked: Boolean, onGetPro: () -> Unit, onBuyCataclysm: () -> Unit = onGetPro) {
+    val app = LocalContext.current.applicationContext as MusicApp
+    val prefs = app.prefs
+    val cataclysm by app.billing.cataclysm.collectAsState()
     val chosen by prefs.uiSkin.collectAsState()
     val haptics by prefs.skinHaptics.collectAsState()
     val trial by SkinTrial.active.collectAsState()
     val left by SkinTrial.left.collectAsState()
-    val current = trial ?: if (unlocked || chosen.free) chosen else UiSkin.Default
+    val current = trial ?: when {
+        chosen in UiSkin.cataclysmOnly -> if (cataclysm) chosen else UiSkin.Default
+        unlocked || chosen.free -> chosen
+        else -> UiSkin.Default
+    }
     SkinCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -198,8 +218,10 @@ fun SkinPickerCard(unlocked: Boolean, onGetPro: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(14.dp))
-            SkinGrid(current, unlocked) { k, night ->
+            SkinGrid(current, unlocked, cataclysm) { k, night ->
                 when {
+                    // A Cataclysm look without the plan: wear it for 30 seconds, buy button below.
+                    k in UiSkin.cataclysmOnly && !cataclysm -> SkinTrial.start(k)
                     unlocked || k.free -> { SkinTrial.stop(); prefs.pickLook(k, night) }
                     else -> SkinTrial.start(k)
                 }
@@ -209,7 +231,20 @@ fun SkinPickerCard(unlocked: Boolean, onGetPro: () -> Unit) {
                 KeyColorRow(prefs.keyColor.collectAsState().value, prefs::setKeyColor)
             }
             val t = trial
-            if (t != null) {
+            if (t != null && t in UiSkin.cataclysmOnly && !cataclysm) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    stringResource(R.string.skin_trying, stringResource(t.labelRes), left),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    stringResource(R.string.tier_cataclysm_desc), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(10.dp))
+                CataclysmBuyButton(Modifier.fillMaxWidth(), onBuyCataclysm)
+            } else if (t != null) {
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -280,15 +315,19 @@ private fun KeyColorRow(chosen: KeyColor, onPick: (KeyColor) -> Unit) {
 
 /** Shown once when a 30-second trial runs out: keep the look with Pro, or go back to Classic. */
 @Composable
-fun SkinTrialEndedDialog(onGetPro: () -> Unit) {
+fun SkinTrialEndedDialog(onGetPro: () -> Unit, proUnlocked: Boolean = false, onBuyCataclysm: () -> Unit = onGetPro) {
     val ended by SkinTrial.ended.collectAsState()
     val skin = ended ?: return
+    val plan = skin in UiSkin.cataclysmOnly
+    // Pro owners only hear about a trial that ran out when it was a Cataclysm look.
+    if (proUnlocked && !plan) return
     AlertDialog(
         onDismissRequest = { SkinTrial.ended.value = null },
         title = { Text(stringResource(R.string.skin_keep_title, stringResource(skin.labelRes))) },
-        text = { Text(stringResource(R.string.skin_keep_body)) },
+        text = { Text(stringResource(if (plan) R.string.tier_cataclysm_desc else R.string.skin_keep_body)) },
         confirmButton = {
-            SkinButton(onClick = { SkinTrial.ended.value = null; onGetPro() }) { Text(stringResource(R.string.pstyle_unlock)) }
+            if (plan) SkinButton(onClick = { SkinTrial.ended.value = null; onBuyCataclysm() }) { Text(cataclysmBuyLabel()) }
+            else SkinButton(onClick = { SkinTrial.ended.value = null; onGetPro() }) { Text(stringResource(R.string.pstyle_unlock)) }
         },
         dismissButton = { TextButton(onClick = { SkinTrial.ended.value = null }) { Text(stringResource(R.string.skin_not_now)) } },
     )
@@ -306,7 +345,11 @@ fun SkinWelcomeDialog(onDismiss: () -> Unit) {
             Column {
                 Text(stringResource(R.string.skin_welcome_body), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(14.dp))
-                SkinGrid(chosen, unlocked = true) { k, night -> SkinTrial.stop(); prefs.pickLook(k, night) }
+                val cataclysm by (LocalContext.current.applicationContext as MusicApp).billing.cataclysm.collectAsState()
+                SkinGrid(chosen, unlocked = true, cataclysm = cataclysm) { k, night ->
+                    if (k in UiSkin.cataclysmOnly && !cataclysm) SkinTrial.start(k)
+                    else { SkinTrial.stop(); prefs.pickLook(k, night) }
+                }
             }
         },
         confirmButton = { SkinButton(onClick = onDismiss) { Text(stringResource(R.string.skin_done)) } },

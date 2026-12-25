@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">শুরু করুন</string>
     <string name="cataclysm_skip">এড়িয়ে যান</string>
     <string name="tier_cataclysm_desc">সম্পূর্ণ Pro, সাথে প্রতিটি স্ক্রিনে সংঘর্ষ মোড লুক ও এখন চলছে-এ পৃথিবীর লাইভ গল্প</string>
+    <string name="cataclysm_get_button">%1$s-এ প্ল্যানটি নিন</string>
+    <string name="look_new">নতুন</string>
+    <string name="cataclysm_one_time">একবারের</string>
 </resources>

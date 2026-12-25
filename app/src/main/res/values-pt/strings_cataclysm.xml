@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Entrar</string>
     <string name="cataclysm_skip">Pular</string>
     <string name="tier_cataclysm_desc">Todo o Pro, mais o visual Modo colisão em todas as telas e a história da Terra ao vivo no Tocando agora</string>
+    <string name="cataclysm_get_button">Obter o plano por %1$s</string>
+    <string name="look_new">NOVO</string>
+    <string name="cataclysm_one_time">Pagamento único</string>
 </resources>

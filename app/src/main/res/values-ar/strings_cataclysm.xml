@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">دخول</string>
     <string name="cataclysm_skip">تخطٍّ</string>
     <string name="tier_cataclysm_desc">كل مزايا Pro، مع مظهر وضع التصادم في كل شاشة وقصة الأرض الحيّة في قيد التشغيل</string>
+    <string name="cataclysm_get_button">احصل على الخطة مقابل %1$s</string>
+    <string name="look_new">جديد</string>
+    <string name="cataclysm_one_time">مرة واحدة</string>
 </resources>

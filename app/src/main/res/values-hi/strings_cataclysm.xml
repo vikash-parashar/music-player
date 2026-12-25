@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">शुरू करें</string>
     <string name="cataclysm_skip">छोड़ें</string>
     <string name="tier_cataclysm_desc">पूरा Pro, साथ में हर स्क्रीन पर टकराव मोड लुक और अभी चल रहा है में पृथ्वी की लाइव कहानी</string>
+    <string name="cataclysm_get_button">%1$s में प्लान लें</string>
+    <string name="look_new">नया</string>
+    <string name="cataclysm_one_time">एक बार</string>
 </resources>

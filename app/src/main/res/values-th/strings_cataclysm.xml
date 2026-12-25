@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">เข้าสู่</string>
     <string name="cataclysm_skip">ข้าม</string>
     <string name="tier_cataclysm_desc">ทุกอย่างใน Pro พร้อมสไตล์ โหมดปะทะ ทุกหน้าจอ และเรื่องราวโลกแบบสดใน กำลังเล่น</string>
+    <string name="cataclysm_get_button">รับแพ็กเกจในราคา %1$s</string>
+    <string name="look_new">ใหม่</string>
+    <string name="cataclysm_one_time">จ่ายครั้งเดียว</string>
 </resources>

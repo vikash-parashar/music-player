@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">सुरू करा</string>
     <string name="cataclysm_skip">वगळा</string>
     <string name="tier_cataclysm_desc">संपूर्ण Pro, सोबत प्रत्येक स्क्रीनवर टक्कर मोड लुक आणि आता वाजत आहे मध्ये पृथ्वीची लाइव्ह कथा</string>
+    <string name="cataclysm_get_button">%1$s मध्ये प्लॅन घ्या</string>
+    <string name="look_new">नवीन</string>
+    <string name="cataclysm_one_time">एकदाच</string>
 </resources>

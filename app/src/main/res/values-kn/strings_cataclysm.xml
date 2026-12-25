@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">ಒಳಗೆ ಹೋಗಿ</string>
     <string name="cataclysm_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
     <string name="tier_cataclysm_desc">ಸಂಪೂರ್ಣ Pro, ಜೊತೆಗೆ ಪ್ರತಿ ಪರದೆಯಲ್ಲಿ ಡಿಕ್ಕಿ ಮೋಡ್ ಲುಕ್ ಮತ್ತು ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ ನಲ್ಲಿ ಭೂಮಿಯ ಲೈವ್ ಕಥೆ</string>
+    <string name="cataclysm_get_button">%1$s ಗೆ ಪ್ಲಾನ್ ಪಡೆಯಿರಿ</string>
+    <string name="look_new">ಹೊಸದು</string>
+    <string name="cataclysm_one_time">ಒಮ್ಮೆ ಮಾತ್ರ</string>
 </resources>

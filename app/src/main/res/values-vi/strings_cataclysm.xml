@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Vào</string>
     <string name="cataclysm_skip">Bỏ qua</string>
     <string name="tier_cataclysm_desc">Toàn bộ Pro, cùng phong cách Chế độ va chạm trên mọi màn hình và câu chuyện Trái Đất trực tiếp trong Đang phát</string>
+    <string name="cataclysm_get_button">Nhận gói với giá %1$s</string>
+    <string name="look_new">MỚI</string>
+    <string name="cataclysm_one_time">Một lần</string>
 </resources>
