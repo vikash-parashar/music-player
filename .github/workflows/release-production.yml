@@ -43,6 +43,7 @@ jobs:
           echo "build=$BUILD" >> "$GITHUB_OUTPUT"
           echo "status=$STATUS" >> "$GITHUB_OUTPUT"
           echo "fraction=$FRACTION" >> "$GITHUB_OUTPUT"
+          echo "rollout=$ROLLOUT" >> "$GITHUB_OUTPUT"
           echo "::notice::Releasing build $BUILD to production, rollout $ROLLOUT ($STATUS)."
 
       - name: Block tester Pro on production
@@ -64,8 +65,21 @@ jobs:
             --pattern "Ampli-$BUILD.aab" --pattern "Ampli-$BUILD-mapping.txt"
           ls -l Ampli-"$BUILD".*
 
+      # A main merge may already have uploaded this bundle to the closed test. Play refuses the same
+      # version code twice, so then put the existing bundle on production instead of uploading.
+      - name: Use the bundle already on Play
+        id: up0
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          BUILD: ${{ steps.cfg.outputs.build }}
+          ROLLOUT: ${{ steps.cfg.outputs.rollout }}
+        run: |
+          pip install -q google-auth requests
+          python tools/play/promote_to_production.py com.vikash.ampli "$BUILD" "$ROLLOUT" distribution/whatsnew-production
+
       - name: Upload to Play production
         id: up1
+        if: steps.up0.outputs.done != 'true'
         continue-on-error: true
         uses: r0adkll/upload-google-play@v1
         with:
@@ -81,7 +95,7 @@ jobs:
       # If Play rejects the notes (e.g. a language missing from the listing), try again without them.
       - name: Upload to Play production (without release notes)
         id: up2
-        if: steps.up1.outcome == 'failure'
+        if: steps.up0.outputs.done != 'true' && steps.up1.outcome == 'failure'
         continue-on-error: true
         uses: r0adkll/upload-google-play@v1
         with:
@@ -96,7 +110,7 @@ jobs:
       # Play refuses to send an edit for review by itself after a rejection or with other changes
       # waiting in the Console. Then save it as a change; the owner presses "Send for review".
       - name: Upload to Play production (send for review from the Console)
-        if: steps.up1.outcome == 'failure' && steps.up2.outcome == 'failure'
+        if: steps.up0.outputs.done != 'true' && steps.up1.outcome == 'failure' && steps.up2.outcome == 'failure'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
