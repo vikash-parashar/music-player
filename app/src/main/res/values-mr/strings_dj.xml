@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">रेकॉर्डिंग सेव्ह करता आले नाही.</string>
     <string name="dj_rec_saved">मिक्स Music/Ampli DJ मध्ये सेव्ह झाले</string>
     <string name="dj_share">शेअर करा</string>
+    <string name="dj_play_both">A + B चालू करा</string>
+    <string name="dj_stop_both">A + B थांबवा</string>
+    <string name="dj_load_both">आधी डेक A आणि डेक B वर गाणे लावा</string>
 </resources>

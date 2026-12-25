@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Rekaman tidak bisa disimpan.</string>
     <string name="dj_rec_saved">Mix disimpan di Music/Ampli DJ</string>
     <string name="dj_share">Bagikan</string>
+    <string name="dj_play_both">PUTAR A + B</string>
+    <string name="dj_stop_both">HENTIKAN A + B</string>
+    <string name="dj_load_both">Muat lagu di deck A dan deck B terlebih dahulu</string>
 </resources>

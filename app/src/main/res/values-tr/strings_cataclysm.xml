@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Yükselt</string>
+    <string name="cataclysm_upgrade_desc">Zaten Pro\'n var, bu yüzden yalnızca farkı ödersin.</string>
+    <string name="cataclysm_upgrade_button">%1$s karşılığında yükselt</string>
+    <string name="cataclysm_unlocked">PLAN AÇILDI</string>
+    <string name="cataclysm_changed">İşte değişenler</string>
+    <string name="cataclysm_item_screens">Her ekran değişti</string>
+    <string name="cataclysm_item_screens_desc">Ana sayfa, çalma listeleri, ses, video ve ayarlar artık Çarpışma Modu görünümünde</string>
+    <string name="cataclysm_item_story">Canlı Dünya hikâyesi</string>
+    <string name="cataclysm_item_story_desc">Her şarkıda Şimdi çalıyor\'de iki dünya çarpışır</string>
+    <string name="cataclysm_item_battery">Pile dost</string>
+    <string name="cataclysm_item_battery_desc">Pil tasarrufunda efektler durur</string>
+    <string name="cataclysm_enter">Gir</string>
+    <string name="cataclysm_skip">Atla</string>
+    <string name="tier_cataclysm_desc">Pro\'nun tamamı, ayrıca her ekranda Çarpışma Modu görünümü ve Şimdi çalıyor\'de canlı Dünya hikâyesi</string>
+</resources>

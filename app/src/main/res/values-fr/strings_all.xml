@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">Feu</string>
     <string name="sleep_timer_min">%1$d min</string>
     <string name="sleep_no_timer">Sans minuteur</string>
-    <string name="more_apps_joining">Les emplois publics auxquels vous avez droit, avec chaque date suivie. Bientôt</string>
+    <string name="more_apps_joining">Les emplois publics auxquels vous avez droit, avec chaque date suivie.</string>
     <string name="settings_title_big">Réglages</string>
     <string name="settings_search_hint">Rechercher dans les réglages</string>
     <string name="settings_search_clear">Effacer la recherche</string>

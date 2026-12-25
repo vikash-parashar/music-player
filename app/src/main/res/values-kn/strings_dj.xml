@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">ರೆಕಾರ್ಡಿಂಗ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ.</string>
     <string name="dj_rec_saved">ಮಿಕ್ಸ್ Music/Ampli DJ ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="dj_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="dj_play_both">A + B ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="dj_stop_both">A + B ನಿಲ್ಲಿಸಿ</string>
+    <string name="dj_load_both">ಮೊದಲು ಡೆಕ್ A ಮತ್ತು ಡೆಕ್ B ಗೆ ಹಾಡು ಲೋಡ್ ಮಾಡಿ</string>
 </resources>

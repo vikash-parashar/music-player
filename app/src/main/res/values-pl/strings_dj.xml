@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Nie udało się zapisać nagrania.</string>
     <string name="dj_rec_saved">Miks zapisany w Music/Ampli DJ</string>
     <string name="dj_share">Udostępnij</string>
+    <string name="dj_play_both">ODTWÓRZ A + B</string>
+    <string name="dj_stop_both">ZATRZYMAJ A + B</string>
+    <string name="dj_load_both">Najpierw załaduj utwór na deck A i deck B</string>
 </resources>

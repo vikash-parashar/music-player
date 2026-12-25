@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">ریکارڈنگ محفوظ نہیں ہو سکی۔</string>
     <string name="dj_rec_saved">مکس Music/Ampli DJ میں محفوظ ہو گیا</string>
     <string name="dj_share">شیئر کریں</string>
+    <string name="dj_play_both">A + B چلائیں</string>
+    <string name="dj_stop_both">A + B روکیں</string>
+    <string name="dj_load_both">پہلے ڈیک A اور ڈیک B پر گانا لگائیں</string>
 </resources>

@@ -37,6 +37,15 @@ class AppPrefs(context: Context) {
     fun setThemeMode(mode: ThemeMode) {
         _themeMode.value = mode
         prefs.edit().putString(KEY_THEME, mode.name).apply()
+        // Day was picked while a night-only look is on: that look has no day form, so go back to
+        // the default look, which has one. Otherwise the switch would say Day and the app stay dark.
+        if (mode == ThemeMode.Light && !uiSkin.value.hasDay) setUiSkin(UiSkin.Default)
+    }
+
+    /** A look picked from the Day or the Night list of the App style picker: both change together. */
+    fun pickLook(skin: UiSkin, night: Boolean) {
+        setUiSkin(skin)
+        setThemeMode(if (night || !skin.hasDay) ThemeMode.Dark else ThemeMode.Light)
     }
 
     /** Name of the chosen SeekStyle for the Now Playing progress bar. */

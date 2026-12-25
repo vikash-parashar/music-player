@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -66,9 +67,13 @@ object MoreApps {
     )
 
     val apps = listOf(
+        // Live apps say "Get it on Google Play", the rest "Coming soon" (owner, 2026-12-24). Do Not Die,
+        // the one live app, has its own big card right above this list.
         App("Ampli Car Hub", "com.vikash.ampli.drive", R.string.more_apps_carhub, R.drawable.ampli_carhub_icon, Color(0xFF0E7490), Color(0xFFCFFAFE), CARHUB_URL, live = false),
         // Owner, 2026-12-20: Naukri is out of the line-up; "Joining" (a product by Ampli) takes its place.
         App("Joining", "com.ampli.joining", R.string.more_apps_joining, R.drawable.ampli_joining_icon, Color(0xFF1B2240), Color(0xFFFFF7EC), SITE, live = false),
+        // Mehfil: Indian card games (Call Break, Kaat Bol), internal testing on Play for now.
+        App("Mehfil", "app.mehfil.taash", R.string.more_apps_mehfil, R.drawable.ampli_mehfil_icon, Color(0xFFB91C1C), Color(0xFFFEF3C7), SITE, live = false),
     )
 
     fun open(context: Context, app: App) {
@@ -149,9 +154,10 @@ fun MoreFromAmpliCard() {
                     Text(stringResource(app.line), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 Text(
-                    stringResource(if (app.live) R.string.more_apps_get else R.string.more_apps_coming_soon),
-                    color = app.accent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-                    modifier = Modifier.clip(CircleShape).background(app.soft).padding(horizontal = 10.dp, vertical = 6.dp),
+                    stringResource(if (app.live) R.string.more_apps_get_play else R.string.more_apps_coming_soon),
+                    color = app.accent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+                    textAlign = TextAlign.Center, lineHeight = 13.sp,
+                    modifier = Modifier.widthIn(max = 110.dp).clip(RoundedCornerShape(12.dp)).background(app.soft).padding(horizontal = 10.dp, vertical = 6.dp),
                 )
             }
         }

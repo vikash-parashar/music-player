@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Kayıt kaydedilemedi.</string>
     <string name="dj_rec_saved">Miks Music/Ampli DJ klasörüne kaydedildi</string>
     <string name="dj_share">Paylaş</string>
+    <string name="dj_play_both">A + B ÇAL</string>
+    <string name="dj_stop_both">A + B DURDUR</string>
+    <string name="dj_load_both">Önce A ve B decklerine birer şarkı yükle</string>
 </resources>

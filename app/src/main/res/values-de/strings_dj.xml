@@ -31,4 +31,7 @@
     <string name="dj_rec_failed">Die Aufnahme konnte nicht gespeichert werden.</string>
     <string name="dj_rec_saved">Mix in Music/Ampli DJ gespeichert</string>
     <string name="dj_share">Teilen</string>
+    <string name="dj_play_both">A + B ABSPIELEN</string>
+    <string name="dj_stop_both">A + B STOPPEN</string>
+    <string name="dj_load_both">Lade zuerst einen Song auf Deck A und Deck B</string>
 </resources>

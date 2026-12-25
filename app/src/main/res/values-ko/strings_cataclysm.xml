@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">업그레이드</string>
+    <string name="cataclysm_upgrade_desc">이미 Pro가 있으니 차액만 결제하면 됩니다.</string>
+    <string name="cataclysm_upgrade_button">%1$s에 업그레이드</string>
+    <string name="cataclysm_unlocked">플랜이 열렸습니다</string>
+    <string name="cataclysm_changed">이렇게 바뀌었어요</string>
+    <string name="cataclysm_item_screens">모든 화면이 바뀌었어요</string>
+    <string name="cataclysm_item_screens_desc">홈, 재생목록, 오디오, 동영상, 설정이 이제 충돌 모드 스타일이에요</string>
+    <string name="cataclysm_item_story">지구 라이브 스토리</string>
+    <string name="cataclysm_item_story_desc">노래마다 지금 재생 중에서 두 세계가 충돌해요</string>
+    <string name="cataclysm_item_battery">배터리에 가볍게</string>
+    <string name="cataclysm_item_battery_desc">절전 모드에서는 효과가 멈춰요</string>
+    <string name="cataclysm_enter">들어가기</string>
+    <string name="cataclysm_skip">건너뛰기</string>
+    <string name="tier_cataclysm_desc">Pro의 모든 기능에 모든 화면의 충돌 모드 스타일과 지금 재생 중의 지구 라이브 스토리까지</string>
+</resources>

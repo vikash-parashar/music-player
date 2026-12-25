@@ -67,6 +67,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import com.vikash.mp3player.ui.skin.LocalSkin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -278,7 +280,12 @@ fun SongActionsSheet(song: Song, actions: List<SongAction>, onDismiss: () -> Uni
         }
     }
     // The raised buttons get their light and shadow from the sheet colour itself.
-    val base = MaterialTheme.colorScheme.surfaceContainerLow
+    // Glass looks (Paper, Frost Glass, Soap Bubble) have see-through surfaces; the menu must be solid,
+    // or the song list shows through the buttons. So lay the surface over the solid page colour.
+    val pageBg = MaterialTheme.colorScheme.background.let {
+        if (it.alpha < 1f) it.compositeOver(if (LocalSkin.current.dark) Color.Black else Color.White) else it
+    }
+    val base = MaterialTheme.colorScheme.surfaceContainerLow.compositeOver(pageBg)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = base) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
             Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -291,17 +298,20 @@ fun SongActionsSheet(song: Song, actions: List<SongAction>, onDismiss: () -> Uni
             }
             Spacer(Modifier.height(18.dp))
             when (style) {
-                MenuStyle.Raised -> FlowRow(
+                MenuStyle.Raised -> Column(
                     Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp),
-                    maxItemsInEachRow = 4,
                 ) {
-                    actions.forEachIndexed { i, action ->
-                        RaisedActionButton(action, index = i, base = base, modifier = Modifier.weight(1f)) { run(action) }
+                    // Rows of four; a shorter last row sits in the middle, its buttons the same width
+                    // as the rest (no lone button stuck on the left).
+                    actions.chunked(4).forEachIndexed { r, row ->
+                        Row(Modifier.fillMaxWidth(row.size / 4f)) {
+                            row.forEachIndexed { c, action ->
+                                RaisedActionButton(action, index = r * 4 + c, base = base, modifier = Modifier.weight(1f)) { run(action) }
+                            }
+                        }
                     }
-                    // Keep the last row's buttons the same width as the others.
-                    repeat((4 - actions.size % 4) % 4) { Spacer(Modifier.weight(1f)) }
                 }
                 MenuStyle.Pills -> FlowRow(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp),

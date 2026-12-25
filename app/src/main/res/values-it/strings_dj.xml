@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Impossibile salvare la registrazione.</string>
     <string name="dj_rec_saved">Mix salvato in Music/Ampli DJ</string>
     <string name="dj_share">Condividi</string>
+    <string name="dj_play_both">RIPRODUCI A + B</string>
+    <string name="dj_stop_both">FERMA A + B</string>
+    <string name="dj_load_both">Carica prima un brano sul deck A e sul deck B</string>
 </resources>

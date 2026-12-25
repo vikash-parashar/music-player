@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">نار</string>
     <string name="sleep_timer_min">%1$d د</string>
     <string name="sleep_no_timer">بلا مؤقت</string>
-    <string name="more_apps_joining">الوظائف الحكومية المؤهل لها، مع متابعة كل موعد. قريبًا</string>
+    <string name="more_apps_joining">الوظائف الحكومية المؤهل لها، مع متابعة كل موعد.</string>
     <string name="settings_title_big">الإعدادات</string>
     <string name="settings_search_hint">ابحث في الإعدادات</string>
     <string name="settings_search_clear">مسح البحث</string>

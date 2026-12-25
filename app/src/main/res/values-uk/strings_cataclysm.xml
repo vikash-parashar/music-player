@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Покращити</string>
+    <string name="cataclysm_upgrade_desc">У вас уже є Pro, тож ви платите лише різницю.</string>
+    <string name="cataclysm_upgrade_button">Покращити за %1$s</string>
+    <string name="cataclysm_unlocked">ПЛАН ВІДКРИТО</string>
+    <string name="cataclysm_changed">Ось що змінилося</string>
+    <string name="cataclysm_item_screens">Змінився кожен екран</string>
+    <string name="cataclysm_item_screens_desc">Головна, плейлисти, аудіо, відео й налаштування тепер у стилі Режим зіткнення</string>
+    <string name="cataclysm_item_story">Жива історія Землі</string>
+    <string name="cataclysm_item_story_desc">З кожною піснею в Зараз грає стикаються два світи</string>
+    <string name="cataclysm_item_battery">Ощадливо для батареї</string>
+    <string name="cataclysm_item_battery_desc">В режимі енергозбереження ефекти зупиняються</string>
+    <string name="cataclysm_enter">Увійти</string>
+    <string name="cataclysm_skip">Пропустити</string>
+    <string name="tier_cataclysm_desc">Усе з Pro, а також стиль Режим зіткнення на кожному екрані й жива історія Землі в Зараз грає</string>
+</resources>

@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">모닥불</string>
     <string name="sleep_timer_min">%1$d분</string>
     <string name="sleep_no_timer">타이머 없음</string>
-    <string name="more_apps_joining">지원 가능한 공무원 채용과 모든 일정을 한곳에서. 곧 출시</string>
+    <string name="more_apps_joining">지원 가능한 공무원 채용과 모든 일정을 한곳에서.</string>
     <string name="settings_title_big">설정</string>
     <string name="settings_search_hint">설정 검색</string>
     <string name="settings_search_clear">검색 지우기</string>

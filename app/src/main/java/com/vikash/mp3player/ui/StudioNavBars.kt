@@ -91,7 +91,8 @@ fun CenterNavBar(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit) {
     val haptic = rememberSkinHaptic()
     Box(
         Modifier.fillMaxWidth().padding(top = 26.dp)
-            .dropShadow(shape, c.onSurface.copy(alpha = if (s.dark) 0.30f else 0.06f), offsetY = (-2).dp, blur = 14.dp)
+            // A dark shadow on every look: onSurface is white on dark looks and made a white halo.
+            .dropShadow(shape, androidx.compose.ui.graphics.Color.Black.copy(alpha = if (s.dark) 0.45f else 0.06f), offsetY = (-2).dp, blur = 14.dp)
             .background(c.surfaceContainer, shape)
             .navigationBarsPadding(),
     ) {
@@ -165,7 +166,7 @@ fun PlayerDock(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit, hasPl
     val haptic = rememberSkinHaptic()
     Column(
         Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp)
-            .dropShadow(shape, c.onSurface.copy(alpha = if (s.dark) 0.35f else 0.10f), offsetY = 8.dp, blur = 20.dp)
+            .dropShadow(shape, androidx.compose.ui.graphics.Color.Black.copy(alpha = if (s.dark) 0.5f else 0.10f), offsetY = 8.dp, blur = 20.dp)
             .background(c.surfaceContainer, shape)
             .border(1.dp, c.outline, shape),
     ) {
@@ -224,11 +225,12 @@ fun NavStyleCard(unlocked: Boolean = true, onGetPro: () -> Unit = {}) {
                         androidx.compose.material3.FilterChip(
                             selected = style == current && !locked,
                             onClick = { if (locked) onGetPro() else prefs.setNavStyle(style) },
-                            label = { Text(stringResource(style.labelRes)) },
+                            label = { Text(stringResource(style.labelRes), Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center) },
                             trailingIcon = if (locked) { { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.Lock, null, Modifier.size(16.dp)) } } else null,
                             modifier = Modifier.weight(1f),
                         )
                     }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }

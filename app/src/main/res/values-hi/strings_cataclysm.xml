@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">अपग्रेड</string>
+    <string name="cataclysm_upgrade_desc">आपके पास Pro पहले से है, इसलिए सिर्फ़ बाकी रकम देनी है।</string>
+    <string name="cataclysm_upgrade_button">%1$s में अपग्रेड करें</string>
+    <string name="cataclysm_unlocked">प्लान अनलॉक हुआ</string>
+    <string name="cataclysm_changed">ये बदला है</string>
+    <string name="cataclysm_item_screens">हर स्क्रीन बदल गई</string>
+    <string name="cataclysm_item_screens_desc">होम, प्लेलिस्ट, ऑडियो, वीडियो और सेटिंग्स अब टकराव मोड लुक में हैं</string>
+    <string name="cataclysm_item_story">पृथ्वी की लाइव कहानी</string>
+    <string name="cataclysm_item_story_desc">हर गाने के साथ अभी चल रहा है में दो दुनिया टकराती हैं</string>
+    <string name="cataclysm_item_battery">बैटरी पर हल्का</string>
+    <string name="cataclysm_item_battery_desc">बैटरी सेवर में इफ़ेक्ट रुक जाते हैं</string>
+    <string name="cataclysm_enter">शुरू करें</string>
+    <string name="cataclysm_skip">छोड़ें</string>
+    <string name="tier_cataclysm_desc">पूरा Pro, साथ में हर स्क्रीन पर टकराव मोड लुक और अभी चल रहा है में पृथ्वी की लाइव कहानी</string>
+</resources>

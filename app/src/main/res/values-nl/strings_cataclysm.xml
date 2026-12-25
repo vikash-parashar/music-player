@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cataclysm_upgrade_title">Upgraden</string>
+    <string name="cataclysm_upgrade_desc">Je hebt Pro al, dus je betaalt alleen het verschil.</string>
+    <string name="cataclysm_upgrade_button">Upgraden voor %1$s</string>
+    <string name="cataclysm_unlocked">PLAN ONTGRENDELD</string>
+    <string name="cataclysm_changed">Dit is er veranderd</string>
+    <string name="cataclysm_item_screens">Elk scherm is veranderd</string>
+    <string name="cataclysm_item_screens_desc">Start, playlists, audio, video en instellingen in de Botsingsmodus-stijl</string>
+    <string name="cataclysm_item_story">Live verhaal van de aarde</string>
+    <string name="cataclysm_item_story_desc">Bij elk nummer botsen in Speelt nu twee werelden</string>
+    <string name="cataclysm_item_battery">Licht voor de batterij</string>
+    <string name="cataclysm_item_battery_desc">Effecten pauzeren in Batterijbesparing</string>
+    <string name="cataclysm_enter">Naar binnen</string>
+    <string name="cataclysm_skip">Overslaan</string>
+    <string name="tier_cataclysm_desc">Alles van Pro, plus de Botsingsmodus-stijl op elk scherm en een live verhaal van de aarde in Speelt nu</string>
+</resources>

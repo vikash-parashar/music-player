@@ -1312,5 +1312,5 @@
         <item quantity="one">Gratis-Pro endet in %1$d Tag</item>
         <item quantity="other">Gratis-Pro endet in %1$d Tagen</item>
     </plurals>
-    <string name="more_apps_joining">Staatsjobs, für die du infrage kommst, mit allen Terminen. Bald verfügbar</string>
+    <string name="more_apps_joining">Staatsjobs, für die du infrage kommst, mit allen Terminen.</string>
 </resources>

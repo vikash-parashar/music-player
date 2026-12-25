@@ -29,7 +29,6 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Equalizer
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PlayCircleOutline
@@ -218,9 +217,11 @@ fun DoNotDieCard() {
     ) {
         Text(stringResource(R.string.dnd_kicker), color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(accent), contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.FavoriteBorder, null, tint = GameInk, modifier = Modifier.size(30.dp))
-            }
+            // The game's real Play icon (from its own APK), not a generic heart (owner, 2026-12-24).
+            androidx.compose.foundation.Image(
+                androidx.compose.ui.res.painterResource(R.drawable.ampli_dnd_icon), null,
+                Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)),
+            )
             Column(Modifier.padding(start = 14.dp)) {
                 Text(stringResource(R.string.dnd_name), color = Color(0xFFF3F0FA), fontSize = 21.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.dnd_line), color = Color(0xFFB9B3CC), fontSize = 13.sp, lineHeight = 18.sp)
@@ -230,7 +231,7 @@ fun DoNotDieCard() {
             Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(accent)
                 .clickable { DoNotDiePromo.open(context) }.padding(vertical = 12.dp),
             contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.dnd_cta), color = MaterialTheme.colorScheme.onPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+        ) { Text(stringResource(R.string.more_apps_get_play), color = MaterialTheme.colorScheme.onPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -247,9 +248,10 @@ fun DoNotDieHomeCard(modifier: Modifier = Modifier) {
             .clickable { DoNotDiePromo.open(context) }.padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)).background(GameInk), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.FavoriteBorder, null, tint = cs.primary, modifier = Modifier.size(22.dp))
-        }
+        androidx.compose.foundation.Image(
+            androidx.compose.ui.res.painterResource(R.drawable.ampli_dnd_icon), null,
+            Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)),
+        )
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Text(stringResource(R.string.dnd_home_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Text(stringResource(R.string.dnd_home_line), fontSize = 12.sp, color = cs.onSurfaceVariant)

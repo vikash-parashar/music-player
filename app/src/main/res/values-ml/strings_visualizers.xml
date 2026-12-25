@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 30 visualisers (Dec 2026). -->
+<resources>
+    <string name="viz_eclipse">ഗ്രഹണം</string>
+    <string name="viz_comet">വാൽനക്ഷത്രം</string>
+    <string name="viz_liquid_blob">ദ്രാവക കുമിള</string>
+    <string name="viz_oscilloscope">ഓസിലോസ്കോപ്പ്</string>
+    <string name="viz_fountain">ജലധാര</string>
+    <string name="viz_star_warp">നക്ഷത്ര കുതിപ്പ്</string>
+    <string name="viz_tunnel">തുരങ്കം</string>
+    <string name="viz_hyperspace">ഹൈപ്പർസ്പേസ്</string>
+    <string name="viz_spectro">സ്പെക്ട്രോ വെള്ളച്ചാട്ടം</string>
+    <string name="viz_neon_sun">നിയോൺ സൂര്യൻ</string>
+    <string name="viz_mandala">മണ്ഡല</string>
+    <string name="viz_galaxy">ഗാലക്സി</string>
+    <string name="viz_lava_lamp">ലാവ ലാമ്പ്</string>
+    <string name="viz_ripples">ഓളങ്ങൾ</string>
+    <string name="viz_hifi_led">ഹൈ-ഫൈ LED</string>
+    <string name="viz_northern_lights">ധ്രുവദീപ്തി</string>
+    <string name="viz_polar_bloom">ധ്രുവ പുഷ്പം</string>
+    <string name="viz_fireflies">മിന്നാമിനുങ്ങുകൾ</string>
+    <string name="viz_silk_waves">പട്ടുതിരകൾ</string>
+    <string name="viz_planet_orbit">ഗ്രഹ ഭ്രമണപഥം</string>
+    <string name="viz_constellation">നക്ഷത്രരാശി</string>
+    <string name="viz_plasma">പ്ലാസ്മ</string>
+    <string name="viz_sonar">സോണാർ</string>
+    <string name="viz_rain">മഴ</string>
+    <string name="viz_sound_city">സൗണ്ട് സിറ്റി</string>
+    <string name="viz_nebula">നെബുല</string>
+    <string name="viz_meteor_shower">ഉൽക്കാവർഷം</string>
+    <string name="viz_wormhole">വേംഹോൾ</string>
+    <string name="viz_bubbles">തിളങ്ങുന്ന കുമിളകൾ</string>
+    <string name="viz_pulsar">പൾസാർ</string>
+    <string name="viz_trial_left">Pro ട്രയൽ · %1$d സെ</string>
+    <string name="viz_trial_over">30 സെക്കൻഡ് ട്രയൽ കഴിഞ്ഞു. 30 വിഷ്വലൈസറുകളും നിലനിർത്താൻ Pro എടുക്കൂ.</string>
+    <string name="viz_get_pro">Pro എടുക്കൂ</string>
+    <string name="viz_play">പ്ലേ</string>
+    <string name="viz_pause">താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="viz_pro_badge">Pro</string>
+</resources>

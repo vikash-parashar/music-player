@@ -1182,7 +1182,7 @@
     <string name="sleep_fire">焚き火</string>
     <string name="sleep_timer_min">%1$d 分</string>
     <string name="sleep_no_timer">タイマーなし</string>
-    <string name="more_apps_joining">応募できる公務員の求人と、すべての日程を管理。近日公開</string>
+    <string name="more_apps_joining">応募できる公務員の求人と、すべての日程を管理。</string>
     <string name="settings_title_big">設定</string>
     <string name="settings_search_hint">設定を検索</string>
     <string name="settings_search_clear">検索をクリア</string>

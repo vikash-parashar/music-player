@@ -1,20 +1,31 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { footerLinks, notifyHref, site } from "@/lib/site";
+import { SocialIcon } from "@/components/ui/social-icon";
+import { PlayButton } from "@/components/ui/play-button";
+import { footerLinks, site, socials } from "@/lib/site";
 
 export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="container py-20">
         <BlurFade className="text-center">
-          <p className="eyebrow">An Ampli product · by Vikash Parashar</p>
+          <p className="eyebrow">A product by Ampli</p>
           <p className="disp big-ampli" aria-hidden="true">Ampli</p>
-          <h2 className="mx-auto max-w-xl text-2xl font-bold tracking-tight sm:text-3xl">Be first in line when the apps reach Google Play.</h2>
-          <p className="mx-auto mt-3 max-w-lg text-ink-muted">One email on launch day. No spam, no newsletter.</p>
-          <div className="mt-8 flex justify-center">
-            <a className="pill" href={notifyHref("each Ampli app")}>Notify me at launch →</a>
+          <h2 className="mx-auto max-w-xl text-2xl font-bold tracking-tight sm:text-3xl">Get Ampli on Google Play.</h2>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <PlayButton pkg="com.vikash.ampli" name="Ampli MP3 Player" live kicker="MP3 Player · get it on" />
+            <PlayButton pkg="com.ampli.oopsnaut" name="Do Not Die" live kicker="Do Not Die · get it on" />
           </div>
+          <ul className="foot-social" aria-label="Ampli on social media">
+            {socials.map((s) => (
+              <li key={s.id}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Ampli on ${s.label} (${s.handle})`}>
+                  <SocialIcon id={s.id} size={20} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </BlurFade>
       </div>
       <div className="container flex flex-col gap-6 border-t border-line py-10 text-sm text-ink-faint md:flex-row md:items-center md:justify-between">
@@ -28,6 +39,13 @@ export function Footer() {
               <Link href={n.href} className="hover:text-ink">
                 {n.label}
               </Link>
+            </li>
+          ))}
+          {socials.map((s) => (
+            <li key={s.id}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+                {s.label}
+              </a>
             </li>
           ))}
           <li>

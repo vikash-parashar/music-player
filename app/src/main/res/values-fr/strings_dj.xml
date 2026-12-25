@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">Impossible d\'enregistrer le mix.</string>
     <string name="dj_rec_saved">Mix enregistré dans Music/Ampli DJ</string>
     <string name="dj_share">Partager</string>
+    <string name="dj_play_both">LIRE A + B</string>
+    <string name="dj_stop_both">ARRÊTER A + B</string>
+    <string name="dj_load_both">Charge d\'abord un morceau sur la platine A et la platine B</string>
 </resources>

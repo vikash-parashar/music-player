@@ -32,4 +32,7 @@
     <string name="dj_rec_failed">De opname kon niet worden opgeslagen.</string>
     <string name="dj_rec_saved">Mix opgeslagen in Music/Ampli DJ</string>
     <string name="dj_share">Delen</string>
+    <string name="dj_play_both">A + B AFSPELEN</string>
+    <string name="dj_stop_both">A + B STOPPEN</string>
+    <string name="dj_load_both">Laad eerst een nummer op deck A en deck B</string>
 </resources>

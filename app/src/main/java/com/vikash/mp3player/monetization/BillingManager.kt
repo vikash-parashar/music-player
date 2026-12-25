@@ -55,6 +55,29 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     private val _playReport = MutableStateFlow("")
     val playReport: StateFlow<String> = _playReport.asStateFlow()
 
+    /**
+     * Cataclysm Plan: all of Pro plus the Collision look across the app and the live Earth story.
+     * Bought whole ([CATACLYSM_ID]), as an upgrade by someone who already owns Pro
+     * ([CATACLYSM_UPGRADE_ID], priced at the difference), or included for earlier "Pro + Supporter"
+     * buyers, who paid the same amount.
+     */
+    private val _cataclysm = MutableStateFlow(prefs.getBoolean(KEY_CATACLYSM, false))
+    val cataclysm: StateFlow<Boolean> = _cataclysm.asStateFlow()
+    private val _cataclysmPrice = MutableStateFlow<String?>(null)
+    val cataclysmPrice: StateFlow<String?> = _cataclysmPrice.asStateFlow()
+    private val _upgradePrice = MutableStateFlow<String?>(null)
+    val upgradePrice: StateFlow<String?> = _upgradePrice.asStateFlow()
+    private var cataclysmDetails: ProductDetails? = null
+    private var upgradeDetails: ProductDetails? = null
+
+    /** Set when the plan is bought here, so the app plays the unlock animation once. */
+    private val _cataclysmJustUnlocked = MutableStateFlow(prefs.getBoolean(KEY_CATACLYSM_WELCOME, false))
+    val cataclysmJustUnlocked: StateFlow<Boolean> = _cataclysmJustUnlocked.asStateFlow()
+    fun cataclysmWelcomeShown() {
+        _cataclysmJustUnlocked.value = false
+        prefs.edit().putBoolean(KEY_CATACLYSM_WELCOME, false).apply()
+    }
+
     /** "Pro + Supporter" (Pro plus a supporter badge and thank-you) and its localised price. */
     private val _supporter = MutableStateFlow(prefs.getBoolean(KEY_SUPPORTER, false))
     val supporter: StateFlow<Boolean> = _supporter.asStateFlow()
@@ -139,6 +162,14 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     fun purchaseSupporter(activity: Activity): Buy =
         buy(activity, SUPPORTER_ID, supporterDetails, proQueried)
 
+    /**
+     * Opens Play's sheet for the Cataclysm Plan: the upgrade (the difference) for someone who
+     * already owns Pro, the whole plan for everyone else.
+     */
+    fun purchaseCataclysm(activity: Activity): Buy =
+        if (_adsRemoved.value) buy(activity, CATACLYSM_UPGRADE_ID, upgradeDetails, proQueried)
+        else buy(activity, CATACLYSM_ID, cataclysmDetails, proQueried)
+
     /** Opens Play's payment sheet for the Cassette & Themes Pack. */
     fun purchaseLooksPack(activity: Activity): Buy =
         buy(activity, LOOKS_PACK_ID, packDetails, proQueried)
@@ -222,6 +253,8 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
             BuildConfig.REMOVE_ADS_PRODUCT_ID -> productDetails
             SUPPORTER_ID -> supporterDetails
             LOOKS_PACK_ID -> packDetails
+            CATACLYSM_ID -> cataclysmDetails
+            CATACLYSM_UPGRADE_ID -> upgradeDetails
             else -> tipDetails[id]
         }
         val activity = waitingActivity?.get()
@@ -280,10 +313,14 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
                 productDetails = byId[BuildConfig.REMOVE_ADS_PRODUCT_ID]
                 supporterDetails = byId[SUPPORTER_ID]
                 packDetails = byId[LOOKS_PACK_ID]
+                cataclysmDetails = byId[CATACLYSM_ID]
+                upgradeDetails = byId[CATACLYSM_UPGRADE_ID]
                 proQueried = true
                 _price.value = productDetails?.mainOffer()?.formattedPrice
                 _supporterPrice.value = supporterDetails?.mainOffer()?.formattedPrice
                 _packPrice.value = packDetails?.mainOffer()?.formattedPrice
+                _cataclysmPrice.value = cataclysmDetails?.mainOffer()?.formattedPrice
+                _upgradePrice.value = upgradeDetails?.mainOffer()?.formattedPrice
             }
             _playReport.value = buildString {
                 append("Play: ").append(result.responseCode).append(' ').append(result.debugMessage).append('\n')
@@ -347,6 +384,7 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
             // A refund takes the badge and the pack away again, like it does Pro.
             setSupporter(purchases.any { it.owns(SUPPORTER_ID) })
             setLooksPack(purchases.any { it.owns(LOOKS_PACK_ID) })
+            setCataclysm(purchases.any { it.ownsCataclysm() } || billingTester())
             // Debug builds keep the test switch on; Play never knows about it.
             setAdsRemoved(owned || (BuildConfig.DEBUG && prefs.getBoolean(KEY_TEST_PRO, false)))
             // Play drops a cancelled or failed UPI payment from this list, so "Payment pending" clears here.
@@ -401,8 +439,19 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         if (!purchase.ownsRemoveAds() && !pack) return
         if (pack) setLooksPack(true) else setAdsRemoved(true)
         if (purchase.owns(SUPPORTER_ID)) setSupporter(true)
+        val boughtPlan = purchase.owns(CATACLYSM_ID) || purchase.owns(CATACLYSM_UPGRADE_ID)
+        if (purchase.ownsCataclysm()) {
+            // A fresh purchase (not yet acknowledged) plays the unlock animation once.
+            if (boughtPlan && !purchase.isAcknowledged && !_cataclysm.value) {
+                _cataclysmJustUnlocked.value = true
+                prefs.edit().putBoolean(KEY_CATACLYSM_WELCOME, true).apply()
+            }
+            setCataclysm(true)
+        }
         val kind = when {
             pack -> "looks_pack"
+            purchase.owns(CATACLYSM_UPGRADE_ID) -> "cataclysm_upgrade"
+            purchase.owns(CATACLYSM_ID) -> "cataclysm"
             purchase.owns(SUPPORTER_ID) -> "supporter"
             else -> "pro"
         }
@@ -438,7 +487,14 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     }
 
     /** Ampli Pro on its own or inside "Pro + Supporter". */
-    private fun Purchase.ownsRemoveAds() = owns(BuildConfig.REMOVE_ADS_PRODUCT_ID) || owns(SUPPORTER_ID)
+    private fun Purchase.ownsRemoveAds() =
+        owns(BuildConfig.REMOVE_ADS_PRODUCT_ID) || owns(SUPPORTER_ID) || owns(CATACLYSM_ID) || owns(CATACLYSM_UPGRADE_ID)
+
+    /** The plan itself, the upgrade, or the old ₹599 "Pro + Supporter" (same price, so it counts). */
+    private fun Purchase.ownsCataclysm() = owns(CATACLYSM_ID) || owns(CATACLYSM_UPGRADE_ID) || owns(SUPPORTER_ID)
+
+    /** Closed-test testers and the debug test switch see the plan too. */
+    private fun billingTester() = testerPro || (BuildConfig.DEBUG && prefs.getBoolean(KEY_TEST_PRO, false))
 
     private fun Purchase.owns(id: String) =
         purchaseState == Purchase.PurchaseState.PURCHASED && id in products && genuine()
@@ -466,6 +522,11 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         prefs.edit().putBoolean(KEY_ADS_REMOVED, value).apply()
     }
 
+    private fun setCataclysm(value: Boolean) {
+        _cataclysm.value = value
+        prefs.edit().putBoolean(KEY_CATACLYSM, value).apply()
+    }
+
     private fun setSupporter(value: Boolean) {
         _supporter.value = value
         prefs.edit().putBoolean(KEY_SUPPORTER, value).apply()
@@ -487,11 +548,16 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         /** One-time products in Play Console (Monetize > In-app products). */
         const val SUPPORTER_ID = "ampli_pro_supporter"
         const val LOOKS_PACK_ID = "ampli_looks_pack"
+        /** Cataclysm Plan (₹599 / $16.99) and its upgrade for Pro owners (₹300 / $9.99). */
+        const val CATACLYSM_ID = "ampli_cataclysm"
+        const val CATACLYSM_UPGRADE_ID = "ampli_cataclysm_upgrade"
         /** Purchase option id set in Play Console for every one-time product. */
         const val PURCHASE_OPTION = "lifetime"
-        val UNLOCK_IDS = listOf(BuildConfig.REMOVE_ADS_PRODUCT_ID, SUPPORTER_ID, LOOKS_PACK_ID)
+        val UNLOCK_IDS = listOf(BuildConfig.REMOVE_ADS_PRODUCT_ID, SUPPORTER_ID, LOOKS_PACK_ID, CATACLYSM_ID, CATACLYSM_UPGRADE_ID)
         private const val KEY_STORIES_PASS = "stories_pass"
         private const val KEY_SUPPORTER = "supporter"
+        private const val KEY_CATACLYSM = "cataclysm"
+        private const val KEY_CATACLYSM_WELCOME = "cataclysm_welcome"
         private const val KEY_LOOKS_PACK = "looks_pack"
         private const val KEY_ADS_REMOVED = "ads_removed"
         private const val KEY_REPORTED = "reported_tokens"

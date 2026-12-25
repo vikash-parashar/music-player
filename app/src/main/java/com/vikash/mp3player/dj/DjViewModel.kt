@@ -64,7 +64,7 @@ class DjViewModel(app: Application) : AndroidViewModel(app) {
     private val _note = MutableStateFlow<Note?>(null)
     val note: StateFlow<Note?> = _note.asStateFlow()
 
-    enum class Note { NoBpm, TooFar, RecFailed }
+    enum class Note { NoBpm, TooFar, RecFailed, LoadBoth }
 
     private var fadeJob: Job? = null
     private var focus: Any? = null
@@ -107,6 +107,26 @@ class DjViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setAutoMix(on: Boolean) { _auto.value = on }
     fun setMixSeconds(s: Int) { _mixSec.value = s.coerceIn(2, 16) }
+
+    /**
+     * PLAY A + B: both decks play together right now, so the mix is heard live (nothing is
+     * recorded). The crossfader moves to the middle if it sat at one end, where one deck would be
+     * silent, and B follows A's beat when the tempos are close. Tapped again it stops both.
+     * Returns the first empty deck, so the screen can open the song picker for it.
+     */
+    fun playBoth(): DjDeck? {
+        if (a.state.value.playing && b.state.value.playing) { a.pause(); b.pause(); return null }
+        val empty = listOf(a, b).firstOrNull { it.state.value.song == null }
+        if (empty != null) { _note.value = Note.LoadBoth; return empty }
+        takeFocus()
+        fadeJob?.cancel()
+        if (_xf.value < 0.15f || _xf.value > 0.85f) setCrossfader(0.5f)
+        if (!a.state.value.sync && !b.state.value.sync && a.state.value.bpm > 0f && b.state.value.bpm > 0f && tempoFor(b, a) != null) {
+            b.setSync(true)
+        }
+        a.play(); b.play()
+        return null
+    }
 
     /** Slide the crossfader to [toB] over the mix time, starting the incoming deck if needed. */
     fun mixTo(toB: Boolean) {
