@@ -1,0 +1,141 @@
+[
+ {
+  "id": "hero",
+  "shots": [
+   "now-playing",
+   "np-style-record",
+   "np-style-chrome"
+  ],
+  "en": {
+   "title": "Your music.<br><em>No internet needed.</em>",
+   "sub": "Ampli Tape, Record, Aura and 10 more player styles. No account."
+  },
+  "hi": {
+   "title": "आपका संगीत,<br><em>बिना इंटरनेट</em>",
+   "sub": "Ampli Tape, Record, Aura और 10 और प्लेयर शैलियाँ। कोई खाता नहीं।"
+  },
+  "shots_hi": [
+   "now-playing",
+   "player-styles",
+   "look-siren-now-playing"
+  ]
+ },
+ {
+  "id": "library",
+  "shots": [
+   "library-songs",
+   "lossless-list",
+   "playlists"
+  ],
+  "en": {
+   "title": "Every song, <em>every format</em>",
+   "sub": "MP3 to FLAC, Lossless badge, smart playlists"
+  },
+  "hi": {
+   "title": "हर गाना, <em>हर फ़ॉर्मैट</em>",
+   "sub": "MP3 से FLAC तक, लॉसलेस बैज, स्मार्ट प्लेलिस्ट"
+  }
+ },
+ {
+  "id": "sound",
+  "shots": [
+   "sound-sheet",
+   "settings-prosound",
+   "settings-space"
+  ],
+  "en": {
+   "title": "Sound made <em>for your ears</em>",
+   "sub": "Equalizer, Ampli Boost, Pro Sound, 3D, 8D, Karaoke"
+  },
+  "hi": {
+   "title": "आपके कानों के लिए <em>बनी आवाज़</em>",
+   "sub": "इक्वलाइज़र, Ampli Boost, Pro Sound, 3D, 8D, कराओके"
+  },
+  "shots_hi": [
+   "settings-sound",
+   "settings-prosound",
+   "settings-space"
+  ]
+ },
+ {
+  "id": "dj",
+  "shots": [
+   "dj-recording"
+  ],
+  "pro": true,
+  "en": {
+   "title": "<em>DJ Mode</em>",
+   "sub": "Crossfader, beat SYNC, record your mix"
+  },
+  "hi": {
+   "title": "<em>DJ मोड</em>",
+   "sub": "क्रॉसफ़ेडर, बीट SYNC, अपना मिक्स रिकॉर्ड करें"
+  }
+ },
+ {
+  "id": "party",
+  "shots": [
+   "party-live",
+   "party-start"
+  ],
+  "en": {
+   "title": "<em>Party Mode</em>",
+   "sub": "One song on many phones, in sync"
+  },
+  "hi": {
+   "title": "<em>पार्टी मोड</em>",
+   "sub": "एक गाना, कई फ़ोन, एक साथ"
+  }
+ },
+ {
+  "id": "import",
+  "shots": [
+   "import-clean"
+  ],
+  "en": {
+   "title": "Bring your <em>playlists</em>",
+   "sub": "From other music apps, rebuilt from your songs"
+  },
+  "hi": {
+   "title": "अपनी <em>प्लेलिस्ट</em> साथ लाएँ",
+   "sub": "दूसरे ऐप की प्लेलिस्ट, आपके गानों से"
+  }
+ },
+ {
+  "id": "car",
+  "shots": [
+   "car-mode",
+   "lyrics",
+   "viz-neon-sun"
+  ],
+  "en": {
+   "title": "Drive, sing, <em>watch it move</em>",
+   "sub": "Car mode, synced lyrics, 30 visualizers, Android Auto"
+  },
+  "hi": {
+   "title": "चलाएँ, गाएँ, <em>झूमें</em>",
+   "sub": "कार मोड, साथ चलते बोल, 30 विज़ुअलाइज़र, Android Auto"
+  },
+  "shots_hi": [
+   "car-mode",
+   "lyrics",
+   "viz-neon-sun"
+  ]
+ },
+ {
+  "id": "more",
+  "shots": [
+   "look-siren-now-playing",
+   "look-siren-home",
+   "language-picker"
+  ],
+  "en": {
+   "title": "New looks, <em>30 languages</em>",
+   "sub": "Siren Night and 4 more animated Pro looks"
+  },
+  "hi": {
+   "title": "नए रूप, <em>30 भाषाएँ</em>",
+   "sub": "Siren Night और 4 और चलते-फिरते Pro रूप"
+  }
+ }
+]

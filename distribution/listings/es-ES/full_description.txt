@@ -1,33 +1,64 @@
-Ampli reproduce la música que ya tienes en el móvil. Sin cuenta, sin registro, sin suscripción. Tu biblioteca y lo que escuchas se quedan en tu dispositivo.
+Ampli reproduce la música que ya tienes en el móvil. Sin cuenta, sin registro y sin internet. Tus canciones y lo que escuchas se quedan en tu dispositivo.
 
-★ Toda tu biblioteca, sin conexión
-• Encuentra todas tus canciones: MP3, FLAC, M4A, OGG, WAV, OPUS y más
-• Canciones, álbumes, artistas, carpetas y listas, también en la tarjeta SD
-• Reproducción sin pausas, fundidos suaves, ReplayGain y temporizador
-• Letras sincronizadas desde tus archivos .lrc y editor de etiquetas
+Las funciones básicas son gratis. Ampli Pro, una compra única sin suscripción, quita los anuncios y desbloquea los extras marcados (Pro). Los usuarios nuevos tienen Pro gratis durante 14 días.
 
-★ Sonido ajustado a tus auriculares
-• Ecualizador de 10 bandas con preajustes, refuerzo de graves y sonido 3D
-• Perfiles para más de 800 auriculares medidos por AutoEq: elige el tuyo y Ampli corrige el sonido
-• Volumen uniforme entre canciones fuertes y suaves
-• Salida Hi-Res en móviles compatibles (Pro)
+★ TU BIBLIOTECA, SIN CONEXIÓN
+• Encuentra todas las canciones del móvil y la tarjeta SD: MP3, FLAC, WAV, M4A, AAC, OGG, OPUS y más
+• Canciones, álbumes, artistas, géneros, carpetas y listas, con búsqueda rápida y por voz
+• Oculta notas de voz, grabaciones de llamadas o cualquier carpeta
+• Listas inteligentes: favoritas, más escuchadas, añadidas hace poco, nunca escuchadas
+• NUEVO: insignia Lossless y lista Lossless para canciones FLAC, WAV y ALAC, a máxima calidad
+• NUEVO: trae tus listas de otras apps de música. Ampli las rehace con tus canciones y apunta las que faltan
+• Editor de etiquetas, buscador de portadas, duplicados, importación M3U
+• Listas inteligentes que se llenan solas (1 gratis, ilimitadas con Pro)
+• Caja fuerte privada: oculta canciones tras un PIN (Pro)
+• Carpetas de red: escucha la música de tu PC o NAS por Wi-Fi (Pro)
 
-★ Hecho para la carretera
-• Android Auto: explora tu biblioteca o di «Hey Google, pon Coldplay en Ampli»
-• Modo coche con botones grandes y un disco que gira
+★ REPRODUCTOR
+• Reproducción sin pausas, fundido, volumen uniforme, repetición A-B, marcadores, velocidad y tono
+• Letras sincronizadas desde tus archivos .lrc, tarjetas de letras para compartir
+• Cola, temporizador de apagado, agitar para saltar, botones del auricular, sigue donde lo dejaste
+• Controles en la pantalla de bloqueo, widgets (2 gratis, más con Pro)
+• Estilos de reproductor: Ampli Tape, Record, Aura, Polaroid gratis, 9 más con Pro
+• 30 visualizadores a pantalla completa: Neon Sun gratis, 29 con Pro
+• Aleatorio inteligente (Pro)
 
-★ Scrobbling en Last.fm
-• Cada canción que escuchas se añade a tu perfil de Last.fm
-• Lo que escuchas sin conexión se envía al volver a estar en línea
+★ SONIDO
+• Ecualizador con ajustes para cada altavoz, auricular y dispositivo Bluetooth
+• Ampli Boost: sonido más alto y con más pegada, con limitador de seguridad (modo Balanced gratis, todos los modos Pro)
+• Pro Sound: ajustes, graves, envolvente y curvas de corrección para cientos de auriculares (Pro)
+• Ampli Space: 3D Wide, 8D Rotate, Concert Hall y karaoke sin voz (Pro)
+• Salida Hi-Res y reproducción bit-perfect por DAC USB en móviles compatibles (Pro)
 
-★ Comparte y transfiere música
-• Envía canciones desde el ordenador por Wi-Fi, sin cables
-• Creador de tonos, Chromecast (Pro) y reproductor de vídeo (Pro)
-• Copia de seguridad de listas, favoritos y ajustes
+★ NUEVO: MODO DJ (Pro)
+Mezcla 2 o 3 canciones como un DJ: formas de onda, crossfader, SYNC de ritmo, graves y velocidad en cada plato. Graba tu mezcla.
 
-★ Paga una vez, escucha para siempre
-Todas las funciones básicas son gratis. En Europa no hay banner inferior: solo una pequeña tarjeta de anuncio en el reproductor y anuncios con recompensa opcionales. Ampli Pro elimina todos los anuncios y desbloquea el visualizador, más temas y estilos de reproductor, Chromecast y más. Un solo pago, sin cuotas mensuales.
+★ NUEVO: MODO FIESTA
+Una canción en muchos móviles en el mismo segundo, como un gran altavoz. En la misma Wi-Fi o punto de acceso, sin internet. Hasta 3 móviles gratis, hasta 10 con Pro.
 
-Ampli nunca descarga música de YouTube ni de otras webs. Reproduce la música que ya es tuya.
+★ PARA LA CARRETERA
+• Modo coche con botones grandes y búsqueda por voz, Android Auto
+• Se abre solo al conectar el Bluetooth del coche
 
-Hecho por Ampli Studio. Preguntas: support@ampliapps.in
+★ Y ADEMÁS
+• Transferencia Wi-Fi: envía canciones desde el ordenador, sin cable
+• Creador de tonos y de vídeos de estado (HD con Pro)
+• Estadísticas de escucha y tu año en música
+• Copia de seguridad de listas, favoritas y ajustes
+• Alarma musical y sonidos para dormir: lluvia, olas, fuego (Pro)
+• Reproductor de vídeo con subtítulos, imagen en imagen y reproducción en segundo plano (Pro)
+• Envía a tu TV o altavoz con Chromecast (Pro)
+• NUEVO: 30 idiomas, incluido el español
+
+★ ASPECTO
+Temas claro y oscuro. NUEVO, animados con Pro: Desert Dusk, Iron Emerald, Vintage Romance, Siren Night, Ancient Quest. Más temas, barras, portadas de bloqueo y estilos casete con Pro o el Cassette & Themes Pack.
+
+★ PLANES
+• Gratis: todo lo anterior que no lleva (Pro), con anuncios.
+• Cassette & Themes Pack: todos los widgets Pro, estilos casete, temas y barras de progreso.
+• Ampli Pro (pago único, sin suscripción): sin anuncios y con todas las funciones (Pro), en todos los móviles de tu cuenta de Google.
+• Pro + Supporter: todo lo de Pro, más una insignia de apoyo y un gran gracias del equipo de Ampli.
+
+Ampli nunca descarga música de sitios de vídeo o streaming. Reproduce la música que ya es tuya.
+
+Hecho por Ampli Studio. Dudas o ideas: support@ampliapps.in
