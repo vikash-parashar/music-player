@@ -1,9 +1,12 @@
 "use client";
-import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { useNight } from "@/components/theme";
+import { PlayButton } from "@/components/ui/play-button";
+import { SocialIcon } from "@/components/ui/social-icon";
+import { socials } from "@/lib/site";
 
-/** Hero. At night the headline zooms toward the viewer and dissolves as you scroll (Text Mask Zoom). */
+/** Hero. The phone fan tilts toward the pointer; at night the headline zooms toward the viewer as you scroll. */
 export function Hero() {
   const night = useNight();
   const reduce = useReducedMotion();
@@ -13,46 +16,71 @@ export function Hero() {
   const scale = useTransform(scrollY, (y) => (zoom ? 1 + progress(y) ** 2 * 6 : 1));
   const opacity = useTransform(scrollY, (y) => (zoom ? Math.max(0, 1 - progress(y) * 1.3) : 1));
 
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rotateY = useSpring(useTransform(px, [-1, 1], [-10, 10]), { stiffness: 120, damping: 18 });
+  const rotateX = useSpring(useTransform(py, [-1, 1], [8, -8]), { stiffness: 120, damping: 18 });
+
   return (
     <section className="wrap hero" aria-labelledby="hero-title">
       <div>
         <Reveal>
-          <p className="eyebrow">An Ampli product · by Vikash Parashar</p>
+          <p className="eyebrow">A product by Ampli · Made in India</p>
         </Reveal>
         <Reveal delay={0.05}>
           <m.h1 id="hero-title" className="disp hero-title" style={{ scale, opacity, transformOrigin: "20% 50%" }}>
-            Four apps.
+            Five apps.
             <br />
             <em>Zero rent.</em>
           </m.h1>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="hero-sub">
-            Music, driving, scam safety and government jobs. Four Android apps with one-time Pro upgrades instead of monthly fees. Hindi first, made for the world.
+            A music player with no monthly fee and a trap game that lies to you are live on Google Play. A govt-job tracker, an Indian card table and a construction calculator are in testing.
           </p>
         </Reveal>
         <Reveal delay={0.15} className="ctas">
-          <a className="pill solid" href="#music">
-            Explore the apps →
-          </a>
-          <a className="pill" href="#pricing">
-            See pricing
+          <PlayButton pkg="com.vikash.ampli" name="Ampli MP3 Player" live />
+          <a className="pill" href="#apps">
+            See all 5 apps →
           </a>
         </Reveal>
+        <Reveal delay={0.2} className="hero-social">
+          {socials.map((s) => (
+            <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Ampli on ${s.label} (${s.handle})`}>
+              <SocialIcon id={s.id} size={18} />
+              <span>{s.handle}</span>
+            </a>
+          ))}
+        </Reveal>
       </div>
-      <Reveal className="fan" delay={0.1}>
-        <div className="ph p1 bob">
-          <img src="/img/apps/kv-1.webp" alt="Ampli Kavach warning when a scam number calls" width={420} height={863} />
-        </div>
-        <div className="ph p2 bob">
-          <img src="/img/apps/mp3-0.webp" alt="Ampli MP3 record player" width={540} height={960} />
-        </div>
-        <div className="ph p3 bob">
-          <img src="/img/apps/nk-0.webp" alt="Ampli Naukri jobs that match you today" width={420} height={884} />
-        </div>
-        <div className="car-screen bob">
-          <img src="/img/apps/car-6.webp" alt="Ampli Car Hub FASTag balance" width={820} height={480} />
-        </div>
+      <Reveal className="fan-stage" delay={0.1}>
+        <m.div
+          className="fan"
+          style={reduce ? undefined : { rotateX, rotateY }}
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            px.set(((e.clientX - r.left) / r.width) * 2 - 1);
+            py.set(((e.clientY - r.top) / r.height) * 2 - 1);
+          }}
+          onPointerLeave={() => {
+            px.set(0);
+            py.set(0);
+          }}
+        >
+          <div className="ph p1 bob">
+            <img src="/img/apps/joining-0.webp" alt="Joining: which recruitment is right for you" width={720} height={1280} />
+          </div>
+          <div className="ph p2 bob">
+            <img src="/img/apps/mp3-3.webp" alt="Ampli MP3 Player: your music, no monthly fee" width={720} height={1280} />
+          </div>
+          <div className="ph p3 bob">
+            <img src="/img/apps/calc-1.webp" alt="Ampli Construction Calculator: stairs with a drawing" width={720} height={1280} />
+          </div>
+          <div className="car-screen bob">
+            <img src="/img/apps/dnd-7.webp" alt="Do Not Die: 1000 levels, 10 bosses" width={1280} height={720} />
+          </div>
+        </m.div>
       </Reveal>
     </section>
   );
