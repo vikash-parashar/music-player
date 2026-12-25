@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Masuk</string>
     <string name="cataclysm_skip">Lewati</string>
     <string name="tier_cataclysm_desc">Semua fitur Pro, plus gaya Mode Tabrakan di setiap layar dan kisah Bumi langsung di Sedang diputar</string>
+    <string name="cataclysm_get_button">Dapatkan paket seharga %1$s</string>
+    <string name="look_new">BARU</string>
+    <string name="cataclysm_one_time">Sekali bayar</string>
 </resources>

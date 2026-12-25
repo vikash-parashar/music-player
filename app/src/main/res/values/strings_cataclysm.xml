@@ -18,4 +18,7 @@
     <string name="cataclysm_enter">Enter</string>
     <string name="cataclysm_skip">Skip</string>
     <string name="tier_cataclysm_desc">All of Pro, plus the Collision look on every screen and a live Earth story in Now Playing</string>
+    <string name="cataclysm_get_button">Get the plan for %1$s</string>
+    <string name="look_new">NEW</string>
+    <string name="cataclysm_one_time">One-time</string>
 </resources>

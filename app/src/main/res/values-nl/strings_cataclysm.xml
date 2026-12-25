@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Naar binnen</string>
     <string name="cataclysm_skip">Overslaan</string>
     <string name="tier_cataclysm_desc">Alles van Pro, plus de Botsingsmodus-stijl op elk scherm en een live verhaal van de aarde in Speelt nu</string>
+    <string name="cataclysm_get_button">Plan nemen voor %1$s</string>
+    <string name="look_new">NIEUW</string>
+    <string name="cataclysm_one_time">Eenmalig</string>
 </resources>

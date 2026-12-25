@@ -508,6 +508,8 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             songs = library.songs,
                             vaultSongs = vaultSongs,
                             onPlayVault = { list, i -> vm.player.play(list, i) },
+                            cataclysm = cataclysm,
+                            onBuyCataclysm = { onBuy(com.vikash.mp3player.monetization.BillingManager.CATACLYSM_ID) },
                         )
                     }
                 }
@@ -853,7 +855,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
         })
 
         if (showSkinWelcome) SkinWelcomeDialog(onDismiss = { showSkinWelcome = false })
-        if (!proUnlocked) SkinTrialEndedDialog(onGetPro = openPro)
+        SkinTrialEndedDialog(onGetPro = openPro, proUnlocked = proUnlocked, onBuyCataclysm = { onBuy(com.vikash.mp3player.monetization.BillingManager.CATACLYSM_ID) })
         TrialEndedDialog(proUnlocked, onGetPro = openPro)
     }
     }

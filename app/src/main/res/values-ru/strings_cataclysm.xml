@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Войти</string>
     <string name="cataclysm_skip">Пропустить</string>
     <string name="tier_cataclysm_desc">Всё из Pro, плюс стиль Режим столкновения на каждом экране и живая история Земли в Сейчас играет</string>
+    <string name="cataclysm_get_button">Получить план за %1$s</string>
+    <string name="look_new">НОВОЕ</string>
+    <string name="cataclysm_one_time">Разовая покупка</string>
 </resources>

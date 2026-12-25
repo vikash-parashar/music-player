@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">പ്രവേശിക്കുക</string>
     <string name="cataclysm_skip">ഒഴിവാക്കുക</string>
     <string name="tier_cataclysm_desc">മുഴുവൻ Pro, ഒപ്പം എല്ലാ സ്ക്രീനിലും കൂട്ടിയിടി മോഡ് ലുക്ക്, ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു-ൽ ഭൂമിയുടെ ലൈവ് കഥ</string>
+    <string name="cataclysm_get_button">%1$s-ന് പ്ലാൻ നേടൂ</string>
+    <string name="look_new">പുതിയത്</string>
+    <string name="cataclysm_one_time">ഒറ്റത്തവണ</string>
 </resources>

@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Los geht’s</string>
     <string name="cataclysm_skip">Überspringen</string>
     <string name="tier_cataclysm_desc">Alles aus Pro, dazu der Kollisionsmodus-Look auf jedem Bildschirm und eine Live-Erdgeschichte in Läuft gerade</string>
+    <string name="cataclysm_get_button">Plan holen für %1$s</string>
+    <string name="look_new">NEU</string>
+    <string name="cataclysm_one_time">Einmalig</string>
 </resources>

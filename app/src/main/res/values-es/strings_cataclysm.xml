@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">Entrar</string>
     <string name="cataclysm_skip">Saltar</string>
     <string name="tier_cataclysm_desc">Todo Pro, más el estilo Modo colisión en cada pantalla y una historia de la Tierra en vivo en Reproduciendo</string>
+    <string name="cataclysm_get_button">Obtener el plan por %1$s</string>
+    <string name="look_new">NUEVO</string>
+    <string name="cataclysm_one_time">Pago único</string>
 </resources>

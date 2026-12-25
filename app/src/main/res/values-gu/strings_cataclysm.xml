@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">શરૂ કરો</string>
     <string name="cataclysm_skip">છોડો</string>
     <string name="tier_cataclysm_desc">આખું Pro, સાથે દરેક સ્ક્રીન પર ટક્કર મોડ લુક અને હમણાં વાગી રહ્યું છેમાં પૃથ્વીની લાઇવ વાર્તા</string>
+    <string name="cataclysm_get_button">%1$s માં પ્લાન લો</string>
+    <string name="look_new">નવું</string>
+    <string name="cataclysm_one_time">એક વાર</string>
 </resources>

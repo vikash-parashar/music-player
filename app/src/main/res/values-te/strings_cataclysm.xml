@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">లోపలికి</string>
     <string name="cataclysm_skip">దాటవేయి</string>
     <string name="tier_cataclysm_desc">పూర్తి Pro, దానితో పాటు ప్రతి స్క్రీన్‌పై ఢీ మోడ్ లుక్, ఇప్పుడు ప్లే అవుతోందిలో భూమి లైవ్ కథ</string>
+    <string name="cataclysm_get_button">%1$s కి ప్లాన్ పొందండి</string>
+    <string name="look_new">కొత్తది</string>
+    <string name="cataclysm_one_time">ఒక్కసారి</string>
 </resources>

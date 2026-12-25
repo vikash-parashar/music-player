@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">شروع کریں</string>
     <string name="cataclysm_skip">چھوڑیں</string>
     <string name="tier_cataclysm_desc">پورا Pro، ساتھ ہر اسکرین پر ٹکراؤ موڈ لُک اور ابھی چل رہا ہے میں زمین کی لائیو کہانی</string>
+    <string name="cataclysm_get_button">%1$s میں پلان لیں</string>
+    <string name="look_new">نیا</string>
+    <string name="cataclysm_one_time">ایک بار</string>
 </resources>

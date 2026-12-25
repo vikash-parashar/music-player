@@ -669,6 +669,12 @@ def main():
             tap_node(more)
             sleep(1.5)
         amoled = find_scrolling(r"Pure black")
+        if amoled and amoled.cy > H * 0.55:
+            # The row can land just above the mini player, with its switch hidden under it:
+            # bring it to the middle of the screen before tapping.
+            swipe_up(0.3)
+            sleep(1)
+            amoled = find(dump(), r"Pure black") or amoled
         if not amoled:
             record("Pro lock", f"{phase}: tapping a Pro setting opens Get Pro", "FAIL", "Pure black row not found")
         if amoled:

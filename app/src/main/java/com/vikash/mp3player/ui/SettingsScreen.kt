@@ -106,6 +106,8 @@ fun SettingsScreen(
     onMenuStyle: (MenuStyle) -> Unit = {},
     vaultSongs: List<com.vikash.mp3player.data.Song> = emptyList(),
     onPlayVault: (List<com.vikash.mp3player.data.Song>, Int) -> Unit = { _, _ -> },
+    cataclysm: Boolean = true,
+    onBuyCataclysm: () -> Unit = onRemoveAds,
 ) {
     // Settings home lists groups; each group opens its own page with that group's cards. A lazy
     // list on both pages keeps opening and scrolling smooth.
@@ -131,6 +133,8 @@ fun SettingsScreen(
             item { SettingsTitle(query) { query = it } }
             if (words.isEmpty()) {
                 item { ProCard(adsRemoved, price, onRemoveAds, supporter = supporter) }
+                // Pro owners have no "Get Pro" button, so the plan needs its own way in.
+                if (!cataclysm) item { com.vikash.mp3player.ui.skin.CataclysmCard(onBuyCataclysm) }
                 if (adsRemoved) item { HelpShapeAmpliCard() }
                 item {
                     SettingsQuickTiles(
@@ -151,14 +155,16 @@ fun SettingsScreen(
             item { SettingsGroupBar(group) { groupId = null } }
             when (group) {
                 SettingsGroup.Look -> {
-                    // Owner, 2026-12-19: too many look settings confused people. The three that
-                    // matter come first (background, day/night, language); the rest fold away.
+                    // Owner, 2026-12-19: too many look settings confused people. The ones that
+                    // matter come first (app style, background, day/night, language); the rest
+                    // fold away. App style moved out of the fold on 2026-12-25: the mood looks
+                    // and the Cataclysm look were too hard to find in there.
+                    item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds, onBuyCataclysm) }
                     item { AmpliLookCard() }
                     item { AppearanceCard(themeMode, onThemeMode) }
                     item { LanguageCard() }
                     item { MoreLooksRow(open = moreLooks) { moreLooks = !moreLooks } }
                     if (moreLooks) {
-                        item { com.vikash.mp3player.ui.skin.SkinPickerCard(looksUnlocked, onRemoveAds) }
                         item { ProLookCard(looksUnlocked, onRemoveAds) }
                         item { NavStyleCard(looksUnlocked, onRemoveAds) }
                         item { LockArtStyleCard(looksUnlocked, onRemoveAds) }

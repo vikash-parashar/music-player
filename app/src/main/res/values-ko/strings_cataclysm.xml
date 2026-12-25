@@ -14,4 +14,7 @@
     <string name="cataclysm_enter">들어가기</string>
     <string name="cataclysm_skip">건너뛰기</string>
     <string name="tier_cataclysm_desc">Pro의 모든 기능에 모든 화면의 충돌 모드 스타일과 지금 재생 중의 지구 라이브 스토리까지</string>
+    <string name="cataclysm_get_button">%1$s에 플랜 받기</string>
+    <string name="look_new">신규</string>
+    <string name="cataclysm_one_time">한 번 결제</string>
 </resources>
