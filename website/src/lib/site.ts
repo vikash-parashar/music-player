@@ -21,11 +21,6 @@ export const notifyHref = (app: string) =>
     `Please email me when ${app} is open to everyone on Google Play.`,
   )}`;
 
-export const feedbackHref = `mailto:${site.email}?subject=${encodeURIComponent("Feedback for Ampli")}`;
-
-export const shareText =
-  "Ampli: apps made in India. Ampli MP3 Player (no monthly fee) and the game Do Not Die are on Google Play. https://ampliapps.in";
-
 export const nav = [
   { href: "/#apps", label: "Apps" },
   { href: "/#music", label: "MP3 Player" },
