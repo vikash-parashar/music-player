@@ -46,10 +46,10 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <ModeToggle className="hidden sm:inline-flex" />
             <a
-              href="/#support"
+              href="/#follow"
               className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-transform duration-200 hover:scale-105 lg:inline-flex"
             >
-              Support Ampli
+              Follow Ampli
             </a>
             <button
               type="button"
