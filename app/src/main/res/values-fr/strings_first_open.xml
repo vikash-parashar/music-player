@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Lit toutes les chansons de ce téléphone. Sans compte, fonctionne hors ligne.</string>
+    <string name="fo_pro_title">Pro est gratuit pendant 14 jours</string>
+    <string name="fo_pro_body">Déjà activé. Sans pub, tous les styles, mode Voiture.</string>
+    <string name="fo_chip_eq">Égaliseur 10 bandes</string>
+    <string name="fo_chip_car">Mode Voiture</string>
+    <string name="fo_chip_sleep">Minuteur de sommeil</string>
+    <string name="fo_find_music">Trouver ma musique</string>
+    <string name="fo_private">Vos chansons ne quittent jamais votre téléphone.</string>
+    <string name="fo_privacy">Confidentialité</string>
+    <string name="fo_no_songs_title">Aucune chanson sur ce téléphone pour l\'instant</string>
+    <string name="fo_no_songs_sub">Vous pouvez quand même écouter dès maintenant.</string>
+    <string name="fo_add_title">Ajoutez vos chansons</string>
+    <string name="fo_add_1">Branchez votre téléphone à un ordinateur et copiez des fichiers MP3 dans le dossier Music.</string>
+    <string name="fo_add_2">Les chansons que vous téléchargez ou recevez sur WhatsApp apparaissent ici toutes seules.</string>
+    <string name="fo_add_3">Puis appuyez sur Rechercher à nouveau.</string>
+    <string name="fo_scan_again">Rechercher à nouveau</string>
+    <string name="fo_denied_title">Ampli ne voit pas vos chansons</string>
+    <string name="fo_denied_body">L\'accès à la musique est désactivé. Dans Paramètres, touchez Autorisations et autorisez l\'accès à la musique.</string>
+    <string name="fo_open_settings">Ouvrir les paramètres</string>
+    <string name="fo_denied_back">Vos chansons apparaîtront ici dès votre retour.</string>
+    <string name="fo_shuffle_all">Tout en aléatoire</string>
+</resources>

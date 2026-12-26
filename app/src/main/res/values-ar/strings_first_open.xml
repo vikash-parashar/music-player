@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">يشغّل كل أغنية على هذا الهاتف. بلا حساب، ويعمل دون إنترنت.</string>
+    <string name="fo_pro_title">Pro مجاني لمدة 14 يومًا</string>
+    <string name="fo_pro_body">مفعّل الآن. بلا إعلانات، كل المظاهر، وضع السيارة.</string>
+    <string name="fo_chip_eq">معادل صوت بـ10 نطاقات</string>
+    <string name="fo_chip_car">وضع السيارة</string>
+    <string name="fo_chip_sleep">مؤقت النوم</string>
+    <string name="fo_find_music">ابحث عن موسيقاي</string>
+    <string name="fo_private">أغانيك لا تغادر هاتفك أبدًا.</string>
+    <string name="fo_privacy">الخصوصية</string>
+    <string name="fo_no_songs_title">لا توجد أغانٍ على هذا الهاتف بعد</string>
+    <string name="fo_no_songs_sub">لا يزال بإمكانك الاستماع الآن.</string>
+    <string name="fo_add_title">أضف أغانيك</string>
+    <string name="fo_add_1">وصّل هاتفك بالكمبيوتر وانسخ ملفات MP3 إلى مجلد Music.</string>
+    <string name="fo_add_2">الأغاني التي تنزّلها أو تصلك عبر WhatsApp تظهر هنا تلقائيًا.</string>
+    <string name="fo_add_3">ثم اضغط إعادة البحث.</string>
+    <string name="fo_scan_again">إعادة البحث</string>
+    <string name="fo_denied_title">لا يستطيع Ampli رؤية أغانيك</string>
+    <string name="fo_denied_body">إذن الموسيقى متوقف. في الإعدادات، افتح الأذونات واسمح بالوصول إلى الموسيقى.</string>
+    <string name="fo_open_settings">فتح الإعدادات</string>
+    <string name="fo_denied_back">ستظهر أغانيك هنا بمجرد عودتك.</string>
+    <string name="fo_shuffle_all">تشغيل الكل عشوائيًا</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">এই ফোনের সব গান চালায়। কোনো অ্যাকাউন্ট নেই, ইন্টারনেট ছাড়াই চলে।</string>
+    <string name="fo_pro_title">Pro ১৪ দিন ফ্রি</string>
+    <string name="fo_pro_body">আগে থেকেই চালু। কোনো বিজ্ঞাপন নেই, সব লুক, কার মোড।</string>
+    <string name="fo_chip_eq">১০-ব্যান্ড ইকুয়ালাইজার</string>
+    <string name="fo_chip_car">কার মোড</string>
+    <string name="fo_chip_sleep">স্লিপ টাইমার</string>
+    <string name="fo_find_music">আমার গান খুঁজুন</string>
+    <string name="fo_private">আপনার গান কখনো আপনার ফোনের বাইরে যায় না।</string>
+    <string name="fo_privacy">প্রাইভেসি</string>
+    <string name="fo_no_songs_title">এই ফোনে এখনও কোনো গান নেই</string>
+    <string name="fo_no_songs_sub">আপনি এখনও কিছু শুনতে পারেন।</string>
+    <string name="fo_add_title">আপনার গান যোগ করুন</string>
+    <string name="fo_add_1">ফোনটি কম্পিউটারে যুক্ত করুন এবং MP3 ফাইল Music ফোল্ডারে কপি করুন।</string>
+    <string name="fo_add_2">আপনি যে গান ডাউনলোড করেন বা WhatsApp-এ পান, সেগুলো এখানে নিজে থেকেই দেখাবে।</string>
+    <string name="fo_add_3">তারপর আবার স্ক্যান করুন চাপুন।</string>
+    <string name="fo_scan_again">আবার স্ক্যান করুন</string>
+    <string name="fo_denied_title">Ampli আপনার গান দেখতে পাচ্ছে না</string>
+    <string name="fo_denied_body">মিউজিকের অনুমতি বন্ধ। সেটিংসে অনুমতি খুলে মিউজিকের অনুমতি দিন।</string>
+    <string name="fo_open_settings">সেটিংস খুলুন</string>
+    <string name="fo_denied_back">ফিরে এলেই আপনার গান এখানে দেখাবে।</string>
+    <string name="fo_shuffle_all">সব শাফল করুন</string>
+</resources>

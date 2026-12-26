@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Грає всі пісні на цьому телефоні. Без акаунта, працює без інтернету.</string>
+    <string name="fo_pro_title">Pro безкоштовно 14 днів</string>
+    <string name="fo_pro_body">Уже ввімкнено. Без реклами, усі стилі, режим «Авто».</string>
+    <string name="fo_chip_eq">10-смуговий еквалайзер</string>
+    <string name="fo_chip_car">Режим «Авто»</string>
+    <string name="fo_chip_sleep">Таймер сну</string>
+    <string name="fo_find_music">Знайти мою музику</string>
+    <string name="fo_private">Ваші пісні ніколи не залишають телефон.</string>
+    <string name="fo_privacy">Конфіденційність</string>
+    <string name="fo_no_songs_title">На цьому телефоні ще немає пісень</string>
+    <string name="fo_no_songs_sub">Але послухати можна вже зараз.</string>
+    <string name="fo_add_title">Додайте свої пісні</string>
+    <string name="fo_add_1">Підключіть телефон до комп\'ютера і скопіюйте MP3-файли в папку Music.</string>
+    <string name="fo_add_2">Пісні, які ви завантажуєте або отримуєте у WhatsApp, з\'являться тут самі.</string>
+    <string name="fo_add_3">Потім натисніть «Шукати знову».</string>
+    <string name="fo_scan_again">Шукати знову</string>
+    <string name="fo_denied_title">Ampli не бачить ваших пісень</string>
+    <string name="fo_denied_body">Доступ до музики вимкнено. У налаштуваннях відкрийте «Дозволи» і дозвольте доступ до музики.</string>
+    <string name="fo_open_settings">Відкрити налаштування</string>
+    <string name="fo_denied_back">Пісні з\'являться тут, щойно ви повернетеся.</string>
+    <string name="fo_shuffle_all">Перемішати все</string>
+</resources>

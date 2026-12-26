@@ -806,7 +806,6 @@ private fun CarModeCard(onOpen: () -> Unit) {
 @Composable
 private fun LanguageCard() {
     val context = LocalContext.current
-    val activity = context.findActivity()
     var current by remember { mutableStateOf(com.vikash.mp3player.AppLanguage.current(context)) }
     var open by remember { mutableStateOf(false) }
     val phoneDefault = stringResource(R.string.settings_language_system)
@@ -831,36 +830,47 @@ private fun LanguageCard() {
             )
         }
     }
-    if (open) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { open = false },
-            title = { Text(stringResource(R.string.settings_language)) },
-            text = {
-                androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                    val rows = listOf(com.vikash.mp3player.AppLanguage.Choice("", phoneDefault)) + choices
-                    items(rows.size) { i ->
-                        val choice = rows[i]
-                        fun pick() {
-                            open = false
-                            if (choice.tag == current) return
-                            current = choice.tag
-                            activity?.let { com.vikash.mp3player.AppLanguage.set(it, choice.tag) }
-                        }
-                        Row(
-                            Modifier.fillMaxWidth().clickable { pick() }.padding(vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = current == choice.tag, onClick = { pick() })
-                            Text(choice.name, style = MaterialTheme.typography.bodyLarge)
-                        }
+    if (open) LanguagePickerDialog(onDismiss = {
+        open = false
+        current = com.vikash.mp3player.AppLanguage.current(context)
+    })
+}
+
+/** The full language list, each name in its own language. Used by Settings and the welcome screen. */
+@Composable
+fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val activity = context.findActivity()
+    val current = remember { com.vikash.mp3player.AppLanguage.current(context) }
+    val phoneDefault = stringResource(R.string.settings_language_system)
+    val choices = com.vikash.mp3player.AppLanguage.choices
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language)) },
+        text = {
+            androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                val rows = listOf(com.vikash.mp3player.AppLanguage.Choice("", phoneDefault)) + choices
+                items(rows.size) { i ->
+                    val choice = rows[i]
+                    fun pick() {
+                        onDismiss()
+                        if (choice.tag == current) return
+                        activity?.let { com.vikash.mp3player.AppLanguage.set(it, choice.tag) }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().clickable { pick() }.padding(vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = current == choice.tag, onClick = { pick() })
+                        Text(choice.name, style = MaterialTheme.typography.bodyLarge)
                     }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = { open = false }) { Text(stringResource(R.string.common_close)) }
-            },
-        )
-    }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
+        },
+    )
 }
 
 private tailrec fun android.content.Context.findActivity(): android.app.Activity? = when (this) {

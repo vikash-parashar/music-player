@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Bu telefondaki her şarkıyı çalar. Hesap yok, internetsiz çalışır.</string>
+    <string name="fo_pro_title">Pro 14 gün ücretsiz</string>
+    <string name="fo_pro_body">Zaten açık. Reklam yok, tüm görünümler, Araç modu.</string>
+    <string name="fo_chip_eq">10 bantlı ekolayzır</string>
+    <string name="fo_chip_car">Araç modu</string>
+    <string name="fo_chip_sleep">Uyku zamanlayıcı</string>
+    <string name="fo_find_music">Müziğimi bul</string>
+    <string name="fo_private">Şarkıların telefonundan asla çıkmaz.</string>
+    <string name="fo_privacy">Gizlilik</string>
+    <string name="fo_no_songs_title">Bu telefonda henüz şarkı yok</string>
+    <string name="fo_no_songs_sub">Yine de şimdi dinleyebilirsin.</string>
+    <string name="fo_add_title">Şarkılarını ekle</string>
+    <string name="fo_add_1">Telefonunu bilgisayara bağla ve MP3 dosyalarını Music klasörüne kopyala.</string>
+    <string name="fo_add_2">İndirdiğin veya WhatsApp\'tan gelen şarkılar burada kendiliğinden görünür.</string>
+    <string name="fo_add_3">Sonra Yeniden tara\'ya dokun.</string>
+    <string name="fo_scan_again">Yeniden tara</string>
+    <string name="fo_denied_title">Ampli şarkılarını göremiyor</string>
+    <string name="fo_denied_body">Müzik erişimi kapalı. Ayarlar\'da İzinler\'e dokun ve müzik erişimine izin ver.</string>
+    <string name="fo_open_settings">Ayarları aç</string>
+    <string name="fo_denied_back">Geri döndüğünde şarkıların burada görünür.</string>
+    <string name="fo_shuffle_all">Tümünü karıştır</string>
+</resources>

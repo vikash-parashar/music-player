@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Phát mọi bài hát trên điện thoại này. Không cần tài khoản, dùng ngoại tuyến.</string>
+    <string name="fo_pro_title">Pro miễn phí 14 ngày</string>
+    <string name="fo_pro_body">Đã bật sẵn. Không quảng cáo, mọi giao diện, chế độ Lái xe.</string>
+    <string name="fo_chip_eq">Bộ chỉnh âm 10 băng tần</string>
+    <string name="fo_chip_car">Chế độ Lái xe</string>
+    <string name="fo_chip_sleep">Hẹn giờ ngủ</string>
+    <string name="fo_find_music">Tìm nhạc của tôi</string>
+    <string name="fo_private">Bài hát của bạn không bao giờ rời khỏi điện thoại.</string>
+    <string name="fo_privacy">Quyền riêng tư</string>
+    <string name="fo_no_songs_title">Điện thoại này chưa có bài hát nào</string>
+    <string name="fo_no_songs_sub">Bạn vẫn có thể nghe ngay bây giờ.</string>
+    <string name="fo_add_title">Thêm bài hát của bạn</string>
+    <string name="fo_add_1">Kết nối điện thoại với máy tính và sao chép tệp MP3 vào thư mục Music.</string>
+    <string name="fo_add_2">Bài hát bạn tải về hoặc nhận qua WhatsApp sẽ tự hiện ở đây.</string>
+    <string name="fo_add_3">Sau đó nhấn Quét lại.</string>
+    <string name="fo_scan_again">Quét lại</string>
+    <string name="fo_denied_title">Ampli không thấy bài hát của bạn</string>
+    <string name="fo_denied_body">Quyền truy cập nhạc đang tắt. Trong Cài đặt, nhấn Quyền và cho phép truy cập nhạc.</string>
+    <string name="fo_open_settings">Mở cài đặt</string>
+    <string name="fo_denied_back">Bài hát sẽ hiện ở đây ngay khi bạn quay lại.</string>
+    <string name="fo_shuffle_all">Phát ngẫu nhiên tất cả</string>
+</resources>

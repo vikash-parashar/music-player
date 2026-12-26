@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">このスマホの曲をすべて再生。アカウント不要、オフラインで使えます。</string>
+    <string name="fo_pro_title">Pro が 14 日間無料</string>
+    <string name="fo_pro_body">すでにオン。広告なし、すべての外観、カーモード。</string>
+    <string name="fo_chip_eq">10 バンドイコライザー</string>
+    <string name="fo_chip_car">カーモード</string>
+    <string name="fo_chip_sleep">スリープタイマー</string>
+    <string name="fo_find_music">音楽を探す</string>
+    <string name="fo_private">曲がスマホの外に出ることはありません。</string>
+    <string name="fo_privacy">プライバシー</string>
+    <string name="fo_no_songs_title">このスマホにはまだ曲がありません</string>
+    <string name="fo_no_songs_sub">それでも今すぐ聴けます。</string>
+    <string name="fo_add_title">曲を追加する</string>
+    <string name="fo_add_1">スマホをパソコンにつなぎ、MP3 ファイルを Music フォルダにコピーします。</string>
+    <string name="fo_add_2">ダウンロードした曲や WhatsApp で受け取った曲は、ここに自動で表示されます。</string>
+    <string name="fo_add_3">その後「再スキャン」をタップします。</string>
+    <string name="fo_scan_again">再スキャン</string>
+    <string name="fo_denied_title">Ampli から曲が見えません</string>
+    <string name="fo_denied_body">音楽へのアクセスがオフです。設定で「権限」を開き、音楽へのアクセスを許可してください。</string>
+    <string name="fo_open_settings">設定を開く</string>
+    <string name="fo_denied_back">戻るとすぐにここに曲が表示されます。</string>
+    <string name="fo_shuffle_all">すべてシャッフル</string>
+</resources>

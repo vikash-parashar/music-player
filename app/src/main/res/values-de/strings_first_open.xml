@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Spielt jeden Song auf diesem Handy. Kein Konto, funktioniert offline.</string>
+    <string name="fo_pro_title">Pro ist 14 Tage gratis</string>
+    <string name="fo_pro_body">Schon aktiv. Keine Werbung, alle Looks, Automodus.</string>
+    <string name="fo_chip_eq">10-Band-Equalizer</string>
+    <string name="fo_chip_car">Automodus</string>
+    <string name="fo_chip_sleep">Sleep-Timer</string>
+    <string name="fo_find_music">Meine Musik finden</string>
+    <string name="fo_private">Deine Songs verlassen nie dein Handy.</string>
+    <string name="fo_privacy">Datenschutz</string>
+    <string name="fo_no_songs_title">Noch keine Songs auf diesem Handy</string>
+    <string name="fo_no_songs_sub">Du kannst trotzdem gleich etwas hören.</string>
+    <string name="fo_add_title">Füge deine Songs hinzu</string>
+    <string name="fo_add_1">Verbinde dein Handy mit einem Computer und kopiere MP3-Dateien in den Ordner Music.</string>
+    <string name="fo_add_2">Songs, die du herunterlädst oder über WhatsApp bekommst, erscheinen hier von selbst.</string>
+    <string name="fo_add_3">Tippe dann auf Erneut suchen.</string>
+    <string name="fo_scan_again">Erneut suchen</string>
+    <string name="fo_denied_title">Ampli kann deine Songs nicht sehen</string>
+    <string name="fo_denied_body">Der Musikzugriff ist aus. Tippe in den Einstellungen auf Berechtigungen und erlaube den Musikzugriff.</string>
+    <string name="fo_open_settings">Einstellungen öffnen</string>
+    <string name="fo_denied_back">Deine Songs erscheinen hier, sobald du zurück bist.</string>
+    <string name="fo_shuffle_all">Alle zufällig</string>
+</resources>

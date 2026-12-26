@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Reproduce todas las canciones de este teléfono. Sin cuenta, funciona sin conexión.</string>
+    <string name="fo_pro_title">Pro es gratis durante 14 días</string>
+    <string name="fo_pro_body">Ya activado. Sin anuncios, todos los estilos, modo Coche.</string>
+    <string name="fo_chip_eq">Ecualizador de 10 bandas</string>
+    <string name="fo_chip_car">Modo Coche</string>
+    <string name="fo_chip_sleep">Temporizador de sueño</string>
+    <string name="fo_find_music">Buscar mi música</string>
+    <string name="fo_private">Tus canciones nunca salen de tu teléfono.</string>
+    <string name="fo_privacy">Privacidad</string>
+    <string name="fo_no_songs_title">Aún no hay canciones en este teléfono</string>
+    <string name="fo_no_songs_sub">Aun así puedes escuchar ahora mismo.</string>
+    <string name="fo_add_title">Añade tus canciones</string>
+    <string name="fo_add_1">Conecta el teléfono a un ordenador y copia archivos MP3 en la carpeta Music.</string>
+    <string name="fo_add_2">Las canciones que descargues o recibas por WhatsApp aparecerán aquí solas.</string>
+    <string name="fo_add_3">Luego toca Buscar de nuevo.</string>
+    <string name="fo_scan_again">Buscar de nuevo</string>
+    <string name="fo_denied_title">Ampli no puede ver tus canciones</string>
+    <string name="fo_denied_body">El acceso a la música está desactivado. En Ajustes, toca Permisos y permite el acceso a la música.</string>
+    <string name="fo_open_settings">Abrir ajustes</string>
+    <string name="fo_denied_back">Tus canciones aparecerán aquí en cuanto vuelvas.</string>
+    <string name="fo_shuffle_all">Aleatorio todo</string>
+</resources>

@@ -83,6 +83,10 @@ fun HomeScreen(
     loading: Boolean = false,
     hasPermission: Boolean = true,
     onRequestPermission: () -> Unit = {},
+    /** Music access was refused and Android won't ask again: the button opens app settings. */
+    deniedForGood: Boolean = false,
+    /** "Scan again" on the no-songs Home. */
+    onScanAgain: () -> Unit = {},
     /** Opens Ampli Wrapped (listening stats). */
     onOpenStats: () -> Unit = {},
     /** "Bring your playlists" card; null hides it. */
@@ -127,18 +131,30 @@ fun HomeScreen(
     }
 
     if (songs.none { !it.isOnline }) {
-        when {
-            !hasPermission -> EmptyMessage(stringResource(R.string.home_need_access)) {
-                androidx.compose.material3.Button(onClick = onRequestPermission) { Text(stringResource(R.string.home_allow)) }
-            }
-            loading -> LoadingRows()
-            else -> EmptyMessage(stringResource(R.string.home_empty))
-        }
+        if (hasPermission && loading) LoadingRows()
+        else NoSongsHome(
+            hasPermission = hasPermission,
+            deniedForGood = deniedForGood,
+            stories = stories,
+            isPro = isPro,
+            onGetPro = onGetPro,
+            onOpenStories = onOpenStories,
+            onRequestPermission = onRequestPermission,
+            onScanAgain = onScanAgain,
+            importStore = importStore,
+            onOpenImport = onOpenImport,
+        )
         return
     }
+    val local = remember(songs) { songs.filter { !it.isOnline } }
+    val firstDays = remember { isFirstDays(context) }
+    val shuffleLabel = stringResource(R.string.fo_shuffle_all)
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { Greeting() }
+        if (firstDays) item(key = "shuffle-all") {
+            ShuffleAllCard(local.size, { onPlay(local.shuffled(), 0, shuffleLabel) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+        }
         if (importStore != null) item(key = "import") { ImportHomeCard(importStore, onOpenImport, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "whats-new") { WhatsNewCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "trial-ending") { TrialEndingCard(onGetPro, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }

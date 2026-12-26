@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Speelt elk nummer op deze telefoon. Geen account, werkt offline.</string>
+    <string name="fo_pro_title">Pro is 14 dagen gratis</string>
+    <string name="fo_pro_body">Al aan. Geen advertenties, alle looks, Automodus.</string>
+    <string name="fo_chip_eq">10-bands equalizer</string>
+    <string name="fo_chip_car">Automodus</string>
+    <string name="fo_chip_sleep">Slaaptimer</string>
+    <string name="fo_find_music">Mijn muziek zoeken</string>
+    <string name="fo_private">Je nummers verlaten nooit je telefoon.</string>
+    <string name="fo_privacy">Privacy</string>
+    <string name="fo_no_songs_title">Nog geen nummers op deze telefoon</string>
+    <string name="fo_no_songs_sub">Je kunt toch meteen luisteren.</string>
+    <string name="fo_add_title">Voeg je nummers toe</string>
+    <string name="fo_add_1">Sluit je telefoon aan op een computer en kopieer MP3-bestanden naar de map Music.</string>
+    <string name="fo_add_2">Nummers die je downloadt of via WhatsApp krijgt, verschijnen hier vanzelf.</string>
+    <string name="fo_add_3">Tik daarna op Opnieuw zoeken.</string>
+    <string name="fo_scan_again">Opnieuw zoeken</string>
+    <string name="fo_denied_title">Ampli kan je nummers niet zien</string>
+    <string name="fo_denied_body">Muziektoegang staat uit. Tik in Instellingen op Rechten en sta muziektoegang toe.</string>
+    <string name="fo_open_settings">Instellingen openen</string>
+    <string name="fo_denied_back">Je nummers verschijnen hier zodra je terugkomt.</string>
+    <string name="fo_shuffle_all">Alles shuffelen</string>
+</resources>
