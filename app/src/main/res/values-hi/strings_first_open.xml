@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">इस फ़ोन का हर गाना चलाए। कोई अकाउंट नहीं, बिना इंटरनेट चलता है।</string>
+    <string name="fo_pro_title">Pro 14 दिन मुफ़्त है</string>
+    <string name="fo_pro_body">पहले से चालू। कोई विज्ञापन नहीं, सारे लुक, कार मोड।</string>
+    <string name="fo_chip_eq">10-बैंड इक्वलाइज़र</string>
+    <string name="fo_chip_car">कार मोड</string>
+    <string name="fo_chip_sleep">स्लीप टाइमर</string>
+    <string name="fo_find_music">मेरे गाने ढूँढें</string>
+    <string name="fo_private">आपके गाने कभी आपके फ़ोन से बाहर नहीं जाते।</string>
+    <string name="fo_privacy">प्राइवेसी</string>
+    <string name="fo_no_songs_title">इस फ़ोन में अभी कोई गाना नहीं है</string>
+    <string name="fo_no_songs_sub">आप अभी भी कुछ सुन सकते हैं।</string>
+    <string name="fo_add_title">अपने गाने जोड़ें</string>
+    <string name="fo_add_1">फ़ोन को कंप्यूटर से जोड़ें और MP3 फ़ाइलें Music फ़ोल्डर में कॉपी करें।</string>
+    <string name="fo_add_2">जो गाने आप डाउनलोड करते हैं या WhatsApp पर आते हैं, वे यहाँ अपने आप दिखेंगे।</string>
+    <string name="fo_add_3">फिर दोबारा स्कैन करें दबाएँ।</string>
+    <string name="fo_scan_again">दोबारा स्कैन करें</string>
+    <string name="fo_denied_title">Ampli आपके गाने नहीं देख पा रहा</string>
+    <string name="fo_denied_body">म्यूज़िक की अनुमति बंद है। सेटिंग्स में अनुमतियाँ खोलें और म्यूज़िक की अनुमति दें।</string>
+    <string name="fo_open_settings">सेटिंग्स खोलें</string>
+    <string name="fo_denied_back">वापस आते ही आपके गाने यहाँ दिखेंगे।</string>
+    <string name="fo_shuffle_all">सब शफ़ल करें</string>
+</resources>

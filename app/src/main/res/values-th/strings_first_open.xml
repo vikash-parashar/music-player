@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">เล่นทุกเพลงในโทรศัพท์นี้ ไม่ต้องมีบัญชี ใช้งานออฟไลน์ได้</string>
+    <string name="fo_pro_title">Pro ฟรี 14 วัน</string>
+    <string name="fo_pro_body">เปิดอยู่แล้ว ไม่มีโฆษณา ทุกธีม โหมดรถยนต์</string>
+    <string name="fo_chip_eq">อีควอไลเซอร์ 10 แบนด์</string>
+    <string name="fo_chip_car">โหมดรถยนต์</string>
+    <string name="fo_chip_sleep">ตั้งเวลาปิด</string>
+    <string name="fo_find_music">ค้นหาเพลงของฉัน</string>
+    <string name="fo_private">เพลงของคุณไม่เคยออกจากโทรศัพท์</string>
+    <string name="fo_privacy">ความเป็นส่วนตัว</string>
+    <string name="fo_no_songs_title">ยังไม่มีเพลงในโทรศัพท์นี้</string>
+    <string name="fo_no_songs_sub">คุณยังฟังได้ตอนนี้เลย</string>
+    <string name="fo_add_title">เพิ่มเพลงของคุณ</string>
+    <string name="fo_add_1">ต่อโทรศัพท์กับคอมพิวเตอร์ แล้วคัดลอกไฟล์ MP3 ไปที่โฟลเดอร์ Music</string>
+    <string name="fo_add_2">เพลงที่คุณดาวน์โหลดหรือได้รับทาง WhatsApp จะแสดงที่นี่เอง</string>
+    <string name="fo_add_3">จากนั้นแตะสแกนอีกครั้ง</string>
+    <string name="fo_scan_again">สแกนอีกครั้ง</string>
+    <string name="fo_denied_title">Ampli มองไม่เห็นเพลงของคุณ</string>
+    <string name="fo_denied_body">การเข้าถึงเพลงปิดอยู่ ในการตั้งค่า แตะสิทธิ์ แล้วอนุญาตการเข้าถึงเพลง</string>
+    <string name="fo_open_settings">เปิดการตั้งค่า</string>
+    <string name="fo_denied_back">เพลงของคุณจะแสดงที่นี่ทันทีที่กลับมา</string>
+    <string name="fo_shuffle_all">สุ่มเล่นทั้งหมด</string>
+</resources>

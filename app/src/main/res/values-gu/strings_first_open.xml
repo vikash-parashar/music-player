@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">આ ફોનનું દરેક ગીત વગાડે. કોઈ એકાઉન્ટ નહીં, ઇન્ટરનેટ વગર ચાલે.</string>
+    <string name="fo_pro_title">Pro 14 દિવસ મફત</string>
+    <string name="fo_pro_body">પહેલેથી ચાલુ. કોઈ જાહેરાત નહીં, બધા લુક, કાર મોડ.</string>
+    <string name="fo_chip_eq">10-બેન્ડ ઇક્વલાઇઝર</string>
+    <string name="fo_chip_car">કાર મોડ</string>
+    <string name="fo_chip_sleep">સ્લીપ ટાઇમર</string>
+    <string name="fo_find_music">મારાં ગીતો શોધો</string>
+    <string name="fo_private">તમારાં ગીતો ક્યારેય તમારા ફોનની બહાર જતાં નથી.</string>
+    <string name="fo_privacy">ગોપનીયતા</string>
+    <string name="fo_no_songs_title">આ ફોનમાં હજી કોઈ ગીત નથી</string>
+    <string name="fo_no_songs_sub">તમે હમણાં પણ કંઈક સાંભળી શકો છો.</string>
+    <string name="fo_add_title">તમારાં ગીતો ઉમેરો</string>
+    <string name="fo_add_1">ફોનને કમ્પ્યુટર સાથે જોડો અને MP3 ફાઇલો Music ફોલ્ડરમાં કૉપિ કરો.</string>
+    <string name="fo_add_2">તમે ડાઉનલોડ કરો અથવા WhatsApp પર મળે તે ગીતો અહીં આપમેળે દેખાશે.</string>
+    <string name="fo_add_3">પછી ફરી સ્કેન કરો દબાવો.</string>
+    <string name="fo_scan_again">ફરી સ્કેન કરો</string>
+    <string name="fo_denied_title">Ampli તમારાં ગીતો જોઈ શકતું નથી</string>
+    <string name="fo_denied_body">સંગીતની પરવાનગી બંધ છે. સેટિંગ્સમાં પરવાનગીઓ ખોલો અને સંગીતની પરવાનગી આપો.</string>
+    <string name="fo_open_settings">સેટિંગ્સ ખોલો</string>
+    <string name="fo_denied_back">પાછા આવતાં જ તમારાં ગીતો અહીં દેખાશે.</string>
+    <string name="fo_shuffle_all">બધું શફલ કરો</string>
+</resources>

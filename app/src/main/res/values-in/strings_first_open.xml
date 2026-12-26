@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Memutar setiap lagu di ponsel ini. Tanpa akun, berfungsi offline.</string>
+    <string name="fo_pro_title">Pro gratis selama 14 hari</string>
+    <string name="fo_pro_body">Sudah aktif. Tanpa iklan, semua tampilan, mode Mobil.</string>
+    <string name="fo_chip_eq">Equalizer 10-band</string>
+    <string name="fo_chip_car">Mode Mobil</string>
+    <string name="fo_chip_sleep">Timer tidur</string>
+    <string name="fo_find_music">Temukan musik saya</string>
+    <string name="fo_private">Lagu Anda tidak pernah keluar dari ponsel.</string>
+    <string name="fo_privacy">Privasi</string>
+    <string name="fo_no_songs_title">Belum ada lagu di ponsel ini</string>
+    <string name="fo_no_songs_sub">Anda tetap bisa mendengarkan sekarang.</string>
+    <string name="fo_add_title">Tambahkan lagu Anda</string>
+    <string name="fo_add_1">Hubungkan ponsel ke komputer dan salin file MP3 ke folder Music.</string>
+    <string name="fo_add_2">Lagu yang Anda unduh atau terima di WhatsApp akan muncul di sini dengan sendirinya.</string>
+    <string name="fo_add_3">Lalu ketuk Pindai lagi.</string>
+    <string name="fo_scan_again">Pindai lagi</string>
+    <string name="fo_denied_title">Ampli tidak bisa melihat lagu Anda</string>
+    <string name="fo_denied_body">Akses musik nonaktif. Di Setelan, ketuk Izin dan izinkan akses musik.</string>
+    <string name="fo_open_settings">Buka setelan</string>
+    <string name="fo_denied_back">Lagu Anda muncul di sini begitu Anda kembali.</string>
+    <string name="fo_shuffle_all">Acak semua</string>
+</resources>

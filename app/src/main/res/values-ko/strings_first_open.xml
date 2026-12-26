@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">이 폰의 모든 노래를 재생합니다. 계정 없이, 오프라인으로 작동합니다.</string>
+    <string name="fo_pro_title">Pro 14일 무료</string>
+    <string name="fo_pro_body">이미 켜져 있어요. 광고 없음, 모든 스타일, 차량 모드.</string>
+    <string name="fo_chip_eq">10밴드 이퀄라이저</string>
+    <string name="fo_chip_car">차량 모드</string>
+    <string name="fo_chip_sleep">수면 타이머</string>
+    <string name="fo_find_music">내 음악 찾기</string>
+    <string name="fo_private">노래는 절대 폰 밖으로 나가지 않아요.</string>
+    <string name="fo_privacy">개인정보</string>
+    <string name="fo_no_songs_title">이 폰에는 아직 노래가 없어요</string>
+    <string name="fo_no_songs_sub">그래도 지금 바로 들을 수 있어요.</string>
+    <string name="fo_add_title">노래 추가하기</string>
+    <string name="fo_add_1">폰을 컴퓨터에 연결하고 MP3 파일을 Music 폴더에 복사하세요.</string>
+    <string name="fo_add_2">다운로드하거나 WhatsApp으로 받은 노래는 여기에 자동으로 나타나요.</string>
+    <string name="fo_add_3">그런 다음 다시 검색을 탭하세요.</string>
+    <string name="fo_scan_again">다시 검색</string>
+    <string name="fo_denied_title">Ampli가 노래를 볼 수 없어요</string>
+    <string name="fo_denied_body">음악 접근이 꺼져 있어요. 설정에서 권한을 열고 음악 접근을 허용하세요.</string>
+    <string name="fo_open_settings">설정 열기</string>
+    <string name="fo_denied_back">돌아오면 바로 여기에 노래가 나타나요.</string>
+    <string name="fo_shuffle_all">모두 셔플</string>
+</resources>

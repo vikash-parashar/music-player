@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Riproduce ogni brano su questo telefono. Nessun account, funziona offline.</string>
+    <string name="fo_pro_title">Pro è gratis per 14 giorni</string>
+    <string name="fo_pro_body">Già attivo. Niente pubblicità, tutti gli stili, modalità Auto.</string>
+    <string name="fo_chip_eq">Equalizzatore a 10 bande</string>
+    <string name="fo_chip_car">Modalità Auto</string>
+    <string name="fo_chip_sleep">Timer di spegnimento</string>
+    <string name="fo_find_music">Trova la mia musica</string>
+    <string name="fo_private">I tuoi brani non lasciano mai il telefono.</string>
+    <string name="fo_privacy">Privacy</string>
+    <string name="fo_no_songs_title">Ancora nessun brano su questo telefono</string>
+    <string name="fo_no_songs_sub">Puoi comunque ascoltare subito.</string>
+    <string name="fo_add_title">Aggiungi i tuoi brani</string>
+    <string name="fo_add_1">Collega il telefono a un computer e copia i file MP3 nella cartella Music.</string>
+    <string name="fo_add_2">I brani che scarichi o ricevi su WhatsApp compaiono qui da soli.</string>
+    <string name="fo_add_3">Poi tocca Cerca di nuovo.</string>
+    <string name="fo_scan_again">Cerca di nuovo</string>
+    <string name="fo_denied_title">Ampli non vede i tuoi brani</string>
+    <string name="fo_denied_body">L\'accesso alla musica è disattivato. In Impostazioni, tocca Autorizzazioni e consenti l\'accesso alla musica.</string>
+    <string name="fo_open_settings">Apri impostazioni</string>
+    <string name="fo_denied_back">I tuoi brani compariranno qui appena torni.</string>
+    <string name="fo_shuffle_all">Riproduci tutto in casuale</string>
+</resources>

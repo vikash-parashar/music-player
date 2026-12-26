@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">播放这部手机上的所有歌曲。无需账号，离线可用。</string>
+    <string name="fo_pro_title">Pro 免费 14 天</string>
+    <string name="fo_pro_body">已开启。无广告，所有外观，车载模式。</string>
+    <string name="fo_chip_eq">10 段均衡器</string>
+    <string name="fo_chip_car">车载模式</string>
+    <string name="fo_chip_sleep">睡眠定时</string>
+    <string name="fo_find_music">查找我的音乐</string>
+    <string name="fo_private">你的歌曲永远不会离开手机。</string>
+    <string name="fo_privacy">隐私</string>
+    <string name="fo_no_songs_title">这部手机上还没有歌曲</string>
+    <string name="fo_no_songs_sub">现在也可以先听起来。</string>
+    <string name="fo_add_title">添加你的歌曲</string>
+    <string name="fo_add_1">把手机连接到电脑，将 MP3 文件复制到 Music 文件夹。</string>
+    <string name="fo_add_2">你下载或在 WhatsApp 收到的歌曲会自动出现在这里。</string>
+    <string name="fo_add_3">然后点按“重新扫描”。</string>
+    <string name="fo_scan_again">重新扫描</string>
+    <string name="fo_denied_title">Ampli 看不到你的歌曲</string>
+    <string name="fo_denied_body">音乐访问权限已关闭。请在设置中打开“权限”，允许访问音乐。</string>
+    <string name="fo_open_settings">打开设置</string>
+    <string name="fo_denied_back">回来后歌曲会立即显示在这里。</string>
+    <string name="fo_shuffle_all">全部随机播放</string>
+</resources>

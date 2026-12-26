@@ -73,10 +73,12 @@ private val audioPermission =
 private fun Context.hasAudioPermission() =
     ContextCompat.checkSelfPermission(this, audioPermission) == PackageManager.PERMISSION_GRANTED
 
-/** Permissions asked on first launch: music access, notifications (13+), and storage writes for downloads (9 and older). */
+/**
+ * Asked on first launch: music access only (plus storage writes for downloads on 9 and older).
+ * Notifications (13+) are asked later, the first time a song plays, so the first screen asks one thing.
+ */
 private val launchPermissions = buildList {
     add(audioPermission)
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(Manifest.permission.POST_NOTIFICATIONS)
     if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 }.toTypedArray()
 
@@ -290,9 +292,30 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     }
     val snackbar = remember { SnackbarHostState() }
 
+    // Refused and Android won't show the dialog again: Home's button opens app settings instead.
+    var deniedForGood by remember { mutableStateOf(false) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         hasPermission = context.hasAudioPermission()
         if (hasPermission) vm.loadLibrary()
+        val activity = context as? android.app.Activity
+        deniedForGood = !hasPermission && activity != null &&
+            !androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(activity, audioPermission)
+    }
+    val askMusicAccess: () -> Unit = {
+        if (deniedForGood) openAppSettings(context) else permissionLauncher.launch(launchPermissions)
+    }
+    // Notifications (13+): asked once, the first time music plays.
+    val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(player.isPlaying) {
+        if (player.isPlaying && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            val p = context.getSharedPreferences("first_open", Context.MODE_PRIVATE)
+            if (!p.getBoolean("notif_asked", false)) {
+                p.edit().putBoolean("notif_asked", true).apply()
+                notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
     }
     // First run shows the welcome screens; its last page asks for music access.
     var welcomeDone by remember { mutableStateOf(vm.prefs.welcomeDone || context.hasAudioPermission()) }
@@ -424,7 +447,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             onOpenStats = { showStats = true },
                             loading = library.loading,
                             hasPermission = hasPermission,
-                            onRequestPermission = { permissionLauncher.launch(launchPermissions) },
+                            onRequestPermission = askMusicAccess,
+                            deniedForGood = deniedForGood,
+                            onScanAgain = { vm.loadLibrary() },
                             importStore = vm.importStore,
                             onOpenImport = { importApp = it; showImport = true },
                         )
@@ -435,7 +460,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             state = library,
                             hasPermission = hasPermission,
                             currentId = currentId,
-                            onRequestPermission = { permissionLauncher.launch(launchPermissions) },
+                            onRequestPermission = askMusicAccess,
                             onPlay = playWithDisc,
                             onPlayNext = { vm.player.playNext(it); vm.notify(context.getString(R.string.msg_playing_next, it.title)) },
                             onAddToQueue = { vm.player.addToQueue(it); vm.notify(context.getString(R.string.msg_added_to_queue)) },
@@ -459,7 +484,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             state = library,
                             hasPermission = hasPermission,
                             currentId = currentId,
-                            onRequestPermission = { permissionLauncher.launch(launchPermissions) },
+                            onRequestPermission = askMusicAccess,
                             onPlay = playWithDisc,
                             onPlayNext = { vm.player.playNext(it); vm.notify(context.getString(R.string.msg_playing_next, it.title)) },
                             onAddToQueue = { vm.player.addToQueue(it); vm.notify(context.getString(R.string.msg_added_to_queue)) },

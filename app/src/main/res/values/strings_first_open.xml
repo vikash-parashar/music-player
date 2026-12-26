@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Plays every song on this phone. No account, works offline.</string>
+    <string name="fo_pro_title">Pro is free for 14 days</string>
+    <string name="fo_pro_body">Already on. No ads, all looks, Car mode.</string>
+    <string name="fo_chip_eq">10-band equaliser</string>
+    <string name="fo_chip_car">Car mode</string>
+    <string name="fo_chip_sleep">Sleep timer</string>
+    <string name="fo_find_music">Find my music</string>
+    <string name="fo_private">Your songs never leave your phone.</string>
+    <string name="fo_privacy">Privacy</string>
+    <string name="fo_no_songs_title">No songs on this phone yet</string>
+    <string name="fo_no_songs_sub">You can still listen right now.</string>
+    <string name="fo_add_title">Add your songs</string>
+    <string name="fo_add_1">Connect your phone to a computer and copy MP3 files into the Music folder.</string>
+    <string name="fo_add_2">Songs you download or get on WhatsApp show up here by themselves.</string>
+    <string name="fo_add_3">Then tap Scan again.</string>
+    <string name="fo_scan_again">Scan again</string>
+    <string name="fo_denied_title">Ampli can\'t see your songs</string>
+    <string name="fo_denied_body">Music access is off. In Settings, tap Permissions and allow music access.</string>
+    <string name="fo_open_settings">Open settings</string>
+    <string name="fo_denied_back">Your songs show up here as soon as you come back.</string>
+    <string name="fo_shuffle_all">Shuffle all</string>
+</resources>

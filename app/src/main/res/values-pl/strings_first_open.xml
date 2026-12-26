@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Odtwarza każdy utwór na tym telefonie. Bez konta, działa offline.</string>
+    <string name="fo_pro_title">Pro za darmo przez 14 dni</string>
+    <string name="fo_pro_body">Już włączone. Bez reklam, wszystkie wyglądy, tryb samochodowy.</string>
+    <string name="fo_chip_eq">Korektor 10-pasmowy</string>
+    <string name="fo_chip_car">Tryb samochodowy</string>
+    <string name="fo_chip_sleep">Wyłącznik czasowy</string>
+    <string name="fo_find_music">Znajdź moją muzykę</string>
+    <string name="fo_private">Twoje utwory nigdy nie opuszczają telefonu.</string>
+    <string name="fo_privacy">Prywatność</string>
+    <string name="fo_no_songs_title">Na tym telefonie nie ma jeszcze utworów</string>
+    <string name="fo_no_songs_sub">Mimo to możesz słuchać od razu.</string>
+    <string name="fo_add_title">Dodaj swoje utwory</string>
+    <string name="fo_add_1">Podłącz telefon do komputera i skopiuj pliki MP3 do folderu Music.</string>
+    <string name="fo_add_2">Utwory pobrane lub otrzymane na WhatsAppie pojawią się tu same.</string>
+    <string name="fo_add_3">Potem dotknij Skanuj ponownie.</string>
+    <string name="fo_scan_again">Skanuj ponownie</string>
+    <string name="fo_denied_title">Ampli nie widzi Twoich utworów</string>
+    <string name="fo_denied_body">Dostęp do muzyki jest wyłączony. W Ustawieniach dotknij Uprawnienia i zezwól na dostęp do muzyki.</string>
+    <string name="fo_open_settings">Otwórz ustawienia</string>
+    <string name="fo_denied_back">Twoje utwory pojawią się tu, gdy tylko wrócisz.</string>
+    <string name="fo_shuffle_all">Losuj wszystko</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">Mainkan setiap lagu dalam telefon ini. Tiada akaun, berfungsi luar talian.</string>
+    <string name="fo_pro_title">Pro percuma selama 14 hari</string>
+    <string name="fo_pro_body">Sudah aktif. Tiada iklan, semua rupa, mod Kereta.</string>
+    <string name="fo_chip_eq">Penyama 10 jalur</string>
+    <string name="fo_chip_car">Mod Kereta</string>
+    <string name="fo_chip_sleep">Pemasa tidur</string>
+    <string name="fo_find_music">Cari muzik saya</string>
+    <string name="fo_private">Lagu anda tidak pernah keluar dari telefon.</string>
+    <string name="fo_privacy">Privasi</string>
+    <string name="fo_no_songs_title">Belum ada lagu dalam telefon ini</string>
+    <string name="fo_no_songs_sub">Anda masih boleh mendengar sekarang.</string>
+    <string name="fo_add_title">Tambah lagu anda</string>
+    <string name="fo_add_1">Sambungkan telefon ke komputer dan salin fail MP3 ke folder Music.</string>
+    <string name="fo_add_2">Lagu yang anda muat turun atau terima di WhatsApp akan muncul di sini dengan sendiri.</string>
+    <string name="fo_add_3">Kemudian ketik Imbas semula.</string>
+    <string name="fo_scan_again">Imbas semula</string>
+    <string name="fo_denied_title">Ampli tidak dapat melihat lagu anda</string>
+    <string name="fo_denied_body">Akses muzik dimatikan. Dalam Tetapan, ketik Kebenaran dan benarkan akses muzik.</string>
+    <string name="fo_open_settings">Buka tetapan</string>
+    <string name="fo_denied_back">Lagu anda akan muncul di sini sebaik anda kembali.</string>
+    <string name="fo_shuffle_all">Kocok semua</string>
+</resources>

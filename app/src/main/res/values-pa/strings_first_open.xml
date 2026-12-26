@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First open (welcome, no-songs Home, refused access), 2026-12-26. -->
+<resources>
+    <string name="fo_body">ਇਸ ਫ਼ੋਨ ਦਾ ਹਰ ਗੀਤ ਚਲਾਏ। ਕੋਈ ਖਾਤਾ ਨਹੀਂ, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਚੱਲਦਾ ਹੈ।</string>
+    <string name="fo_pro_title">Pro 14 ਦਿਨ ਮੁਫ਼ਤ</string>
+    <string name="fo_pro_body">ਪਹਿਲਾਂ ਤੋਂ ਚਾਲੂ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਸਾਰੇ ਲੁੱਕ, ਕਾਰ ਮੋਡ।</string>
+    <string name="fo_chip_eq">10-ਬੈਂਡ ਇਕੁਅਲਾਈਜ਼ਰ</string>
+    <string name="fo_chip_car">ਕਾਰ ਮੋਡ</string>
+    <string name="fo_chip_sleep">ਸਲੀਪ ਟਾਈਮਰ</string>
+    <string name="fo_find_music">ਮੇਰੇ ਗੀਤ ਲੱਭੋ</string>
+    <string name="fo_private">ਤੁਹਾਡੇ ਗੀਤ ਕਦੇ ਤੁਹਾਡੇ ਫ਼ੋਨ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ।</string>
+    <string name="fo_privacy">ਪਰਦੇਦਾਰੀ</string>
+    <string name="fo_no_songs_title">ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਅਜੇ ਕੋਈ ਗੀਤ ਨਹੀਂ</string>
+    <string name="fo_no_songs_sub">ਤੁਸੀਂ ਹੁਣ ਵੀ ਕੁਝ ਸੁਣ ਸਕਦੇ ਹੋ।</string>
+    <string name="fo_add_title">ਆਪਣੇ ਗੀਤ ਜੋੜੋ</string>
+    <string name="fo_add_1">ਫ਼ੋਨ ਨੂੰ ਕੰਪਿਊਟਰ ਨਾਲ ਜੋੜੋ ਅਤੇ MP3 ਫ਼ਾਈਲਾਂ Music ਫ਼ੋਲਡਰ ਵਿੱਚ ਕਾਪੀ ਕਰੋ।</string>
+    <string name="fo_add_2">ਜੋ ਗੀਤ ਤੁਸੀਂ ਡਾਊਨਲੋਡ ਕਰਦੇ ਹੋ ਜਾਂ WhatsApp \'ਤੇ ਆਉਂਦੇ ਹਨ, ਉਹ ਇੱਥੇ ਆਪਣੇ ਆਪ ਦਿਖਣਗੇ।</string>
+    <string name="fo_add_3">ਫਿਰ ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ ਦਬਾਓ।</string>
+    <string name="fo_scan_again">ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ</string>
+    <string name="fo_denied_title">Ampli ਤੁਹਾਡੇ ਗੀਤ ਨਹੀਂ ਦੇਖ ਸਕਦਾ</string>
+    <string name="fo_denied_body">ਸੰਗੀਤ ਦੀ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤਾਂ ਖੋਲ੍ਹੋ ਅਤੇ ਸੰਗੀਤ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="fo_open_settings">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+    <string name="fo_denied_back">ਵਾਪਸ ਆਉਂਦੇ ਹੀ ਤੁਹਾਡੇ ਗੀਤ ਇੱਥੇ ਦਿਖਣਗੇ।</string>
+    <string name="fo_shuffle_all">ਸਭ ਸ਼ਫ਼ਲ ਕਰੋ</string>
+</resources>
