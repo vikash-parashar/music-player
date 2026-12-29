@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">গান খুঁজুন</string>
+    <string name="find_song_card_title">কাছে কোনো গান বাজছে?</string>
+    <string name="find_song_card_sub">ট্যাপ করুন, Ampli তার নাম বলবে</string>
+</resources>

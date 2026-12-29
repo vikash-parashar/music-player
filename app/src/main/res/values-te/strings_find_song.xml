@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">పాట కనుగొను</string>
+    <string name="find_song_card_title">దగ్గరలో పాట వినిపిస్తోందా?</string>
+    <string name="find_song_card_sub">నొక్కండి, Ampli దాని పేరు చెబుతుంది</string>
+</resources>

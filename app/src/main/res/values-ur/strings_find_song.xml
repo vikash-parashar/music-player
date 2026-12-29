@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">گانا تلاش کریں</string>
+    <string name="find_song_card_title">قریب کوئی گانا بج رہا ہے؟</string>
+    <string name="find_song_card_sub">ٹیپ کریں، Ampli اس کا نام بتائے گا</string>
+</resources>

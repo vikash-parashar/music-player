@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">गाना खोजें</string>
+    <string name="find_song_card_title">आसपास कोई गाना बज रहा है?</string>
+    <string name="find_song_card_sub">टैप करें, Ampli उसका नाम बताएगा</string>
+</resources>

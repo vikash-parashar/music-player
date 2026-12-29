@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Nummer vinden</string>
+    <string name="find_song_card_title">Speelt er een nummer in de buurt?</string>
+    <string name="find_song_card_sub">Tik en Ampli vertelt de naam</string>
+</resources>

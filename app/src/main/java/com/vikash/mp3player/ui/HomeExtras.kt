@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -119,5 +120,33 @@ fun WrappedBanner(stats: StatsData, onOpen: () -> Unit, modifier: Modifier = Mod
             )
         }
         Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = cs.onPrimary, modifier = Modifier.size(28.dp))
+    }
+}
+
+/** Home card that says in full words what the top-bar "Find song" button does. Hidden after first use or close. */
+@Composable
+fun FindSongCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("home_cards", Context.MODE_PRIVATE) }
+    var visible by remember { mutableStateOf(!prefs.getBoolean("find_song_hidden", false)) }
+    if (!visible) return
+    fun hide() { prefs.edit().putBoolean("find_song_hidden", true).apply(); visible = false }
+    val cs = MaterialTheme.colorScheme
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(cs.primary)
+            .clickable { hide(); onOpen() }.padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).clip(CircleShape).background(cs.onPrimary.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.MusicNote, null, tint = cs.onPrimary, modifier = Modifier.size(26.dp))
+        }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(stringResource(R.string.find_song_card_title), color = cs.onPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.find_song_card_sub), color = cs.onPrimary.copy(alpha = 0.9f), fontSize = 13.sp, lineHeight = 17.sp)
+        }
+        Icon(
+            Icons.Outlined.Close, stringResource(R.string.whatsnew_close), tint = cs.onPrimary,
+            modifier = Modifier.size(30.dp).clip(CircleShape).clickable { hide() }.padding(5.dp),
+        )
     }
 }

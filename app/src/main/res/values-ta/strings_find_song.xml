@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">பாடலைக் கண்டறி</string>
+    <string name="find_song_card_title">அருகில் ஒரு பாடல் ஒலிக்கிறதா?</string>
+    <string name="find_song_card_sub">தட்டுங்கள், Ampli அதன் பெயரைச் சொல்லும்</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">ابحث عن أغنية</string>
+    <string name="find_song_card_title">أغنية تُعزف بالقرب منك؟</string>
+    <string name="find_song_card_sub">انقر وسيخبرك Ampli باسمها</string>
+</resources>

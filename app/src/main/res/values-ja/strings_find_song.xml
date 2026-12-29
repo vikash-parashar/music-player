@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">曲を探す</string>
+    <string name="find_song_card_title">近くで曲が流れていますか？</string>
+    <string name="find_song_card_sub">タップすると Ampli が曲名を教えます</string>
+</resources>

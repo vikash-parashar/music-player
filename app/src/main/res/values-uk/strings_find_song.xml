@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Знайти пісню</string>
+    <string name="find_song_card_title">Поруч грає пісня?</string>
+    <string name="find_song_card_sub">Торкніться, і Ampli скаже її назву</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">识别歌曲</string>
+    <string name="find_song_card_title">附近在放歌吗？</string>
+    <string name="find_song_card_sub">点一下，Ampli 告诉你歌名</string>
+</resources>

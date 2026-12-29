@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Hearing
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.MoreVert
@@ -235,7 +235,7 @@ fun BrandHeader(showAdFreePill: Boolean, onAdFreeClick: () -> Unit, onRecognize:
         if (onHelp != null && !com.vikash.mp3player.ui.skin.LocalSkin.current.isClassic) {
             com.vikash.mp3player.ui.skin.HelpBubble(stringResource(R.string.help_tooltip), onHelp, Modifier.padding(end = 4.dp))
         }
-        IconButton(onClick = onRecognize) { Icon(Icons.Default.Hearing, stringResource(R.string.recognize_title)) }
+        FindSongPill(onRecognize)
         if (showAdFreePill) {
             Box(
                 Modifier.clip(RoundedCornerShape(50)).background(Ampli.Gradient)
@@ -270,4 +270,19 @@ fun formatDuration(ms: Long): String {
     val m = (totalSec % 3600) / 60
     val s = totalSec % 60
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
+}
+
+/** Top-bar "Find song" pill: sound bars + words, so users see what the button does. */
+@Composable
+fun FindSongPill(onClick: () -> Unit) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    Row(
+        Modifier.padding(end = 6.dp).clip(RoundedCornerShape(50)).border(1.5.dp, ink, RoundedCornerShape(50))
+            .clickable(onClick = onClick).padding(start = 8.dp, end = 11.dp, top = 5.dp, bottom = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.GraphicEq, null, tint = ink, modifier = Modifier.size(17.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(stringResource(R.string.find_song_short), color = ink, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+    }
 }

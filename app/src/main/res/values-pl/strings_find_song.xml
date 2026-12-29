@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Znajdź utwór</string>
+    <string name="find_song_card_title">Gra gdzieś obok piosenka?</string>
+    <string name="find_song_card_sub">Stuknij, a Ampli poda jej tytuł</string>
+</resources>
