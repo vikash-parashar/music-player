@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Trova brano</string>
+    <string name="find_song_card_title">Una canzone suona qui vicino?</string>
+    <string name="find_song_card_sub">Tocca e Ampli ti dice il titolo</string>
+</resources>

@@ -459,6 +459,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             onScanSongs = { vm.scanDeviceForSongs() },
                             importStore = vm.importStore,
                             onOpenImport = { proOnly { importApp = it; showImport = true } },
+                            onFindSong = { showRecognize = true },
                         )
                         1 -> LibraryScreen(
                             playlistsOnly = true,

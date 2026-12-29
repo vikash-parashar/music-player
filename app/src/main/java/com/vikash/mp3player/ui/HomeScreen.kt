@@ -95,6 +95,8 @@ fun HomeScreen(
     /** "Bring your playlists" card; null hides it. */
     importStore: com.vikash.mp3player.data.ImportStore? = null,
     onOpenImport: (com.vikash.mp3player.data.StreamingApp) -> Unit = {},
+    /** "Song playing nearby?" card: opens Name that song. */
+    onFindSong: () -> Unit = {},
     /** "Scan your local songs" at the top: finds songs downloaded after the last scan. */
     scanning: Boolean = false,
     onScanSongs: () -> Unit = onScanAgain,
@@ -163,6 +165,7 @@ fun HomeScreen(
             ShuffleAllCard(local.size, { onPlay(local.shuffled(), 0, shuffleLabel) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
         }
         if (importStore != null) item(key = "import") { ImportHomeCard(importStore, onOpenImport, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+        item(key = "find-song") { FindSongCard(onFindSong, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "whats-new") { WhatsNewCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "trial-ending") { TrialEndingCard(onGetPro, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         item(key = "wrapped") { WrappedBanner(stats, onOpenStats, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }

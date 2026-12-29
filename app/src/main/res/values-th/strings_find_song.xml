@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">ค้นหาเพลง</string>
+    <string name="find_song_card_title">มีเพลงเปิดอยู่ใกล้ๆ ไหม?</string>
+    <string name="find_song_card_sub">แตะแล้ว Ampli จะบอกชื่อเพลง</string>
+</resources>

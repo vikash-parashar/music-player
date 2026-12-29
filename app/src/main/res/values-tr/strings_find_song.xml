@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Şarkı bul</string>
+    <string name="find_song_card_title">Yakında bir şarkı mı çalıyor?</string>
+    <string name="find_song_card_sub">Dokun, Ampli adını söylesin</string>
+</resources>

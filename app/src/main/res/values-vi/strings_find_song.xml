@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Tìm bài hát</string>
+    <string name="find_song_card_title">Có bài hát đang phát gần bạn?</string>
+    <string name="find_song_card_sub">Chạm và Ampli cho bạn biết tên bài</string>
+</resources>

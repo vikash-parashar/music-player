@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Cari lagu</string>
+    <string name="find_song_card_title">Ada lagu diputar di dekatmu?</string>
+    <string name="find_song_card_sub">Ketuk dan Ampli memberi tahu judulnya</string>
+</resources>

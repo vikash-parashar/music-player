@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Hearing
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.MoreVert
@@ -56,6 +56,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.border
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -236,7 +237,9 @@ fun BrandHeader(showAdFreePill: Boolean, isPro: Boolean = false, onAdFreeClick: 
         if (onHelp != null && !com.vikash.mp3player.ui.skin.LocalSkin.current.isClassic) {
             com.vikash.mp3player.ui.skin.HelpBubble(stringResource(R.string.help_tooltip), onHelp, Modifier.padding(end = 4.dp))
         }
-        IconButton(onClick = onRecognize) { Icon(Icons.Default.Hearing, stringResource(R.string.recognize_title)) }
+        // Narrow phones with the Get Pro pill showing: icon-only, so the AMPLI wordmark keeps its room
+        // (the Home "Song playing nearby?" card explains it in words).
+        FindSongPill(onRecognize, compact = showAdFreePill && LocalConfiguration.current.screenWidthDp < 380)
         if (showAdFreePill) {
             Box(
                 Modifier.clip(RoundedCornerShape(50)).background(Ampli.Gradient)
@@ -271,4 +274,23 @@ fun formatDuration(ms: Long): String {
     val m = (totalSec % 3600) / 60
     val s = totalSec % 60
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
+}
+
+/** Top-bar "Find song" pill: sound bars + words, so users see what the button does. */
+@Composable
+fun FindSongPill(onClick: () -> Unit, compact: Boolean = false) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    val label = stringResource(R.string.find_song_short)
+    Row(
+        Modifier.padding(end = 6.dp).clip(RoundedCornerShape(50)).border(1.5.dp, ink, RoundedCornerShape(50))
+            .clickable(onClickLabel = label, onClick = onClick)
+            .padding(start = if (compact) 7.dp else 8.dp, end = if (compact) 7.dp else 11.dp, top = 5.dp, bottom = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.GraphicEq, if (compact) label else null, tint = ink, modifier = Modifier.size(17.dp))
+        if (!compact) {
+            Spacer(Modifier.width(4.dp))
+            Text(label, color = ink, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+        }
+    }
 }

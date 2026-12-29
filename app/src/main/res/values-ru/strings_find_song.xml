@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Найти песню</string>
+    <string name="find_song_card_title">Рядом играет песня?</string>
+    <string name="find_song_card_sub">Нажмите, и Ampli скажет её название</string>
+</resources>

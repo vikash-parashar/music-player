@@ -18,6 +18,10 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+# ProTrial.NO_WELCOME_FROM (2026-12-30 00:00 IST): fresh installs after this get no 14-day trial,
+# so every Pro feature must be locked from the first open instead of open.
+WELCOME_TRIAL = time.time() * 1000 < 1_798_569_000_000
+
 PKG = "com.vikash.ampli"
 ACT = f"{PKG}/com.vikash.mp3player.MainActivity"
 OUT = "qa"
@@ -361,7 +365,12 @@ def main():
                     sleep(2)
                     dialog = dump("smart-dialog")
                     screenshot("smart-dialog")
-                    record("Playlists", "Smart playlist dialog opens", "PASS" if (find(dialog, r"songs? match") and find(dialog, r"Artist contains")) else "FAIL")
+                    builder = find(dialog, r"songs? match") and find(dialog, r"Artist contains")
+                    paywall = find(dialog, r"LIFETIME PLAN|Pay once, keep it forever|Get .* · ")
+                    if WELCOME_TRIAL:
+                        record("Playlists", "Smart playlist dialog opens", "PASS" if builder else "FAIL")
+                    else:
+                        record("Playlists", "Smart playlist opens builder or Get Pro (no trial)", "PASS" if (builder or paywall) else "FAIL")
                     back()
                     sleep(1)
                     check_alive("Playlists", "smart playlist dialog")
@@ -370,8 +379,11 @@ def main():
     open_tab("Video")
     nodes = dump("videos-trial")
     locked = find(nodes, r"Watch your videos in Ampli")
-    record("Trial", "Videos open during 14-day trial", "FAIL" if locked else "PASS",
-           "locked page shown" if locked else "")
+    if WELCOME_TRIAL:
+        record("Trial", "Videos open during 14-day trial", "FAIL" if locked else "PASS",
+               "locked page shown" if locked else "")
+    else:
+        record("Trial", "Videos locked from day one (no trial)", "PASS" if locked else "FAIL")
 
     # ---------- Library & playback ----------
     open_tab("Audio")
@@ -554,8 +566,11 @@ def main():
            f"found {seen}; on screen: {hub[:30]}")
     open_group("Sound")
     unlock = find_scrolling(r"Unlock with Pro")
-    record("Trial", "Pro sound open during trial", "FAIL" if unlock else "PASS",
-           "'Unlock with Pro' shown" if unlock else "")
+    if WELCOME_TRIAL:
+        record("Trial", "Pro sound open during trial", "FAIL" if unlock else "PASS",
+               "'Unlock with Pro' shown" if unlock else "")
+    else:
+        record("Trial", "Pro sound locked from day one (no trial)", "PASS" if unlock else "FAIL")
     back()
     sleep(1)
     open_group("Look & feel")

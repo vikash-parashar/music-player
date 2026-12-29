@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">Achar música</string>
+    <string name="find_song_card_title">Tem uma música tocando perto?</string>
+    <string name="find_song_card_sub">Toque e o Ampli diz o nome dela</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_song_short">노래 찾기</string>
+    <string name="find_song_card_title">근처에서 노래가 나오나요?</string>
+    <string name="find_song_card_sub">탭하면 Ampli가 제목을 알려줘요</string>
+</resources>
