@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">Pindai lagu lokal Anda</string>
+    <string name="home_scan_sub">Baru unduh lagu? Ketuk untuk menemukannya</string>
+    <string name="home_scan_running">Memindai ponsel Anda…</string>
+    <string name="home_scan_button">Pindai</string>
+    <string name="home_scan_found">Lagu baru ditemukan: %1$d</string>
+    <string name="home_scan_none">Tidak ada lagu baru. Pustaka Anda sudah terbaru.</string>
+</resources>

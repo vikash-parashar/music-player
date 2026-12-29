@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">Yerel şarkılarını tara</string>
+    <string name="home_scan_sub">Yeni şarkı mı indirdin? Bulmak için dokun</string>
+    <string name="home_scan_running">Telefonun taranıyor…</string>
+    <string name="home_scan_button">Tara</string>
+    <string name="home_scan_found">Bulunan yeni şarkı: %1$d</string>
+    <string name="home_scan_none">Yeni şarkı yok. Kitaplığın güncel.</string>
+</resources>

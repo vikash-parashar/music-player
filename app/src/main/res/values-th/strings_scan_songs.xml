@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">สแกนเพลงในเครื่อง</string>
+    <string name="home_scan_sub">เพิ่งดาวน์โหลดเพลงใหม่? แตะเพื่อค้นหา</string>
+    <string name="home_scan_running">กำลังสแกนโทรศัพท์ของคุณ…</string>
+    <string name="home_scan_button">สแกน</string>
+    <string name="home_scan_found">พบเพลงใหม่: %1$d</string>
+    <string name="home_scan_none">ไม่พบเพลงใหม่ คลังเพลงของคุณเป็นปัจจุบันแล้ว</string>
+</resources>

@@ -86,6 +86,7 @@ private val launchPermissions = buildList {
 fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     val context = LocalContext.current
     val library by vm.library.collectAsStateWithLifecycle()
+    val scanningSongs by vm.scanning.collectAsStateWithLifecycle()
     val vaultSongs by vm.vaultSongs.collectAsStateWithLifecycle()
     val online by vm.online.collectAsStateWithLifecycle()
     val player by vm.player.state.collectAsStateWithLifecycle()
@@ -449,7 +450,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             hasPermission = hasPermission,
                             onRequestPermission = askMusicAccess,
                             deniedForGood = deniedForGood,
-                            onScanAgain = { vm.loadLibrary() },
+                            onScanAgain = { vm.scanDeviceForSongs() },
+                            scanning = scanningSongs,
+                            onScanSongs = { vm.scanDeviceForSongs() },
                             importStore = vm.importStore,
                             onOpenImport = { importApp = it; showImport = true },
                         )

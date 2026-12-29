@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">기기 음악 스캔</string>
+    <string name="home_scan_sub">새 노래를 받으셨나요? 탭해서 찾아보세요</string>
+    <string name="home_scan_running">휴대폰을 스캔하는 중…</string>
+    <string name="home_scan_button">스캔</string>
+    <string name="home_scan_found">새 노래 %1$d곡을 찾았어요</string>
+    <string name="home_scan_none">새 노래가 없어요. 보관함이 최신 상태예요.</string>
+</resources>

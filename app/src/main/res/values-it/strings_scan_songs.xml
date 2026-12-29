@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">Cerca i tuoi brani locali</string>
+    <string name="home_scan_sub">Hai scaricato un brano? Tocca per trovarlo</string>
+    <string name="home_scan_running">Ricerca nel telefono…</string>
+    <string name="home_scan_button">Cerca</string>
+    <string name="home_scan_found">Nuovi brani trovati: %1$d</string>
+    <string name="home_scan_none">Nessun nuovo brano. La tua libreria è aggiornata.</string>
+</resources>

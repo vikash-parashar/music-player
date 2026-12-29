@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">端末の曲をスキャン</string>
+    <string name="home_scan_sub">新しい曲をダウンロードしましたか？タップして探します</string>
+    <string name="home_scan_running">スマホをスキャン中…</string>
+    <string name="home_scan_button">スキャン</string>
+    <string name="home_scan_found">新しい曲：%1$d 曲</string>
+    <string name="home_scan_none">新しい曲はありません。ライブラリは最新です。</string>
+</resources>
