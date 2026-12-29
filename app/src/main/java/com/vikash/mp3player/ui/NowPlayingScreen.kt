@@ -573,7 +573,10 @@ fun NowPlayingScreen(
             }
             val useTool: (NpTool) -> Unit = { t ->
                 showTools = false
-                when (t) {
+                // One plan (Dec 2026): listening tools (sleep, radio, styles sheet) stay free; the extras are Pro.
+                val proOnly = t == NpTool.LYRICS || t == NpTool.AB || t == NpTool.SMART ||
+                    t == NpTool.BOOKMARK || t == NpTool.STATUS || t == NpTool.VISUALIZER
+                if (proOnly && !isPro) onGetPro() else when (t) {
                     NpTool.LYRICS -> showLyrics = !showLyrics
                     NpTool.EQ -> showSound = true
                     NpTool.SPEED -> showSpeed = true

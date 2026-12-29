@@ -72,7 +72,13 @@ class MusicApp : Application(), SingletonImageLoader.Factory {
         appScope.launch { prefs.favorites.drop(1).collect { com.vikash.mp3player.widget.WidgetState.redraw(this@MusicApp) } }
         appScope.launch { com.vikash.mp3player.playback.SleepTimer.endsAtMillis.drop(1).collect { com.vikash.mp3player.widget.WidgetState.redraw(this@MusicApp) } }
         appScope.launch { looksUnlocked.drop(1).collect { com.vikash.mp3player.widget.WidgetState.redraw(this@MusicApp) } }
+        // One plan (Dec 2026): without Pro the equalizer is off (its settings are kept for later).
+        appScope.launch { proUnlocked.collect { com.vikash.mp3player.playback.EqualizerController.setLocked(!it) } }
     }
+
+    /** Asks the open app to show the Pro screen (from places that have no callback for it). */
+    val proRequests = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    fun requestPro() { proRequests.tryEmit(Unit) }
 
     // Lite mode: covers appear at once instead of fading in (read when the loader is first made).
     override fun newImageLoader(context: PlatformContext): ImageLoader =

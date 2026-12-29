@@ -181,7 +181,7 @@ fun TrialEndedDialog(proUnlocked: Boolean, onGetPro: () -> Unit) {
     val bought by app.billing.adsRemoved.collectAsState()
     var show by remember {
         val installed = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime }.getOrDefault(0L)
-        val over = installed > 0 && System.currentTimeMillis() - installed > ProTrial.WELCOME_DAYS * 86_400_000L
+        val over = installed in 1 until ProTrial.NO_WELCOME_FROM && System.currentTimeMillis() - installed > ProTrial.WELCOME_DAYS * 86_400_000L
         mutableStateOf(over && !TrialNotes.prefs(context).getBoolean("ended_shown", false))
     }
     if (!show || proUnlocked || bought) return

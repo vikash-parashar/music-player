@@ -44,6 +44,8 @@ object EqualizerController {
     private var profile = Output("speaker", "Phone speaker")
     // True while the Pro 10-band equaliser is on: two equalisers on one session add up and can clip.
     private var suspended = false
+    /** True without Pro (one plan, Dec 2026): the equalizer stays off but keeps its saved settings. */
+    private var locked = false
     private val _state = MutableStateFlow(EqState())
     val state: StateFlow<EqState> = _state.asStateFlow()
 
@@ -70,7 +72,7 @@ object EqualizerController {
 
     fun setEnabled(context: Context, enabled: Boolean) {
         if (enabled) com.vikash.mp3player.data.OwnerHooks.event("feature_eq")
-        equalizer?.setEnabled(enabled && !suspended)
+        equalizer?.setEnabled(enabled && !suspended && !locked)
         prefs(context).edit().putBoolean(key("enabled"), enabled).apply()
         publish()
     }
@@ -100,7 +102,15 @@ object EqualizerController {
         if (suspended == value) return
         suspended = value
         val eq = equalizer ?: return
-        runCatching { eq.setEnabled(savedEnabled() && !value) }
+        runCatching { eq.setEnabled(savedEnabled() && !value && !locked) }
+        publish()
+    }
+
+    fun setLocked(value: Boolean) {
+        if (locked == value) return
+        locked = value
+        val eq = equalizer ?: return
+        runCatching { eq.setEnabled(savedEnabled() && !suspended && !value) }
         publish()
     }
 
@@ -127,7 +137,7 @@ object EqualizerController {
             applyProfile()
             // Tell the listener their saved sound for this headphone / car came back on.
             val ctx = appContext
-            if (ctx != null && equalizer != null && savedEnabled() && !suspended) {
+            if (ctx != null && equalizer != null && savedEnabled() && !suspended && !locked) {
                 runCatching {
                     android.widget.Toast.makeText(ctx, ctx.getString(R.string.eq_switched, next.label), android.widget.Toast.LENGTH_SHORT).show()
                 }
@@ -143,7 +153,7 @@ object EqualizerController {
             val saved = prefs.getInt(key("band_$i"), prefs.getInt("band_$i", Int.MIN_VALUE))
             if (saved != Int.MIN_VALUE) eq.setBandLevel(i.toShort(), saved.toShort())
         }
-        eq.setEnabled(savedEnabled() && !suspended)
+        eq.setEnabled(savedEnabled() && !suspended && !locked)
         publish()
     }
 
