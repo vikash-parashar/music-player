@@ -580,8 +580,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 playerStyle = playerStyle,
                 stylesUnlocked = looksUnlocked,
                 onPickStyle = app.prefs::setPlayerStyle,
-                // No native ad in Now Playing any more: the player screen stays clean for everyone.
-                showAd = false,
+                // Owner pick 29 Dec 2026 (A + B): free users get one small native card at the bottom of
+                // Now Playing, well clear of the buttons, in every country. Pro never sees it.
+                showAd = !adFree && adsReady && com.vikash.mp3player.monetization.nativeAdConfigured,
                 onStartRadio = {
                     val song = library.songs.firstOrNull { it.id == player.current?.mediaId }
                     if (song != null) { vm.startRadio(song); vm.notify(context.getString(R.string.radio_started, song.title)) }
