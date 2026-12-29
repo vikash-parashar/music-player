@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +37,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -92,6 +95,9 @@ fun HomeScreen(
     /** "Bring your playlists" card; null hides it. */
     importStore: com.vikash.mp3player.data.ImportStore? = null,
     onOpenImport: (com.vikash.mp3player.data.StreamingApp) -> Unit = {},
+    /** "Scan your local songs" at the top: finds songs downloaded after the last scan. */
+    scanning: Boolean = false,
+    onScanSongs: () -> Unit = onScanAgain,
 ) {
     val context = LocalContext.current
     val allStories by com.vikash.mp3player.data.StoriesRepository.series.collectAsStateWithLifecycle()
@@ -152,6 +158,7 @@ fun HomeScreen(
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { Greeting() }
+        item(key = "scan-songs") { ScanSongsCard(scanning, onScanSongs, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
         if (firstDays) item(key = "shuffle-all") {
             ShuffleAllCard(local.size, { onPlay(local.shuffled(), 0, shuffleLabel) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
         }
@@ -234,6 +241,50 @@ private fun Greeting() {
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)) {
         Text(stringResource(res), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.home_greeting_sub), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Top of Home: "Scan your local songs", so a song downloaded today shows up without waiting. */
+@Composable
+private fun ScanSongsCard(scanning: Boolean, onScan: () -> Unit, modifier: Modifier = Modifier) {
+    val classic = LocalSkin.current.isClassic
+    val shape = RoundedCornerShape(14.dp)
+    val accent = MaterialTheme.colorScheme.primary
+    val spin = androidx.compose.animation.core.rememberInfiniteTransition(label = "scan")
+    val angle by spin.animateFloat(
+        0f, 360f,
+        androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "scan-angle",
+    )
+    Row(
+        modifier.fillMaxWidth().homeCard(shape, classic, MaterialTheme.colorScheme.surfaceVariant)
+            .clickable(enabled = !scanning, onClick = onScan)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(accent.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+            Icon(
+                Icons.Default.Refresh, null, tint = accent,
+                modifier = Modifier.size(22.dp).graphicsLayer { rotationZ = if (scanning) angle else 0f },
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.home_scan_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(if (scanning) R.string.home_scan_running else R.string.home_scan_sub),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Box(
+            Modifier.height(34.dp).clip(RoundedCornerShape(17.dp)).background(if (scanning) accent.copy(alpha = 0.35f) else accent)
+                .padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(stringResource(R.string.home_scan_button), color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1)
+        }
     }
 }
 

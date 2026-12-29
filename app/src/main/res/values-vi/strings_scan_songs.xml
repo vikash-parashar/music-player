@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">Quét bài hát trên máy</string>
+    <string name="home_scan_sub">Vừa tải bài mới? Chạm để tìm</string>
+    <string name="home_scan_running">Đang quét điện thoại…</string>
+    <string name="home_scan_button">Quét</string>
+    <string name="home_scan_found">Tìm thấy bài mới: %1$d</string>
+    <string name="home_scan_none">Không có bài mới. Thư viện của bạn đã cập nhật.</string>
+</resources>

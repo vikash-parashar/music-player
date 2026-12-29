@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">Lokale Songs scannen</string>
+    <string name="home_scan_sub">Neuen Song geladen? Tippen, um ihn zu finden</string>
+    <string name="home_scan_running">Dein Handy wird durchsucht…</string>
+    <string name="home_scan_button">Scannen</string>
+    <string name="home_scan_found">Neue Songs gefunden: %1$d</string>
+    <string name="home_scan_none">Keine neuen Songs gefunden. Deine Mediathek ist aktuell.</string>
+</resources>

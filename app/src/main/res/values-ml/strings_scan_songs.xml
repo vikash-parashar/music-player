@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">ഫോണിലെ പാട്ടുകൾ സ്കാൻ ചെയ്യുക</string>
+    <string name="home_scan_sub">പുതിയ പാട്ട് ഡൗൺലോഡ് ചെയ്തോ? കണ്ടെത്താൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="home_scan_running">നിങ്ങളുടെ ഫോൺ സ്കാൻ ചെയ്യുന്നു…</string>
+    <string name="home_scan_button">സ്കാൻ</string>
+    <string name="home_scan_found">പുതിയ പാട്ടുകൾ: %1$d</string>
+    <string name="home_scan_none">പുതിയ പാട്ടുകളില്ല. നിങ്ങളുടെ ലൈബ്രറി അപ്‌ഡേറ്റാണ്.</string>
+</resources>

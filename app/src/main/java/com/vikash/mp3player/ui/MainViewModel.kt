@@ -289,6 +289,35 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private val _scanning = MutableStateFlow(false)
+    /** True while "Scan your local songs" (Home) is running. */
+    val scanning: StateFlow<Boolean> = _scanning.asStateFlow()
+
+    /**
+     * Home's "Scan your local songs": finds audio files Android hasn't indexed yet (a song just
+     * downloaded or copied), has them indexed, reloads the library and says how many are new.
+     */
+    fun scanDeviceForSongs() {
+        if (_scanning.value) return
+        _scanning.value = true
+        viewModelScope.launch {
+            try {
+                val before = _library.value.songs.mapTo(HashSet()) { it.id }
+                runCatching { com.vikash.mp3player.data.DeviceSongScanner.scan(getApplication()) }
+                libraryDirty = false
+                loadJob?.cancel()
+                val songs = runCatching { musicApp.localMusic.loadSongs() }.getOrNull()
+                if (songs != null) {
+                    if (songs != _library.value.songs || _library.value.loading) _library.value = LibraryState(loading = false, songs = songs)
+                    val added = songs.count { it.id !in before }
+                    _messages.tryEmit(if (added > 0) str(R.string.home_scan_found, added) else str(R.string.home_scan_none))
+                }
+            } finally {
+                _scanning.value = false
+            }
+        }
+    }
+
     /** On resume: rescan only if songs were added, changed or removed since the last scan. */
     fun loadLibraryIfChanged() {
         if (libraryDirty) loadLibrary()
