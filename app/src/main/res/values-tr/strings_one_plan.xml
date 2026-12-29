@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">Bugünkü 5 şarkı aramanızı kullandınız. Yarın tekrar deneyin.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">Вы использовали 5 поисков песен на сегодня. Попробуйте завтра.</string>
+</resources>

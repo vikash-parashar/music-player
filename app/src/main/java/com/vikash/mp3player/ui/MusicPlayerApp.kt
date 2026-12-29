@@ -267,6 +267,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
     }
     androidx.activity.compose.BackHandler(enabled = showThanks) { ProThanksState.markShown(context); showThanks = false }
     val openPro: () -> Unit = { showPro = true }
+    LaunchedEffect(Unit) { app.proRequests.collect { showPro = true } }
+    // One plan (Dec 2026): listening is free, the extras open only with Pro.
+    fun proOnly(open: () -> Unit) { if (proUnlocked) open() else showPro = true }
     // "Get Pro" on the DJ Mode lock card closes DJ Mode and lands here.
     val djWantsPro by com.vikash.mp3player.dj.DjLaunch.wantPro.collectAsStateWithLifecycle()
     LaunchedEffect(djWantsPro) { if (djWantsPro) { com.vikash.mp3player.dj.DjLaunch.done(); showPro = true } }
@@ -417,10 +420,11 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                         stories = {
                             StoriesSection(
                                 currentId = currentId,
-                                pass = storiesPass,
-                                passPrice = passPrice,
+                                // One plan: Pro opens every episode; the monthly pass is no longer sold.
+                                pass = storiesPass || proUnlocked,
+                                passPrice = null,
                                 onPlay = vm.player::play,
-                                onBuyPass = onBuyPass,
+                                onBuyPass = openPro,
                             )
                         },
                     ) {
@@ -445,7 +449,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             onPlay = playWithDisc,
                             onGetPro = openPro,
                             onOpenStories = { showStories = true },
-                            onOpenStats = { showStats = true },
+                            onOpenStats = { proOnly { showStats = true } },
                             loading = library.loading,
                             hasPermission = hasPermission,
                             onRequestPermission = askMusicAccess,
@@ -454,7 +458,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             scanning = scanningSongs,
                             onScanSongs = { vm.scanDeviceForSongs() },
                             importStore = vm.importStore,
-                            onOpenImport = { importApp = it; showImport = true },
+                            onOpenImport = { proOnly { importApp = it; showImport = true } },
                         )
                         1 -> LibraryScreen(
                             playlistsOnly = true,
@@ -469,13 +473,13 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             onAddToQueue = { vm.player.addToQueue(it); vm.notify(context.getString(R.string.msg_added_to_queue)) },
                             favorites = favorites,
                             onToggleFavorite = { vm.toggleFavorite(it.id, it.title) },
-                            onSetRingtone = { ringtoneSong = it; showRingtone = true },
+                            onSetRingtone = { proOnly { ringtoneSong = it; showRingtone = true } },
                             onMakeStatus = { statusSong = it; showStatus = true },
-                            onEditTags = { tagSong = it },
+                            onEditTags = { proOnly { tagSong = it } },
                             onDelete = { if (it.isNotEmpty()) deleteSongs = it },
                             onMove = { if (it.isNotEmpty()) moveSongs = it },
                             stats = stats,
-                            onOpenStats = { showStats = true },
+                            onOpenStats = { proOnly { showStats = true } },
                             playlists = playlists,
                             playlistActions = playlistActions,
                             onAddAllToQueue = vm::addAllToQueue,
@@ -493,13 +497,13 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             onAddToQueue = { vm.player.addToQueue(it); vm.notify(context.getString(R.string.msg_added_to_queue)) },
                             favorites = favorites,
                             onToggleFavorite = { vm.toggleFavorite(it.id, it.title) },
-                            onSetRingtone = { ringtoneSong = it; showRingtone = true },
+                            onSetRingtone = { proOnly { ringtoneSong = it; showRingtone = true } },
                             onMakeStatus = { statusSong = it; showStatus = true },
-                            onEditTags = { tagSong = it },
+                            onEditTags = { proOnly { tagSong = it } },
                             onDelete = { if (it.isNotEmpty()) deleteSongs = it },
                             onMove = { if (it.isNotEmpty()) moveSongs = it },
                             stats = stats,
-                            onOpenStats = { showStats = true },
+                            onOpenStats = { proOnly { showStats = true } },
                             playlists = playlists,
                             playlistActions = playlistActions,
                             onAddAllToQueue = vm::addAllToQueue,
@@ -516,12 +520,12 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                             menuStyle = menuStyle, onMenuStyle = { vm.prefs.setMenuStyle(it.name) },
                             themeMode = themeMode, onThemeMode = vm.prefs::setThemeMode,
                             onBackup = vm::exportBackup, onRestore = vm::restoreBackup,
-                            onOpenTransfer = { showTransfer = true },
-                            onOpenImport = { importApp = null; showImport = true },
+                            onOpenTransfer = { proOnly { showTransfer = true } },
+                            onOpenImport = { proOnly { importApp = null; showImport = true } },
                             onOpenNetwork = { showNetwork = true },
                             onOpenCarMode = { showCarMode = true },
                             onOpenParty = { showParty = true },
-                            onOpenDuplicates = { showDuplicates = true },
+                            onOpenDuplicates = { proOnly { showDuplicates = true } },
                             folders = folders,
                             hiddenFolders = hiddenFolders,
                             onFolderHidden = vm.prefs::setFolderHidden,
@@ -555,7 +559,7 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 onSetRingtone = {
                     // Only files on the phone can be cut; online streams aren't in the library.
                     val song = library.songs.firstOrNull { it.id == player.current?.mediaId }
-                    if (song != null) { ringtoneSong = song; showRingtone = true }
+                    if (song != null) proOnly { ringtoneSong = song; showRingtone = true }
                     else Toast.makeText(context, context.getString(R.string.msg_ringtone_needs_local), Toast.LENGTH_SHORT).show()
                 },
                 abLoop = abLoop,
@@ -566,11 +570,11 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 isPro = proUnlocked,
                 onGetPro = openPro,
                 onClose = { showPlayer = false },
-                // Neon Sun is free; Pro visualisers can be tried for 30 s inside the screen.
-                onVisualizer = { showVisualizer = true },
+                // One plan (Dec 2026): visualizers are Pro.
+                onVisualizer = { if (proUnlocked) showVisualizer = true else openPro() },
                 onMakeStatus = {
                     val song = library.songs.firstOrNull { it.id == player.current?.mediaId }
-                    if (song != null) { statusSong = song; showStatus = true }
+                    if (song != null) proOnly { statusSong = song; showStatus = true }
                     else Toast.makeText(context, context.getString(R.string.status_needs_local), Toast.LENGTH_SHORT).show()
                 },
                 introToken = introToken,
@@ -579,8 +583,9 @@ fun MusicPlayerApp(vm: MainViewModel, onBuy: (String) -> Unit) {
                 playerStyle = playerStyle,
                 stylesUnlocked = looksUnlocked,
                 onPickStyle = app.prefs::setPlayerStyle,
-                // No native ad in Now Playing any more: the player screen stays clean for everyone.
-                showAd = false,
+                // Owner pick 29 Dec 2026 (A + B): free users get one small native card at the bottom of
+                // Now Playing, well clear of the buttons, in every country. Pro never sees it.
+                showAd = !adFree && adsReady && com.vikash.mp3player.monetization.nativeAdConfigured,
                 onStartRadio = {
                     val song = library.songs.firstOrNull { it.id == player.current?.mediaId }
                     if (song != null) { vm.startRadio(song); vm.notify(context.getString(R.string.radio_started, song.title)) }

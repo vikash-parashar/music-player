@@ -24,6 +24,13 @@ import kotlinx.coroutines.flow.transformLatest
 object ProTrial {
     const val HOURS = 24
     const val WELCOME_DAYS = 14
+
+    /**
+     * Since the Dec 2026 one-plan change, listening is free and everything else needs Pro from day
+     * one: new installs get no welcome trial. Phones that installed before this moment keep the
+     * 14 days they were promised (it simply runs out). 2026-12-30 00:00 IST.
+     */
+    const val NO_WELCOME_FROM = 1_798_569_000_000L
     private const val PREFS = "pro_trial"
     private const val KEY_UNTIL = "until"
     private const val KEY_SEEN = "seen"
@@ -53,7 +60,7 @@ object ProTrial {
         val latest = maxOf(now, seen)
         // Time left is counted from the latest time ever seen, then placed on today's clock.
         fun leftFrom(end: Long): Long = if (end <= latest) 0L else now + (end - latest)
-        val welcomeEnd = if (installed in 1..latest) installed + WELCOME_MS else 0L
+        val welcomeEnd = if (installed in 1..latest && installed < NO_WELCOME_FROM) installed + WELCOME_MS else 0L
         val over = welcomeOver || welcomeEnd == 0L || latest >= welcomeEnd
         val welcome = if (over) 0L else leftFrom(welcomeEnd)
         // More than 24 h left on an ad trial means the clock was set back: end it instead of stretching it.

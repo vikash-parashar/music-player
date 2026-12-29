@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">오늘의 노래 검색 5회를 모두 사용했어요. 내일 다시 시도해 주세요.</string>
+</resources>

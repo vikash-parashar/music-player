@@ -111,7 +111,9 @@ fun PartyScreen(
                 when (ui.role) {
                     PartyRole.None -> StartOrJoin(
                         error = ui.error,
-                        onHost = {
+                        onHost = host@{
+                            // One plan (Dec 2026): starting a party is Pro; joining someone's party stays free.
+                            if (!isPro) { onGetPro(); return@host true }
                             val (songs, index) = queue()
                             if (songs.isEmpty()) false
                             else { PartySession.host(context, songs, index, positionMs(), isPro); true }

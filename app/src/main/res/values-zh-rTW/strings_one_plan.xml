@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">今天的 5 次辨識歌曲已用完，請明天再試。</string>
+</resources>

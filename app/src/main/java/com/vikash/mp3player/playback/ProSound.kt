@@ -64,7 +64,7 @@ object ProSound {
     data class BoostLevels(val volumeDb: Float, val bass: Float, val vocal: Float, val detail: Float)
 
     enum class BoostMode(val levels: BoostLevels, val free: Boolean = false) {
-        Balanced(BoostLevels(4f, 0.4f, 0.3f, 0.3f), free = true),
+        Balanced(BoostLevels(4f, 0.4f, 0.3f, 0.3f)), // one plan (Dec 2026): every Boost mode is Pro
         BassMax(BoostLevels(5f, 1f, 0.2f, 0.3f)),
         Vocal(BoostLevels(4f, 0.2f, 1f, 0.4f)),
         Live(BoostLevels(4f, 0.6f, 0.5f, 0.7f)),

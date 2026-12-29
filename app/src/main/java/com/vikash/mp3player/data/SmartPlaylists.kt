@@ -97,6 +97,6 @@ class SmartPlaylistStore(context: Context) {
 
     companion object {
         /** How many smart playlists a free user can keep. */
-        const val FREE_LIMIT = 1
+        const val FREE_LIMIT = 0 // one plan (Dec 2026): smart playlists are Pro
     }
 }
