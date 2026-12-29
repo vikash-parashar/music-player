@@ -137,9 +137,10 @@ fun RecognizeDialog(isPro: Boolean, onGetPro: () -> Unit, onDismiss: () -> Unit)
                             m.album?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center) }
                             val q = Uri.encode("${m.title} ${m.artist}")
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                                OutlinedButton(onClick = { open("https://www.jiosaavn.com/search/$q") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "JioSaavn")) }
+                                Button(onClick = { open("https://www.youtube.com/results?search_query=$q") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "YouTube")) }
+                                OutlinedButton(onClick = { open("https://www.instagram.com/explore/search/keyword/?q=$q") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "Instagram")) }
                                 OutlinedButton(onClick = { open(m.spotifyUrl ?: "https://open.spotify.com/search/$q") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "Spotify")) }
-                                OutlinedButton(onClick = { open("https://music.youtube.com/search?q=$q") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "YouTube Music")) }
+                                OutlinedButton(onClick = { open("https://www.jiosaavn.com/search/$q") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "JioSaavn")) }
                                 m.appleMusicUrl?.let { url ->
                                     OutlinedButton(onClick = { open(url) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.recognize_open_in, "Apple Music")) }
                                 }
