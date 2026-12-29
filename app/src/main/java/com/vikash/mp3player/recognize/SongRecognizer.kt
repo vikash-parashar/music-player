@@ -39,13 +39,13 @@ object SongRecognizer {
         data class Found(val match: Match) : Result
         data object NotFound : Result
         /** [messageRes] is a string resource, shown translated by the UI. */
-        data class Failed(@StringRes val messageRes: Int) : Result
+        data class Failed(@StringRes val messageRes: Int, val code: String? = null) : Result
     }
 
     /** False in builds without the AudD key (added as a GitHub secret, never in the code). */
     val isConfigured: Boolean get() = BuildConfig.AUDD_API_TOKEN.isNotBlank()
 
-    const val LISTEN_SECONDS = 8
+    const val LISTEN_SECONDS = 10
 
     /** Records [LISTEN_SECONDS] seconds. Needs the RECORD_AUDIO permission. */
     suspend fun record(context: Context): File? = withContext(Dispatchers.IO) {
@@ -53,9 +53,12 @@ object SongRecognizer {
         @Suppress("DEPRECATION")
         val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(context) else MediaRecorder()
         try {
-            recorder.setAudioSource(MediaRecorder.AudioSource.MIC)
+            // MIC can run noise suppression / AGC that removes music on many phones (OnePlus, Xiaomi):
+            // use the raw source when the phone has one, else VOICE_RECOGNITION (no AGC/NS by spec).
+            recorder.setAudioSource(rawSource(context))
             recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            recorder.setAudioChannels(1)
             recorder.setAudioSamplingRate(44_100)
             recorder.setAudioEncodingBitRate(128_000)
             recorder.setOutputFile(file.absolutePath)
@@ -69,6 +72,12 @@ object SongRecognizer {
         } finally {
             recorder.release()
         }
+    }
+
+    private fun rawSource(context: Context): Int {
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as? android.media.AudioManager
+        val unprocessed = am?.getProperty(android.media.AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
+        return if (unprocessed) MediaRecorder.AudioSource.UNPROCESSED else MediaRecorder.AudioSource.VOICE_RECOGNITION
     }
 
     suspend fun identify(sample: File): Result = withContext(Dispatchers.IO) {
@@ -92,11 +101,11 @@ object SongRecognizer {
                 sample.inputStream().use { it.copyTo(out) }
                 out.writeBytes("\r\n--$boundary--\r\n")
             }
-            if (conn.responseCode !in 200..299) return@withContext Result.Failed(R.string.recognize_service_error)
+            if (conn.responseCode !in 200..299) return@withContext Result.Failed(R.string.recognize_service_error, "HTTP ${conn.responseCode}")
             val body = conn.inputStream.bufferedReader().use { it.readText() }
             parse(body)
         } catch (e: Exception) {
-            Result.Failed(R.string.recognize_no_internet)
+            Result.Failed(R.string.recognize_no_internet, e.javaClass.simpleName)
         } finally {
             conn.disconnect()
             sample.delete()
@@ -106,7 +115,11 @@ object SongRecognizer {
     internal fun parse(body: String): Result {
         val root = runCatching { Json.parseToJsonElement(body).jsonObject }.getOrNull()
             ?: return Result.Failed(R.string.recognize_bad_answer)
-        if (root.str("status") != "success") return Result.Failed(R.string.recognize_not_working)
+        if (root.str("status") != "success") {
+            // AudD error codes: 900/901 = bad or used-up API token, 300 = audio couldn't be read, etc.
+            val code = (root["error"] as? JsonObject)?.str("error_code")
+            return Result.Failed(R.string.recognize_not_working, code?.let { "AudD $it" })
+        }
         val result = root["result"] as? JsonObject ?: return Result.NotFound
         val title = result.str("title") ?: return Result.NotFound
         return Result.Found(

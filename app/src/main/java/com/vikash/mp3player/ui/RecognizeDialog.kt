@@ -159,7 +159,10 @@ fun RecognizeDialog(isPro: Boolean, onGetPro: () -> Unit, onDismiss: () -> Unit)
                         }
                         SongRecognizer.Result.NotFound ->
                             Text(stringResource(R.string.recognize_not_found), textAlign = TextAlign.Center)
-                        is SongRecognizer.Result.Failed -> Text(stringResource(r.messageRes), textAlign = TextAlign.Center)
+                        is SongRecognizer.Result.Failed -> Text(
+                            stringResource(r.messageRes) + (r.code?.let { "\n($it)" } ?: ""),
+                            textAlign = TextAlign.Center,
+                        )
                     }
                 }
             }
