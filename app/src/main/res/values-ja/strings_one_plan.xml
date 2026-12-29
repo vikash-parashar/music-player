@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">今日の曲検索（5回）を使い切りました。明日もう一度お試しください。</string>
+</resources>

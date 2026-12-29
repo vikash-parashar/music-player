@@ -104,14 +104,13 @@ fun ProScreen(
     androidx.compose.runtime.LaunchedEffect(Unit) { com.vikash.mp3player.data.OwnerHooks.event("pro_feature_opened") }
     BackHandler(onBack = onClose)
     val price = playPrice ?: stringResource(R.string.pro_display_price)
+    // One plan only (Dec 2026): Ampli Pro. Older products (Supporter, Looks Pack, Cataclysm) are no
+    // longer sold, but everyone who bought one still owns full Pro (see BillingManager.ownsRemoveAds).
     val tiers = listOf(
-        Tier(BillingManager.LOOKS_PACK_ID, R.string.tier_pack_name, R.string.tier_pack_desc, packPrice ?: stringResource(R.string.tier_pack_price), owned = looksPack),
         Tier(BuildConfig.REMOVE_ADS_PRODUCT_ID, R.string.tier_pro_name, R.string.tier_pro_desc, price, best = true),
-        // The Cataclysm Plan took the place of "Pro + Supporter" (same price; supporters own it too).
-        Tier(BillingManager.CATACLYSM_ID, R.string.tier_cataclysm_name, R.string.tier_cataclysm_desc, cataclysmPrice ?: stringResource(R.string.tier_cataclysm_price)),
     )
     var picked by rememberSaveable { mutableStateOf(BuildConfig.REMOVE_ADS_PRODUCT_ID) }
-    val choice = tiers.firstOrNull { it.id == picked && !it.owned } ?: tiers[1]
+    val choice = tiers.firstOrNull { it.id == picked && !it.owned } ?: tiers[0]
 
     // pointerInput: taps on empty space must not reach the screen underneath.
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pointerInput(Unit) {}.systemBarsPadding()) {
@@ -136,10 +135,6 @@ fun ProScreen(
 
             if (isPro) {
                 ProStudioCard(supporter)
-                // Pro owners can step up to the Cataclysm Plan by paying only the difference.
-                if (!cataclysm) CataclysmUpgradeCard(upgradePrice ?: stringResource(R.string.cataclysm_upgrade_price)) {
-                    onBuy(BillingManager.CATACLYSM_UPGRADE_ID)
-                }
             } else {
                 TrialBanner(trialUntil)
                 WhyProPriceCard(price)
@@ -185,35 +180,7 @@ fun ProScreen(
                     )
                 }
             }
-            // "Buy the developer a chai": optional tips, they unlock nothing.
-            Surface(
-                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-            ) {
-                Column(Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.LocalCafe, null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.tip_title), style = MaterialTheme.typography.titleSmall)
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        stringResource(R.string.tip_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { onTip(BuildConfig.TIP_SMALL_ID) }) {
-                            Text(stringResource(R.string.tip_small, tipPrices[BuildConfig.TIP_SMALL_ID] ?: "₹49"))
-                        }
-                        OutlinedButton(onClick = { onTip(BuildConfig.TIP_LARGE_ID) }) {
-                            Text(stringResource(R.string.tip_large, tipPrices[BuildConfig.TIP_LARGE_ID] ?: "₹99"))
-                        }
-                    }
-                }
-            }
+            // No tip jar: with one Pro plan for sale, the app asks for nothing else.
         }
 
         // Buy bar
@@ -244,13 +211,6 @@ fun ProScreen(
                         Spacer(Modifier.height(6.dp))
                         val ends = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(trialUntil))
                         Text(stringResource(R.string.trial_active, ends), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                    } else if (!trialActive && trialAvailable) {
-                        Spacer(Modifier.height(6.dp))
-                        OutlinedButton(onClick = onTrial, modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Default.OndemandVideo, null, Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.trial_button, ProTrialHours))
-                        }
                     }
                     if (!trialActive) TryoutButton(onStarted = onClose)
                     TextButton(onClick = onRestore) { Text(stringResource(R.string.pro_restore)) }

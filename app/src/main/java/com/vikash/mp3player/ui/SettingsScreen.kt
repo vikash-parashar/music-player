@@ -217,7 +217,6 @@ fun SettingsScreen(
                     if (adsRemoved) item { HelpShapeAmpliCard() }
                     item { DoNotDieCard() }
                     item { MoreFromAmpliCard() }
-                    item { SupportDeveloperCard(tipPrices, tipsReceived, onTip) }
                     item { InviteCard() }
                 }
                 SettingsGroup.Help -> {
@@ -469,6 +468,9 @@ internal fun SleepTimerCard() {
 internal fun EqualizerCard() {
     val context = LocalContext.current
     val eq by EqualizerController.state.collectAsState()
+    // One plan (Dec 2026): the equalizer is Pro; a free tap on the switch opens the Pro screen.
+    val app = context.applicationContext as com.vikash.mp3player.MusicApp
+    val isPro by app.proUnlocked.collectAsState()
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -478,7 +480,10 @@ internal fun EqualizerCard() {
                     ModeBadge(eq.presets.getOrNull(eq.currentPreset) ?: stringResource(R.string.prosound_custom))
                     Spacer(Modifier.width(8.dp))
                 }
-                if (eq.available) Switch(checked = eq.enabled, onCheckedChange = { EqualizerController.setEnabled(context, it) })
+                if (eq.available) Switch(
+                    checked = eq.enabled && isPro,
+                    onCheckedChange = { if (isPro) EqualizerController.setEnabled(context, it) else app.requestPro() },
+                )
             }
             if (!eq.available) {
                 Text(
@@ -524,6 +529,9 @@ internal fun EqualizerCard() {
 /** Save favorites, settings, equalizer and listening history to a file, or load them back. */
 @Composable
 private fun BackupCard(onBackup: (Uri) -> Unit, onRestore: (Uri) -> Unit) {
+    // One plan (Dec 2026): backup and restore are Pro; a free tap opens the Pro screen instead.
+    val app = LocalContext.current.applicationContext as com.vikash.mp3player.MusicApp
+    val isPro by app.proUnlocked.collectAsState()
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) onBackup(uri)
     }
@@ -539,8 +547,8 @@ private fun BackupCard(onBackup: (Uri) -> Unit, onRestore: (Uri) -> Unit) {
             )
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { save.launch("ampli-backup-${java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())}.json") }) { Text(stringResource(R.string.settings_backup_button)) }
-                OutlinedButton(onClick = { open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) {
+                Button(onClick = { if (!isPro) app.requestPro() else save.launch("ampli-backup-${java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())}.json") }) { Text(stringResource(R.string.settings_backup_button)) }
+                OutlinedButton(onClick = { if (!isPro) app.requestPro() else open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) {
                     Text(stringResource(R.string.settings_restore_button))
                 }
             }

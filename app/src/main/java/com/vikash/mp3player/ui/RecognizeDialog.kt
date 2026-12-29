@@ -59,6 +59,8 @@ private sealed interface RecognizeState {
     data class Done(val result: SongRecognizer.Result) : RecognizeState
 }
 
+private const val DAILY_LIMIT = 5
+
 /** "Name that song": hold the phone near the music, get the title and links to official apps. */
 @Composable
 fun RecognizeDialog(isPro: Boolean, onGetPro: () -> Unit, onDismiss: () -> Unit) {
@@ -104,6 +106,15 @@ fun RecognizeDialog(isPro: Boolean, onGetPro: () -> Unit, onDismiss: () -> Unit)
             state = RecognizeState.Done(SongRecognizer.Result.Failed(R.string.recognize_mic_failed))
             return@LaunchedEffect
         }
+        // Each search costs money (AudD), so Pro gets 5 a day; a one-time price can't pay for unlimited.
+        val prefs = context.getSharedPreferences("recognize", android.content.Context.MODE_PRIVATE)
+        val today = System.currentTimeMillis() / 86_400_000L
+        val used = if (prefs.getLong("day", -1L) == today) prefs.getInt("used", 0) else 0
+        if (used >= DAILY_LIMIT) {
+            state = RecognizeState.Done(SongRecognizer.Result.Failed(R.string.recognize_daily_limit))
+            return@LaunchedEffect
+        }
+        prefs.edit().putLong("day", today).putInt("used", used + 1).apply()
         state = RecognizeState.Searching
         state = RecognizeState.Done(SongRecognizer.identify(sample))
     }

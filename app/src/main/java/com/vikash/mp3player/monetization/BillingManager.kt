@@ -384,7 +384,8 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
             // A refund takes the badge and the pack away again, like it does Pro.
             setSupporter(purchases.any { it.owns(SUPPORTER_ID) })
             setLooksPack(purchases.any { it.owns(LOOKS_PACK_ID) })
-            setCataclysm(purchases.any { it.ownsCataclysm() } || billingTester())
+            // One plan: the Cataclysm look and story are part of Pro now.
+            setCataclysm(owned || billingTester())
             // Debug builds keep the test switch on; Play never knows about it.
             setAdsRemoved(owned || (BuildConfig.DEBUG && prefs.getBoolean(KEY_TEST_PRO, false)))
             // Play drops a cancelled or failed UPI payment from this list, so "Payment pending" clears here.
@@ -436,18 +437,12 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
             return
         }
         val pack = purchase.owns(LOOKS_PACK_ID)
-        if (!purchase.ownsRemoveAds() && !pack) return
-        if (pack) setLooksPack(true) else setAdsRemoved(true)
+        if (!purchase.ownsRemoveAds()) return
+        // Every paid product is full Pro now (one plan), the old Looks Pack included.
+        setAdsRemoved(true)
+        if (pack) setLooksPack(true)
         if (purchase.owns(SUPPORTER_ID)) setSupporter(true)
-        val boughtPlan = purchase.owns(CATACLYSM_ID) || purchase.owns(CATACLYSM_UPGRADE_ID)
-        if (purchase.ownsCataclysm()) {
-            // A fresh purchase (not yet acknowledged) plays the unlock animation once.
-            if (boughtPlan && !purchase.isAcknowledged && !_cataclysm.value) {
-                _cataclysmJustUnlocked.value = true
-                prefs.edit().putBoolean(KEY_CATACLYSM_WELCOME, true).apply()
-            }
-            setCataclysm(true)
-        }
+        setCataclysm(true)
         val kind = when {
             pack -> "looks_pack"
             purchase.owns(CATACLYSM_UPGRADE_ID) -> "cataclysm_upgrade"
@@ -487,11 +482,15 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     }
 
     /** Ampli Pro on its own or inside "Pro + Supporter". */
+    /**
+     * Full Pro. Since Dec 2026 Ampli sells one plan only, so every product anyone ever paid for
+     * (Pro, Pro + Supporter, the ₹49 Looks Pack, the Cataclysm Plan and its upgrade) now counts as
+     * full Pro, with every feature that comes later. Never remove an id from this list: Play keeps
+     * returning old purchases here, and dropping one would lock out someone who paid.
+     */
     private fun Purchase.ownsRemoveAds() =
-        owns(BuildConfig.REMOVE_ADS_PRODUCT_ID) || owns(SUPPORTER_ID) || owns(CATACLYSM_ID) || owns(CATACLYSM_UPGRADE_ID)
-
-    /** The plan itself, the upgrade, or the old ₹599 "Pro + Supporter" (same price, so it counts). */
-    private fun Purchase.ownsCataclysm() = owns(CATACLYSM_ID) || owns(CATACLYSM_UPGRADE_ID) || owns(SUPPORTER_ID)
+        owns(BuildConfig.REMOVE_ADS_PRODUCT_ID) || owns(SUPPORTER_ID) || owns(LOOKS_PACK_ID) ||
+            owns(CATACLYSM_ID) || owns(CATACLYSM_UPGRADE_ID)
 
     /** Closed-test testers and the debug test switch see the plan too. */
     private fun billingTester() = testerPro || (BuildConfig.DEBUG && prefs.getBoolean(KEY_TEST_PRO, false))

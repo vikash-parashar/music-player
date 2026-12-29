@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">Vous avez utilisé les 5 recherches de chansons du jour. Réessayez demain.</string>
+</resources>

@@ -264,7 +264,7 @@ class VinylDeckWidget : StyleWidget(pro = true) {
 }
 
 /** 3. Clock + Music (4x2, free): big clock and date, sleep timer, mini player. */
-class ClockMusicWidget : StyleWidget(pro = false) {
+class ClockMusicWidget : StyleWidget(pro = true) {
     @Composable
     override fun Body(s: WidgetState, x: StyleExtras) {
         val context = LocalContext.current
@@ -483,7 +483,7 @@ class CassetteWidget : StyleWidget(pro = true) {
 }
 
 /** 8. Slim Pill (4x1, free): spinning disc, song, progress line, previous / play / next. */
-class SlimPillWidget : StyleWidget(pro = false) {
+class SlimPillWidget : StyleWidget(pro = true) {
     @Composable
     override fun Body(s: WidgetState, x: StyleExtras) {
         val size = LocalSize.current

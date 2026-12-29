@@ -7,7 +7,7 @@ import org.junit.Test
 
 class ProTrialTest {
     private val day = 24L * 60 * 60 * 1000
-    private val install = 1_800_000_000_000L
+    private val install = 1_790_000_000_000L // before the no-trial date
 
     @Test fun freshInstallGetsFourteenDays() {
         val s = ProTrial.compute(now = install + day, installed = install, seen = 0, rewardedEnd = 0, welcomeOver = false)
@@ -65,5 +65,11 @@ class ProTrialTest {
         val now = install + 30 * day
         val s = ProTrial.compute(now = now, installed = install, seen = now, rewardedEnd = now - 1, welcomeOver = true)
         assertEquals(0L, s.rewardedUntil)
+    }
+
+    @Test fun installAfterOnePlanChangeGetsNoWelcomeTrial() {
+        val late = ProTrial.NO_WELCOME_FROM + day
+        val s = ProTrial.compute(now = late + day, installed = late, seen = 0, rewardedEnd = 0, welcomeOver = false)
+        assertEquals(0L, s.welcomeUntil)
     }
 }

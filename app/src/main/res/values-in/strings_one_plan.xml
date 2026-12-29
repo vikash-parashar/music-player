@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recognize_daily_limit">Anda sudah memakai 5 pencarian lagu hari ini. Coba lagi besok.</string>
+</resources>
