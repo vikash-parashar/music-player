@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">Знайти пісні на телефоні</string>
+    <string name="home_scan_sub">Завантажили нову пісню? Торкніться, щоб знайти</string>
+    <string name="home_scan_running">Сканую телефон…</string>
+    <string name="home_scan_button">Знайти</string>
+    <string name="home_scan_found">Знайдено нових пісень: %1$d</string>
+    <string name="home_scan_none">Нових пісень немає. Медіатека актуальна.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: "Scan your local songs" (2026-12-29). -->
+<resources>
+    <string name="home_scan_title">扫描本机歌曲</string>
+    <string name="home_scan_sub">刚下载了新歌？点按即可找到</string>
+    <string name="home_scan_running">正在扫描手机…</string>
+    <string name="home_scan_button">扫描</string>
+    <string name="home_scan_found">找到新歌：%1$d 首</string>
+    <string name="home_scan_none">没有新歌，曲库已是最新。</string>
+</resources>
