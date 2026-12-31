@@ -31,6 +31,9 @@ android {
         buildConfigField("String", "JAMENDO_CLIENT_ID", "\"${prop("JAMENDO_CLIENT_ID")}\"")
         // Trimmed and unquoted: a pasted secret with a trailing space or quotes makes AudD answer 900 (wrong token).
         buildConfigField("String", "AUDD_API_TOKEN", "\"${prop("AUDD_API_TOKEN").trim().trim('"', '\'').trim()}\"")
+        buildConfigField("String", "ACR_HOST", "\"${prop("ACR_HOST").trim()}\"")
+        buildConfigField("String", "ACR_ACCESS_KEY", "\"${prop("ACR_ACCESS_KEY").trim()}\"")
+        buildConfigField("String", "ACR_ACCESS_SECRET", "\"${prop("ACR_ACCESS_SECRET").trim()}\"")
         buildConfigField("String", "LASTFM_API_KEY", "\"${prop("LASTFM_API_KEY")}\"")
         buildConfigField("String", "LASTFM_API_SECRET", "\"${prop("LASTFM_API_SECRET")}\"")
         // Help & feedback: the Ampli Owner server (empty = send by email to SUPPORT_EMAIL instead; defaults to support@ampliapps.in, repo variable overrides).

@@ -29,6 +29,9 @@ jobs:
         env:
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
           AUDD_API_TOKEN: ${{ secrets.AUDD_API_TOKEN }}
+          ACR_HOST: ${{ secrets.ACR_HOST }}
+          ACR_ACCESS_KEY: ${{ secrets.ACR_ACCESS_KEY }}
+          ACR_ACCESS_SECRET: ${{ secrets.ACR_ACCESS_SECRET }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
           OWNER_API_URL: ${{ vars.OWNER_API_URL }}
@@ -44,6 +47,10 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           echo "JAMENDO_CLIENT_ID=${JAMENDO_CLIENT_ID}" >> local.properties
           echo "AUDD_API_TOKEN=${AUDD_API_TOKEN}" >> local.properties
+          echo "ACR_HOST=${ACR_HOST}" >> local.properties
+          echo "ACR_ACCESS_KEY=${ACR_ACCESS_KEY}" >> local.properties
+          echo "ACR_ACCESS_SECRET=${ACR_ACCESS_SECRET}" >> local.properties
+          if [ -n "$ACR_HOST" ] && [ -n "$ACR_ACCESS_KEY" ] && [ -n "$ACR_ACCESS_SECRET" ]; then echo "Song recognition: ACRCloud"; else echo "Song recognition: AudD (ACR_* secrets not all set)"; fi
           # Shape check only (never the value): AudD tokens are 32 letters/digits.
           AUDD_CLEAN="$(printf '%s' "$AUDD_API_TOKEN" | tr -d '[:space:]\"'"'"'')"
           if [ -z "$AUDD_CLEAN" ]; then echo "::warning::AUDD_API_TOKEN is empty: song recognition will say coming soon."
