@@ -44,6 +44,11 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           echo "JAMENDO_CLIENT_ID=${JAMENDO_CLIENT_ID}" >> local.properties
           echo "AUDD_API_TOKEN=${AUDD_API_TOKEN}" >> local.properties
+          # Shape check only (never the value): AudD tokens are 32 letters/digits.
+          AUDD_CLEAN="$(printf '%s' "$AUDD_API_TOKEN" | tr -d '[:space:]\"'"'"'')"
+          if [ -z "$AUDD_CLEAN" ]; then echo "::warning::AUDD_API_TOKEN is empty: song recognition will say coming soon."
+          elif ! printf '%s' "$AUDD_CLEAN" | grep -Eq '^[A-Za-z0-9]{32}$'; then echo "::warning::AUDD_API_TOKEN does not look like an AudD token (length ${#AUDD_CLEAN}, expected 32 letters/digits). Copy api_token from dashboard.audd.io again."
+          else echo "AUDD_API_TOKEN shape OK (32 chars)"; fi
           echo "LASTFM_API_KEY=${LASTFM_API_KEY}" >> local.properties
           echo "LASTFM_API_SECRET=${LASTFM_API_SECRET}" >> local.properties
           echo "OWNER_API_URL=${OWNER_API_URL}" >> local.properties
