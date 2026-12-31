@@ -51,6 +51,8 @@ jobs:
           echo "ACR_ACCESS_KEY=${ACR_ACCESS_KEY}" >> local.properties
           echo "ACR_ACCESS_SECRET=${ACR_ACCESS_SECRET}" >> local.properties
           if [ -n "$ACR_HOST" ] && [ -n "$ACR_ACCESS_KEY" ] && [ -n "$ACR_ACCESS_SECRET" ]; then echo "Song recognition: ACRCloud"; else echo "Song recognition: AudD (ACR_* secrets not all set)"; fi
+          case "$ACR_HOST" in *acrcloud.com*|"") ;; *) echo "::warning::ACR_HOST does not look like an ACRCloud host (expected identify-xx.acrcloud.com)";; esac
+          if [ -n "$ACR_ACCESS_KEY" ]; then echo "ACR_ACCESS_KEY length: ${#ACR_ACCESS_KEY}"; fi
           # Shape check only (never the value): AudD tokens are 32 letters/digits.
           AUDD_CLEAN="$(printf '%s' "$AUDD_API_TOKEN" | tr -d '[:space:]\"'"'"'')"
           if [ -z "$AUDD_CLEAN" ]; then echo "::warning::AUDD_API_TOKEN is empty: song recognition will say coming soon."
