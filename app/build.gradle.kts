@@ -29,7 +29,11 @@ android {
         versionName = "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
 
         buildConfigField("String", "JAMENDO_CLIENT_ID", "\"${prop("JAMENDO_CLIENT_ID")}\"")
-        buildConfigField("String", "AUDD_API_TOKEN", "\"${prop("AUDD_API_TOKEN")}\"")
+        // Trimmed and unquoted: a pasted secret with a trailing space or quotes makes AudD answer 900 (wrong token).
+        buildConfigField("String", "AUDD_API_TOKEN", "\"${prop("AUDD_API_TOKEN").trim().trim('"', '\'').trim()}\"")
+        buildConfigField("String", "ACR_HOST", "\"${prop("ACR_HOST").trim().trim('"', '\'').trim().ifBlank { "identify-ap-southeast-1.acrcloud.com" }}\"")
+        buildConfigField("String", "ACR_ACCESS_KEY", "\"${prop("ACR_ACCESS_KEY").trim().trim('"', '\'').trim()}\"")
+        buildConfigField("String", "ACR_ACCESS_SECRET", "\"${prop("ACR_ACCESS_SECRET").trim().trim('"', '\'').trim()}\"")
         buildConfigField("String", "LASTFM_API_KEY", "\"${prop("LASTFM_API_KEY")}\"")
         buildConfigField("String", "LASTFM_API_SECRET", "\"${prop("LASTFM_API_SECRET")}\"")
         // Help & feedback: the Ampli Owner server (empty = send by email to SUPPORT_EMAIL instead; defaults to support@ampliapps.in, repo variable overrides).

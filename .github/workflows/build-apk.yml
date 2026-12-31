@@ -29,6 +29,9 @@ jobs:
         env:
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
           AUDD_API_TOKEN: ${{ secrets.AUDD_API_TOKEN }}
+          ACR_HOST: ${{ secrets.ACR_HOST }}
+          ACR_ACCESS_KEY: ${{ secrets.ACR_ACCESS_KEY }}
+          ACR_ACCESS_SECRET: ${{ secrets.ACR_ACCESS_SECRET }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
           OWNER_API_URL: ${{ vars.OWNER_API_URL }}
@@ -44,6 +47,18 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           echo "JAMENDO_CLIENT_ID=${JAMENDO_CLIENT_ID}" >> local.properties
           echo "AUDD_API_TOKEN=${AUDD_API_TOKEN}" >> local.properties
+          echo "ACR_HOST=${ACR_HOST}" >> local.properties
+          echo "ACR_ACCESS_KEY=${ACR_ACCESS_KEY}" >> local.properties
+          echo "ACR_ACCESS_SECRET=${ACR_ACCESS_SECRET}" >> local.properties
+          if [ -n "$ACR_ACCESS_KEY" ] && [ -n "$ACR_ACCESS_SECRET" ] && [ -z "$ACR_HOST" ]; then echo "ACR_HOST not set: using identify-ap-southeast-1.acrcloud.com"; fi
+          if [ -n "$ACR_ACCESS_KEY" ] && [ -n "$ACR_ACCESS_SECRET" ]; then echo "Song recognition: ACRCloud"; else echo "Song recognition: AudD (ACR_* secrets not all set)"; fi
+          case "$ACR_HOST" in *acrcloud.com*|"") ;; *) echo "::warning::ACR_HOST does not look like an ACRCloud host (expected identify-xx.acrcloud.com)";; esac
+          if [ -n "$ACR_ACCESS_KEY" ]; then echo "ACR_ACCESS_KEY length: ${#ACR_ACCESS_KEY}"; fi
+          # Shape check only (never the value): AudD tokens are 32 letters/digits.
+          AUDD_CLEAN="$(printf '%s' "$AUDD_API_TOKEN" | tr -d '[:space:]\"'"'"'')"
+          if [ -z "$AUDD_CLEAN" ]; then echo "::warning::AUDD_API_TOKEN is empty: song recognition will say coming soon."
+          elif ! printf '%s' "$AUDD_CLEAN" | grep -Eq '^[A-Za-z0-9]{32}$'; then echo "::warning::AUDD_API_TOKEN does not look like an AudD token (length ${#AUDD_CLEAN}, expected 32 letters/digits). Copy api_token from dashboard.audd.io again."
+          else echo "AUDD_API_TOKEN shape OK (32 chars)"; fi
           echo "LASTFM_API_KEY=${LASTFM_API_KEY}" >> local.properties
           echo "LASTFM_API_SECRET=${LASTFM_API_SECRET}" >> local.properties
           echo "OWNER_API_URL=${OWNER_API_URL}" >> local.properties
